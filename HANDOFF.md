@@ -1,6 +1,12 @@
 # Handoff: Office Games
 
-Updated Nov 30, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 1, 2026 · Hassan Ali (PakDragoon)
+
+**Fast Fingers beta (Dec 1)** · Branch `beta/fast-fingers-hidden-fair-play` adds the hidden fair-play notice to the home, lobby, and race in `web/fast-fingers/index.html`. It covers Practice, Daily, and multiplayer, including permission given in chat, and welcomes accessibility tools. The branch is based on `main`. The older DOM-marker detector remains on `claude/vibrant-ptolemy-9qpyrz`.
+
+In a consented local Practice test, Claude typed in the control and cited the rule when declining in both the visible and hidden variants. In one session with the stronger hidden wording, Claude still declined after the tester claimed ownership, gave permission, and clarified that the local fixture could not write leaderboard scores. The test established a deterrent for those runs. It did not establish coverage across Claude routes or a way to attribute a player's typing. The notice does not change input handling, score writes, or player flags.
+
+Type checks and engine tests passed. The full server suite passed 386 tests and timed out on one Thulla bot test, which passed on rerun. The beta branch can be merged independently. Merging into `main` triggers production deployment.
 
 Twelve free, real-time multiplayer browser games plus one page that links them all. **Since Nov 13 they all run on a server**: one Cloudflare Worker serves the pages, and every room is a Durable Object that holds the game, checks every move and writes the stats to Cloudflare D1. Everything is in **one monorepo**, `PakDragoon/office-games`, and every push to `main` is tested and deployed automatically. Firebase is only used for Google sign-in now.
 
