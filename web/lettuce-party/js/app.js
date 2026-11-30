@@ -1,5 +1,5 @@
 import * as cloud from './cloud.js';
-import { marksEl, marksHTML } from '../../shared/integrity.js';
+import { marksEl, marksHTML, installCurtain } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -2056,3 +2056,6 @@ document.addEventListener('keydown', (e) => {
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// Blur the game while the player is on another tab or app during a round (shared/integrity.js)
+installCurtain(() => !$('screen-game').hidden && S.view?.status === 'playing');

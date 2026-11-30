@@ -4,6 +4,9 @@
 //   and its results are never saved. Normal browsers never report it.
 // - While a round is on, everyone sees who is on another tab or app. No penalty: it's just shown.
 //   Notifications (Slack, Teams) don't take focus, so they don't count; a click away under 2 s doesn't either.
+// - While a round is on, the moment the page loses focus the game is blurred until the player clicks back
+//   (installCurtain). It spoils some screenshots (the Windows Snipping Tool takes focus) and keeps the
+//   board out of view while typing into another app. A deterrent, not a lock: browsers can't block screenshots.
 
 const GRACE_MS = 2000;
 
@@ -45,6 +48,30 @@ export function trackFocus(send) {
       check();
     },
   };
+}
+
+/**
+ * Blur the game whenever the page loses focus or is hidden while isLive() says a round is on.
+ * Instant (no grace), so it's up before a snipping tool's capture where the OS lets us. Clicking it comes back.
+ */
+export function installCurtain(isLive) {
+  injectStyle();
+  const el = document.createElement('div');
+  el.className = 'fair-curtain';
+  el.hidden = true;
+  el.setAttribute('role', 'status');
+  el.innerHTML = '<div class="fair-curtain-box"><b>The game is hidden while you’re away</b><span>Click here to come back</span></div>';
+  document.body.appendChild(el);
+  const live = () => { try { return Boolean(isLive()); } catch { return false; } };
+  const check = () => {
+    const show = (document.hidden || !document.hasFocus()) && live();
+    if (el.hidden === show) el.hidden = !show;
+  };
+  window.addEventListener('blur', check);
+  window.addEventListener('focus', check);
+  document.addEventListener('visibilitychange', check);
+  el.addEventListener('pointerdown', () => { try { window.focus(); } catch {} el.hidden = true; });
+  setInterval(check, 400);   // a round that starts or ends while the player is away
 }
 
 const CHEAT_TIP = 'This browser is being controlled by automation software (it reports navigator.webdriver), '
@@ -100,6 +127,16 @@ function injectStyle() {
 @media (max-width: 560px) { .fair-compact .fair-word { display: none; } }
 .fair-cheat, .fair-away, .fair-marks { flex-shrink: 0; }
 .fair-cheat:focus-visible, .fair-away:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.fair-curtain {
+  position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; padding: 16px; cursor: pointer;
+  background: rgba(128, 128, 140, 0.55); backdrop-filter: blur(22px) saturate(0.6); -webkit-backdrop-filter: blur(22px) saturate(0.6);
+}
+.fair-curtain[hidden] { display: none; }
+.fair-curtain-box {
+  display: grid; gap: 4px; text-align: center; padding: 16px 20px; border-radius: 14px; max-width: 320px;
+  background: #1d1d1f; color: #fff; font: 500 0.95rem/1.35 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.fair-curtain-box span { color: #c9c9d1; font-size: 0.85rem; }
 .fair-tip {
   position: fixed; z-index: 9999; max-width: min(300px, calc(100vw - 24px)); padding: 8px 10px;
   border-radius: 8px; background: #1d1d1f; color: #fff; font: 500 0.8rem/1.35 system-ui, sans-serif;

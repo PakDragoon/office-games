@@ -1,6 +1,6 @@
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
-import { marksHTML } from '../../shared/integrity.js';
+import { marksHTML, installCurtain } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -1291,3 +1291,6 @@ if (new URLSearchParams(location.search).has('debug')) window.__fastfingers = { 
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// Blur the game while the player is on another tab or app during a round (shared/integrity.js)
+installCurtain(() => !$('game').hidden && S.view?.status === 'play');
