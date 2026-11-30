@@ -80,7 +80,8 @@ describe('fast-fingers: keep going past mistakes', () => {
     const racing = await ali.next((m) => m.t === 'state' && m.phase === 'race', 6000);
     expect((racing.settings as Msg).mistakes).toBe('go');
     const len = String(racing.text).length;
-    await withRoom(code, (r) => { r.raceStart -= 60000; });
+    // A minute in, with a long time limit left (a short paragraph's own limit can be under the 90 s a finish allows)
+    await withRoom(code, (r) => { r.raceStart -= 60000; r.phaseEnd = Date.now() + 600000; });
     const before = await withRoom(code, (r) => r.phaseEnd);
 
     // Too many right characters for the time is refused; a big jump in place (Space skipping words) is fine
