@@ -27,6 +27,8 @@ export interface Seat {
   botLevel?: BotLevel;
   /** The browser reported navigator.webdriver (core/integrity.ts): badge, never saved. Stays for the seat. */
   automated?: boolean;
+  /** The automated sign came from Claude in Chrome on the page (core/integrity.ts), for the badge's wording. */
+  agent?: boolean;
   /** On another tab or app right now (core/integrity.ts). */
   elsewhere?: boolean;
 }
@@ -126,7 +128,8 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
     const ident = this.ctx.identity(connId);
     const clientId = typeof msg.client === 'string' ? msg.client.slice(0, 40) : '';
     const photo = ident.uid ? cleanPhoto(msg.photo) || cleanPhoto(ident.photo) : '';
-    const automated = INTEGRITY_GAMES.has(this.gameId) && msg.wd === true;
+    const agent = INTEGRITY_GAMES.has(this.gameId) && msg.agent === true;
+    const automated = (INTEGRITY_GAMES.has(this.gameId) && msg.wd === true) || agent;
     // Same tab (refresh), same account, or an offline seat with this name: take the seat back.
     const old = room.players.find((p) => !p.bot && p.name.toLowerCase() === name.toLowerCase()
       && ((clientId && p.clientId === clientId) || (ident.uid && p.uid === ident.uid) || !p.connected));
@@ -139,7 +142,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
       Object.assign(old, {
         id: connId, connected: true, away: false, offlineAt: 0, clientId: clientId || old.clientId,
         uid: ident.uid || old.uid, guest: ident.guest || old.guest, photo: photo || old.photo,
-        automated: old.automated || automated || undefined, elsewhere: false,
+        automated: old.automated || automated || undefined, agent: old.agent || agent || undefined, elsewhere: false,
       });
       this.ensureHost();
       this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -157,7 +160,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
     if (room.players.length >= this.maxPlayers) return this.reject(connId, `This room is full (${this.maxPlayers} players).`);
     let finalName = name;
     for (let n = 2; room.players.some((p) => p.name.toLowerCase() === finalName.toLowerCase()); n++) finalName = `${name} ${n}`;
-    const seat = this.newSeat({ ...baseSeat(this.ctx, connId, finalName, this.freeColor()), clientId, photo, ...(automated ? { automated } : {}) });
+    const seat = this.newSeat({ ...baseSeat(this.ctx, connId, finalName, this.freeColor()), clientId, photo, ...(automated ? { automated } : {}), ...(agent ? { agent } : {}) });
     room.players.push(seat);   // joined mid-game: watches until the next game
     this.ensureHost();
     this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -178,6 +181,15 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
       p.away = false;
       this.afterPresence(p);
       this.broadcast();
+    }
+    if (msg.t === 'agent') {
+      // Claude in Chrome started controlling this player's page: the Cheater badge for the rest of the room's life
+      if (INTEGRITY_GAMES.has(this.gameId) && !(p.automated && p.agent)) {
+        p.automated = true;
+        p.agent = true;
+        this.broadcast();
+      }
+      return;
     }
     if (msg.t === 'focus') {
       // On another tab or app, or back (sent on change only, after a 2 s grace)

@@ -106,6 +106,50 @@ describe('Cheater badge (navigator.webdriver)', () => {
   });
 });
 
+describe('Claude in Chrome on the page', () => {
+  it('a player whose page reports the agent mid-race gets the badge (saying why) and nothing of theirs is saved', async () => {
+    const hana = await newGuest();
+    const ali = await newGuest();
+    const h = await seat('fast-fingers', 'Hana', hana, 'create=1');
+    const a = await seat('fast-fingers', 'Ali', ali, `code=${h.code}`);
+    const lobby = await h.c.state((s) => playersOf(s).length === 2);
+    expect(who(lobby, 'Ali').automated).toBeUndefined();
+    h.c.send({ t: 'start' });
+    const race = await h.c.next((m) => m.t === 'state' && m.phase === 'race', 6000);
+    a.c.send({ t: 'agent' });
+    const marked = await h.c.state((s) => who(s, 'Ali').automated === true);
+    expect(who(marked, 'Ali').agent).toBe(true);
+    expect(who(marked, 'Hana').automated).toBeUndefined();
+    a.c.send({ t: 'agent' });   // again: nothing changes
+
+    const len = String(race.text).length;
+    await inside('fast-fingers', h.code, (room) => { room.raceStart = Date.now() - 120000; });
+    h.c.send({ t: 'prog', pos: len, err: 0, ms: 60000 });
+    await h.c.state((s) => (playersOf(s).find((p) => p.name === 'Hana')?.g as { done?: boolean } | null)?.done === true);
+    a.c.send({ t: 'prog', pos: len, err: 0, ms: 50000 });
+    await h.c.state((s) => s.status === 'over');
+    let match: Array<Record<string, unknown>> = [];
+    for (let i = 0; i < 40 && !match.length; i++) {
+      match = await rows('SELECT players, winner FROM matches WHERE game = ?1 AND room = ?2', 'fast-fingers', h.code);
+      if (!match.length) await sleep(50);
+    }
+    expect(String(match[0].players)).not.toContain('Ali');
+    expect(match[0].winner).toBe('Hana');
+    expect(await rows('SELECT * FROM player_stats WHERE player_id = ?1', ali.key)).toEqual([]);
+  });
+
+  it('works from the hello too, in Rotten as well, and not in other games', async () => {
+    const r = await seat('rotten', 'Hana', await newGuest(), 'create=1', { agent: true });
+    const rs = await r.c.state((x) => Boolean(who(x, 'Hana').name));
+    expect(who(rs, 'Hana')).toMatchObject({ automated: true, agent: true });
+    const g = await seat('guesstimate', 'Hana', await newGuest(), 'create=1', { agent: true });
+    g.c.send({ t: 'agent' });
+    await sleep(100);
+    const gs = await g.c.state((x) => Boolean(who(x, 'Hana').name));
+    expect(who(gs, 'Hana').automated).toBeUndefined();
+  });
+});
+
 describe('On another tab or app', () => {
   it('shows only while a round is on, clears on coming back, and ignores junk', async () => {
     const h = await seat('melonburst', 'Hana', await newGuest(), 'create=1');

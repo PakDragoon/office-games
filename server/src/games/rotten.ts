@@ -41,6 +41,7 @@ interface Player {
   matchWins: number;
   /** Fair-play signs (core/integrity.ts). */
   automated?: boolean;
+  agent?: boolean;
   elsewhere?: boolean;
   /** A computer player: no connection, never host, never saved (see core/bots.ts). */
   bot?: boolean;
@@ -146,7 +147,8 @@ class RottenRoom implements GameInstance {
     const ident = this.ctx.identity(connId);
     const clientId = typeof msg.client === 'string' ? msg.client.slice(0, 40) : '';
     const photo = ident.uid ? cleanPhoto(msg.photo) || cleanPhoto(ident.photo) : '';
-    const automated = msg.wd === true;
+    const agent = msg.agent === true;
+    const automated = msg.wd === true || agent;
     // Same tab (refresh), same account, or an offline seat with this name: take the seat back.
     const old = room.players.find((p) => !p.bot && p.name.toLowerCase() === name.toLowerCase()
       && ((clientId && p.clientId === clientId) || (ident.uid && p.uid === ident.uid) || !p.connected));
@@ -162,7 +164,7 @@ class RottenRoom implements GameInstance {
       Object.assign(old, {
         id: connId, connected: true, away: false, offlineAt: 0, clientId: clientId || old.clientId,
         uid: ident.uid || old.uid, guest: ident.guest || old.guest, photo: photo || old.photo,
-        automated: old.automated || automated || undefined, elsewhere: false,
+        automated: old.automated || automated || undefined, agent: old.agent || agent || undefined, elsewhere: false,
       });
       this.ensureHost();
       this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -182,6 +184,7 @@ class RottenRoom implements GameInstance {
     seat.clientId = clientId;
     seat.photo = photo;
     if (automated) seat.automated = true;
+    if (agent) seat.agent = true;
     room.players.push(seat);   // joined mid-game: watches until the next game
     this.ensureHost();
     this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -201,6 +204,15 @@ class RottenRoom implements GameInstance {
     if (p.away) {
       p.away = false;
       this.broadcast();
+    }
+    if (msg.t === 'agent') {
+      // Claude in Chrome started controlling this player's page (core/integrity.ts)
+      if (!(p.automated && p.agent)) {
+        p.automated = true;
+        p.agent = true;
+        this.broadcast();
+      }
+      return;
     }
     if (msg.t === 'focus') {
       // On another tab or app, or back (core/integrity.ts)

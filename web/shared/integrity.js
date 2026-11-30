@@ -10,10 +10,60 @@
 
 const GRACE_MS = 2000;
 
-/** Is this browser driven by automation software? */
-export const automated = () => {
+/** Does this browser report being driven by automation software (Playwright, Selenium, Puppeteer)? */
+export const webdriver = () => {
   try { return navigator.webdriver === true; } catch { return false; }
 };
+
+/* ---------- Claude in Chrome ----------
+ * While the Claude in Chrome agent controls a tab it adds a Stop button to the page,
+ * <div id="claude-agent-stop-container">, and removes it when it's done (reported by CHEQ and
+ * Verisoul, Nov 2026). Any element whose id starts with "claude-agent-" counts, except the
+ * style block "claude-agent-animation-styles": that one stays after the agent finishes, so it
+ * may only mean Claude did something else in this tab earlier. Names can change with an update. */
+const AGENT_PREFIX = 'claude-agent-';
+const AGENT_IGNORE = new Set(['claude-agent-animation-styles']);
+let agentSeen = false;
+const agentListeners = [];
+
+const isAgentEl = (n) => n instanceof Element && n.id.startsWith(AGENT_PREFIX) && !AGENT_IGNORE.has(n.id);
+
+function sawAgent() {
+  if (agentSeen) return;
+  agentSeen = true;
+  for (const f of agentListeners) { try { f(); } catch { /* keep telling the others */ } }
+}
+
+function lookForAgent() {
+  for (const root of [document.documentElement, document.body]) {
+    if (root && [...root.children].some(isAgentEl)) { sawAgent(); return; }
+  }
+}
+
+// Watch the top of the page only (the agent adds its button straight to <body>): cheap, even while
+// Fast Fingers repaints every frame.
+(function watchForAgent() {
+  try {
+    lookForAgent();
+    const obs = new MutationObserver((records) => {
+      if (agentSeen) return;
+      for (const r of records) for (const n of r.addedNodes) if (isAgentEl(n)) { sawAgent(); return; }
+    });
+    obs.observe(document.documentElement, { childList: true });
+    if (document.body) obs.observe(document.body, { childList: true });
+    else addEventListener('DOMContentLoaded', () => { lookForAgent(); obs.observe(document.body, { childList: true }); });
+  } catch { /* no DOM (tests) */ }
+})();
+
+/** Has the Claude in Chrome agent controlled this tab since it was opened? */
+export const agentDriven = () => agentSeen;
+/** Call f once when the agent is first seen (straight away if it already has been). */
+export function onAgent(f) {
+  if (agentSeen) f(); else agentListeners.push(f);
+}
+
+/** Either sign: results from this tab are never saved. */
+export const automated = () => webdriver() || agentSeen;
 
 /**
  * Report leaving the game (another tab, another app, the address bar...) and coming back.
@@ -74,6 +124,8 @@ export function installCurtain(isLive) {
   setInterval(check, 400);   // a round that starts or ends while the player is away
 }
 
+const AGENT_TIP = 'Claude in Chrome (an AI agent) was controlling this player’s page during the game. '
+  + 'They can play, but their results don’t count towards stats, daily boards or crew scores.';
 const CHEAT_TIP = 'This browser is being controlled by automation software (it reports navigator.webdriver), '
   + 'the kind used by bots, testing tools and AI agents. They can play, but their results don’t count '
   + 'towards stats, daily boards or crew scores.';
@@ -89,7 +141,8 @@ export function marksHTML(p, { compact = false } = {}) {
   if (!p) return '';
   injectStyle();
   let html = '';
-  if (p.automated) html += `<span class="fair-cheat${compact ? ' fair-compact' : ''}" tabindex="0" role="note" aria-label="Cheater. ${esc(CHEAT_TIP)}" data-fair-tip="Cheater: ${esc(CHEAT_TIP)}">🤖<span class="fair-word"> Cheater</span></span>`;
+  const tip = p.agent ? AGENT_TIP : CHEAT_TIP;
+  if (p.automated) html += `<span class="fair-cheat${compact ? ' fair-compact' : ''}" tabindex="0" role="note" aria-label="Cheater. ${esc(tip)}" data-fair-tip="Cheater: ${esc(tip)}">🤖<span class="fair-word"> Cheater</span></span>`;
   if (p.elsewhere) html += `<span class="fair-away" tabindex="0" role="note" aria-label="${esc(AWAY_TIP)}" data-fair-tip="${esc(AWAY_TIP)}">👀${compact ? '' : ' Other tab/app'}</span>`;
   return html;
 }

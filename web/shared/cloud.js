@@ -2,6 +2,8 @@
 // Firebase is loaded only when someone signs in, or when this browser was signed in last time:
 // guests never download it. Scores and stats live on our server now, not in Firestore.
 
+import { automated } from './integrity.js';
+
 // This config is meant to be public; Auth's authorized domains and API-key restrictions protect it.
 export const firebaseConfig = {
   apiKey: 'AIzaSyAzZxF9QMPjN3iMIgjycybnHG7a5Va3Fxo',
@@ -153,7 +155,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   if (guest) headers['X-Guest'] = guest;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   // Dailies and practice from a browser driven by automation software are played but never saved
-  try { if (navigator.webdriver === true) headers['X-Automated'] = '1'; } catch {}
+  if (automated()) headers['X-Automated'] = '1';
   const res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   let data = null;
   try { data = await res.json(); } catch {}

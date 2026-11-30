@@ -3,7 +3,7 @@
 // and the hello that tells the server who this is.
 import { getGuest, setGuest, getIdToken, api } from './cloud.js';
 import { roomJoined, roomLeft } from './friends.js';
-import { automated, trackFocus } from './integrity.js';
+import { agentDriven, onAgent, trackFocus, webdriver } from './integrity.js';
 
 export const PROTOCOL = 5;
 const PING_MS = 3000;     // answered by the server runtime itself, so it never wakes the room
@@ -41,6 +41,8 @@ export function createRoomLink(game, handlers) {
   const latest = new Map();   // throttled message kinds: last message waiting to go out
   const latestTimers = new Map();
   const focus = handlers.focus ? trackFocus((away) => send({ t: 'focus', away })) : null;
+  // The same rooms hear when Claude in Chrome starts controlling this tab (shared/integrity.js)
+  if (handlers.focus) onAgent(() => send({ t: 'agent' }));
 
   function url(params) {
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -58,7 +60,7 @@ export function createRoomLink(game, handlers) {
       heard = Date.now();
       const token = await getIdToken();
       if (ws !== sock || sock.readyState !== WebSocket.OPEN) return;
-      sock.send(JSON.stringify({ t: 'join', v: PROTOCOL, client: tabId(game), guest: getGuest() || undefined, token: token || undefined, wd: automated() || undefined, ...handlers.hello() }));
+      sock.send(JSON.stringify({ t: 'join', v: PROTOCOL, client: tabId(game), guest: getGuest() || undefined, token: token || undefined, wd: webdriver() || undefined, agent: agentDriven() || undefined, ...handlers.hello() }));
     });
     sock.addEventListener('message', (e) => {
       if (ws !== sock) return;
