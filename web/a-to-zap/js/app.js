@@ -1,5 +1,6 @@
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
+import { marksHTML, installCurtain } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -126,6 +127,7 @@ const colorOf = (v, name) => (v.players.find((p) => p.name === name) || { color:
    The room (a WebSocket to the server)
    ========================================================= */
 const link = createRoomLink('a-to-zap', {
+  focus: true,   // others see when this tab is on another tab or app (shared/integrity.js)
   hello: () => ({ name: S.myName, photo: cloud.getUser()?.photo || '' }),
   message: onMessage,
   reconnecting: () => {
@@ -370,11 +372,11 @@ function renderSide(v) {
     const isMe = p.id === S.myId;
     const filled = isMe ? E.filledCount(A.cats, A.answers) : p.filled;
     const zapper = v.zap && v.zap.by === p.name;
-    const state = !p.connected ? 'left' : p.away ? 'away' : zapper ? 'ZAP!' : p.submitted ? 'done' : `${filled} of ${total}`;
+    const state = !p.connected ? 'left' : p.away ? 'away' : p.elsewhere ? 'other tab/app' : zapper ? 'ZAP!' : p.submitted ? 'done' : `${filled} of ${total}`;
     const cls = zapper ? 'zap' : p.submitted ? 'done' : '';
     return `<li class="pc${p.color}${isMe ? ' me' : ''}${active(p) ? '' : ' off'}">
       <span class="pen-dot"></span>
-      <span class="nm">${esc(p.name)}${isMe ? ' (you)' : ''}<span class="st ${cls}">${state}</span><span class="bar"><i style="width:${Math.round(((p.submitted ? total : filled) / total) * 100)}%"></i></span></span>
+      <span class="nm">${esc(p.name)}${isMe ? ' (you)' : ''}${marksHTML(p, { compact: true })}<span class="st ${cls}">${state}</span><span class="bar"><i style="width:${Math.round(((p.submitted ? total : filled) / total) * 100)}%"></i></span></span>
       <span class="pts">${p.score}</span></li>`;
   });
   $('play-side').innerHTML = `<h3>Players</h3><ul class="pl">${rows.join('')}</ul>`;
@@ -468,7 +470,7 @@ function renderResults(v) {
       const extra = x.pts === 5 ? 'shared' : '';
       return `<td class="c ${cls}"><b>${blank ? '—' : esc(x.raw)}</b><small><span class="pts">+${x.pts}</span><span>${[extra, note].filter(Boolean).map(esc).join(' · ')}</span></small></td>`;
     }).join('');
-    return `<tr class="pc${player ? player.color : 0}${seat && seat.name === row.name ? ' me' : ''}"><th class="pname">${esc(row.name)}</th>${cells}<td class="tot"><b>+${row.total}</b><small>${player ? player.score : ''} total</small></td></tr>`;
+    return `<tr class="pc${player ? player.color : 0}${seat && seat.name === row.name ? ' me' : ''}"><th class="pname">${esc(row.name)}${player && player.automated ? marksHTML({ automated: true }) : ''}</th>${cells}<td class="tot"><b>+${row.total}</b><small>${player ? player.score : ''} total</small></td></tr>`;
   }).join('');
   $('results-table').innerHTML = `${head}<tbody>${body}</tbody>`;
   $('results-votes').innerHTML = r.items.map((i) => `<span class="${i.ok ? 'ok' : 'no'}">${esc(i.shown)} (${esc(E.labelOf(i.cat))}): 👍 ${i.up} · 👎 ${i.down} ${i.ok ? 'accepted' : 'turned down'}</span>`).join('');
@@ -574,7 +576,7 @@ function renderLobby(v) {
   const st = v.settings;
   const rows = v.players.map((p) => {
     const w = v.wins.find((x) => x.name.toLowerCase() === p.name.toLowerCase());
-    return `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}
+    return `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p)}
       <span class="tag">${!active(p) ? 'Reconnecting' : [p.isHost ? 'Host' : '', w ? plural(w.n, 'win') : ''].filter(Boolean).join(' · ')}</span></li>`;
   });
   if (v.players.length < 2) rows.push('<li class="empty">Waiting for someone to join…</li>');
@@ -764,3 +766,6 @@ if (new URLSearchParams(location.search).has('debug')) window.__atozap = { S, A,
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// Blur the game while the player is on another tab or app during a round (shared/integrity.js)
+installCurtain(() => !$('game').hidden && S.view?.status === 'play' && !$('v-play').hidden);

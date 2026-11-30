@@ -1,4 +1,5 @@
 import * as cloud from './cloud.js';
+import { marksEl, marksHTML, installCurtain } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -101,6 +102,7 @@ const S = {
    The room on the server
    ========================================================= */
 const link = createRoomLink('lettuce-party', {
+  focus: true,   // others see when this tab is on another tab or app (shared/integrity.js)
   hello: () => {
     const u = cloud.currentUser();
     return { name: S.myName, photo: u?.photo || '' };
@@ -897,6 +899,8 @@ function rivalCard(p) {
   const name = document.createElement('div');
   name.className = 'rival-name';
   name.textContent = label(p.name);
+  const marks = marksEl(p, { compact: true });
+  if (marks) name.append(marks);
 
   const status = document.createElement('div');
   status.className = 'rival-status';
@@ -916,6 +920,7 @@ function rivalStatus(p) {
   const v = S.view;
   const n = p.used;
   if (!p.connected) return 'Disconnected';
+  if (p.elsewhere) return 'On another tab or app';
   if (v.mode === 'hotcold') {
     const words = `${n} word${n === 1 ? '' : 's'}`;
     if (p.solved) return `Found it (${fmtTime(p.finishMs)})`;
@@ -964,6 +969,8 @@ function renderLobby(v) {
     dot.style.background = `var(--p${p.color})`;
     const name = document.createElement('span');
     name.textContent = label(p.name);
+    const marks = marksEl(p);
+    if (marks) name.append(marks);
     let avatar = null;
     if (p.photo) {
       avatar = document.createElement('img');
@@ -1135,7 +1142,7 @@ function roomScoresHTML(v, withHistory = true) {
 
   const body = rows.map((r) => `
     <tr class="${r.present ? '' : 'gone'}">
-      <td><span class="pname"><span class="dot" style="background: var(--p${r.color})"></span><span>${esc(label(r.name))}${r.me ? ' (you)' : ''}</span></span></td>
+      <td><span class="pname"><span class="dot" style="background: var(--p${r.color})"></span><span>${esc(label(r.name))}${r.me ? ' (you)' : ''}</span>${marksHTML(here.get(r.name.toLowerCase()), { compact: true })}</span></td>
       <td class="wins">${r.wins}</td>
       <td>${r.solved}/${r.played}</td>
       <td>${r.avg == null ? '–' : r.avg.toFixed(1)}</td>
@@ -2049,3 +2056,6 @@ document.addEventListener('keydown', (e) => {
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// Blur the game while the player is on another tab or app during a round (shared/integrity.js)
+installCurtain(() => !$('screen-game').hidden && S.view?.status === 'playing');

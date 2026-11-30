@@ -152,6 +152,8 @@ export async function api(path, { method = 'GET', body } = {}) {
   const guest = getGuest();
   if (guest) headers['X-Guest'] = guest;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  // Dailies and practice from a browser driven by automation software are played but never saved
+  try { if (navigator.webdriver === true) headers['X-Automated'] = '1'; } catch {}
   const res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   let data = null;
   try { data = await res.json(); } catch {}

@@ -3,6 +3,7 @@
 // A game extends SeatRoom and supplies its own rules, view and messages.
 import { botId, botName, type BotLevel, humanName, isBotLevel } from './bots';
 import type { GameInstance, GameReport, Msg, RoomCtx } from './game';
+import { INTEGRITY_GAMES } from './integrity';
 import { cleanName, cleanPhoto } from './util';
 
 export const AWAY_MS = 9000;
@@ -24,6 +25,10 @@ export interface Seat {
   /** A computer player: no connection, never host, never saved (see core/bots.ts). */
   bot?: boolean;
   botLevel?: BotLevel;
+  /** The browser reported navigator.webdriver (core/integrity.ts): badge, never saved. Stays for the seat. */
+  automated?: boolean;
+  /** On another tab or app right now (core/integrity.ts). */
+  elsewhere?: boolean;
 }
 
 export interface BaseRoom<P extends Seat> {
@@ -121,6 +126,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
     const ident = this.ctx.identity(connId);
     const clientId = typeof msg.client === 'string' ? msg.client.slice(0, 40) : '';
     const photo = ident.uid ? cleanPhoto(msg.photo) || cleanPhoto(ident.photo) : '';
+    const automated = INTEGRITY_GAMES.has(this.gameId) && msg.wd === true;
     // Same tab (refresh), same account, or an offline seat with this name: take the seat back.
     const old = room.players.find((p) => !p.bot && p.name.toLowerCase() === name.toLowerCase()
       && ((clientId && p.clientId === clientId) || (ident.uid && p.uid === ident.uid) || !p.connected));
@@ -133,6 +139,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
       Object.assign(old, {
         id: connId, connected: true, away: false, offlineAt: 0, clientId: clientId || old.clientId,
         uid: ident.uid || old.uid, guest: ident.guest || old.guest, photo: photo || old.photo,
+        automated: old.automated || automated || undefined, elsewhere: false,
       });
       this.ensureHost();
       this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -150,7 +157,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
     if (room.players.length >= this.maxPlayers) return this.reject(connId, `This room is full (${this.maxPlayers} players).`);
     let finalName = name;
     for (let n = 2; room.players.some((p) => p.name.toLowerCase() === finalName.toLowerCase()); n++) finalName = `${name} ${n}`;
-    const seat = this.newSeat({ ...baseSeat(this.ctx, connId, finalName, this.freeColor()), clientId, photo });
+    const seat = this.newSeat({ ...baseSeat(this.ctx, connId, finalName, this.freeColor()), clientId, photo, ...(automated ? { automated } : {}) });
     room.players.push(seat);   // joined mid-game: watches until the next game
     this.ensureHost();
     this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -171,6 +178,14 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
       p.away = false;
       this.afterPresence(p);
       this.broadcast();
+    }
+    if (msg.t === 'focus') {
+      // On another tab or app, or back (sent on change only, after a 2 s grace)
+      if (INTEGRITY_GAMES.has(this.gameId) && typeof msg.away === 'boolean' && msg.away !== Boolean(p.elsewhere)) {
+        p.elsewhere = msg.away;
+        this.broadcast();
+      }
+      return;
     }
     if (p.isHost) {
       if (msg.t === 'crew') return this.setCrew(msg.name);
@@ -193,7 +208,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
     const p = this.byId(connId);
     if (!p) return;
     if (room.status === 'lobby') room.players = room.players.filter((x) => x !== p);
-    else Object.assign(p, { connected: false, offlineAt: this.ctx.now() });
+    else Object.assign(p, { connected: false, offlineAt: this.ctx.now(), elsewhere: false });
     this.ensureHost();
     this.afterPresence(p);
     this.broadcast();
@@ -422,5 +437,5 @@ export const reportPlayer = (
   p: Seat, place: number, won: boolean, stats: Record<string, number>, max?: Record<string, number>,
   extra?: { streaks?: Record<string, boolean>; tally?: Record<string, string> },
 ) => ({
-  name: p.name, uid: p.uid, guest: p.guest, ...(p.bot ? { bot: true } : {}), place, won, stats: { games: 1, plays: 1, wins: won ? 1 : 0, ...stats }, ...(max ? { max } : {}), ...(extra || {}),
+  name: p.name, uid: p.uid, guest: p.guest, ...(p.bot ? { bot: true } : {}), ...(p.automated ? { automated: true } : {}), place, won, stats: { games: 1, plays: 1, wins: won ? 1 : 0, ...stats }, ...(max ? { max } : {}), ...(extra || {}),
 });

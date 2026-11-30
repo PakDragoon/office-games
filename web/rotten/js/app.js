@@ -1,5 +1,6 @@
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
+import { marksHTML, installCurtain } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -175,6 +176,7 @@ const S = {
    The room on the server
    ========================================================= */
 const link = createRoomLink('rotten', {
+  focus: true,   // others see when this tab is on another tab or app (shared/integrity.js)
   hello: () => {
     const u = cloud.getUser();
     return { name: S.myName, photo: u?.photo || '' };
@@ -425,13 +427,13 @@ function renderSeats(v) {
   $('seats').innerHTML = seated.map((p, i) => {
     const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
     const holder = p.id === v.holder;
-    const tag = !p.connected ? 'Offline' : p.away ? 'Away' : '';
+    const tag = !p.connected ? 'Offline' : p.away ? 'Away' : p.elsewhere ? '👀 Other tab/app' : '';
     const turnTag = holder && v.status === 'play' && !tag ? (p.id === S.myId ? 'Your turn' : 'Turn') : '';
     const initial = esc([...p.name][0] || '?').toUpperCase();
     return `<div class="seat pc${p.color}${holder ? ' holder' : ''}${p.alive ? '' : ' out'}${active(p) ? '' : ' off'}${p.id === S.myId ? ' me' : ''}"
       data-a="${a.toFixed(4)}">
       <span class="face">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : initial}</span>
-      <span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}</span>
+      <span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${p.automated ? marksHTML({ automated: true }) : ''}</span>
       <span class="lives">${v.status === 'over' && p.place === 1 ? '<span class="crown">Winner</span>' : hearts(p.lives, cap)}</span>
       ${tag ? `<span class="seat-tag">${tag}</span>` : turnTag ? `<span class="seat-tag turn">${turnTag}</span>` : ''}
     </div>`;
@@ -689,7 +691,7 @@ function renderScores(v) {
   $('scores-title').textContent = target ? `Best of ${v.settings.match}` : 'Wins';
   const list = [...v.players].sort((a, b) => (target ? b.matchWins - a.matchWins : 0) || b.wins - a.wins);
   $('score-list').innerHTML = list.map((p) => `<li class="pc${p.color}${active(p) ? '' : ' off'}">
-    <span class="pen-dot"></span><span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}</span><b>${target ? p.matchWins : p.wins}</b></li>`).join('');
+    <span class="pen-dot"></span><span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p, { compact: true })}</span><b>${target ? p.matchWins : p.wins}</b></li>`).join('');
 }
 
 function renderResult(v) {
@@ -710,7 +712,7 @@ function renderResult(v) {
   const ranked = v.players.filter((p) => p.inGame).sort((a, b) => (a.place || 99) - (b.place || 99));
   $('places').innerHTML = ranked.map((p) => `<li class="pc${p.color}">
       <span class="place">${p.place || '–'}</span><span class="pen-dot"></span>
-      <span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}</span>
+      <span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p)}</span>
       <span class="muted small">${plural(p.words, 'word')}${p.longest ? ` · longest <b>${esc(p.longest)}</b>` : ''}</span></li>`).join('');
   $('next-game').hidden = !S.isHost;
   $('next-game').textContent = v.matchWinner ? 'New match' : 'Next game';
@@ -824,7 +826,7 @@ function settingsLines(st) {
 function renderLobby(v) {
   $('lobby-code').textContent = v.code;
   const rows = v.players.map((p) => `
-    <li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span><span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${S.isHost ? '' : botTag(p)}</span>
+    <li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span><span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p)}${S.isHost ? '' : botTag(p)}</span>
       ${p.bot ? (S.isHost ? botControls(p) : `<span class="tag">${levelName(p.botLevel)}</span>`)
       : `<span class="tag">${p.isHost ? 'Host' : !active(p) ? 'Reconnecting' : ''}</span>`}</li>`);
   const missing = Math.max(0, E.MIN_PLAYERS - v.players.length);
@@ -1471,3 +1473,6 @@ if (new URLSearchParams(location.search).has('debug')) window.__rotten = { S, SO
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// Blur the game while the player is on another tab or app during a round (shared/integrity.js)
+installCurtain(() => (!$('game').hidden && S.view?.status === 'play') || (!$('solo').hidden && Boolean(SOLO.mode) && !SOLO.done));

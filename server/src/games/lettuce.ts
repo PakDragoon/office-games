@@ -12,6 +12,7 @@ import HOT_VECTORS from '../data/hotcold.bin';
 import HOT_TARGETS from '../data/hotcold-targets.bin';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
+import { seatMarks } from '../core/integrity';
 import { cleanName } from '../core/util';
 import { SortedWords } from '../core/words';
 
@@ -495,7 +496,7 @@ class LettuceRoom extends SeatRoom<Player, Room> {
       // Only colour patterns (classic) or the three numbers (counts) or step counts (ladder) go out. Letters stay on
       // the server until the round is over; then counts and ladder boards are revealed in full.
       players: room.players.map((p) => ({
-        id: p.id, name: p.name, color: p.color, isHost: p.isHost, connected: p.connected,
+        id: p.id, name: p.name, color: p.color, isHost: p.isHost, connected: p.connected, ...seatMarks(p, room.status === 'playing'),
         used: room.mode === 'hotcold' ? p.guesses.filter((g) => !g.hint).length : p.guesses.length,
         patterns: room.mode === 'classic' ? p.guesses.map((g) => g.pattern) : [],
         counts: room.mode === 'counts' && room.word ? p.guesses.map((g) => E.countsFor(g.word, room.word as string)) : [],
