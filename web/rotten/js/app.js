@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';

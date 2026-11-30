@@ -2,7 +2,7 @@
 
 A typing race for friends. Everyone in the room gets the same paragraph at the same moment: type it first, type it right. Or practise on your own.
 
-**Play:** https://pakdragoon.github.io/fast-fingers/ · part of the [office games](https://pakdragoon.github.io/office-games/)
+**Play:** https://play.orcavalley.com/fast-fingers/ · part of the [office games](https://play.orcavalley.com/)
 
 ⌨️ Game idea by [Junaid](https://www.linkedin.com/in/junaid-salman-9a6662208/).
 
@@ -18,44 +18,31 @@ A typing race for friends. Everyone in the room gets the same paragraph at the s
 
 ## How it works
 
-A static site: plain HTML, CSS and ES modules, no build step, no server of its own.
+Plain HTML, CSS and ES modules with no build step, served by the office games Worker.
 
-- The host's browser is the "server". It picks the paragraph, runs the countdown, checks every progress report (it can only go forward, and never faster than a person can type) and broadcasts the lanes. Players connect to it directly with [PeerJS](https://peerjs.com/) (WebRTC).
-- Each player's own typing is handled in their browser so keys feel instant; progress goes to the host four times a second and straight away on finishing.
-- Same reliability layer as the other office games: refresh and you get your seat and your progress back, a closed tab leaves the room, quiet players are marked Away and not waited for, guests reconnect on their own, and they're told if the host has gone.
-- Practice runs the same host code locally, with no connection.
-- Firebase (the shared `wordle-party-81870` project) is only for optional Google sign-in, saved crew scores and personal stats. Guests never download it.
+- **Rooms run on the server** (`server/src/games/fastfingers.ts`, one Durable Object per room). It picks the paragraph, runs the countdown, checks every progress report (it can only go forward, and never faster than a person can type) and sends everyone the lanes.
+- Each player's own typing is handled in their browser so keys feel instant; progress goes to the server every half second and straight away on finishing.
+- Same reliability as the other office games: refresh and you get your seat and your progress back, a closed tab leaves the room, quiet players are marked Away and not waited for, and a dropped connection reconnects by itself.
+- **Practice** runs in the browser with the same engine and never reaches a leaderboard. The **daily** paragraph runs on the server (`server/src/daily/fastfingers.ts`).
+- Stats and crew scores are saved by the server. Google sign-in (Firebase Auth) is optional; guests never download Firebase.
 
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css` | Screens and styling |
 | `js/passages.js` | The 24 paragraphs (all original, plain keyboard characters) |
-| `js/engine.js` | Settings, cutting a paragraph to length, the capitals and punctuation options, checking keys, speed, accuracy, time limits, ranking. No page or network code |
-| `js/app.js` | Rooms, typing, lanes, results, practice |
-| `js/cloud.js` | Firebase: sign-in, `fastCrews`, `fastUsers`, analytics |
-| `firestore.rules` | Rules for all eight office games (see below) |
+| `js/engine.js` | Settings, cutting a paragraph to length, the capitals and punctuation options, checking keys, speed, accuracy, time limits, ranking. No page or network code; the server and practice both use it |
+| `js/app.js` | Rooms, typing, lanes, results, practice, daily |
+| `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
 | `test/engine.test.mjs` | Engine tests |
 
 ## Running it
 
-```
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000` in a few windows with different names. Add `?debug` to the address to expose `window.__fastfingers = { S, H, E, R }` for automated tests.
-
-```
-node test/engine.test.mjs
-```
+From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/fast-fingers/` in a few windows with different names. Add `?debug` to the address to expose the page's state on `window.__fastfingers` for automated tests. `npm test` runs every engine and server test.
 
 ## Adding paragraphs
 
 Add a string to `js/passages.js`. Keep it to about 100 words in plain keyboard characters, with the first one or two sentences making a good short race (20 to 50 words) and the first few a medium one (45 to 85). The tests check all of this.
 
-## Saved scores (Firestore rules)
-
-Firestore has one rules file for the whole project. `firestore.rules` in this repo covers **all eight games** (the seven earlier sections are unchanged, plus `fastCrews` and `fastUsers`). Publish it in the Firebase console (Firestore Database → Rules → paste → Publish). Until then, signed-in players see "Saving was refused" for crew scores and stats; the game itself works.
-
 ## Analytics
 
-Off until a `measurementId` is set in `js/cloud.js`. Events: `room_created`, `room_joined`, `game_started`, `game_finished`, `practice_started`, `login`.
+Off until a `measurementId` is set in `web/shared/cloud.js`. Events: `room_created`, `room_joined`, `game_started`, `game_finished`, `practice_started`, `login`.

@@ -2,7 +2,7 @@
 
 A word-guessing party game for colleagues, in the browser. Guess a hidden word one letter at a time. Every wrong letter snaps another rubber band round your watermelon; one band too many and it bursts.
 
-Play at `https://pakdragoon.github.io/melonburst/`.
+Play at https://play.orcavalley.com/melonburst/.
 
 Game idea by [Rijja](https://www.linkedin.com/in/rijja-farhan-011381214/). Thank you!
 
@@ -66,41 +66,32 @@ SCOWL ([wordlist-english](https://www.npmjs.com/package/wordlist-english)) is sp
 - **Refresh or close and reopen:** rejoin with the same code and name and you get your seat, score and guesses back.
 - **Two people with the same name:** the second becomes "Sara 2". A seat is only taken over by the same browser tab, the same Google account, or once the original seat has gone offline.
 - **Away / left:** a player silent for 9 seconds is shown as Away; rounds stop waiting for players who are away or have left.
-- **Dropped connection:** a player who stops hearing from the host reconnects by themselves. Only if the host has really gone do they see "The room closed".
+- **Dropped connection:** the page reconnects by itself. If the host leaves, the room passes to another player.
 - **The daily word** runs on the server: it keeps your session (a refresh carries on, the clock keeps running) and never sends the word until you've solved or burst. Ranked: solved first, then fewest wrong letters, then fastest time.
 
 ## How it works
 
-There's no server of our own. The host's browser runs the game: it holds the words, checks every guess and pick, and sends **each player their own view**, so nobody's browser receives letters or words they shouldn't see (the host's own browser does know them; see Known limits). Other players connect straight to the host with PeerJS (WebRTC). Practice runs the same host code locally; the daily word runs on the server (`server/src/daily/melonburst.ts`).
+**Rooms run on the server** (`server/src/games/melonburst.ts`, one Durable Object per room): it holds the words, checks every guess and pick, and sends **each player their own view**, so nobody's browser receives letters or words they shouldn't see. Practice runs in the browser with the same engine; the daily word runs on the server (`server/src/daily/melonburst.ts`).
 
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css` | Screens and styling (tokens and font shared with the other games) |
-| `js/engine.js` | Rules: settings, word checks, the computer's word picks, guessing, points, ranking, pickers, daily word, share text. No DOM or network |
+| `js/engine.js` | Rules: settings, word checks, the computer's word picks, guessing, points, ranking, pickers, daily word, share text. No DOM or network; the server uses it too |
 | `js/melon.js` | The SVG watermelon: bands, squeeze, face, cracks, drips, burst |
-| `js/app.js` | Rooms (host and players), per-player views, screens, daily and practice |
-| `js/cloud.js` | Firebase: sign-in, `melonCrews`, `melonUsers`, analytics |
+| `js/app.js` | Rooms, per-player views, screens, daily and practice |
+| `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
 | `tools/build-words.mjs` | Builds the word files |
-| `firestore.rules` | Security rules for all seven games in the Firebase project |
 | `test/engine.test.mjs` | Engine tests (`node test/engine.test.mjs`) |
 
-Adding `?debug` to the address exposes `window.__melonburst = { S, H, E, WORDS }` for automated tests.
-
-**Known limits:** the host's tab must stay open; the host's browser knows the words (visible in developer tools); strict networks can block WebRTC.
+Adding `?debug` to the address exposes the page's state on `window.__melonburst` for automated tests.
 
 ## Saved scores (optional)
 
-Google sign-in uses the same Firebase project as the other office games (`wordle-party-81870`).
+The server saves everything; Google sign-in is optional.
 
-- **Personal stats** (`melonUsers/{uid}`): room games, wins, rounds, words solved, points, dailies played and solved.
-- **Crew scores** (`melonCrews/{id}`): the host types a crew name in the lobby; each finished game adds games, wins, points and words solved per player.
-
-**Firestore rules:** `firestore.rules` here covers all seven games. Firestore has one rules file per project, so publishing a copy that lacks a game's section breaks that game's saving. Publish this file (Firebase console → Firestore Database → Rules → paste → Publish) and keep the copies in the other repos identical.
+- **Personal stats:** room games, wins, rounds, words solved, points, dailies played and solved.
+- **Crew scores:** the host types a crew name in the lobby; each finished game adds games, wins, points and words solved per player.
 
 ## Running locally
 
-```
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000` in two or more windows with different names to try a room.
+From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/melonburst/` in two or more windows with different names. to try a room.

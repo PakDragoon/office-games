@@ -1,10 +1,10 @@
 # Handoff: Office Games
 
-Updated Nov 25, 2026 · Hassan Ali (PakDragoon)
+Updated Nov 30, 2026 · Hassan Ali (PakDragoon)
 
 Twelve free, real-time multiplayer browser games plus one page that links them all. **Since Nov 13 they all run on a server**: one Cloudflare Worker serves the pages, and every room is a Durable Object that holds the game, checks every move and writes the stats to Cloudflare D1. Everything is in **one monorepo**, `PakDragoon/office-games`, and every push to `main` is tested and deployed automatically. Firebase is only used for Google sign-in now.
 
-The old GitHub Pages addresses (pakdragoon.github.io/<game>) redirect to play.orcavalley.com since Nov 14, carrying each player's saved names and settings (§3).
+**play.orcavalley.com is the only address.** The old GitHub Pages sites (pakdragoon.github.io/…) were retired on Nov 30: the 8 old game repos are being deleted, the `pages` branch is gone and the settings import from them (`carry.js`) was removed (§3).
 
 **Starting a new coding session.** Read `HANDOFF.md`, especially §2 for development rules and §4 for setup.
 
@@ -16,21 +16,21 @@ The migration summary is in §3 and the current server architecture is in §5.
 
 **Live: https://play.orcavalley.com** (since Nov 13; the old https://play.officegames.workers.dev still serves the same Worker but fails on networks that block ECH, see §3)
 
-| | Live address (server) | Old address (now redirects here, §3) | Players |
-| --- | --- | --- | --- |
-| **Games page** | [/](https://play.orcavalley.com/) | [pakdragoon.github.io/office-games](https://pakdragoon.github.io/office-games/) (now served from the `pages` branch) | – |
-| **Ludo** (BETA, live Nov 19) | [/ludo/](https://play.orcavalley.com/ludo/) | – | 2–4 (or 2 vs 2, + watchers) |
-| **Alzheimer’s** (BETA, Nov 17) | [/alzheimers/](https://play.orcavalley.com/alzheimers/) | – | 2–8 |
-| **Forehead** | [/forehead/](https://play.orcavalley.com/forehead/) | – | 2–8 |
-| **A to Zap** | [/a-to-zap/](https://play.orcavalley.com/a-to-zap/) | – | 2–8 |
-| **Fast Fingers** | [/fast-fingers/](https://play.orcavalley.com/fast-fingers/) | pakdragoon.github.io/fast-fingers | 1–8 |
-| **Melon Burst** | [/melonburst/](https://play.orcavalley.com/melonburst/) | pakdragoon.github.io/melonburst | 1–8 |
-| **Flipchip** | [/flipchip/](https://play.orcavalley.com/flipchip/) | pakdragoon.github.io/flipchip | 1–2 (+ watchers) |
-| **Rotten** | [/rotten/](https://play.orcavalley.com/rotten/) | pakdragoon.github.io/rotten | 2–8 |
-| **The Liar** | [/the-liar/](https://play.orcavalley.com/the-liar/) | pakdragoon.github.io/the-liar | 3–8 |
-| **Guesstimate** | [/guesstimate/](https://play.orcavalley.com/guesstimate/) | pakdragoon.github.io/guesstimate | 1–8 |
-| **Thulla** | [/thulla/](https://play.orcavalley.com/thulla/) | pakdragoon.github.io/thulla | 2–8 |
-| **Lettuce Party** | [/lettuce-party/](https://play.orcavalley.com/lettuce-party/) | pakdragoon.github.io/lettuce-party | up to 5 |
+| | Live address | Players |
+| --- | --- | --- |
+| **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Ludo** (BETA, live Nov 19) | [/ludo/](https://play.orcavalley.com/ludo/) | 2–4 (or 2 vs 2, + watchers) |
+| **Alzheimer’s** (BETA, Nov 17) | [/alzheimers/](https://play.orcavalley.com/alzheimers/) | 2–8 |
+| **Forehead** | [/forehead/](https://play.orcavalley.com/forehead/) | 2–8 |
+| **A to Zap** | [/a-to-zap/](https://play.orcavalley.com/a-to-zap/) | 2–8 |
+| **Fast Fingers** | [/fast-fingers/](https://play.orcavalley.com/fast-fingers/) | 1–8 |
+| **Melon Burst** | [/melonburst/](https://play.orcavalley.com/melonburst/) | 1–8 |
+| **Flipchip** | [/flipchip/](https://play.orcavalley.com/flipchip/) | 1–2 (+ watchers) |
+| **Rotten** | [/rotten/](https://play.orcavalley.com/rotten/) | 2–8 |
+| **The Liar** | [/the-liar/](https://play.orcavalley.com/the-liar/) | 3–8 |
+| **Guesstimate** | [/guesstimate/](https://play.orcavalley.com/guesstimate/) | 1–8 |
+| **Thulla** | [/thulla/](https://play.orcavalley.com/thulla/) | 2–8 |
+| **Lettuce Party** | [/lettuce-party/](https://play.orcavalley.com/lettuce-party/) | up to 5 |
 
 | What | Where |
 | --- | --- |
@@ -39,7 +39,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | Database | Cloudflare D1 **`office-games`** |
 | Sign-in | Firebase project `wordle-party-81870` (Auth only; the id keeps Wordle Party's old name and can't change) |
 | Deploys | GitHub Actions on every push to `main`: tests, then D1 migrations, then `wrangler deploy` (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) |
-| Old repos | `PakDragoon/{rotten,the-liar,thulla,melonburst,guesstimate,flipchip,fast-fingers,lettuce-party}`: **don't develop in them any more**; they only get the redirect page later (§3) |
+| Old repos | `PakDragoon/{rotten,the-liar,thulla,melonburst,guesstimate,flipchip,fast-fingers,lettuce-party}`: retired Nov 30, Hassan is deleting them (their code and history are in the monorepo under `web/<game>/`) |
 
 What each game runs where:
 
@@ -63,7 +63,7 @@ Shared across all games: Bricolage Grotesque font, the same colour tokens, light
 
 These rules apply to **every** change in any game. Follow them so nothing drifts back to the old host-in-the-browser way.
 
-1. **Work only in the monorepo** `PakDragoon/office-games`. Never commit features to the 8 old game repos (they only get the redirect page, §3).
+1. **Work only in the monorepo** `PakDragoon/office-games`, and only for play.orcavalley.com (the old GitHub Pages sites are gone).
 2. **The server owns every room.** Anything that decides the game (picking words, dealing, checking moves, timers, scoring, who sees what) goes in **`server/src/games/<game>.ts`**. The browser never decides anything in a room; it draws the view and sends what the player did.
 3. **Rules live in `web/<game>/js/engine.js`** (pure: no DOM, no network). The server imports it, and the browser's solo modes use the same file. Change a rule there once and both follow.
 4. **Room messages:** the browser sends with `toHost({ t: '...' })` / `link.send(...)` (from `web/shared/net.js`); the server answers with a `state` view (or one view per player when the game hides things per player). Host-only actions go in the game module's `hostMessage`; the server checks `isHost` itself, so never trust the browser for it.
@@ -96,6 +96,7 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 | ☑ | ↳ **The Liar:** the caught liar's time to guess the word is too long; make it 10 s. | Claude |
 | ☑ | ↳ **Lettuce Party:** (1) no ✕ / leave button in the room like the other games have; add one. (2) Word ladder: a word already used can't be used again ("Already used"), so a player who wants to go back and try another branch from an earlier word is stuck. Today there's NO setting for this (the rule is fixed in `E.ladderStepProblem`). Add a host setting "Allow reusing words", **default ON**: when on, any earlier word in your ladder (including the start) can be typed again to continue from it. Decide how the step count and par compare then (likely count every step typed). | Claude |
 | ☑ | **Feedback round, Nov 14:** (1) **Guesstimate** "See final standings" did nothing: `standings()` was deleted in the move to the server while `renderOver` still called it, so every room game threw at the end (`203478a`). A `no-undef` ESLint pass over every `web/*/js/*.js` and `web/shared/*.js` found no other leftover; run one after any big move (§16). (2) **Invite links, every game:** with `?room=` the Join card moves first, gets an outline and "You're invited to room ABCD…", Join room becomes the main (primary) button and Quick Play turns plain; Enter in the name box joins (Thulla already did). Shared `web/shared/invite.js` `markInvite(code)`, which relies on the common ids `#name-input #code-input #quick-btn #join-btn` and `.choice` cards; a new game calls it in its `?room=` branch. Checked on all 10 games at 1280 light and 375 dark (`ca56793`). (3) **A to Zap** vote is up to 60 s (`VOTE_MS`), still ending as soon as everyone who may vote has voted (`ae9d3f5`). | – |
+| ☑ | **GitHub Pages retired (Nov 30).** Only play.orcavalley.com remains. Removed from the monorepo: `web/shared/carry.js` and its import in the 8 older games, the 8 legacy `firestore.rules` copies (and their `.assetsignore` line), every github.io / PeerJS / Firestore / "Deploy on GitHub Pages" passage in the game READMEs (rewritten for the server), the root README's `pages` line and stale comments. Hassan deletes the 8 old game repos himself; the `pages`, `platform` (pre-monorepo copy, every file already on `main`) and `forehead-guess-chat` (already in `main` as `8cb9fa4`) branches are to be deleted. Once the repos are gone, pakdragoon.github.io/… addresses are 404s with no redirect. Also: turn off GitHub Pages in the office-games repo settings and remove `pakdragoon.github.io` from Firebase Auth → Authorized domains. | You |
 | ☐ | **Next session, start here (Nov 25):** The Liar got two features, both **pushed and live** (CI green): **"The liar doesn't know"** host setting (`5619b94`) and **room chat** (`1e67a38`, scores in the turn list `eac45b4`, placeholder `912cdec`), both in §11. `PROTOCOL` is now **5**. Announced with a **NEW MODE** pill on The Liar's games-page card (moved to the top), a NEW note on its home screen and a NEW chip in the lobby (`c9e3371`, the extra line on the card dropped in `9c14605`); retire them later (row "Retire the New tags"). Checked live: a 3-player "Doesn't know" Words room (one card with a different word, all `liar: false`) and a lobby chat message between two tabs. Still open: a real-people round of both (does the decoy feel fair, is chat during the turns too chatty), quick reactions in chat (Forehead has them), the result screen's chat is short at 860 px tall. Older items in the Nov 19 row still stand. | Claude |
 | ☐ | **Next session, start here (Nov 19):** **new game Ludo** (§21) is **pushed and live** at `5a444ab` (CI green Nov 19; commits `6b18f2a` game, `9f559f8`/`118f652`/`3538f6b` look, `5a444ab` roll-all-6s-first + lane-coloured safe squares); checked live: hosted a room with a bot on play.orcavalley.com, rolled and moved, no page errors. Engine 17 tests, server 10 (`server/test/ludo.test.ts`), full suite 371 green, both type checks clean, games page checked at 1280/375 (Ludo card first, BETA). Browser rounds done: 2 people + 2 bots (laptop light + phone dark, touch two-tap), host vs bot to the result screen. Still open for Ludo: a real-people round (then drop BETA), and a timed full 4-player game on the live site. Older items below still stand. |
 | ☐ | ~~Next session, start here (Nov 18, later):~~ (superseded by Nov 19 row) **dailies for Fast Fingers and all 4 Lettuce Party modes** are pushed and live (last commit `19b99a6`): Fast Fingers `e572e73` (§15), Lettuce Classic + Counts `75c247d` (also: one game can hold several dailies, `?mode=`), Word ladder `5a2905a`, Hot & Cold `19b99a6` (§14 "Dailies"); day 1 of both = 2026-11-18. Still open: everything in the rows below. Earlier Nov 18: everything below is pushed and live at `a97d708` (CI green; the cut-drawing change came after `8a9130b`). Nov 18 batch: Lettuce Party mode picker three to a row from the left with a **BETA** chip on Hot & Cold (`0650f92`, §14); Guesstimate **Cut** has 13 shape families and a slide/turn knife, **Balance** shows one thing per pan and four vague names were made specific (`8a9130b`, §12); `PROTOCOL` is now **4**; the daily-streak test in `server/test/stats.test.ts` sent Cut's `answer` (0.5) instead of a line and broke CI from day 9 on, fixed in `97a5a7c` (any test that answers a daily must send a line for Cut). Deployed mid-day Nov 18, so that day's daily Cut was a blob for early players and a new shape after. Still open from Nov 17: the items in the row below (real-network round, Alzheimer's real-people test, Firebase authorized domain, Lettuce card text, Hot & Cold obscure hints). | Claude |
@@ -103,9 +104,9 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 | ☑ | **Nov 17 batch** (all in the sections below): The Liar Time game **turn by turn** option (`c5e680d`, §11); BETA dropped from Forehead + A to Zap (`ea67a1f`); Forehead seat-order test race fixed (`f3b240e`); Guesstimate **Cut** test (`0a944e0`) and **Balance** test (`e5ba14b`), both in the daily from day 9 (§12); Lettuce Party **Hot & Cold** mode (`c26124a`, §14; `PROTOCOL` was then 3, now 4 since Nov 18); new game **Alzheimer’s** (`d96d48b` + a test fix: the secrecy test now only checks messages from the drawing phase, since a random fill can repeat a player's own word; §20, BETA, live). | – |
 | ☑ | ~~Next session, start here (Nov 14 end):~~ (superseded) | everything is pushed and live at `ca56793`; old sites redirect. Still open: real-network round with colleagues, real-people test of Forehead + A to Zap (then drop BETA), confirm `play.orcavalley.com` is in Firebase Auth → Authorized domains, A to Zap voting in 1v1 (kept as is), Lettuce "how close?" mode and human-like bots (ideas below). Flaky under CI/full-suite load only (pass alone): `bots.test.ts` CPU test, `flipchip-idle.test.ts` lobby test, and `forehead.test.ts` "goes round in seat order" (line ~350: an early answer from a second socket can land after the ask, `answered` 1 not 0; failed CI once Nov 14, passed on rerun; fix by awaiting the ask before sending the stray answer). Pushes to `main` need Hassan's explicit OK each time. | – |
 | ☐ | **Real-network round** of every game on the new site with 2–3 colleagues, at least one on mobile data. | You |
-| ☑ | **Old GitHub Pages sites redirect to play.orcavalley.com (live Nov 14).** New site side (`ca56793`): `web/shared/carry.js`, imported first by the 8 older games, reads `#carry=<base64url JSON>`, writes only keys this browser doesn't have yet (prefixes `fastfingers.` `flipchip.` `guesstimate.` `melonburst.` `rotten.` `theliar.` `thulla-` `wordleparty-`), drops the old local daily progress (`*.daily*`; dailies run on the server now) and `wordleparty-signedin`, then clears the fragment. Old side: one `index.html` + `404.html` per old repo (built from a template, packs only that game's keys, keeps `?room=`, `location.replace` to `https://play.orcavalley.com/<game>/`, noscript fallback), and the `office-games` `pages` branch redirects to `/`. Checked end to end locally (unicode name, newer key kept, daily dropped, other games' keys not packed). Pushed in the right order (monorepo deployed first, then the old repos) and checked live: pakdragoon.github.io/rotten/?room=WXYZ lands on play.orcavalley.com/rotten/?room=WXYZ with the saved name filled in. Any future change to the redirect pages: same order. Old PeerJS room links then show "room not found" (fine, rooms are short-lived). Shipped before the real-network round, by Hassan's choice. | – |
-| ☐ | **Archive the 8 old repos** a few months after the redirects (redirects live since Nov 14) (archive, don't delete; code and history are already in the monorepo). | You |
-| ☐ | **Lock Firestore** once no old version writes to it: rules that deny everything; keep Firebase Auth. Optionally rename the Firebase project's display name. | You + Claude |
+| ☑ | ~~**Old GitHub Pages sites redirect to play.orcavalley.com (Nov 14–30).**~~ Retired Nov 30 (row above): the redirect pages, `carry.js` and the `pages` branch are gone. | – |
+| ☐ | **Delete the 8 old repos** (decided Nov 30, replaces "archive them later"; code and history are already in the monorepo). | You |
+| ☐ | **Lock Firestore now**: with the old sites gone nothing writes to it. Publish rules that deny everything (`rules_version = '2'; service cloud.firestore { match /databases/{db}/documents { match /{doc=**} { allow read, write: if false; } } }`), or delete the database; keep Firebase Auth. Optionally rename the Firebase project's display name. | You |
 | ☑ | **Visitor counts: Cloudflare Web Analytics** (Nov 13), turned on by Hassan in the dashboard (Analytics & Logs → Web Analytics → play.orcavalley.com, automatic setup). Cloudflare injects its beacon into every HTML page served on the custom domain (checked on `/`, `/lettuce-party/`, `/fast-fingers/`); nothing in the repo. Cookieless, so no consent banner needed for it. It counts only play.orcavalley.com, not the workers.dev address. Shows visitors, page views per game path, countries, devices, referrers. | – |
 | ☐ | **Firebase / Google Analytics events** (later, with the consent banner before AdSense): the code already sends `room_created`, `game_started`, `round_finished`, `share_result`, `login`… through `track()` in `web/shared/cloud.js`, but it's OFF because `measurementId` is empty. To turn on: enable Google Analytics in the Firebase project, put the `G-…` id in `firebaseConfig.measurementId`, and gate it behind consent. Players who finish a game are also countable from D1 (`players`: `g:` guests / `u:` signed in, `created_at`; `matches` per game). | You, then Claude |
 | ☐ | **Analytics Engine** (optional, server-side events): enable it in the Cloudflare dashboard (Workers → Analytics Engine), then un-comment the binding in `wrangler.jsonc`. | You, then Claude |
@@ -131,7 +132,7 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 | ☑ | **Nov 13, second wave:** bots (Flipchip, Rotten, Thulla) and friends (codes, requests, block, online status via a per-player Hub, invites across games, recent players). | – |
 | ☑ | **Firebase:** `play.officegames.workers.dev` added to Auth → Authorized domains (Nov 13). | – |
 | ☑ | **Cloudflare backend, all 8 games, Quick Play, global dailies (Rotten, Guesstimate), D1 stats, CI deploys** (Nov 12–13). | – |
-| ☑ | ~~Publish / sync the 7-game Firestore rules~~: obsolete for the new site. Only the legacy GitHub Pages versions still use Firestore (melonburst's 7-game file is the right one if ever needed again). | – |
+| ☑ | ~~Publish / sync the 7-game Firestore rules~~: obsolete; the rules files were deleted Nov 30. | – |
 
 ---
 
@@ -165,7 +166,7 @@ Worker secret: `SERVER_SECRET` (signs guest ids and daily seeds; set with `wrang
 | --- | --- |
 | `web/` | Served as-is (no build step): `index.html` (games page), `web/<game>/` (each game), `web/shared/net.js` (WebSocket room client: hello + protocol, tab id, ping, rejoin, Quick Play), `web/shared/cloud.js` (Google sign-in, guest token, `api()` helper, analytics). `web/.assetsignore` keeps READMEs, tests and tools private |
 | `web/shared/` (more) | `public.js` (Open to Quick Play box), `rating.js` (rating chips), plus in `cloud.js`: the guest → Google merge after sign-in and `mountDeleteData` (the shared Delete my data control) |
-| `web/shared/invite.js`, `carry.js` | Invite-link look on the home screen (`markInvite`); the one-time import of settings carried from the old GitHub Pages addresses (imported first by the 8 older games) |
+| `web/shared/invite.js` | Invite-link look on the home screen (`markInvite`) |
 | `web/shared/bots.js`, `friends.js`, `friends.css` | Bot lobby controls (Flipchip, Rotten, Thulla); the Friends panel, the chips next to All games and in lobbies, and invite toasts (every game gets them through `shared/net.js`; a game needs no code of its own) |
 | `server/src/index.ts` | Worker entry: `/<game>/ws` → room, `/api/*` → API, else static files; nightly cron |
 | `server/src/do/GameRoom.ts` | One Durable Object per room |
@@ -221,7 +222,7 @@ Worker secret: `SERVER_SECRET` (signs guest ids and daily seeds; set with `wrang
 
 ---
 
-## 6. Data: D1, Firebase and the legacy Firestore
+## 6. Data: D1 and Firebase
 
 **D1 `office-games`** (schema in `migrations/0001_init.sql`):
 
@@ -244,15 +245,15 @@ API: `GET /api/me/stats?game=<id>` (Bearer Firebase token or `X-Guest` header; a
 
 **Stat names beyond counters:** `streak` / `bestStreak` (running streak that resets to 0, with its best: reported with `streaks: { streak: won }` in `reportPlayer`), `opener:<word>` (Lettuce Party: how often each first guess was used, at most 40 words per player, reported with `tally: { opener: word }`), `practiceBest` (Rotten), `solos` (Fast Fingers practice runs). A daily can keep a day streak with `streak: true` (Guesstimate does: `streak`, `bestStreak`, `lastDay` as a UTC day number). Daily sessions are saved only if unchanged since read (optimistic check in `server/src/daily/index.ts`): parallel requests get `error: 'busy'` and write nothing, so firing every answer at once can't leak answers.
 
-**Firebase `wordle-party-81870`:** Google sign-in only. Authorized domains: `pakdragoon.github.io`, `play.officegames.workers.dev` (added Nov 13). **Check that `play.orcavalley.com` is on the list too**, or Google sign-in fails on the live address. The browser config lives once in `web/shared/cloud.js` (public by design). One Firebase app (`office-games`) for every game, so signing in once signs you in everywhere on the site.
+**Firebase `wordle-party-81870`:** Google sign-in only. Authorized domains: `play.officegames.workers.dev` (added Nov 13); `pakdragoon.github.io` can be removed now the old sites are gone. **Check that `play.orcavalley.com` is on the list too**, or Google sign-in fails on the live address. The browser config lives once in `web/shared/cloud.js` (public by design). One Firebase app (`office-games`) for every game, so signing in once signs you in everywhere on the site.
 
-**Legacy Firestore** (only the old GitHub Pages versions still write here; nothing was copied to D1 by decision: stats started fresh): collections `crews`/`users` (Lettuce Party), `thullaCrews`/`thullaUsers`, `guessCrews`/`guessUsers`, `liarCrews`/`liarUsers`, `rottenCrews`/`rottenUsers`, `flipchipCrews`/`flipchipUsers`, `melonCrews`/`melonUsers`. The right rules file for them is the 7-game copy in `web/melonburst/firestore.rules`. Lock it down once the redirects are live (§3).
+**Legacy Firestore:** nothing writes to it since the old GitHub Pages sites were retired (Nov 30); nothing was ever copied to D1 (stats started fresh). Old collections: `crews`/`users` (Lettuce Party), `thullaCrews`/`thullaUsers`, `guessCrews`/`guessUsers`, `liarCrews`/`liarUsers`, `rottenCrews`/`rottenUsers`, `flipchipCrews`/`flipchipUsers`, `melonCrews`/`melonUsers`. Lock it or delete it (§3).
 
 ---
 
 ## 7. The games page (`web/index.html`)
 
-`web/index.html` in the monorepo (inline CSS, no JavaScript), served at `/` by the Worker; the old copy still serves pakdragoon.github.io/office-games from the `pages` branch. Header "office games" plus a short "how it works" line, then twelve cards in this order: **Ludo** (BETA, since Nov 19), **Alzheimer’s** (BETA, since Nov 17), **Forehead**, **A to Zap** (both lost their BETA badge Nov 17), **Fast Fingers** (NEW, credit to Junaid in the corner), **Melon Burst** (credit to Rijja in the corner), **Flipchip**, **Rotten**, **The Liar**, **Guesstimate**, **Thulla**, **Lettuce Party** (renamed from Wordle Party in `9dbf936`). The BETA badge (`.beta`) stays until a game has been tested with real people; Fast Fingers is the only card still tagged NEW. After ANY edit to this file, screenshot the whole page at 1280 and 375 and check every card has its Play button (a scripted reorder once broke the live page, `b60d6ff`). Each card shows a small version of that game's look (Melon Burst: a flipbook of the game's real melon stages generated with the same geometry as `js/melon.js`; each band snaps on as the melon pinches in a step, the face goes calm → worried → scared → panic, then the bands ping off and it relaxes, on a 4.8 s CSS loop (no explosion: it looked out of proportion on the card); Flipchip: a scrap of felt with chips, two of them flipping; Rotten: dripping ROTTEN tiles and a spotty banana), a description, facts chips and a Play button; the whole card is a link. Light and dark themes; one column on phones. Every game's home screen links back here with the **All games** chip (top-left, `.all-games` at the end of each `style.css`; just the icon under 330 px).
+`web/index.html` in the monorepo (inline CSS, no JavaScript), served at `/` by the Worker. Header "office games" plus a short "how it works" line, then twelve cards in this order: **Ludo** (BETA, since Nov 19), **Alzheimer’s** (BETA, since Nov 17), **Forehead**, **A to Zap** (both lost their BETA badge Nov 17), **Fast Fingers** (NEW, credit to Junaid in the corner), **Melon Burst** (credit to Rijja in the corner), **Flipchip**, **Rotten**, **The Liar**, **Guesstimate**, **Thulla**, **Lettuce Party** (renamed from Wordle Party in `9dbf936`). The BETA badge (`.beta`) stays until a game has been tested with real people; Fast Fingers is the only card still tagged NEW. After ANY edit to this file, screenshot the whole page at 1280 and 375 and check every card has its Play button (a scripted reorder once broke the live page, `b60d6ff`). Each card shows a small version of that game's look (Melon Burst: a flipbook of the game's real melon stages generated with the same geometry as `js/melon.js`; each band snaps on as the melon pinches in a step, the face goes calm → worried → scared → panic, then the bands ping off and it relaxes, on a 4.8 s CSS loop (no explosion: it looked out of proportion on the card); Flipchip: a scrap of felt with chips, two of them flipping; Rotten: dripping ROTTEN tiles and a spotty banana), a description, facts chips and a Play button; the whole card is a link. Light and dark themes; one column on phones. Every game's home screen links back here with the **All games** chip (top-left, `.all-games` at the end of each `style.css`; just the icon under 330 px).
 
 To add a game, copy an `<li>` card (links are relative: `/<game>/`). To remove a NEW tag, delete its `<span class="new">NEW</span>`; a BETA badge is `<span class="beta">BETA</span>`.
 
@@ -484,7 +485,7 @@ The Pakistani card game, 2–8 players. Complete and tested; full rules and setu
 
 **Features:** felt table with player-colour faces that react to card count, turn glow and timer ring, danger bar, quick chat phrases, cat or hippo "smack" animation on a thulla (Settings: Random/Cat/Hippo/Off), tap-to-raise then tap-to-play on phones, rejoin after refresh.
 
-Files: `index.html`, `style.css`, `js/engine.js`, `js/app.js`, `js/slap.js` (smack animation), `js/cloud.js`, `firestore.rules` (legacy, see §6), `test/engine.test.mjs`.
+Files: `index.html`, `style.css`, `js/engine.js`, `js/app.js`, `js/slap.js` (smack animation), `js/cloud.js`, `test/engine.test.mjs`.
 
 Optional ideas never built: a Rive version of the cat and hippo (needs an animator's `.riv` file to replace `js/slap.js`).
 
@@ -492,7 +493,7 @@ Optional ideas never built: a Rive version of the cat and hippo (needs an animat
 
 ## 14. Lettuce Party (was Wordle Party)
 
-Multiplayer five-letter word game, up to 5 players. **Renamed from Wordle Party on Nov 11** (`47866a9`) ahead of any public or AdSense launch, because Wordle is an NYT trademark. You renamed the GitHub repo yourself to `lettuce-party`; it's live at [pakdragoon.github.io/lettuce-party](https://pakdragoon.github.io/lettuce-party/). The old `/wordle/` address now gives a 404 (no redirect, your choice). Server: `server/src/games/lettuce.ts`. Look: leaf-shaped logo tiles and a 🥬 favicon.
+Multiplayer five-letter word game, up to 5 players. **Renamed from Wordle Party on Nov 11** (`47866a9`) ahead of any public or AdSense launch, because Wordle is an NYT trademark. You renamed the GitHub repo yourself to `lettuce-party` (since retired); it's live at [play.orcavalley.com/lettuce-party](https://play.orcavalley.com/lettuce-party/). The old `/wordle/` address now gives a 404 (no redirect, your choice). Server: `server/src/games/lettuce.ts`. Look: leaf-shaped logo tiles and a 🥬 favicon.
 
 Same word for everyone; other players' boards show as live coloured tiles (no letters). Host settings: win rule (first to solve or fewest guesses), rounds, time limit, hard mode, crew name. Results show the word's meaning and a Share button. Scores carry over within a room; refresh and rejoin keeps your board.
 
@@ -500,7 +501,7 @@ Same word for everyone; other players' boards show as live coloured tiles (no le
 
 **Kept on purpose:** the Firebase project id `wordle-party-81870` and the `localStorage` keys `wordleparty-*`. Players never see them, and renaming them would lose saved names, settings and scores.
 
-Files: `index.html`, `style.css`, `js/app.js` (screens and the room link; no word lists in the browser any more), `js/cloud.js`, `js/words.js` (only `BLOCKED_ANSWERS` is still used, by the server), `words/answers.txt`, `words/valid.txt` (bundled by the server), `tools/build-words.mjs`, `firestore.rules` (**legacy single-game copy, never publish**). Newcomers can't join mid-round (they're told to join when it ends); a refresh mid-round gets the board back. Analytics events are wired in (`room_created`, `room_joined`, `game_started`, `round_finished`, `round_played`, `game_finished`, `share_result`, `login`) but off until a `measurementId` is set.
+Files: `index.html`, `style.css`, `js/app.js` (screens and the room link; no word lists in the browser any more), `js/cloud.js`, `js/words.js` (only `BLOCKED_ANSWERS` is still used, by the server), `words/answers.txt`, `words/valid.txt` (bundled by the server), `tools/build-words.mjs`. Newcomers can't join mid-round (they're told to join when it ends); a refresh mid-round gets the board back. Analytics events are wired in (`room_created`, `room_joined`, `game_started`, `round_finished`, `round_played`, `game_finished`, `share_result`, `login`) but off until a `measurementId` is set.
 
 **Stats sheet** (visible to guests too now): played, wins, win streak, best streak, guess distribution, and favourite opener (the most used first guess).
 
@@ -574,7 +575,7 @@ Hassan's bar: **no bug in front of colleagues**. For any room change, test every
 
 - Use Playwright with several pages in one browser context. `sessionStorage` (the tab id) is per page, but `localStorage` is shared, so always type the name before joining.
 - Covered so far: joining errors, same names, full room, settings sync, full games on every difficulty with identical tables and standings in every browser, timers and automatic lock-in, End round now, ties, refresh mid-round and during the reveal, leaving and returning, latecomers and spectators, Away players, lost lock-ins, dropped connections, the host leaving, forged messages (ignored), HTML in names, keyboard-only play, storage blocked (private windows), phones down to 360 px, light and dark themes, no scrolling on laptops.
-- **Gotchas found while testing** (the PeerJS ones only matter for the legacy GitHub Pages versions):
+- **Gotchas found while testing** (the PeerJS ones are history: they applied to the retired GitHub Pages versions):
   - PeerJS 1.5 doesn't call `RTCDataChannel.prototype.send`. To simulate lost messages, patch the connection instance instead: `window.__theliar.S.hostConn.send = () => {}` (restore with `delete …send`).
   - Chrome's DevTools "frozen" lifecycle state doesn't stop the pings, so it can't simulate a sleeping laptop.
   - `pkill -f "<pattern>"` can match and kill the shell that runs it; stop test servers by PID instead (`ss -ltnp | grep :PORT`).

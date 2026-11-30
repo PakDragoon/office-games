@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
@@ -12,9 +11,9 @@ import { createMelon } from './melon.js';
    watermelon, and one band too many bursts it.
    Race: the computer picks a word and 2-8 players race on it, each on their own melon.
    Pick words: two sides (1 vs 1 or 2 vs 2) pick words for each other, then guess.
-   One player hosts: their browser is the "server". It holds the words, checks every guess and
-   sends each player their own view (nobody gets letters they shouldn't see). Connections use
-   PeerJS (WebRTC). Practice runs the same host code locally, alone. The daily word runs on the server
+   Rooms run on the server (server/src/games/melonburst.ts): it holds the words, checks every
+   guess and sends each player their own view (nobody gets letters they shouldn't see).
+   Practice runs locally, alone. The daily word runs on the server
    (server/src/daily/melonburst.ts): this page only sends letters and draws what it answers.
    ========================================================= */
 

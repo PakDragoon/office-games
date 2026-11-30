@@ -2,7 +2,7 @@
 
 A two-player chip-flipping board game for colleagues, in the browser. Put a chip down so it traps a line of your opponent's chips between two of yours, and they all flip to your colour. Most chips when nobody can move wins. Play a colleague in a room (others can watch), or play the computer.
 
-Play at `https://pakdragoon.github.io/flipchip/`.
+Play at https://play.orcavalley.com/flipchip/.
 
 ## How to play
 
@@ -48,42 +48,36 @@ The computer thinks in a Web Worker (`js/ai-worker.js`) so the chips keep flippi
 
 - **Refresh or close and reopen:** rejoin with the same code and name and you get your seat back, mid-game.
 - **Two people with the same name:** the second becomes "Sara 2". A seat is only taken over by the same browser tab (after a refresh), the same Google account, or once the original seat has gone offline.
-- **Away:** players ping the host every 2 seconds; someone silent for 9 seconds is shown as Away.
+- **Away:** someone the server hasn't heard from for 9 seconds is shown as Away.
 - **Opponent left:** the game waits for them. If they're not back within 45 seconds, the other player gets **Claim the win**. With a time limit, their moves are played randomly when their time runs out, so the game can still finish.
-- **Dropped connection:** a player who stops hearing from the host reconnects by themselves. Only if the host has really gone do they see "The room closed".
+- **Dropped connection:** the page reconnects by itself to the same seat. If the host leaves, the room passes to another player.
 - **Joining mid-game:** you watch and can sit down after the game.
 - The host can **End game for everyone** (two taps) to go back to the lobby.
 
 ## How it works
 
-There's no server of our own. The host's browser runs the game: it checks every move (whose turn, legal square, not a stale click) and broadcasts the board. Other players connect straight to the host with PeerJS (WebRTC). Playing the computer runs the same host code locally with a bot in one seat, so rooms and solo games share every rule and screen. Nothing in this game is secret, so every browser gets the whole board.
+**Rooms run on the server** (`server/src/games/flipchip.ts`, one Durable Object per room): it checks every move (whose turn, legal square, not a stale click), runs the timers and sends everyone the board. Nothing in this game is secret, so every browser gets the whole board. Playing the computer runs in the browser with the same engine and never counts towards ratings or leaderboards.
 
 | File | What it does |
 | --- | --- |
 | `index.html` | Screens and sheets |
 | `style.css` | All styling (tokens and font shared with the other games; felt board and two-sided chips) |
-| `js/engine.js` | Rules and the computer player: board, flips, legal moves, passes, winner, settings, Easy/Normal/Hard. No DOM or network |
+| `js/engine.js` | Rules and the computer player: board, flips, legal moves, passes, winner, settings, Easy/Normal/Hard. No DOM or network; the server uses it too |
 | `js/ai-worker.js` | Runs the computer player off the page's thread |
-| `js/app.js` | Rooms (host and players), seats, the board and its animations, the computer games, screens |
-| `js/cloud.js` | Firebase: sign-in, `flipchipCrews`, `flipchipUsers`, analytics |
-| `firestore.rules` | Security rules for all six games in the Firebase project |
+| `js/app.js` | Rooms, seats, the board and its animations, the computer games, screens |
+| `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
 | `test/engine.test.mjs` | Engine tests (`node test/engine.test.mjs`) |
 
-Adding `?debug` to the address exposes `window.__flipchip = { S, H, E, AI, think }` for automated tests.
+Adding `?debug` to the address exposes the page's state on `window.__flipchip` for automated tests.
 
 ## Saved scores (optional)
 
-Google sign-in uses the same Firebase project as Wordle Party, Thulla, Guesstimate, The Liar and Rotten (`wordle-party-81870`).
+The server saves everything; Google sign-in is optional.
 
-- **Personal stats** (`flipchipUsers/{uid}`): room games, wins, draws, chips, games and wins against the computer, and the hardest level beaten. Each signed-in player saves their own after every game.
-- **Crew scores** (`flipchipCrews/{id}`): the host types a crew name in the lobby; each finished game adds games, wins, draws and chips per player.
-
-**Firestore rules:** `firestore.rules` here covers all six games. Firestore has one rules file per project, so publishing a copy that lacks a game's section breaks that game's saving. Publish this file (Firebase console → Firestore Database → Rules → paste → Publish) and keep the copies in the other repos identical.
+- **Personal stats:** room games, wins, draws, chips, games and wins against the computer, and the hardest level beaten.
+- **Crew scores:** the host types a crew name in the lobby; each finished game adds games, wins, draws and chips per player.
+- **Rating:** rated room games (no bot seat) change each player's Glicko-2 rating.
 
 ## Running locally
 
-```
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000` in two or more windows with different names to try a room.
+From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/flipchip/` in two or more windows with different names to try a room.

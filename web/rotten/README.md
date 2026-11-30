@@ -2,7 +2,7 @@
 
 A word game for 2 to 8 colleagues, in the browser. You get a few letters; type a word that has them to pass the banana on. Nobody knows when it will splat, so be quick, and don't be holding it when it does.
 
-Play at `https://pakdragoon.github.io/rotten/`.
+Play at https://play.orcavalley.com/rotten/.
 
 ## How to play
 
@@ -44,7 +44,7 @@ Each player's own settings (gear icon): sound (ticking, splats, your turn), vibr
 
 ## On your own
 
-- **Daily puzzle:** the same 10 letter sets for everyone each day (normal letters, English, 4+ letters), seeded from the date. Your score is your total time; each skip adds 10 seconds. **Share result** copies e.g. `Rotten #3: 41.2s` plus a square per letter set (🍌 under 5 s, 🟨 under 15 s, 🟫 slower, ⬛ skipped). One try per day; leaving halfway keeps your progress. Day 1 is 2026-11-10.
+- **Daily puzzle:** the same 10 letter sets for everyone each day (normal letters, English, 4+ letters), picked by the server with a secret seed, new each UTC day. Your score is your total time; each skip adds 10 seconds. **Share result** copies e.g. `Rotten #3: 41.2s` plus a square per letter set (🍌 under 5 s, 🟨 under 15 s, 🟫 slower, ⬛ skipped). One try per day; leaving halfway keeps your progress. Day 1 is 2026-11-10.
 - **Practice:** endless letters with a banana and no lives. A splat ends your streak; the best streak is kept in the browser.
 
 ## Words
@@ -65,50 +65,38 @@ To change the lists, edit `tools/urdu-source.txt` (or the settings at the top of
 
 - **Refresh or close and reopen:** rejoin with the same code and name and you get your seat and lives back.
 - **Two people with the same name:** the second becomes "Sara 2". A seat is only taken over by the same browser tab (after a refresh), the same Google account, or once the original seat has gone offline.
-- **Away:** players ping the host every 2 seconds. Someone silent for 9 seconds is shown as Away and skipped; if they're holding the banana it moves on without costing a life. They come back as soon as their connection does.
+- **Away:** someone the server hasn't heard from for 9 seconds is shown as Away and skipped; if they're holding the banana it moves on without costing a life. They come back as soon as their connection does.
 - **Left the game:** someone whose tab has been closed for 20 seconds is out of that game, so the others can finish.
-- **Dropped connection:** a player who stops hearing from the host reconnects by themselves to the same seat. Only if the host has really gone do they see "The room closed".
+- **Dropped connection:** the page reconnects by itself to the same seat. If the host leaves, the room passes to another player.
 - **Joining mid-game:** you watch and play from the next game.
 
 ## How it works
 
-There's no server of our own. The host's browser runs the game: it holds the hidden splat time, picks the letters, checks every word against its copy of the word lists and broadcasts a public view. The splat time is never sent to other players (unless the room shows the timer); they only get how old the banana is, which drives its colour. Other players connect straight to the host with PeerJS (WebRTC). Everyone downloads the word lists (about 700 KB compressed) so typing hints work without asking the host.
+**Rooms run on the server** (`server/src/games/rotten.ts`, one Durable Object per room): it holds the hidden splat time, picks the letters, checks every word against the word lists and sends a public view. The splat time is never sent to players (unless the room shows the timer); they only get how old the banana is, which drives its colour. Everyone also downloads the word lists (about 700 KB compressed) so typing hints work instantly. The **daily** runs on the server (`server/src/daily/rotten.ts`); **practice** runs in the browser and adds only to your own stats.
 
 | File | What it does |
 | --- | --- |
 | `index.html` | Screens and sheets |
 | `style.css` | All styling (tokens and font shared with the other games) |
-| `js/engine.js` | Game rules: settings, checking words, Roman Urdu spelling, repeats, prompts, turn order, bonus letters, the daily. No network or DOM |
+| `js/engine.js` | Game rules: settings, checking words, Roman Urdu spelling, repeats, prompts, turn order, bonus letters, the daily. No network or DOM; the server uses it too |
 | `js/prompts.js` | Generated prompt lists (see Words) |
 | `js/banana.js` | The banana: ageing colour, spots, bruises, stink lines and flies, the rot stage label, the splat |
 | `js/logo.js` | The melting ROTTEN logo (SVG drips, warped letters, acid drops) |
 | `js/keys.js` | The built-in keyboard |
-| `js/app.js` | Rooms (host and players), screens, daily and practice |
-| `js/cloud.js` | Firebase sign-in, crew scores, personal stats, analytics |
-| `firestore.rules` | Rules for all five games (see below) |
+| `js/app.js` | Rooms, screens, daily and practice |
+| `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
 | `tools/build-words.mjs` | Builds the word files |
 | `test/engine.test.mjs` | Rules tests: `node test/engine.test.mjs` |
 
-## Firebase: sign-in, crews and stats
-
-Same Firebase project as the other games (`wordle-party-81870`), with its own collections. Sign-in is optional; guests never download Firebase.
-
-| Collection | Written by | Holds |
-| --- | --- | --- |
-| `rottenCrews/{id}` + `/games` | Signed-in host | Crew totals (games, wins and words per player), one record per game |
-| `rottenUsers/{uid}` | That player | Plays, games, wins, words, splats, longest word, dailies, best daily time |
-
-**Security rules:** Firestore has one rules file for the whole project. The same `firestore.rules` is kept in the Thulla, Guesstimate, The Liar and Rotten repos; it covers all five games. After a change, publish it in Firebase console → Firestore Database → Rules, and keep every repo's copy identical. Until the version with the Rotten section is published, Rotten's saving shows "Saving was refused" (the game itself works).
+Stats and crew scores (games, wins, words, splats, longest word, dailies, best daily time) are saved by the server; Google sign-in is optional.
 
 ## Testing
 
 - Rules: `node test/engine.test.mjs` (or `npm test`). It checks the word lists, settings, the fuse ranges, every way a word can be refused, plurals and stems, Roman Urdu spellings, prompt bands (every hard prompt has 30+ answers), turn order, bonus letters, the daily, and 2,000 random games ending with one survivor.
 - Browser tests (multi-player, via Playwright) covered: hosting and joining, settings syncing to guests, valid, invalid and repeated words, live typing, hints, splats and elimination, game over and best-of-3 counts, refreshing mid-game, a late joiner watching, the holder closing their tab (banana moves on) and being removed after 20 seconds, Roman Urdu rooms, the daily (tapping the built-in keyboard, skipping, sharing) and practice, phones and dark mode. Open the game with `?debug` to expose its state as `window.__rotten`.
-- Locally: `python3 -m http.server 8000`, then open `http://localhost:8000` in two windows with different names.
+- Locally: From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/rotten/` in two windows with different names.
 
 ## Known limitations
 
-- **The host's browser runs the room** and knows the splat time (visible in developer tools). Closing or refreshing the host's tab ends the room. If the host's tab sits in the background, browsers slow its timers, so splats can be late; the host should keep the tab in front.
-- **Strict networks** (some offices, universities, mobile carriers) can block the direct PeerJS connection.
 - **The Roman Urdu list is small** next to the English one, so some real words will be refused. Add them to `tools/urdu-source.txt`.
 - **Crew scores are keyed by player name;** use the same name each time.

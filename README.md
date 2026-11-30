@@ -61,5 +61,3 @@ Pushing to `main` runs the tests, applies D1 migrations and deploys (GitHub Acti
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). By hand: `npx wrangler deploy`.
 
 Secrets on the Worker: `SERVER_SECRET` (signs guest ids and daily seeds): `npx wrangler secret put SERVER_SECRET`.
-
-The old GitHub Pages games page lives on the `pages` branch (pakdragoon.github.io/office-games).

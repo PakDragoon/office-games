@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
@@ -8,9 +7,9 @@ import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
 /* =========================================================
    Fast Fingers
    A typing race: everyone gets the same paragraph at the same moment; first to the end wins.
-   One player hosts: their browser is the "server". It picks the paragraph, starts the countdown,
-   checks everyone's progress and broadcasts the lanes. Connections use PeerJS (WebRTC).
-   Practice runs the same host code locally, alone. The daily paragraph runs that code too, but the
+   Rooms run on the server (server/src/games/fastfingers.ts): it picks the paragraph, starts the
+   countdown, checks everyone's progress and sends the lanes; this page draws them and sends your
+   progress. Practice runs the race locally, alone. The daily paragraph runs that code too, but the
    server picks the paragraph and times the run (server/src/daily/fastfingers.ts).
    ========================================================= */
 

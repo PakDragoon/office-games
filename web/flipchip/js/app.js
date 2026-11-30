@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
@@ -13,10 +12,9 @@ import { addBotButton, botControls, botTag, levelName, wireBots } from '../../sh
    Two players take turns placing two-sided chips. A chip must trap a straight line of the
    opponent's chips between itself and another of yours; the trapped chips flip. Most chips
    when nobody can move wins.
-   Rooms: one player hosts; their browser is the "server". It checks every move and
-   broadcasts the board. Two people sit (Dark and Light), everyone else watches. Connections
-   use PeerJS (WebRTC). Playing the computer runs the same host code locally, with a bot in
-   one seat, so rooms and solo games share every rule and screen.
+   Rooms run on the server (server/src/games/flipchip.ts): it checks every move and sends
+   the board. Two people sit (Dark and Light), everyone else watches. Playing the computer
+   runs a local game with a bot in one seat, so rooms and solo games share every rule and screen.
    ========================================================= */
 
 const BOT_ID = 'cpu';

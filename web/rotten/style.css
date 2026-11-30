@@ -582,7 +582,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
 }
 
-/* Back to the games page (pakdragoon.github.io/office-games) */
+/* Back to the games page (/) */
 .all-games {
   position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); left: 1rem; z-index: 1;
   display: inline-flex; align-items: center; gap: 0.4rem; height: 2.25rem; padding: 0 0.85rem 0 0.7rem;

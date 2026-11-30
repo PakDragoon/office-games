@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as R from './rounds.js';
 import { TESTS, icon, blank } from './play.js';
 import * as cloud from './cloud.js';

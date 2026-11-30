@@ -3,7 +3,6 @@
 // checks every move and decides tricks. Each player only receives their own cards plus
 // public information; this page draws them and sends your moves.
 
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';

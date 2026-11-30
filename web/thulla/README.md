@@ -2,7 +2,7 @@
 
 The Pakistani card game, for 2 to 8 friends in the browser. Get rid of all your cards. If you can't follow suit, hit someone with a thulla and they pick up the whole trick. The last player holding cards loses.
 
-Play at `https://pakdragoon.github.io/thulla/`.
+Play at https://play.orcavalley.com/thulla/.
 
 ## How to play
 
@@ -63,52 +63,16 @@ Each game counts how many times each player lost a round and their finishing pos
 
 Players named JD or Junaid get a 🍌 after their name everywhere.
 
-## Accounts, stats and saved scores (Firebase)
+## Accounts, stats and saved scores
 
-- **Sign in with Google** from the gear icon. Guests can play without signing in; their rounds just aren't saved.
-- **My stats** (Settings): rounds played, times lost, loss rate, average finishing position, thullas given and received. Each signed-in player saves their own results after every round.
-- **Crews:** in the lobby, the host can type a crew name (for example `office-squad`) and click **Use**. Every round played under that name is saved and adds up across rooms in the scoreboard's **All time** table. Saving to a crew needs the host to be signed in.
+- **Sign in with Google** from the gear icon. Guests play without signing in and still get their own stats in this browser's guest account.
+- **My stats** (Settings): rounds played, times lost, loss rate, average finishing position, thullas given and received. The server saves every player's results after each round.
+- **Crews:** in the lobby, the host can type a crew name (for example `office-squad`) and click **Use**. Every round played under that name is saved and adds up across rooms in the scoreboard's **All time** table.
 - **Preferences** (this device only): sounds, high-contrast colors (which also switches to a four-color deck: blue diamonds, green clubs), and single-tap play on phones. By default, on a touch screen the first tap raises a card and a second tap (or the **Play** button) plays it, so a stray tap doesn't throw a card. With a mouse, one click plays.
 
 - **Thulla slap:** when you get a thulla, Kaalu the chubby grey cat or Moti the angry hippo pops up showing the back of his hand, winds up, swings in with the palm turning towards you, and smacks it flat against your screen (flash, table shake, "Thulla!" burst, then a paw print left on the glass). Everyone else sees a mini version smack that player's avatar. Choose Random, Cat, Hippo or Off, and tap **Try it** to preview. It's skipped if the device asks for reduced motion.
 
 Tap **?** in the game bar (or **How to play** on the home screen) for a rules summary that matches the room's settings.
-
-Thulla uses the same Firebase project as Wordle Party (`wordle-party-81870`), in separate collections: `thullaCrews` and `thullaUsers`. It never reads or writes Wordle Party's `crews` or `users`.
-
-## Setup
-
-### 1. Firebase config
-
-Already done: `js/cloud.js` has the same Firebase config as Wordle Party (it's meant to be public; the security rules and API-key restrictions protect the project). The only thing to add is the Analytics `measurementId`, see Analytics below.
-
-### 2. Security rules (one time, and whenever `firestore.rules` changes)
-
-Firestore has a single set of rules per database, shared by both games. Thulla's `firestore.rules` contains Wordle Party's rules unchanged, plus the Thulla rules.
-
-Firebase console → Firestore Database → **Rules** → replace everything with the contents of Thulla's `firestore.rules` → **Publish**.
-
-From now on, if you change Wordle Party's rules, make the same change in this file too (and the other way round), or publishing one will undo the other.
-
-Nothing else needs changing in Firebase: Google sign-in is already on, `pakdragoon.github.io` is already an authorized domain, and the API key's `https://pakdragoon.github.io/*` restriction already covers `/thulla/`.
-
-### 3. Deploy on GitHub Pages
-
-1. Put these files in the root of `PakDragoon/thulla` and push:
-   ```
-   index.html
-   style.css
-   firestore.rules
-   README.md
-   js/app.js
-   js/cloud.js
-   js/engine.js
-   js/slap.js
-   test/engine.test.mjs
-   ```
-2. On GitHub, go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, pick `main` and `/ (root)`, then **Save**.
-4. After a minute or two, the game is live at `https://pakdragoon.github.io/thulla/`.
 
 ## Analytics (traffic and game stats)
 
@@ -132,49 +96,24 @@ Thulla can send anonymous usage stats to Google Analytics through your Firebase 
 
 No names, room codes or cards are sent. Players can switch it off under Settings → "Share anonymous usage stats". Ad blockers also block it, so real numbers are a bit higher than what you see.
 
-### Turning it on (one time)
+### Turning it on
 
-1. Firebase console → ⚙️ **Project settings** → **Integrations** → **Google Analytics** → **Enable**, and link or create a Google Analytics account.
-2. Project settings → **General** → **Your apps** → your web app. Its config now includes `measurementId: "G-…"`.
-3. Paste that `measurementId` into the `firebaseConfig` in `js/cloud.js` (in both Thulla and Wordle Party), then upload.
-4. In the Google Cloud console → APIs & Services → Credentials → Browser key → API restrictions, also allow **Firebase Installations API**. Without it Analytics silently sends nothing.
-
-### Where to see it
-
-- **Firebase console → Analytics → Dashboard / Realtime** for a quick view. Realtime shows people on the site right now.
-- **Google Analytics (analytics.google.com)** for full reports. Both games share one property; to see them separately, go to **Reports → Engagement → Pages and screens** and look at the paths `/thulla/` and `/wordle/`.
-- New data takes up to 24 hours to appear in reports; Realtime and **DebugView** are instant.
+Analytics is off for every office game until a `measurementId` is set in `firebaseConfig` in `web/shared/cloud.js` (see the open to-dos in `HANDOFF.md`).
 
 ## Run it locally
 
-Browsers block JavaScript modules on `file://` pages, so start a small local server:
-
-```
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000` in a few browser windows with different names. Sign-in on localhost needs `http://localhost:8000/*` in the API key's website restrictions and `localhost` in Firebase's authorized domains.
-
-The rules engine has its own tests (no browser needed): `node test/engine.test.mjs`.
+From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/thulla/` in a few browser windows with different names. The rules engine has its own tests (no browser needed): `node test/engine.test.mjs`.
 
 ## How it works
 
-There's no backend. The host's browser is the game server:
-
-- It shuffles, deals, holds every hand, checks every move and decides each trick (`js/engine.js` has the rules; `js/app.js` runs the room).
-- Other players connect directly to the host's browser using [PeerJS](https://peerjs.com/) 1.5.4 (WebRTC). PeerJS's free public server only introduces the browsers to each other; game data then flows directly between them.
-- Each player only ever receives their own cards plus public information: cards on the table, everyone's card count, and whose turn it is.
+**Rooms run on the server** (`server/src/games/thulla.ts`, one Durable Object per room). It shuffles, deals, holds every hand, checks every move and decides each trick (`js/engine.js` has the rules, shared with the server; `js/app.js` draws the table and sends your moves). Each player only ever receives their own cards plus public information: cards on the table, everyone's card count, and whose turn it is. Rated rounds update each player's Glicko-2 rating.
 
 ## Known limitations
 
-- **The host's browser knows every hand.** Someone who opens the developer tools while hosting could look. Play with people you trust, or let a different person host each time.
-- **The host has to keep their tab open.** Closing or refreshing it ends the room for everyone (the host's browser warns before leaving).
-- **Some strict networks** (some offices, universities, mobile carriers) can block direct connections. Home Wi-Fi almost always works.
-- Personal stats are saved by each player's own browser, so a player who closes their tab before a round ends doesn't get that round saved.
 - Crew scores are keyed by player name, so use the same name each time.
 
 ## Customizing
 
-- **Player limit:** `MAX_PLAYERS` at the top of `js/app.js` (8 colors exist, `--p0` to `--p7` in `style.css`).
-- **Timings:** `RESOLVE_MS` (how long a finished trick stays on the table), `TAKE_MS` and `STUCK_MS` at the top of `js/app.js`.
+- **Player limit:** `MAX_PLAYERS` at the top of `server/src/games/thulla.ts` and `js/app.js` (8 colors exist, `--p0` to `--p7` in `style.css`).
+- **Timings:** `RESOLVE_MS` (how long a finished trick stays on the table), `TAKE_MS` and `STUCK_MS` at the top of `server/src/games/thulla.ts`.
 - **Colors and fonts:** the `:root` variables at the top of `style.css`, with dark-mode values below them. Card colors are the `--card-*` and `--suit-*` variables.

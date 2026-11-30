@@ -1,4 +1,3 @@
-import '../../shared/carry.js';   // first: settings carried over from the old address
 import * as E from './engine.js';
 import { CATEGORY_NAMES } from './words.js';
 import { createSheet } from './sketch.js';
