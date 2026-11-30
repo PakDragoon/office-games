@@ -432,7 +432,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .lanes li.done .runner { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pc); }
 .lanes .num { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .lanes .num small { font-weight: 600; color: var(--muted); font-size: 0.72rem; margin-left: 0.2rem; }
-.lanes li.me .nm::after { content: ' (you)'; font-weight: 600; color: var(--muted); font-size: 0.85em; }
+.lanes li.me .nm::after { content: '(you)'; margin-left: 0.3em; font-weight: 600; color: var(--muted); font-size: 0.85em; flex-shrink: 0; }
 
 .typebox {
   position: relative; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
@@ -450,6 +450,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .type-text .c.ok { color: var(--ink); }
 .type-text .c.cur { color: var(--ink); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: inset 0 -3px 0 var(--accent); }
 .typebox:not(.focus) .c.cur { background: transparent; }
+.type-text .c.wrong { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 .type-text .c.cur.bad { background: var(--danger); color: #fff; box-shadow: none; animation: nudge 0.18s ease; }
 @keyframes nudge { 30% { transform: translateX(-2px); } 70% { transform: translateX(2px); } }
 /* The big 3-2-1-Go! over the paragraph while the race hasn't started */

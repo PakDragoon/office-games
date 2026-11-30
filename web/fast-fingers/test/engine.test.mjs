@@ -13,7 +13,10 @@ function ok(v, msg = 'expected true') { if (!v) throw new Error(msg); }
 
 test('settings: defaults and cleaning', () => {
   eq(E.cleanSettings(null), E.DEFAULT_SETTINGS);
-  eq(E.cleanSettings({ length: 'long', caps: 'off', punct: 'off', x: 1 }), { length: 'long', caps: 'off', punct: 'off' });
+  eq(E.cleanSettings({ length: 'long', caps: 'off', punct: 'off', x: 1 }), { length: 'long', caps: 'off', punct: 'off', mistakes: 'fix' });
+  eq(E.cleanSettings({ mistakes: 'go' }).mistakes, 'go');
+  eq(E.cleanSettings({ mistakes: 'skip' }).mistakes, 'fix');
+  eq(E.DAILY_SETTINGS.mistakes, 'fix');
   eq(E.cleanSettings({ length: 'huge', caps: true, punct: 0 }), E.DEFAULT_SETTINGS);
 });
 
@@ -146,6 +149,39 @@ test('the daily score: finishes by speed, an unfinished run under every finish',
   ok(E.dailyScore(200, 250, 90000, false) < 1);
   // The slowest finish the time limit allows (15 wpm) still beats any unfinished run
   ok(E.dailyScore(249, 250, 90000, false) < E.dailyScore(250, 250, 200000, true));
+});
+
+test('keep going past mistakes: words, judging and what counts', () => {
+  const st = { caps: 'on', mistakes: 'go' };
+  const text = 'The cat sat.';
+  eq(E.wordsOf(text), [{ start: 0, word: 'The' }, { start: 4, word: 'cat' }, { start: 8, word: 'sat.' }]);
+  eq(E.judgeWord('cat', 'cat', st), { right: 3, exact: true });
+  eq(E.judgeWord('cat', 'cut', st), { right: 2, exact: false });
+  eq(E.judgeWord('cat', 'ca', st), { right: 2, exact: false });
+  eq(E.judgeWord('cat', 'cats', st), { right: 3, exact: false });
+  eq(E.judgeWord('The', 'the', st).exact, false);
+  eq(E.judgeWord('The', 'the', { caps: 'off' }).exact, true);
+  // Right words count their letters and the space after; a wrong word counts only its right letters
+  eq(E.goodChars(text, ['The', 'cut'], 'sa', st), 4 + 2 + 2);
+  // The last word has no space after it
+  eq(E.goodChars(text, ['The', 'cat', 'sat.'], '', st), 4 + 4 + 4);
+  eq(E.countedChars({ pos: 12, good: 7 }, st), 7);
+  eq(E.countedChars({ pos: 12, good: 7 }, { mistakes: 'fix' }), 12);
+  eq(E.countedChars({ pos: 5 }, st), 5);   // an old page that sends no `good`
+});
+
+test('keep going: ranking by speed, and a mashed finish does not start the clock', () => {
+  const st = { mistakes: 'go' };
+  const rows = [
+    { id: 'masher', done: true, ms: 5000, wpm: 2, good: 10, pos: 300, err: 200 },
+    { id: 'typist', done: true, ms: 60000, wpm: 55, good: 280, pos: 300, err: 6 },
+    { id: 'slow', done: false, ms: 90000, wpm: 30, good: 150, pos: 160, err: 3 },
+  ];
+  eq(E.rank(rows, st).map((r) => r.id), ['typist', 'masher', 'slow']);
+  eq(E.rank(rows, { mistakes: 'fix' })[0].id, 'masher');   // fixing: first to finish wins, as before
+  ok(!E.finishCounts({ good: 10 }, 300, st), 'a mashed finish');
+  ok(E.finishCounts({ good: 200 }, 300, st), 'a real finish');
+  ok(E.finishCounts({}, 300, { mistakes: 'fix' }), 'fixing: every finish counts');
 });
 
 console.log(`${passed} passed, ${failed} failed`);

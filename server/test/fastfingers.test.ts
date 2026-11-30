@@ -69,3 +69,45 @@ describe('fast-fingers race checks', () => {
     for (const c of [host, ali, bob, cy]) c.close();
   });
 });
+
+describe('fast-fingers: keep going past mistakes', () => {
+  it('counts only right characters, lets Backspace step back, ranks by speed, and a mashed finish starts no clock', async () => {
+    const { host, code } = await hostRoom('Hana', 'create=1', 'fast-fingers');
+    const ali = await join(code, 'Ali');
+    const bob = await join(code, 'Bob');
+    await host.state((s) => (s.players as unknown[]).length === 3);
+    host.send({ t: 'start', settings: { length: 'short', mistakes: 'go' } });
+    const racing = await ali.next((m) => m.t === 'state' && m.phase === 'race', 6000);
+    expect((racing.settings as Msg).mistakes).toBe('go');
+    const len = String(racing.text).length;
+    await withRoom(code, (r) => { r.raceStart -= 60000; });
+    const before = await withRoom(code, (r) => r.phaseEnd);
+
+    // Too many right characters for the time is refused; a big jump in place (Space skipping words) is fine
+    ali.send({ t: 'prog', pos: 40, good: 5000, err: 0, ms: 60000 });
+    ali.send({ t: 'prog', pos: 40, good: 30, err: 4, ms: 60100 });
+    await host.state((s) => (lane(s, 'Ali') as unknown as { good?: number })?.good === 30);
+    // Backspace inside a word: the place steps back (kept at the furthest), the right count drops
+    ali.send({ t: 'prog', pos: 38, good: 28, err: 5, ms: 60200 });
+    const s2 = await host.state((s) => (lane(s, 'Ali') as unknown as { good?: number })?.good === 28);
+    expect(lane(s2, 'Ali')).toMatchObject({ pos: 40, err: 5 });
+
+    // Bob mashes Space to the end: finished, but the clock on everyone else doesn't start
+    bob.send({ t: 'prog', pos: len, good: 3, err: 40, ms: 60300 });
+    await host.state((s) => lane(s, 'Bob')?.done === true);
+    expect(await withRoom(code, (r) => r.phaseEnd)).toBe(before);
+    // Ali finishes properly: that starts it
+    ali.send({ t: 'prog', pos: len, good: len - 6, err: 6, ms: 60400 });
+    await host.state((s) => lane(s, 'Ali')?.done === true);
+    expect(await withRoom(code, (r) => r.phaseEnd)).toBeLessThan(before);
+
+    host.send({ t: 'endRace' });
+    const over = await host.state((s) => s.status === 'over');
+    const rows = over.results as Array<{ id: string; wpm: number; good: number; done: boolean }>;
+    const names = (over.players as Array<{ id: string; name: string }>);
+    const nameOf = (id: string) => names.find((p) => p.id === id)?.name;
+    expect(rows.map((r) => nameOf(r.id))).toEqual(['Ali', 'Bob', 'Hana']);
+    expect(rows[0].good).toBe(len - 6);
+    expect(rows[1].wpm).toBeLessThan(rows[0].wpm);
+  });
+});
