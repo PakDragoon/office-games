@@ -11,8 +11,9 @@ const GAME = 'fast-fingers';
 const BATCH_MS = 200;
 
 type Settings = ReturnType<typeof E.cleanSettings>;
-interface Run { pos: number; err: number; done: boolean; ms: number; place: number }
-interface Result { id: string; pos: number; err: number; done: boolean; ms: number; wpm: number; acc: number; pct: number }
+/** good: right characters so far (keeping going on mistakes only; the rest of the time pos is all right). */
+interface Run { pos: number; err: number; done: boolean; ms: number; place: number; good?: number }
+interface Result { id: string; pos: number; err: number; done: boolean; ms: number; wpm: number; acc: number; pct: number; good?: number }
 
 interface Player extends Seat {
   wins: number;
@@ -31,6 +32,8 @@ interface Room extends BaseRoom<Player> {
   used: number[];
   results: Result[] | null;
   winners: string[];
+  /** Somebody's finish has started the clock on everyone else this race. */
+  clockOn?: boolean;
 }
 
 class FingersRoom extends SeatRoom<Player, Room> {
@@ -111,7 +114,7 @@ class FingersRoom extends SeatRoom<Player, Room> {
     room.runs = {};
     room.order = [];
     for (const p of room.players) room.runs[p.id] = { pos: 0, err: 0, done: false, ms: 0, place: 0 };
-    Object.assign(room, { status: 'play', game: room.game + 1, results: null, winners: [], phase: 'countdown' });
+    Object.assign(room, { status: 'play', game: room.game + 1, results: null, winners: [], phase: 'countdown', clockOn: false });
     room.phaseEnd = this.ctx.now() + E.TIMES.countdownMs;
     this.ctx.setTimer('phase', room.phaseEnd);
     this.ctx.track('game_started', { players: room.players.length, length: String(room.settings.length) });
@@ -137,10 +140,20 @@ class FingersRoom extends SeatRoom<Player, Room> {
     const len = room.text.length;
     const now = this.ctx.now();
     const elapsed = now - room.raceStart;
-    const pos = Math.min(len, Math.floor(Number(msg.pos)));
+    let pos = Math.min(len, Math.floor(Number(msg.pos)));
     const err = Math.floor(Number(msg.err));
-    if (!(pos >= run.pos) || !(err >= 0)) return;
-    if (!E.plausible(pos, elapsed)) return;      // nobody types that fast
+    if (!(pos >= 0) || !(err >= 0)) return;
+    if (E.keepGoing(room.settings)) {
+      // Keeping going: Space skips the rest of a word, so the place in the paragraph can jump; the
+      // speed check is on the right characters. Backspace steps back a little: keep the furthest place.
+      pos = Math.max(run.pos, pos);
+      const good = Math.min(pos, Math.floor(Number(msg.good ?? pos)));
+      if (!(good >= 0) || !E.plausible(good, elapsed)) return;
+      run.good = good;
+    } else {
+      if (!(pos >= run.pos)) return;
+      if (!E.plausible(pos, elapsed)) return;      // nobody types that fast
+    }
     run.pos = pos;
     run.err = Math.min(9999, Math.max(run.err, err));
     if (pos >= len) {
@@ -151,8 +164,9 @@ class FingersRoom extends SeatRoom<Player, Room> {
       run.done = true;
       room.order.push(pid);
       run.place = room.order.length;
-      if (run.place === 1) {
-        // The first finish starts the clock on everyone else
+      if (!room.clockOn && E.finishCounts(run, len, room.settings)) {
+        // The first finish starts the clock on everyone else (keeping going: only a real one, not Space mashed to the end)
+        room.clockOn = true;
         room.phaseEnd = Math.min(room.phaseEnd, now + E.graceMs(run.ms));
         this.ctx.setTimer('phase', room.phaseEnd);
       }
@@ -187,11 +201,15 @@ class FingersRoom extends SeatRoom<Player, Room> {
     const rows = room.players.filter((p) => room.runs[p.id]).map((p) => {
       const r = room.runs[p.id];
       const ms = r.done ? r.ms : elapsed;
-      return { id: p.id, pos: r.pos, err: r.err, done: r.done, ms, wpm: E.wpm(r.pos, ms), acc: E.accuracy(r.pos, r.err), pct: Math.floor((r.pos / len) * 100) };
+      const chars = E.countedChars(r, room.settings);
+      return {
+        id: p.id, pos: r.pos, err: r.err, done: r.done, ms, wpm: E.wpm(chars, ms), acc: E.accuracy(chars, r.err), pct: Math.floor((r.pos / len) * 100),
+        ...(E.keepGoing(room.settings) ? { good: chars } : {}),
+      };
     });
-    room.results = E.rank(rows) as Result[];
+    room.results = E.rank(rows, room.settings) as Result[];
     const top = room.results[0];
-    room.winners = top && top.pos > 0 ? [top.id] : [];
+    room.winners = top && E.countedChars(top, room.settings) > 0 ? [top.id] : [];
     for (const r of room.results) {
       const p = this.byId(r.id);
       if (!p) continue;
@@ -202,7 +220,7 @@ class FingersRoom extends SeatRoom<Player, Room> {
     this.ctx.track('game_finished', { players: rows.length });
     this.saveGame(room.results.map((r, i) => {
       const p = this.byId(r.id) as Player;
-      return reportPlayer(p, i + 1, room.winners.includes(r.id), { finished: r.done ? 1 : 0, chars: r.pos }, r.done ? { bestWpm: r.wpm } : undefined);
+      return reportPlayer(p, i + 1, room.winners.includes(r.id), { finished: r.done ? 1 : 0, chars: E.countedChars(r, room.settings) }, r.done ? { bestWpm: r.wpm } : undefined);
     }), room.winners.length ? (this.byId(room.winners[0])?.name ?? null) : null);
     this.broadcast();
   }

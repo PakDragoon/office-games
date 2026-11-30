@@ -1,7 +1,10 @@
 // Fast Fingers: game rules. Pure functions, no network or page code, so they can be tested.
 //
-// Everyone gets the same paragraph and types it as fast as they can. A wrong key doesn't move
-// you on: you have to hit the right one. Speed is words per minute, where a word is 5 characters.
+// Everyone gets the same paragraph and types it as fast as they can. Speed is words per minute,
+// where a word is 5 characters. Two ways to handle mistakes (setting `mistakes`):
+// - fix (default): a wrong key doesn't move you on; you have to hit the right one.
+// - go: keep going. Wrong letters show red, Backspace fixes the word you're on, and Space moves to the
+//   next word whatever you typed. Only correct characters count towards your speed.
 import { PASSAGES } from './passages.js';
 
 export { PASSAGES };
@@ -14,8 +17,10 @@ export const DEFAULT_SETTINGS = {
   length: 'medium',   // short | medium | long
   caps: 'on',         // on: capital letters matter. off: everything is lower case
   punct: 'on',        // on: commas, full stops and the rest. off: letters, numbers and spaces only
+  mistakes: 'fix',    // fix: a wrong key stops you until you hit the right one. go: keep going (see above)
 };
-const CHOICES = { length: ['short', 'medium', 'long'], caps: ['on', 'off'], punct: ['on', 'off'] };
+const CHOICES = { length: ['short', 'medium', 'long'], caps: ['on', 'off'], punct: ['on', 'off'], mistakes: ['fix', 'go'] };
+export const keepGoing = (st) => Boolean(st && st.mistakes === 'go');
 
 export function cleanSettings(raw) {
   const out = { ...DEFAULT_SETTINGS };
@@ -83,6 +88,48 @@ export function hit(want, typed, st) {
   return st.caps === 'off' ? ch.toLowerCase() === want.toLowerCase() : ch === want;
 }
 
+/* ---------- Keep going on mistakes (mistakes: 'go') ---------- */
+
+/** Most letters a word box takes past the word's own length (extra letters are mistakes). */
+export const EXTRA_LETTERS = 8;
+
+/** The paragraph as words: where each starts and its letters (without the space after it). */
+export function wordsOf(text) {
+  const out = [];
+  const re = /\S+/g;
+  let m;
+  while ((m = re.exec(text))) out.push({ start: m.index, word: m[0] });
+  return out;
+}
+
+/** How many letters of `typed` are right in their place in `word`, and whether it's the word exactly. */
+export function judgeWord(word, typed, st) {
+  let right = 0;
+  for (let i = 0; i < Math.min(word.length, typed.length); i++) if (hit(word[i], typed[i], st)) right++;
+  return { right, exact: right === word.length && typed.length === word.length };
+}
+
+/**
+ * The characters that count towards speed when keeping going: right letters in finished words,
+ * plus the space after each word typed exactly, plus right letters in the word being typed.
+ * `done`: the words already moved past, as typed. `current`: the word being typed now.
+ */
+export function goodChars(text, done, current, st) {
+  const ws = wordsOf(text);
+  let good = 0;
+  done.forEach((typed, i) => {
+    if (!ws[i]) return;
+    const j = judgeWord(ws[i].word, typed, st);
+    good += j.right + (j.exact && i < ws.length - 1 ? 1 : 0);
+  });
+  const w = ws[done.length];
+  if (w && current) good += judgeWord(w.word, current, st).right;
+  return good;
+}
+
+/** The characters that count towards speed: everything typed when fixing, only the right ones when keeping going. */
+export const countedChars = (run, st) => (keepGoing(st) ? Math.min(run.good ?? run.pos, run.pos) : run.pos);
+
 /** Words per minute: 5 characters count as a word. */
 export function wpm(chars, ms) {
   if (!(ms > 0) || !(chars > 0)) return 0;
@@ -104,15 +151,24 @@ export const limitMs = (text) => Math.max(45000, wordCount(text) * 4000);
 /** Once the first player finishes, the rest get this much longer. */
 export const graceMs = (winnerMs) => Math.max(20000, Math.round(winnerMs * 1.5));
 
-/** Order for the podium: finished first (fastest first), then whoever got furthest. */
-export function rank(rows) {
+/**
+ * Order for the podium: finished first (fastest first), then whoever got furthest. Keeping going on
+ * mistakes, finishers rank by speed (only right characters count), the rest by right characters.
+ */
+export function rank(rows, st) {
+  if (keepGoing(st)) {
+    return rows.slice().sort((a, b) => (b.done - a.done) || (a.done ? b.wpm - a.wpm || a.ms - b.ms : (b.good ?? 0) - (a.good ?? 0)) || (a.err - b.err));
+  }
   return rows.slice().sort((a, b) => (b.done - a.done) || (a.done ? a.ms - b.ms : b.pos - a.pos) || (a.err - b.err));
 }
+
+/** Keeping going, a finish with less than half the paragraph right doesn't start the clock on everyone else. */
+export const finishCounts = (run, len, st) => !keepGoing(st) || (run.good ?? 0) * 2 >= len;
 
 /* ---------- The daily paragraph (run by the server: server/src/daily/fastfingers.ts) ---------- */
 
 // One paragraph for everyone each UTC day, always medium length with capitals and punctuation
-export const DAILY_SETTINGS = { length: 'medium', caps: 'on', punct: 'on' };
+export const DAILY_SETTINGS = { length: 'medium', caps: 'on', punct: 'on', mistakes: 'fix' };
 export const DAILY_ONE = '2026-11-18';
 
 export function dayNumber(day) {

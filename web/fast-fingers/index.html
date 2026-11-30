@@ -70,6 +70,7 @@
         <div class="opt-row">
           <label class="toggle"><input type="checkbox" id="pr-caps"> Capital letters</label>
           <label class="toggle"><input type="checkbox" id="pr-punct"> Punctuation</label>
+          <label class="toggle"><input type="checkbox" id="pr-go"> Keep going past mistakes</label>
         </div>
         <p class="best-line" id="best-line"></p>
         <div class="solo-buttons">
@@ -120,6 +121,13 @@
             <label class="toggle"><input type="checkbox" id="set-punct"> Punctuation</label>
           </div>
           <p class="small-note muted" id="include-note"></p>
+        </div>
+        <div class="setting">
+          <span class="setting-label">Mistakes</span>
+          <div class="opt-row">
+            <label class="toggle"><input type="checkbox" id="set-go"> Keep going past mistakes</label>
+          </div>
+          <p class="small-note muted" id="mistakes-note"></p>
         </div>
         <div class="public-field">
           <label class="toggle"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
@@ -202,6 +210,7 @@
   <ul class="rule-points">
     <li>The highlighted character is the one to type next. Spaces count too.</li>
     <li>A <b>wrong key doesn’t move you on</b>. The character turns red until you hit the right one, so there’s nothing to delete.</li>
+    <li>Or the host (or you, in practice) can turn on <b>Keep going past mistakes</b>: wrong letters show red and you carry on. Backspace fixes the word you’re on, Space moves to the next word. Only right letters count towards your speed. The daily always uses the first way.</li>
     <li>Every wrong key lowers your <b>accuracy</b>.</li>
     <li>You can watch everyone’s progress in the lanes above the paragraph.</li>
   </ul>

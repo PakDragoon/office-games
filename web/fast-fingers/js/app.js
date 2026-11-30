@@ -121,7 +121,19 @@ const S = {
 const H = { room: null, timer: 0, soon: 0, rnd: Math.random };
 
 // My own typing. The page keeps it (so keys feel instant) and reports progress to the server.
-const R = { key: '', text: '', pos: 0, err: 0, bad: false, done: false, ms: 0, goAt: 0, started: false, els: [], lineTop: -1, sendT: 0 };
+// Keeping going on mistakes also uses: words, w (the word being typed), buf (its letters so far, kept in
+// the input box so Backspace works on every keyboard), marks (how each finished letter went), goodDone.
+const R = {
+  key: '', text: '', pos: 0, err: 0, bad: false, done: false, ms: 0, goAt: 0, started: false, els: [], lineTop: -1, sendT: 0,
+  words: [], w: 0, buf: '', marks: [], goodDone: 0,
+};
+const goMode = () => Boolean(S.view && E.keepGoing(S.view.settings));
+/** Characters that count towards my speed: all typed when fixing, the right ones when keeping going. */
+function myChars() {
+  if (!goMode()) return R.pos;
+  const w = R.words[R.w];
+  return R.goodDone + (w && R.buf ? E.judgeWord(w.word, R.buf, S.view.settings).right : 0);
+}
 
 
 function newRoom(code, solo, settings) {
@@ -227,10 +239,19 @@ function hostProgress(pid, msg) {
   if (!run || run.done) return;
   const len = room.text.length;
   const elapsed = Date.now() - room.raceStart;
-  const pos = Math.min(len, Math.floor(Number(msg.pos)));
+  let pos = Math.min(len, Math.floor(Number(msg.pos)));
   const err = Math.floor(Number(msg.err));
-  if (!(pos >= run.pos) || !(err >= 0)) return;
-  if (!room.solo && !E.plausible(pos, elapsed)) return;      // nobody types that fast
+  if (!(pos >= 0) || !(err >= 0)) return;
+  if (E.keepGoing(room.settings)) {
+    // Keeping going (practice): Backspace steps back a little, keep the furthest place; count the right characters
+    pos = Math.max(run.pos, pos);
+    const good = Math.min(pos, Math.floor(Number(msg.good ?? pos)));
+    if (!(good >= 0)) return;
+    run.good = good;
+  } else {
+    if (!(pos >= run.pos)) return;
+    if (!room.solo && !E.plausible(pos, elapsed)) return;      // nobody types that fast
+  }
   run.pos = pos;
   run.err = Math.min(9999, Math.max(run.err, err));
   if (room.solo === 'daily') store.set('dailyRun', { day: DAILY.day, pos: run.pos, err: run.err });
@@ -274,11 +295,15 @@ function hostEndRace() {
   const rows = room.players.filter((p) => room.runs[p.id]).map((p) => {
     const r = room.runs[p.id];
     const ms = r.done ? r.ms : elapsed;
-    return { id: p.id, pos: r.pos, err: r.err, done: r.done, ms, wpm: E.wpm(r.pos, ms), acc: E.accuracy(r.pos, r.err), pct: Math.floor((r.pos / len) * 100) };
+    const chars = E.countedChars(r, room.settings);
+    return {
+      id: p.id, pos: r.pos, err: r.err, done: r.done, ms, wpm: E.wpm(chars, ms), acc: E.accuracy(chars, r.err), pct: Math.floor((r.pos / len) * 100),
+      ...(E.keepGoing(room.settings) ? { good: chars } : {}),
+    };
   });
-  room.results = E.rank(rows);
+  room.results = E.rank(rows, room.settings);
   const top = room.results[0];
-  room.winners = top && top.pos > 0 ? [top.id] : [];
+  room.winners = top && E.countedChars(top, room.settings) > 0 ? [top.id] : [];
   for (const r of room.results) {
     const p = byId(r.id);
     if (!p) continue;
@@ -308,7 +333,7 @@ function startSolo(samePassage = false) {
   hostStartGame(samePassage);
 }
 
-const bestKey = (st) => `${st.length}-${st.caps}-${st.punct}`;
+const bestKey = (st) => `${st.length}-${st.caps}-${st.punct}${E.keepGoing(st) ? '-go' : ''}`;
 
 /* ---------- The daily paragraph (global, run by the server) ---------- */
 
@@ -627,8 +652,21 @@ function newRun(v) {
   Object.assign(R, {
     key: String(v.game), text: String(v.text || ''), pos: g ? g.pos : 0, err: g ? g.err : 0, bad: false,
     done: Boolean(g && g.done), ms: g ? g.ms : 0, goAt: performance.now() - (v.elapsed || 0), started: false,
-    els: [], lineTop: -1, sendT: 0,
+    els: [], lineTop: -1, sendT: 0, buf: '', goodDone: 0,
   });
+  // Keeping going: pick up at the start of the word I was on (a refresh mid-race)
+  R.words = E.wordsOf(R.text);
+  R.marks = new Array(R.text.length).fill('');
+  if (E.keepGoing(v.settings)) {
+    let w = 0;
+    while (w + 1 < R.words.length && R.words[w + 1].start <= R.pos) w++;
+    R.w = R.done ? R.words.length : w;
+    if (!R.done) R.pos = R.words[w] ? R.words[w].start : 0;
+    R.goodDone = g ? Math.min(g.good ?? 0, R.pos) : 0;
+    for (let i = 0; i < R.pos; i++) R.marks[i] = 'ok';
+  } else {
+    R.w = 0;
+  }
   S.lastCount = 0;
   const box = $('type-text');
   box.innerHTML = '';
@@ -653,10 +691,28 @@ function newRun(v) {
 
 function paintText() {
   const showCaret = Boolean(S.view && me(S.view)?.g) && !R.done;
+  if (goMode()) { paintGo(showCaret); followCaret(); return; }
   R.els.forEach((el, i) => {
     el.className = i < R.pos ? 'c ok' : i === R.pos && showCaret ? `c cur${R.bad ? ' bad' : ''}` : 'c';
   });
   followCaret();
+}
+
+// Keeping going: finished letters right or wrong, the word being typed letter by letter, the caret after it
+function paintGo(showCaret) {
+  const st = S.view.settings;
+  const w = R.words[R.w];
+  const cur = w ? w.start + Math.min(R.buf.length, w.word.length) : -1;
+  R.els.forEach((el, i) => {
+    let cls = 'c';
+    if (w && i >= w.start && i < w.start + w.word.length && i - w.start < R.buf.length) {
+      cls += E.hit(w.word[i - w.start], R.buf[i - w.start], st) ? ' ok' : ' wrong';
+    } else if (R.marks[i] === 'ok') cls += ' ok';
+    else if (R.marks[i] === 'bad') cls += ' wrong';
+    else if (R.marks[i] === 'skip') cls += ' skip';
+    if (showCaret && i === cur) cls += R.buf.length > w.word.length ? ' cur bad' : ' cur';
+    if (el.className !== cls) el.className = cls;
+  });
 }
 
 // Keep the line being typed near the top of the box
@@ -700,6 +756,81 @@ function typeChar(ch) {
   renderStats(v);
 }
 
+/* ---------- Keeping going on mistakes ---------- */
+
+// The input box holds the word being typed. Space moves on to the next word whatever it says
+// (Space on an empty word does nothing); Backspace fixes letters in the word you're on.
+function goInput() {
+  const v = S.view;
+  if (!canType()) { input.value = ''; return; }
+  let val = input.value.replace(/[\r\n\t]/g, ' ');
+  if (val.length - R.buf.length > 12) { input.value = R.buf; return; }   // a pasted or auto-filled chunk doesn't count
+  if (v.solo === 'practice' && !R.started && val.trim()) { R.started = true; R.goAt = performance.now(); }
+  for (let sp = val.indexOf(' '); sp >= 0; sp = val.indexOf(' ')) {
+    const part = val.slice(0, sp);
+    val = val.slice(sp + 1);
+    if (!part) continue;
+    goSetBuf(part);
+    if (goCommit()) return;
+  }
+  goSetBuf(val);
+  input.value = R.buf;
+  // The last word typed exactly finishes the race without a Space
+  const w = R.words[R.w];
+  if (w && R.w === R.words.length - 1 && E.judgeWord(w.word, R.buf, v.settings).exact) { goCommit(); return; }
+  goMoved();
+}
+
+function goSetBuf(next) {
+  const w = R.words[R.w];
+  if (!w) return;
+  const st = S.view.settings;
+  const val = next.slice(0, w.word.length + E.EXTRA_LETTERS);
+  // Letters that are new (or changed, like a phone's autocorrect) and wrong are mistakes
+  let i = 0;
+  while (i < R.buf.length && i < val.length && R.buf[i] === val[i]) i++;
+  let wrong = false;
+  for (let k = i; k < val.length; k++) {
+    if (!(k < w.word.length && E.hit(w.word[k], val[k], st))) { R.err++; wrong = true; }
+  }
+  if (wrong) SOUND.nope();
+  R.buf = val;
+}
+
+/** Move past the word being typed. True when that was the last word (the race is finished). */
+function goCommit() {
+  const w = R.words[R.w];
+  const st = S.view.settings;
+  const j = E.judgeWord(w.word, R.buf, st);
+  for (let i = 0; i < w.word.length; i++) R.marks[w.start + i] = i < R.buf.length && E.hit(w.word[i], R.buf[i], st) ? 'ok' : 'bad';
+  const last = R.w === R.words.length - 1;
+  R.goodDone += j.right + (j.exact && !last ? 1 : 0);
+  if (!last) R.marks[w.start + w.word.length] = j.exact ? 'ok' : 'skip';
+  R.w++;
+  R.buf = '';
+  input.value = '';
+  if (last) {
+    R.pos = R.text.length;
+    R.done = true;
+    R.ms = Math.round(performance.now() - R.goAt);
+    SOUND.done();
+    sendProgress(true);
+    renderGame(S.view);
+    return true;
+  }
+  R.pos = R.words[R.w].start;
+  return false;
+}
+
+function goMoved() {
+  const w = R.words[R.w];
+  // The place in the paragraph: never the very end until the last word is done
+  if (w) R.pos = Math.min(R.text.length - 1, w.start + Math.min(R.buf.length, w.word.length));
+  paintText();
+  sendProgress();
+  renderStats(S.view);
+}
+
 function sendProgress(now = false) {
   if (!now) {
     R.sendT ||= setTimeout(() => { R.sendT = 0; sendProgress(true); }, 500);
@@ -707,7 +838,7 @@ function sendProgress(now = false) {
   }
   clearTimeout(R.sendT);
   R.sendT = 0;
-  toHost({ t: 'prog', pos: R.pos, err: R.err, ms: R.done ? R.ms : Math.round(performance.now() - R.goAt) });
+  toHost({ t: 'prog', pos: R.pos, err: R.err, ms: R.done ? R.ms : Math.round(performance.now() - R.goAt), ...(goMode() ? { good: myChars() } : {}) });
 }
 
 // The (invisible) box that takes the typing. Works with phone keyboards too, which may send a
@@ -716,7 +847,8 @@ const input = $('type-input');
 let composed = 0;
 input.addEventListener('input', (e) => {
   const type = e.inputType || '';
-  if (type === 'insertFromPaste' || type === 'insertFromDrop') { input.value = ''; composed = 0; return; }
+  if (type === 'insertFromPaste' || type === 'insertFromDrop') { input.value = goMode() ? R.buf : ''; composed = 0; return; }
+  if (goMode()) { goInput(); return; }
   if (e.isComposing || type === 'insertCompositionText') {
     const val = input.value;
     if (val.length < composed) composed = val.length;
@@ -730,7 +862,7 @@ input.addEventListener('input', (e) => {
   composed = 0;
   if (!type.startsWith('delete')) typeChars(data);
 });
-input.addEventListener('compositionend', () => { input.value = ''; composed = 0; });
+input.addEventListener('compositionend', () => { if (goMode()) { goInput(); return; } input.value = ''; composed = 0; });
 input.addEventListener('paste', (e) => e.preventDefault());
 input.addEventListener('drop', (e) => e.preventDefault());
 input.addEventListener('focus', () => { $('type-box').classList.add('focus'); renderFocusHint(); });
@@ -768,7 +900,7 @@ document.addEventListener('keydown', (e) => {
    The game screen
    ========================================================= */
 function settingsLabel(st) {
-  return `${{ short: 'Short', medium: 'Medium', long: 'Long' }[st.length]} · ${st.caps === 'on' ? 'capitals' : 'no capitals'} · ${st.punct === 'on' ? 'punctuation' : 'no punctuation'}`;
+  return `${{ short: 'Short', medium: 'Medium', long: 'Long' }[st.length]} · ${st.caps === 'on' ? 'capitals' : 'no capitals'} · ${st.punct === 'on' ? 'punctuation' : 'no punctuation'}${E.keepGoing(st) ? ' · keep going' : ''}`;
 }
 
 function renderGame(v) {
@@ -864,8 +996,8 @@ function renderStats(v) {
   if (!mine) return;
   const going = racing(v) && (v.solo !== 'practice' || R.started);
   const ms = R.done ? R.ms : going ? performance.now() - R.goAt : 0;
-  $('stat-wpm').innerHTML = `${E.wpm(R.pos, ms)}<small> wpm</small>`;
-  $('stat-acc').textContent = `${E.accuracy(R.pos, R.err)}%`;
+  $('stat-wpm').innerHTML = `${E.wpm(myChars(), ms)}<small> wpm</small>`;
+  $('stat-acc').textContent = `${E.accuracy(myChars(), R.err)}%`;
   $('stat-time').textContent = E.formatMs(ms);
 }
 
@@ -898,7 +1030,7 @@ function renderLanes(v) {
     const runner = el.querySelector('.runner');
     runner.textContent = p.name.slice(0, 1);
     runner.style.left = `calc((100% - 26px) * ${(pos / len).toFixed(3)})`;
-    const speed = E.wpm(pos, ms);
+    const speed = E.wpm(E.keepGoing(v.settings) ? (isMe ? myChars() : p.g.good ?? pos) : pos, ms);
     el.querySelector('.num').innerHTML = !p.connected ? '<small>left</small>' : p.away && !done ? '<small>away</small>'
       : `${speed}<small>wpm</small>`;
   }
@@ -947,7 +1079,7 @@ function renderResult(v) {
       S.overSeen = v.game;
       S.newBest = mine.wpm > old;
       if (S.newBest) { bests[key] = mine.wpm; store.set('best', bests); }
-      if (mine.done) cloud.savePractice(mine.pos, mine.ms).catch(() => { /* stats only; the run itself is fine */ });
+      if (mine.done) cloud.savePractice(E.countedChars(mine, v.settings), mine.ms).catch(() => { /* stats only; the run itself is fine */ });
     }
     const best = Math.max(old, mine.wpm);
     html = `<div class="result-banner good">${S.newBest && old ? 'A new best!' : 'Finished!'}</div>
@@ -1042,6 +1174,14 @@ for (const key of ['caps', 'punct']) {
     roomSettingsChanged();
   });
 }
+$('set-go').addEventListener('change', (e) => {
+  if (!S.isHost) return;
+  ROOM_PREFS.mistakes = e.target.checked ? 'go' : 'fix';
+  roomSettingsChanged();
+});
+const mistakesNote = (st) => (E.keepGoing(st)
+  ? 'Wrong letters show red and you carry on: Backspace fixes the word you’re on, Space moves to the next word. Only right letters count towards speed.'
+  : 'A wrong key doesn’t move you on until you hit the right one.');
 
 function roomSettingsChanged() {
   ROOM_PREFS = E.cleanSettings(ROOM_PREFS);
@@ -1058,6 +1198,8 @@ function paintRoomSettings(st = ROOM_PREFS) {
   $('set-caps').checked = st.caps === 'on';
   $('set-punct').checked = st.punct === 'on';
   $('include-note').textContent = includeNote(st);
+  $('set-go').checked = E.keepGoing(st);
+  $('mistakes-note').textContent = mistakesNote(st);
 }
 
 function settingsLines(st) {
@@ -1065,6 +1207,7 @@ function settingsLines(st) {
     `<b>${{ short: 'Short', medium: 'Medium', long: 'Long' }[st.length]} paragraph</b>, about ${E.ABOUT_WORDS[st.length]} words`,
     st.caps === 'on' ? 'Capital letters count' : 'No capital letters',
     st.punct === 'on' ? 'With punctuation' : 'No punctuation',
+    E.keepGoing(st) ? 'Keep going past mistakes (only right letters count)' : 'Mistakes must be fixed',
   ].map((l) => `<li>${l}</li>`).join('');
 }
 
@@ -1110,6 +1253,7 @@ const paintPrLength = segment($('pr-length'), () => PRACTICE.length, (val) => { 
 for (const key of ['caps', 'punct']) {
   $(`pr-${key}`).addEventListener('change', (e) => { PRACTICE[key] = e.target.checked ? 'on' : 'off'; practiceChanged(); });
 }
+$('pr-go').addEventListener('change', (e) => { PRACTICE.mistakes = e.target.checked ? 'go' : 'fix'; practiceChanged(); });
 function practiceChanged() {
   PRACTICE = E.cleanSettings(PRACTICE);
   store.set('practice', PRACTICE);
@@ -1120,6 +1264,7 @@ function renderSoloCard() {
   paintPrLength();
   $('pr-caps').checked = PRACTICE.caps === 'on';
   $('pr-punct').checked = PRACTICE.punct === 'on';
+  $('pr-go').checked = E.keepGoing(PRACTICE);
   const best = store.get('best', {})[bestKey(PRACTICE)] || 0;
   $('best-line').textContent = best ? `Your best with these settings: ${best} wpm` : '';
 }

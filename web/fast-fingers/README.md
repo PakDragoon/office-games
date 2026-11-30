@@ -10,6 +10,7 @@ A typing race for friends. Everyone in the room gets the same paragraph at the s
 
 - **Rooms (1 to 8 players):** one player hosts and shares the 4-letter code or the invite link. After 3, 2, 1 everyone types the same paragraph. Lanes above the text show how far everyone is and how fast they're going.
 - **A wrong key doesn't move you on.** The character turns red until you hit the right one, so there's nothing to delete. Every wrong key lowers your accuracy.
+- **Or keep going past mistakes** (a host setting, and a practice toggle; the daily always uses the rule above): wrong letters show red and you carry on. Backspace fixes the word you're on, Space moves to the next word. Only right letters count towards your speed, and finishers are ranked by speed.
 - **Speed** is words per minute, where five characters count as one word.
 - **The host's choices:** paragraph length (short, about 30 words; medium, about 55; long, about 100), capital letters on or off, punctuation on or off.
 - **A race ends** when everyone has finished. Once the first player is done, the others get 1.5 times the winner's time on top (at least 20 seconds). Whoever hasn't finished is ranked by how far they got. The host can also press **End race now**.
