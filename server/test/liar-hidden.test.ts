@@ -36,8 +36,10 @@ describe('the liar: the liar doesn\'t know', () => {
     await Promise.all(clients.map((c) => c.next((m) => m.t === 'secret')));
     for (const c of clients) c.send({ t: 'ready' });
     await clients[0].state((s) => s.status === 'draw');
-    // Make it the liar's turn now, with the hand-off over
+    // Make it the liar's turn now, with the hand-off over. A fixed word and decoy: a random decoy can be
+    // three words long, and then sending it as a clue is refused for its length before it gives anything away.
     const { liar, word, decoy } = await inside(code, (r) => {
+      Object.assign(r, { category: 'Drinks', word: 'chai', decoy: 'karak chai' });
       r.order = [r.liar, ...r.order.filter((x) => x !== r.liar)];
       r.turn = 0;
       r.turnStart = 0;
