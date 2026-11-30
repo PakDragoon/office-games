@@ -1,5 +1,6 @@
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
+import { marksHTML } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -607,6 +608,7 @@ function tell(pid, msg) {
    Rooms on the server
    ========================================================= */
 const link = createRoomLink('melonburst', {
+  focus: true,   // others see when this tab is on another tab or app (shared/integrity.js)
   hello: () => {
     const u = cloud.getUser();
     return { name: S.myName, photo: u?.photo || '' };
@@ -1265,7 +1267,7 @@ function renderStandings(v) {
   return `<div class="result-banner ${iWon ? 'good' : ''}">${title}</div>
     <ol class="standings">${st.players.map((r, i) => {
       const p = pOf(v, r.id);
-      return `<li class="pc${p ? p.color : 0}"><span class="place">${i + 1}</span><span class="nm">${esc(p ? p.name : 'Someone')}${r.id === S.myId ? ' (you)' : ''} <span class="muted small">${plural(r.solved, 'word')}</span></span><span class="pts">${r.score}</span></li>`;
+      return `<li class="pc${p ? p.color : 0}"><span class="place">${i + 1}</span><span class="nm">${esc(p ? p.name : 'Someone')}${r.id === S.myId ? ' (you)' : ''}${marksHTML(p)} <span class="muted small">${plural(r.solved, 'word')}</span></span><span class="pts">${r.score}</span></li>`;
     }).join('')}</ol>`;
 }
 
@@ -1321,6 +1323,7 @@ function playerStatus(v, p) {
   const g = p.g;
   if (!p.connected) return 'left · reconnecting';
   if (p.away) return 'away';
+  if (p.elsewhere) return 'on another tab or app';
   if (v.phase === 'pick' && v.pickers) {
     const t = SIDES.find((s) => v.pickers[s] === p.id);
     if (t) return v.picked[t] ? '<span class="good">picked a word</span>' : 'picking a word…';
@@ -1355,7 +1358,8 @@ function fillPlayerRow(v, p, order) {
   el.className = `pc${p.color}${isMe ? ' me' : ''}${p.connected ? '' : ' off'}${playing ? '' : ' watching'}`;
   el.dataset.id = p.id;
   el.style.order = order;
-  el.querySelector('.nm').textContent = p.name + youTag(p);
+  const nm = esc(p.name + youTag(p)) + marksHTML(p, { compact: true });
+  if (el.dataset.nm !== nm) { el.dataset.nm = nm; el.querySelector('.nm').innerHTML = nm; }
   el.querySelector('.st').innerHTML = playerStatus(v, p);
   el.querySelector('.pts').innerHTML = `${p.score}${p.g && p.g.pts && v.phase !== 'pick' ? `<small>+${p.g.pts}</small>` : ''}`;
   const spot = el.querySelector('.mini');
@@ -1509,7 +1513,7 @@ function renderLobby(v) {
   const pick = st.mode === 'pick';
   const rows = v.players.map((p) => {
     const tag = pick ? (p.side ? `Side ${p.side}` : 'Watching') : 'Playing';
-    return `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}
+    return `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p)}
       <span class="tag">${!active(p) ? 'Reconnecting' : `<b>${tag}</b>${p.isHost ? ' · Host' : ''}`}</span></li>`;
   });
   if (v.players.length < 2) rows.push('<li class="empty">Waiting for someone to join…</li>');
@@ -1529,7 +1533,7 @@ function renderLobby(v) {
         const p = id && pOf(v, id);
         const isMe = p && p.id === S.myId;
         if (p && p.connected) {
-          return `<div class="slot-row pc${p.color}"><span class="pen-dot"></span>${esc(p.name)}${isMe ? ' (you)' : ''}${isMe ? '<button class="btn ghost" type="button" data-stand>Stand up</button>' : ''}</div>`;
+          return `<div class="slot-row pc${p.color}"><span class="pen-dot"></span>${esc(p.name)}${isMe ? ' (you)' : ''}${marksHTML(p)}${isMe ? '<button class="btn ghost" type="button" data-stand>Stand up</button>' : ''}</div>`;
         }
         return `<div class="slot-row empty">Empty seat<button class="btn ${mine && mine.side ? 'ghost' : 'primary'}" type="button" data-sit="${t}" data-slot="${k}">${mine && mine.side ? 'Move here' : 'Sit here'}</button></div>`;
       }).join('');

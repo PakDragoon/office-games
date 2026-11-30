@@ -15,6 +15,7 @@ import SPORT_TEXT from '../../../web/a-to-zap/words/sport.txt';
 import THING_TEXT from '../../../web/a-to-zap/words/thing.txt';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
+import { seatMarks } from '../core/integrity';
 import { randomId } from '../core/util';
 import { SortedWords } from '../core/words';
 
@@ -499,6 +500,7 @@ class ZapRoom extends SeatRoom<Player, Room> {
       // Everyone sees how many answers each player has filled in, never what they are
       players: room.players.map((p) => ({
         id: p.id, name: p.name, color: p.color, isHost: p.isHost, connected: p.connected, away: p.away, photo: p.photo || '',
+        ...seatMarks(p, playing),
         inGame: p.inGame, score: p.score, unique: p.unique, best: p.best,
         filled: playing && p.inGame ? E.filledCount(room.settings.categories, p.answers) : 0,
         submitted: playing && p.inGame ? p.submitted : false,

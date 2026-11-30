@@ -7,6 +7,7 @@ import MORE_TEXT from '../../../web/melonburst/words/more.txt';
 import VALID_TEXT from '../../../web/melonburst/words/valid.txt';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
+import { seatMarks } from '../core/integrity';
 import { SortedWords } from '../core/words';
 
 const GAME = 'melonburst';
@@ -487,6 +488,7 @@ class MelonRoom extends SeatRoom<Player, Room> {
       phaseLeft: room.phaseEnd ? room.phaseEnd - now : 0,
       players: room.players.map((p) => ({
         id: p.id, name: p.name, color: p.color, isHost: p.isHost, photo: p.photo, connected: p.connected, away: p.away,
+        ...seatMarks(p, room.status === 'play' && room.phase !== 'reveal'),
         inGame: p.inGame, score: p.score, solved: p.solved, ms: p.ms, wins: p.wins, side: this.sideOf(p.id), g: this.guessView(viewer, p.id),
       })),
       teams: { A: room.teams.A.slice(0, this.perSide()), B: room.teams.B.slice(0, this.perSide()) },

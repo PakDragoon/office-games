@@ -6,6 +6,7 @@ import EN_TEXT from '../../../web/rotten/words/en.txt';
 import UR_TEXT from '../../../web/rotten/words/ur.txt';
 import BOT_TEXT from '../../../web/rotten/words/bot.txt';
 import { botDelay, botId, botName, type BotLevel, humanName, isBotLevel } from '../core/bots';
+import { seatMarks } from '../core/integrity';
 import type { GameInstance, GameModule, Msg, RoomCtx } from '../core/game';
 import { cleanName, cleanPhoto } from '../core/util';
 import { SortedWords } from '../core/words';
@@ -38,6 +39,9 @@ interface Player {
   place: number;
   wins: number;
   matchWins: number;
+  /** Fair-play signs (core/integrity.ts). */
+  automated?: boolean;
+  elsewhere?: boolean;
   /** A computer player: no connection, never host, never saved (see core/bots.ts). */
   bot?: boolean;
   botLevel?: BotLevel;
@@ -142,6 +146,7 @@ class RottenRoom implements GameInstance {
     const ident = this.ctx.identity(connId);
     const clientId = typeof msg.client === 'string' ? msg.client.slice(0, 40) : '';
     const photo = ident.uid ? cleanPhoto(msg.photo) || cleanPhoto(ident.photo) : '';
+    const automated = msg.wd === true;
     // Same tab (refresh), same account, or an offline seat with this name: take the seat back.
     const old = room.players.find((p) => !p.bot && p.name.toLowerCase() === name.toLowerCase()
       && ((clientId && p.clientId === clientId) || (ident.uid && p.uid === ident.uid) || !p.connected));
@@ -157,6 +162,7 @@ class RottenRoom implements GameInstance {
       Object.assign(old, {
         id: connId, connected: true, away: false, offlineAt: 0, clientId: clientId || old.clientId,
         uid: ident.uid || old.uid, guest: ident.guest || old.guest, photo: photo || old.photo,
+        automated: old.automated || automated || undefined, elsewhere: false,
       });
       this.ensureHost();
       this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -175,6 +181,7 @@ class RottenRoom implements GameInstance {
     const seat = this.newPlayer(connId, finalName, this.freeColor());
     seat.clientId = clientId;
     seat.photo = photo;
+    if (automated) seat.automated = true;
     room.players.push(seat);   // joined mid-game: watches until the next game
     this.ensureHost();
     this.ctx.send(connId, { t: 'welcome', id: connId, code: room.code });
@@ -194,6 +201,14 @@ class RottenRoom implements GameInstance {
     if (p.away) {
       p.away = false;
       this.broadcast();
+    }
+    if (msg.t === 'focus') {
+      // On another tab or app, or back (core/integrity.ts)
+      if (typeof msg.away === 'boolean' && msg.away !== Boolean(p.elsewhere)) {
+        p.elsewhere = msg.away;
+        this.broadcast();
+      }
+      return;
     }
     switch (msg.t) {
       case 'word': return this.word(connId, msg.word);
@@ -229,7 +244,7 @@ class RottenRoom implements GameInstance {
     const p = this.byId(connId);
     if (!p) return;
     if (room.status === 'lobby') room.players = room.players.filter((x) => x !== p);
-    else Object.assign(p, { connected: false, offlineAt: this.ctx.now() });
+    else Object.assign(p, { connected: false, offlineAt: this.ctx.now(), elsewhere: false });
     this.ensureHost();
     this.afterPresence(p);
     this.broadcast();
@@ -573,7 +588,7 @@ class RottenRoom implements GameInstance {
       crew: room.crew ? room.crew.name : null,
       winner: winner ? winner.name : null,
       players: inGame.map((p) => ({
-        name: p.name, uid: p.uid, guest: p.guest, ...(p.bot ? { bot: true } : {}), place: p.place, won: p.id === room.winner,
+        name: p.name, uid: p.uid, guest: p.guest, ...(p.bot ? { bot: true } : {}), ...(p.automated ? { automated: true } : {}), place: p.place, won: p.id === room.winner,
         stats: { games: 1, plays: 1, wins: p.id === room.winner ? 1 : 0, words: p.words, splats: p.splats },
         max: { longest: p.longest.length },
       })),
@@ -638,7 +653,7 @@ class RottenRoom implements GameInstance {
       players: room.players.map((p) => ({
         id: p.id, name: p.name, color: p.color, isHost: p.isHost, photo: p.photo,
         bot: Boolean(p.bot), botLevel: p.bot ? p.botLevel || 'normal' : null,
-        connected: p.connected, away: p.away, inGame: p.inGame, alive: p.alive, lives: p.lives,
+        connected: p.connected, away: p.away, ...seatMarks(p, room.status === 'play'), inGame: p.inGame, alive: p.alive, lives: p.lives,
         letters: p.letters, words: p.words, longest: p.longest, splats: p.splats, place: p.place,
         wins: p.wins, matchWins: p.matchWins,
       })),

@@ -1,4 +1,5 @@
 import type { Env } from '../env';
+import { automatedRequest } from '../core/integrity';
 import { hmac } from '../auth';
 import { dailyStreakWrites } from '../db/stats';
 import { fastfingersDaily } from './fastfingers';
@@ -109,7 +110,8 @@ export async function handleDaily(request: Request, env: Env, gameId: string, ac
       ).bind(game, day, player, JSON.stringify(state), now);
   const stmts = [save];
   const res = daily.result(state);
-  if (res) {
+  // An automated browser plays the daily but never reaches the board or stats (core/integrity.ts)
+  if (res && !automatedRequest(request, gameId)) {
     const name = typeof body.name === 'string' ? body.name.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16) : '';
     stmts.push(
       env.DB.prepare(

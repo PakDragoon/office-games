@@ -1,5 +1,6 @@
 import * as E from './engine.js';
 import * as cloud from './cloud.js';
+import { marksHTML } from '../../shared/integrity.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
@@ -478,6 +479,7 @@ function hostBroadcastSoon() {
    Rooms on the server
    ========================================================= */
 const link = createRoomLink('fast-fingers', {
+  focus: true,   // others see when this tab is on another tab or app (shared/integrity.js)
   hello: () => {
     const u = cloud.getUser();
     return { name: S.myName, photo: u?.photo || '' };
@@ -890,7 +892,9 @@ function renderLanes(v) {
     const done = isMe ? R.done || p.g.done : p.g.done;
     const ms = done ? (isMe && R.done ? R.ms : p.g.ms) : racing(v) ? (isMe ? performance.now() - R.goAt : elapsedNow(v)) : 0;
     el.className = `pc${p.color}${isMe ? ' me' : ''}${p.connected && !p.away ? '' : ' off'}${done ? ' done' : ''}`;
-    el.querySelector('.nm').textContent = p.name;
+    // Lanes redraw every frame during the race: only touch the name when it changes (keeps the badge's tooltip steady)
+    const nm = `<span class="nm-t">${esc(p.name)}</span>${marksHTML(p, { compact: true })}`;
+    if (el.dataset.nm !== nm) { el.dataset.nm = nm; el.querySelector('.nm').innerHTML = nm; }
     const runner = el.querySelector('.runner');
     runner.textContent = p.name.slice(0, 1);
     runner.style.left = `calc((100% - 26px) * ${(pos / len).toFixed(3)})`;
@@ -963,7 +967,7 @@ function renderResult(v) {
   html += `<ol class="standings">${rows.map((r, i) => {
     const p = pOf(v, r.id);
     const detail = r.done ? `${r.acc}% · ${E.formatMs(r.ms)}` : `${r.pct}% typed · ${r.acc}%`;
-    return `<li class="pc${p ? p.color : 0}${r.id === S.myId ? ' me' : ''}"><span class="place">${i + 1}</span><span class="nm">${esc(p ? p.name : 'Someone')}${r.id === S.myId ? ' (you)' : ''} <span class="muted small">${detail}</span></span><span class="pts">${r.wpm} wpm</span></li>`;
+    return `<li class="pc${p ? p.color : 0}${r.id === S.myId ? ' me' : ''}"><span class="place">${i + 1}</span><span class="nm">${esc(p ? p.name : 'Someone')}${marksHTML(p)}${r.id === S.myId ? ' (you)' : ''} <span class="muted small">${detail}</span></span><span class="pts">${r.wpm} wpm</span></li>`;
   }).join('')}</ol>`;
   const tally = v.players.filter((p) => p.wins > 0).sort((a, b) => b.wins - a.wins);
   if (v.game > 1 && tally.length) html += `<p class="small-note muted">Wins in this room: ${tally.map((p) => `${esc(p.name)} ${p.wins}`).join(' · ')}</p>`;
@@ -1067,7 +1071,7 @@ function settingsLines(st) {
 function renderLobby(v) {
   $('lobby-code').textContent = v.code;
   const st = v.settings;
-  const rows = v.players.map((p) => `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}
+  const rows = v.players.map((p) => `<li class="pc${p.color}${active(p) ? '' : ' off'}"><span class="pen-dot"></span>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${marksHTML(p)}
       <span class="tag">${!active(p) ? 'Reconnecting' : [p.isHost ? 'Host' : '', p.wins ? plural(p.wins, 'win') : '', p.best ? `best ${p.best} wpm` : ''].filter(Boolean).join(' · ')}</span></li>`);
   if (v.players.length < 2) rows.push('<li class="empty">Waiting for someone to join…</li>');
   $('lobby-players').innerHTML = rows.join('');

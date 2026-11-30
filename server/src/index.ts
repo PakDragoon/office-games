@@ -6,6 +6,7 @@ import { crewTable, deletePlayer, mergePlayer, playerKey, playerStats } from './
 import { RATED_GAMES, ratingFor } from './db/ratings';
 import { handleDaily, rollDaily } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
+import { automatedRequest } from './core/integrity';
 import { PRACTICE, practiceAllowed, recordPractice } from './practice';
 import { friendsApi, hubSocket } from './friends-api';
 
@@ -147,6 +148,7 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, parts: str
     let body: unknown = null;
     try { body = text.length <= 512 ? JSON.parse(text) : null; } catch { /* invalid */ }
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'invalid' }, 400);
+    if (automatedRequest(request, game)) return json({ ok: true });   // played, never saved (core/integrity.ts)
     return (await recordPractice(env.DB, player, game, body as Record<string, unknown>)) === 'ok' ? json({ ok: true }) : json({ error: 'invalid' }, 400);
   }
   if (a === 'daily') return handleDaily(request, env, game, b, requestPlayer);

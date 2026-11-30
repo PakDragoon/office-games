@@ -5,6 +5,7 @@
 import * as E from '../../../web/fast-fingers/js/engine.js';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
+import { seatMarks } from '../core/integrity';
 
 const GAME = 'fast-fingers';
 const BATCH_MS = 200;
@@ -219,6 +220,7 @@ class FingersRoom extends SeatRoom<Player, Room> {
       text: playing ? room.text : '',
       players: room.players.map((p) => ({
         id: p.id, name: p.name, color: p.color, isHost: p.isHost, photo: p.photo, connected: p.connected, away: p.away,
+        ...seatMarks(p, room.status === 'play'),
         inGame: p.inGame, wins: p.wins, best: p.best, g: playing && room.runs[p.id] ? room.runs[p.id] : null,
       })),
       results: room.status === 'over' ? room.results : null,

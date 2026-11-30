@@ -27,6 +27,8 @@ export interface GameReport {
     guest: string | null;
     /** A computer player: never written anywhere (no stats, no crew rows). */
     bot?: boolean;
+    /** A browser driven by automation software (core/integrity.ts): never written anywhere either. */
+    automated?: boolean;
     place: number;
     won: boolean;
     /** Game-specific numbers to add to the player's stats (words, splats, points...). */

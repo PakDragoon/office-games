@@ -3,6 +3,7 @@
 // and the hello that tells the server who this is.
 import { getGuest, setGuest, getIdToken, api } from './cloud.js';
 import { roomJoined, roomLeft } from './friends.js';
+import { automated, trackFocus } from './integrity.js';
 
 export const PROTOCOL = 5;
 const PING_MS = 3000;     // answered by the server runtime itself, so it never wakes the room
@@ -26,6 +27,7 @@ export function tabId(game) {
  *   reconnecting() -> the connection dropped and we're trying again
  *   gone(reason)   -> the room no longer exists (or we gave up reconnecting)
  *   failed(text)   -> couldn't connect in the first place
+ *   focus: true    -> tell the room when this tab goes to another tab or app and comes back (shared/integrity.js)
  */
 export function createRoomLink(game, handlers) {
   let ws = null;
@@ -38,6 +40,7 @@ export function createRoomLink(game, handlers) {
   let everJoined = false;
   const latest = new Map();   // throttled message kinds: last message waiting to go out
   const latestTimers = new Map();
+  const focus = handlers.focus ? trackFocus((away) => send({ t: 'focus', away })) : null;
 
   function url(params) {
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -55,7 +58,7 @@ export function createRoomLink(game, handlers) {
       heard = Date.now();
       const token = await getIdToken();
       if (ws !== sock || sock.readyState !== WebSocket.OPEN) return;
-      sock.send(JSON.stringify({ t: 'join', v: PROTOCOL, client: tabId(game), guest: getGuest() || undefined, token: token || undefined, ...handlers.hello() }));
+      sock.send(JSON.stringify({ t: 'join', v: PROTOCOL, client: tabId(game), guest: getGuest() || undefined, token: token || undefined, wd: automated() || undefined, ...handlers.hello() }));
     });
     sock.addEventListener('message', (e) => {
       if (ws !== sock) return;
@@ -72,6 +75,7 @@ export function createRoomLink(game, handlers) {
         retries = 0;
         code = msg.code;
         roomJoined(game, msg.code);
+        if (focus) focus.resync();   // the server seats everyone as "here": tell it if we aren't
       }
       if (msg.t === 'reject') {
         leaving = true;

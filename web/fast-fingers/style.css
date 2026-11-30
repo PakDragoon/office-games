@@ -418,7 +418,8 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 
 .lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
 .lanes li { display: grid; grid-template-columns: minmax(4.5rem, 8.5rem) minmax(0, 1fr) 4.6rem; align-items: center; gap: 0.7rem; }
-.lanes .nm { font-weight: 800; color: var(--pc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lanes .nm { font-weight: 800; color: var(--pc); display: flex; align-items: center; min-width: 0; white-space: nowrap; }
+.lanes .nm-t { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .lanes li.off .nm, .lanes li.off .track { opacity: 0.45; }
 .lanes .track { position: relative; height: 26px; margin-right: 10px; border-bottom: 2px dashed var(--line); }
 .lanes .track::after { content: ''; position: absolute; right: -10px; top: 2px; bottom: -2px; width: 4px; border-radius: 2px;
