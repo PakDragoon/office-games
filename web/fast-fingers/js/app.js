@@ -845,7 +845,25 @@ function sendProgress(now = false) {
 // word at a time or hold letters in a "composition" before committing them.
 const input = $('type-input');
 let composed = 0;
+
+// Only real keys count. A script on the page can fake key events (they arrive with
+// isTrusted false) or put letters in the box with execCommand, which fires a trusted
+// `input` but no key. So a change is only taken when it is trusted and a real keydown or
+// keyboard composition (phones, IMEs) came just before it; anything else is undone.
+const REAL_KEY_MS = 1000;
+let realKeyAt = -Infinity;
+const markRealKey = (e) => { if (e.isTrusted) realKeyAt = performance.now(); };
+input.addEventListener('keydown', markRealKey);
+input.addEventListener('compositionstart', markRealKey);
+input.addEventListener('compositionupdate', markRealKey);
+const realKey = (e) => e.isTrusted && performance.now() - realKeyAt < REAL_KEY_MS;
+function undoFake() {
+  input.value = goMode() ? R.buf : '';
+  composed = 0;
+}
+
 input.addEventListener('input', (e) => {
+  if (!realKey(e)) { undoFake(); return; }
   const type = e.inputType || '';
   if (type === 'insertFromPaste' || type === 'insertFromDrop') { input.value = goMode() ? R.buf : ''; composed = 0; return; }
   if (goMode()) { goInput(); return; }
@@ -862,7 +880,7 @@ input.addEventListener('input', (e) => {
   composed = 0;
   if (!type.startsWith('delete')) typeChars(data);
 });
-input.addEventListener('compositionend', () => { if (goMode()) { goInput(); return; } input.value = ''; composed = 0; });
+input.addEventListener('compositionend', (e) => { if (!realKey(e)) { undoFake(); return; } if (goMode()) { goInput(); return; } input.value = ''; composed = 0; });
 input.addEventListener('paste', (e) => e.preventDefault());
 input.addEventListener('drop', (e) => e.preventDefault());
 input.addEventListener('focus', () => { $('type-box').classList.add('focus'); renderFocusHint(); });
