@@ -74,6 +74,60 @@ export function installCurtain(isLive) {
   setInterval(check, 400);   // a round that starts or ends while the player is away
 }
 
+/**
+ * Keep the visible fair-play notices on the page: if one is removed (Inspect Element), its words
+ * changed, or it's hidden (an attribute, an inline style, a stylesheet rule), put it back as it was.
+ * Only ever restores the text; nobody is flagged for it (ad blockers can hide notices by themselves).
+ * Checks at once when its parent or the notice itself changes, and every second for anything else.
+ */
+export function keepNotices(selector) {
+  const kept = [...document.querySelectorAll(selector)].map((el) => ({
+    el, parent: el.parentElement, next: el.nextSibling, html: el.outerHTML, text: el.textContent, ours: '',
+  }));
+  if (!kept.length) return;
+  const fresh = (k) => {
+    const t = document.createElement('template');
+    t.innerHTML = k.html;
+    return t.content.firstElementChild;
+  };
+  const check = () => {
+    for (const k of kept) {
+      // Gone: a new copy back where it was (or at the end of its section, if its neighbour went too)
+      if (!k.el.isConnected) {
+        const el = fresh(k);
+        const parent = k.parent && k.parent.isConnected ? k.parent : null;
+        if (!parent) continue;
+        if (k.next && k.next.parentNode === parent) parent.insertBefore(el, k.next); else parent.appendChild(el);
+        k.el = el;
+        k.ours = '';
+        watch(k);
+        continue;
+      }
+      const el = k.el;
+      if (el.textContent !== k.text) el.textContent = k.text;
+      const original = fresh(k);
+      if (el.className !== original.className) el.className = original.className;
+      if (el.hasAttribute('hidden')) el.removeAttribute('hidden');
+      // Any inline style that isn't our own override goes (font-size 0, off-screen, ...)
+      const style = el.getAttribute('style') || '';
+      if (style && style !== k.ours) { el.removeAttribute('style'); k.ours = ''; }
+      // A stylesheet rule hiding it: override it on the element itself (only when needed, so this settles)
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') el.style.setProperty('display', 'block', 'important');
+      if (cs.visibility !== 'visible') el.style.setProperty('visibility', 'visible', 'important');
+      if (Number(cs.opacity) < 0.5) el.style.setProperty('opacity', '1', 'important');
+      k.ours = el.getAttribute('style') || '';
+    }
+  };
+  const obs = new MutationObserver(() => check());
+  const watch = (k) => {
+    if (k.parent) obs.observe(k.parent, { childList: true });
+    obs.observe(k.el, { attributes: true, childList: true, characterData: true, subtree: true });
+  };
+  kept.forEach(watch);
+  setInterval(check, 1000);
+}
+
 const CHEAT_TIP = 'This browser is being controlled by automation software (it reports navigator.webdriver), '
   + 'the kind used by bots, testing tools and AI agents. They can play, but their results don’t count '
   + 'towards stats, daily boards or crew scores.';
