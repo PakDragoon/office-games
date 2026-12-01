@@ -2,6 +2,7 @@ import * as R from './rounds.js';
 import { TESTS, icon, blank } from './play.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
+import { keepNotices } from '../../shared/integrity.js';
 import { markInvite } from '../../shared/invite.js';
 import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
 
@@ -156,6 +157,7 @@ function frame({ mode, index, total, pz, ref, points }) {
     const p = points[i];
     return `<i class="${p !== undefined && p !== null ? band(p) : i === index ? 'now' : ''}"></i>`;
   }).join('');
+  $('play').dataset.kind = pz.kind;   // the fair-play line shows on the dots test only (style.css)
   $('kind-badge').className = `kind-badge k-${pz.kind}`;
   $('kind-badge').innerHTML = icon(pz.kind);
   $('play-ask').textContent = TESTS[pz.kind].ask(pz);
@@ -943,3 +945,6 @@ if (new URLSearchParams(location.search).has('debug')) window.__guesstimate = { 
   cloud.initAnalytics(PREFS.analytics !== false);
   cloud.restore();
 })();
+
+// The visible fair-play rule comes back if it's removed or hidden (shared/integrity.js)
+keepNotices('.fair-note', (el) => !el.closest('#play') || $('play').dataset.kind === 'count');
