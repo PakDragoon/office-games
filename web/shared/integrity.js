@@ -79,8 +79,10 @@ export function installCurtain(isLive) {
  * changed, or it's hidden (an attribute, an inline style, a stylesheet rule), put it back as it was.
  * Only ever restores the text; nobody is flagged for it (ad blockers can hide notices by themselves).
  * Checks at once when its parent or the notice itself changes, and every second for anything else.
+ * shown(el): whether the page itself wants that notice visible right now (default: always); when
+ * it doesn't, its text is still kept but hiding it is left alone.
  */
-export function keepNotices(selector) {
+export function keepNotices(selector, shown = () => true) {
   const kept = [...document.querySelectorAll(selector)].map((el) => ({
     el, parent: el.parentElement, next: el.nextSibling, html: el.outerHTML, text: el.textContent, ours: '',
   }));
@@ -112,6 +114,7 @@ export function keepNotices(selector) {
       const style = el.getAttribute('style') || '';
       if (style && style !== k.ours) { el.removeAttribute('style'); k.ours = ''; }
       // A stylesheet rule hiding it: override it on the element itself (only when needed, so this settles)
+      if (!shown(el)) { if (k.ours) { el.removeAttribute('style'); k.ours = ''; } continue; }
       const cs = getComputedStyle(el);
       if (cs.display === 'none') el.style.setProperty('display', 'block', 'important');
       if (cs.visibility !== 'visible') el.style.setProperty('visibility', 'visible', 'important');
