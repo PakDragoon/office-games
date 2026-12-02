@@ -97,8 +97,8 @@ button, a, input { touch-action: manipulation; }
 [data-phase="lobby"] .players { text-align: left; display: grid; gap: 0.5rem; }
 [data-phase="lobby"] .players li { padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .wordmark {
-  --gavel-duration: 780ms;
-  --gavel-delay: 150ms;
+  --gavel-duration: 860ms;
+  --gavel-delay: 180ms;
   font-size: clamp(2.75rem, 7.5vw, 5.7rem);
   line-height: 0.89;
   letter-spacing: -0.07em;
@@ -136,21 +136,21 @@ button, a, input { touch-action: manipulation; }
   .wordmark-letter:nth-child(4n) { --letter-delay: 36ms; --shake-y: -0.65px; }
   .wordmark-letter:nth-child(even) { --shake-x: -1.2px; --shake-angle: -1.1deg; }
   .wordmark:has(.gavel.is-tapping) .wordmark-letter {
-    /* The second strike lands at 70%, then neighboring letters settle at different times. */
-    animation: gavel-letter-shake 130ms calc(var(--gavel-delay) + var(--gavel-duration) * 0.7 + var(--letter-delay)) both;
+    /* The second strike lands at 73%, then neighboring letters settle at different times. */
+    animation: gavel-letter-shake 130ms calc(var(--gavel-delay) + var(--gavel-duration) * 0.73 + var(--letter-delay)) both;
   }
 }
 @keyframes gavel-tap {
   0%, 100% { transform: rotate(0deg); }
   18% { transform: rotate(25deg); animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.55); }
   34%, 37% { transform: rotate(-17deg); }
-  55% { transform: rotate(20deg); animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.55); }
-  70%, 73% { transform: rotate(-17deg); }
-  86% { transform: rotate(5deg); }
+  58% { transform: rotate(20deg); animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.55); }
+  73%, 76% { transform: rotate(-17deg); }
+  87% { transform: rotate(5deg); }
 }
 @keyframes gavel-impact {
-  0%, 33%, 49%, 69%, 86%, 100% { opacity: 0; }
-  34%, 70% { opacity: 1; }
+  0%, 33%, 50%, 72%, 90%, 100% { opacity: 0; }
+  34%, 73% { opacity: 1; }
 }
 @keyframes gavel-letter-shake {
   0%, 100% { transform: none; }
