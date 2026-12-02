@@ -16,9 +16,20 @@ let busy = false;
 let confirmingSolve = false;
 
 const gavel = document.querySelector('.gavel');
-gavel.querySelector('.gavel-hammer').addEventListener('animationend', () => gavel.classList.remove('is-tapping'));
+const GAVEL_REPEAT_PAUSE = 1000;
+let gavelRepeat;
+
+function tapGavel() {
+  clearTimeout(gavelRepeat);
+  gavel.classList.add('is-tapping');
+}
+
+gavel.querySelector('.gavel-hammer').addEventListener('animationend', () => {
+  gavel.classList.remove('is-tapping');
+  gavelRepeat = setTimeout(tapGavel, GAVEL_REPEAT_PAUSE);
+});
 gavel.addEventListener('pointerenter', (event) => {
-  if (event.pointerType !== 'touch') gavel.classList.add('is-tapping');
+  if (event.pointerType !== 'touch') tapGavel();
 });
 
 function toast(text) {
