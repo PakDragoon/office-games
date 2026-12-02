@@ -99,14 +99,110 @@ for (const [label, words, outside] of categories) {
   add('category', label, (w) => members.includes(w), members[0], outside);
 }
 
+// Keep new rules after the original deck so saved room queues retain their rule indices.
+export const ORIGINAL_DECK_SIZE = rules.length;
+const fruit = 'apple apricot avocado banana blackberry blueberry cantaloupe cherry coconut date dragonfruit fig grape grapefruit guava jackfruit kiwi lemon lime lychee mango melon mulberry nectarine orange papaya passionfruit peach pear persimmon pineapple plum pomegranate raspberry strawberry tangerine watermelon';
+const yellowFruit = 'banana lemon pineapple mango papaya quince starfruit yellowwatermelon';
+const fastRunners = 'cheetah pronghorn ostrich greyhound grayhound horse gazelle hare antelope springbok zebra';
+const topics = [
+  ['food', 'Is a fruit', 'apple', 'chair', fruit + ' quince starfruit yellowwatermelon mandarin pomelo clementine kumquat yuzu honeydew muskmelon'],
+  ['food', 'Is a fruit commonly yellow when ripe or cut open', 'banana', 'raspberry', yellowFruit],
+  ['food', 'Is a citrus fruit', 'lemon', 'mango', 'lemon lime orange grapefruit tangerine mandarin pomelo clementine kumquat yuzu'],
+  ['food', 'Is a fruit with a single hard pit', 'peach', 'grape', 'peach plum cherry apricot nectarine mango avocado lychee date'],
+  ['food', 'Is a kind of melon', 'watermelon', 'pineapple', 'watermelon cantaloupe honeydew muskmelon'],
+  ['food', 'Is a berry in everyday cooking', 'strawberry', 'watermelon', 'strawberry blueberry raspberry blackberry mulberry gooseberry cranberry elderberry boysenberry'],
+  ['food', 'Is commonly sold as a dried fruit', 'raisin', 'lettuce', 'raisin date prune fig apricot cranberry'],
+  ['food', 'Is a vegetable commonly eaten as a root', 'carrot', 'cabbage', 'carrot beet beetroot radish turnip parsnip rutabaga'],
+  ['food', 'Is a type of bread', 'bagel', 'bacon', 'bagel baguette pita naan roti ciabatta sourdough focaccia brioche pretzel tortilla lavash chapati'],
+  ['food', 'Is a type of pasta', 'spaghetti', 'broccoli', 'spaghetti macaroni penne fusilli rigatoni ravioli tortellini linguine fettuccine lasagna lasagne farfalle tagliatelle'],
+  ['food', 'Is a type of cheese', 'cheddar', 'chowder', 'cheddar mozzarella parmesan feta brie gouda ricotta camembert paneer halloumi stilton'],
+  ['food', 'Is a sweet treat', 'brownie', 'sandwich', 'brownie cupcake cookie cake doughnut donut pudding custard halwa jalebi kulfi fudge candy chocolate cheesecake icecream sundae taffy macaroon macaron'],
+  ['food', 'Is something you drink', 'lemonade', 'cupcake', 'lemonade water tea coffee milk juice soda cola smoothie lassi cocoa espresso latte cappuccino milkshake cider kombucha'],
+  ['food', 'Is a spice', 'cinnamon', 'broccoli', 'cinnamon cumin coriander turmeric paprika nutmeg cardamom saffron ginger clove cayenne pepper vanilla'],
+  ['food', 'Is a sauce or condiment', 'ketchup', 'lettuce', 'ketchup mustard mayonnaise mayo salsa chutney relish hummus tahini sriracha gravy vinaigrette aioli'],
+  ['food', 'Is a pizza topping', 'pepperoni', 'popsicle', 'pepperoni mushroom olive onion pineapple anchovy jalapeno sausage bacon basil mozzarella pepper tomato salami chicken'],
+
+  ['animals', 'Is an animal commonly known for running fast', 'cheetah', 'tortoise', fastRunners],
+  ['animals', 'Is a bird', 'pigeon', 'rabbit', 'pigeon eagle sparrow parrot crow raven robin owl penguin ostrich emu kiwi duck goose swan flamingo hawk falcon turkey chicken peacock woodpecker seagull gull heron crane pelican puffin hummingbird stork magpie blackbird starling'],
+  ['animals', 'Is a bird that cannot fly', 'penguin', 'parrot', 'penguin ostrich emu kiwi cassowary rhea kakapo'],
+  ['animals', 'Is a bird of prey', 'eagle', 'pigeon', 'eagle hawk falcon owl kite osprey kestrel harrier vulture buzzard'],
+  ['animals', 'Is a kind of fish', 'salmon', 'dolphin', 'salmon tuna trout cod haddock mackerel sardine anchovy goldfish catfish carp guppy shark eel halibut flounder sole tilapia pike perch herring bass'],
+  ['animals', 'Is an animal with a shell', 'tortoise', 'giraffe', 'tortoise turtle snail clam oyster mussel scallop crab lobster nautilus conch abalone limpet'],
+  ['animals', 'Is an insect', 'butterfly', 'spider', 'butterfly moth bee wasp ant termite beetle ladybug dragonfly fly mosquito cricket grasshopper flea louse cockroach weevil firefly mantis cicada hornet ladybird'],
+  ['animals', 'Is a reptile', 'crocodile', 'salamander', 'crocodile alligator snake turtle tortoise lizard gecko iguana chameleon python cobra viper skink caiman'],
+  ['animals', 'Is a wild cat', 'leopard', 'giraffe', 'leopard lion tiger cheetah jaguar lynx bobcat cougar puma ocelot serval caracal panther'],
+  ['animals', 'Is a dog breed', 'poodle', 'kitten', 'poodle beagle dachshund pug labrador goldenretriever husky bulldog greyhound boxer saluki doberman dalmatian chihuahua rottweiler collie corgi'],
+  ['animals', 'Is a mammal that lives primarily in water', 'dolphin', 'ostrich', 'dolphin whale orca porpoise manatee dugong seal walrus narwhal'],
+  ['animals', 'Is an animal commonly kept on farms', 'goat', 'wolf', 'goat cow bull sheep pig donkey horse alpaca llama chicken hen rooster duck goose turkey buffalo'],
+
+  ['home', 'Is something you can wear on your head', 'helmet', 'jacket', 'helmet hat cap beanie bonnet beret hijab turban scarf bandana crown tiara visor headband earmuffs'],
+  ['home', 'Is a type of footwear', 'sneaker', 'hoodie', 'sneaker shoe sandal boot slipper loafer heel clog flipflop trainer moccasin'],
+  ['home', 'Is mainly used for eating or serving at the table', 'fork', 'comb', 'fork spoon knife chopstick plate bowl platter ladle saucer napkin teaspoon tablespoon'],
+  ['home', 'Is something used to clean', 'broom', 'pencil', 'broom mop vacuum sponge soap detergent brush duster squeegee bleach disinfectant scrubber cloth'],
+  ['home', 'Is something that tells time', 'watch', 'plate', 'watch clock stopwatch hourglass sundial timer chronometer'],
+  ['home', 'Is a container for carrying things', 'backpack', 'blanket', 'backpack suitcase basket bag briefcase purse tote satchel trolley hamper crate lunchbox'],
+  ['home', 'Is a piece of furniture', 'sofa', 'lamp', 'sofa couch chair stool table dresser wardrobe bed desk ottoman bench shelf nightstand armchair bookcase cupboard cabinet'],
+  ['home', 'Is usually found in a pencil case', 'eraser', 'kettle', 'eraser rubber pencil pen marker sharpener ruler compass protractor highlighter crayon'],
+  ['home', 'Is usually found in a toolbox', 'wrench', 'teapot', 'wrench hammer screwdriver pliers spanner chisel hacksaw clamp drill mallet file level ratchet saw'],
+  ['home', 'Is something you use when it rains', 'umbrella', 'sunglasses', 'umbrella raincoat poncho rainboots wellies galoshes slicker'],
+  ['home', 'Is something used for bedding', 'blanket', 'toaster', 'blanket pillow sheet quilt duvet comforter pillowcase mattress bedspread'],
+  ['home', 'Is a kitchen appliance', 'toaster', 'stapler', 'toaster microwave oven stove kettle blender mixer fridge refrigerator freezer dishwasher airfryer coffeemaker'],
+
+  ['outdoors', 'Is something often seen in the night sky', 'moon', 'cloud', 'moon star planet meteor constellation satellite galaxy aurora'],
+  ['outdoors', 'Is a kind of severe storm', 'tornado', 'rainbow', 'tornado hurricane typhoon cyclone blizzard thunderstorm hailstorm sandstorm duststorm'],
+  ['outdoors', 'Is a natural body of water', 'lake', 'road', 'lake pond river stream creek sea ocean lagoon bay gulf brook estuary'],
+  ['outdoors', 'Is a natural landform', 'volcano', 'stadium', 'volcano mountain hill cliff valley plateau dune island canyon ravine ridge cave waterfall'],
+  ['outdoors', 'Is a flower', 'tulip', 'cactus', 'tulip rose daisy orchid lily sunflower marigold hibiscus jasmine lavender lotus poppy dahlia carnation chrysanthemum peony violet snowdrop'],
+  ['outdoors', 'Is a type of tree', 'maple', 'grass', 'maple oak pine cedar birch willow elm spruce fir ash beech walnut magnolia cypress poplar sequoia palm redwood'],
+  ['outdoors', 'Is something you might pack for camping', 'tent', 'sofa', 'tent tarp flashlight lantern compass cooler matches lighter backpack hammock stove sleepingbag waterbottle thermos'],
+  ['outdoors', 'Is a precious or decorative gemstone', 'sapphire', 'sandpaper', 'sapphire ruby emerald diamond opal garnet amethyst topaz turquoise jade aquamarine moonstone peridot zircon quartz onyx'],
+
+  ['transport', 'Is a vehicle used on land', 'bus', 'canoe', 'bus car taxi van truck bicycle bike motorcycle scooter train tram jeep ambulance tractor bulldozer rickshaw skateboard'],
+  ['transport', 'Is a type of watercraft', 'canoe', 'tractor', 'canoe kayak ferry yacht sailboat boat ship raft dinghy barge submarine paddleboat rowboat'],
+  ['transport', 'Is a vehicle that flies', 'helicopter', 'submarine', 'helicopter airplane aeroplane plane glider jet airship blimp seaplane drone rocket'],
+  ['transport', 'Is a part of a bicycle', 'pedal', 'saddlebag', 'pedal chain saddle wheel tire tyre spoke handlebar frame crank fork gear brake reflector bell kickstand'],
+  ['transport', 'Is a road vehicle used by emergency responders', 'ambulance', 'caravan', 'ambulance firetruck fireengine policecar rescuevan'],
+
+  ['play', 'Is a sport played with a ball', 'cricket', 'swimming', 'cricket football soccer basketball volleyball tennis baseball softball rugby fieldhockey netball golf handball dodgeball polo squash pickleball bowling futsal'],
+  ['play', 'Is a competitive swimming stroke', 'butterfly', 'badminton', 'butterfly backstroke breaststroke freestyle crawl'],
+  ['play', 'Is an instrument you strike or shake', 'tambourine', 'saxophone', 'tambourine drum bongo conga xylophone triangle cymbal maraca maracas gong timpani castanets cajon djembe'],
+  ['play', 'Is a musical instrument with strings', 'violin', 'trumpet', 'violin viola cello guitar harp banjo ukulele mandolin sitar sarod lute fiddle oud bass'],
+  ['play', 'Is a traditional chess piece', 'knight', 'wizard', 'knight bishop rook pawn queen king'],
+  ['play', 'Is something found at a playground', 'seesaw', 'wardrobe', 'seesaw swing slide sandbox roundabout carousel monkeybars climbingframe'],
+  ['play', 'Is a pose or move in gymnastics', 'cartwheel', 'moonwalk', 'cartwheel handstand headstand roundoff somersault backflip frontflip split handspring'],
+  ['play', 'Is a film genre', 'comedy', 'popcorn', 'comedy horror thriller romance action animation documentary western fantasy drama mystery musical adventure'],
+];
+
+const irregular = {
+  goose: 'geese', louse: 'lice', knife: 'knives', shelf: 'shelves',
+  mango: 'mangoes', tomato: 'tomatoes', mosquito: 'mosquitoes', bus: 'buses', compass: 'compasses',
+};
+const unchangedPlural = new Set('sheep fish deer moose bass salmon trout cod herring tuna mackerel pike perch carp tilapia'.split(' '));
+function plural(word) {
+  if (irregular[word]) return irregular[word];
+  if (unchangedPlural.has(word) || word.endsWith('s')) return word;
+  if (/[^aeiou]y$/.test(word)) return word.slice(0, -1) + 'ies';
+  if (/(ch|sh|x|z)$/.test(word)) return word + 'es';
+  return word + 's';
+}
+
+for (const [family, label, inside, outside, words] of topics) {
+  const members = new Set(words.split(' ').flatMap((word) => [word, plural(word)]));
+  add('topic:' + family, label, (word) => members.has(word), inside, outside);
+}
+
+export const isTopic = (family) => family.startsWith('topic:');
+
 export const DECK = rules;
 
 export function judgeOptions(rule, random) {
   const others = shuffled(DECK.filter((entry) => entry !== rule), random);
   // Prefer distractors consistent with both starter examples. Testing fresh words then helps.
+  const topic = isTopic(rule.family);
   const ranked = others.map((entry) => ({
     entry,
     distance: Number(!entry.check(rule.inside)) + Number(entry.check(rule.outside)),
-  })).sort((a, b) => a.distance - b.distance);
+    differentStyle: Number(isTopic(entry.family) !== topic),
+  })).sort((a, b) => a.distance - b.distance || a.differentStyle - b.differentStyle);
   return shuffled([rule, ...ranked.slice(0, 3).map(({ entry }) => entry)], random);
 }

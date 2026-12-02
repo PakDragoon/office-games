@@ -1,7 +1,7 @@
 import * as E from '../../../web/the-secret-sauce/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { DECK, judgeOptions } from './the-secret-sauce-deck.js';
+import { DECK, isTopic, judgeOptions, ORIGINAL_DECK_SIZE } from './the-secret-sauce-deck.js';
 
 const GAME = 'the-secret-sauce';
 type JudgeMode = 'human' | 'bot';
@@ -26,6 +26,7 @@ interface Room extends BaseRoom<Player> {
   winner: string | null;
   result: string;
   remainingRules: number[];
+  deckSize?: number;
   lastFamily: string;
 }
 
@@ -149,9 +150,21 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     const room = this.room;
     if (room.remainingRules.length === 0) {
       room.remainingRules = shuffledIndices(this.random);
+    } else {
+      const previousSize = room.deckSize ?? ORIGINAL_DECK_SIZE;
+      if (previousSize < DECK.length) {
+        const added = Array.from({ length: DECK.length - previousSize }, (_, i) => previousSize + i);
+        room.remainingRules.push(...E.shuffled(added, this.random));
+      }
     }
-    const next = room.remainingRules.findIndex((index) => DECK[index].family !== room.lastFamily);
-    const [index] = room.remainingRules.splice(Math.max(0, next), 1);
+    room.deckSize = DECK.length;
+    // Alternate everyday categories and word patterns for as long as both are available.
+    const preferTopic = !isTopic(room.lastFamily);
+    const next = room.remainingRules.findIndex((index) => isTopic(DECK[index].family) === preferTopic);
+    const differentFamily = next < 0
+      ? room.remainingRules.findIndex((index) => DECK[index].family !== room.lastFamily)
+      : next;
+    const [index] = room.remainingRules.splice(Math.max(0, differentFamily), 1);
     const rule = DECK[index];
     room.lastFamily = rule.family;
     return rule;
