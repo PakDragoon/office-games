@@ -14,10 +14,26 @@
 </head>
 <body>
   <main id="home" class="screen">
-    <header class="topbar"><a href="/">← All games</a><button class="btn quiet" id="account" type="button">Sign in</button></header>
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
     <div class="home-grid">
       <section class="intro">
-        <h1>The Secret<br>Sauce<span aria-hidden="true">.</span></h1>
+        <h1 aria-label="The Secret Sauce">
+          <span class="wordmark" aria-hidden="true">The Secre<svg class="gavel" viewBox="0 0 48 64" focusable="false">
+            <g transform="rotate(-12 24 29)" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+              <rect class="gavel-handle" x="20" y="21" width="8" height="34" rx="4"/>
+              <rect class="gavel-head" x="8" y="12" width="32" height="16" rx="3"/>
+              <rect class="gavel-cap" x="4" y="8" width="8" height="24" rx="2"/>
+              <rect class="gavel-cap" x="36" y="8" width="8" height="24" rx="2"/>
+            </g>
+            <path d="M13 59h27" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          </svg><br>Sauce<span class="wordmark-period">.</span></span>
+        </h1>
         <p>Test words. Spot the pattern. Crack the rule before your friends do.</p>
         <label for="name-input">Your name</label>
         <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
