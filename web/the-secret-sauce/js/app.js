@@ -13,6 +13,7 @@ let roundUntil = 0;
 let solveUntil = 0;
 let toastTimer;
 let busy = false;
+let confirmingSolve = false;
 
 function toast(text) {
   write('toast', text);
@@ -26,6 +27,7 @@ const link = createRoomLink(GAME, {
   message(msg) {
     if (msg.t === 'welcome') selfId = msg.id;
     if (msg.t === 'state') {
+      if (msg.game !== state?.game || msg.status !== 'play' || msg.attempt !== 'ready' || msg.endsIn <= 0) confirmingSolve = false;
       const firstChoice = msg.attempt === 'choosing' && state?.attempt !== 'choosing';
       if (msg.game !== state?.game) {
         for (const id of ['rule-form', 'word-form', 'guess-form']) $(id).reset();
@@ -54,6 +56,7 @@ function setBusy(pending) {
 function goHome(error = '') {
   link.close();
   state = null;
+  confirmingSolve = false;
   selfId = '';
   setBusy(false);
   write('home-error', error);
@@ -108,7 +111,7 @@ $('name-input').onkeydown = (event) => {
   if (event.key === 'Enter' && $('code-input').value.trim()) $('join-form').requestSubmit();
 };
 
-$('leave').onclick = () => goHome();
+$('leave').onclick = $('leave-lobby').onclick = () => goHome();
 for (const opener of document.querySelectorAll('[data-rules]')) {
   opener.onclick = () => $('rules').showModal();
 }
@@ -127,6 +130,9 @@ $('invite').onclick = async () => {
 for (const button of document.querySelectorAll('[data-mode]')) {
   button.onclick = () => send('mode', { mode: button.dataset.mode });
 }
+for (const button of document.querySelectorAll('[data-visibility]')) {
+  button.onclick = () => send('testVisibility', { shared: button.dataset.visibility === 'shared' });
+}
 $('public-toggle').onchange = (event) => send('public', { on: event.target.checked });
 $('crew-form').onsubmit = (event) => {
   event.preventDefault();
@@ -134,7 +140,31 @@ $('crew-form').onsubmit = (event) => {
 };
 $('start').onclick = $('next').onclick = () => send('begin');
 $('back').onclick = () => send('lobby');
-$('solve').onclick = () => send('solve');
+function paintSolve() {
+  write('solve', confirmingSolve ? 'Are you sure?' : 'Solve');
+  write('solve-note', confirmingSolve
+    ? 'Click again to lock in. Testing another word cancels.'
+    : 'One attempt. After confirming, you have 10 seconds to choose.');
+}
+
+function cancelSolve() {
+  confirmingSolve = false;
+  paintSolve();
+}
+
+$('solve').onclick = () => {
+  if (!confirmingSolve) {
+    confirmingSolve = true;
+    paintSolve();
+    return;
+  }
+  cancelSolve();
+  send('solve');
+};
+$('word').addEventListener('input', cancelSolve);
+$('word-form').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') cancelSolve();
+});
 $('rule-form').onsubmit = (event) => {
   event.preventDefault();
   send('rule', { rule: $('rule').value, inside: $('inside').value, outside: $('outside').value });
@@ -143,6 +173,7 @@ for (const field of ['word', 'guess']) {
   $(field + '-form').onsubmit = (event) => {
     event.preventDefault();
     const value = $(field).value.trim();
+    if (field === 'word') cancelSolve();
     if (value) send(field, { [field]: value });
     $(field).value = '';
   };
@@ -173,12 +204,16 @@ function renderLobby(host) {
   show('wait-host', !host);
   $('bot').setAttribute('aria-pressed', String(state.mode === 'bot'));
   $('human').setAttribute('aria-pressed', String(state.mode === 'human'));
+  const shared = state.shareTests !== false;
+  $('shared-tests').setAttribute('aria-pressed', String(shared));
+  $('private-tests').setAttribute('aria-pressed', String(!shared));
   $('public-toggle').checked = state.public;
   if (document.activeElement !== $('crew-name')) $('crew-name').value = state.crew?.name || '';
   write('crew-status', state.crewStatus);
   $('start').disabled = state.players.filter((p) => p.connected).length < 2;
   show('start-note', $('start').disabled);
-  write('mode-summary', state.mode === 'bot' ? 'Bot Judge · Everyone guesses.' : 'Human Judge · One player makes the rule each round.');
+  const mode = state.mode === 'bot' ? 'Bot Judge' : 'Human Judge';
+  write('mode-summary', mode + ' · ' + (shared ? 'Shared tests' : 'Private tests'));
 }
 
 function renderBoard() {
@@ -228,8 +263,10 @@ function renderPlay(me, judging) {
   show('verdicts', judging);
   if (judging) renderVerdicts();
   show('word-form', probing);
-  $('word').disabled = $('word-form').querySelector('button').disabled = Boolean(state.pendingWord);
-  show('bot-solve', probing && bot);
+  $('word').disabled = $('test-word').disabled = Boolean(state.pendingWord);
+  show('solve', probing && bot);
+  show('solve-note', probing && bot);
+  paintSolve();
   show('guess-form', probing && !bot);
   $('guess').disabled = $('guess-form').querySelector('button').disabled = Boolean(state.pendingGuess);
   show('choices', choosing);
@@ -268,7 +305,16 @@ function render() {
   const judging = judge?.id === selfId;
   show('home', false);
   show('room', true);
+  const inLobby = state.status === 'lobby';
+  $('room').dataset.phase = state.status;
+  show('lobby-controls', inLobby);
+  show('leave-lobby', inLobby);
+  show('players-title', !inLobby);
+  document.querySelector('.room-bar').hidden = inLobby;
+  show('round-clock', state.status !== 'result');
   write('room-code', state.code);
+  write('bar-code', state.code);
+  write('bar-phase', { setup: 'Setting the rule', play: 'Round ' + state.game, result: 'Round result' }[state.status] || '');
   for (const phase of ['lobby', 'setup', 'play', 'result']) show(phase, state.status === phase);
   renderPlayers();
   if (state.status === 'lobby') renderLobby(host);
