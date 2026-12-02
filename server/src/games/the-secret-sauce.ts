@@ -13,9 +13,10 @@ interface Player extends Seat {
   pendingWord: string;
   pendingGuess: string;
 }
-interface Example { word: string; inside: boolean }
+interface Example { word: string; inside: boolean; author?: string }
 interface Room extends BaseRoom<Player> {
   mode: JudgeMode;
+  shareTests: boolean;
   judge: string | null;
   lastJudge: string | null;
   secret: string;
@@ -47,6 +48,9 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     if (room.judge === oldId) room.judge = newId;
     if (room.lastJudge === oldId) room.lastJudge = newId;
     if (room.winner === oldId) room.winner = newId;
+    for (const example of room.examples) {
+      if (example.author === oldId) example.author = newId;
+    }
   }
 
   protected hostMessage(_player: Player, msg: Msg): boolean {
@@ -55,6 +59,12 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
       case 'mode':
         if (room.status === 'lobby' && (msg.mode === 'human' || msg.mode === 'bot')) {
           room.mode = msg.mode;
+          this.broadcast();
+        }
+        return true;
+      case 'testVisibility':
+        if (room.status === 'lobby' && typeof msg.shared === 'boolean') {
+          room.shareTests = msg.shared;
           this.broadcast();
         }
         return true;
@@ -173,17 +183,18 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     const word = E.cleanWord(raw);
     if (!word) return this.tell(player.id, { t: 'toast', text: 'Use one word with letters A–Z.' });
     if (player.pendingWord) return;
-    if (room.examples.length >= E.MAX_EXAMPLES) {
+    const board = this.examplesFor(player.id);
+    if (board.length >= E.MAX_EXAMPLES) {
       this.tell(player.id, { t: 'toast', text: 'The board is full. Time to solve.' });
       return;
     }
-    if (room.examples.some((example) => example.word === word) || room.players.some((p) => p.pendingWord === word)) {
+    if (board.some((example) => example.word === word) || (room.shareTests && room.players.some((p) => p.pendingWord === word))) {
       this.tell(player.id, { t: 'toast', text: 'That word has already been submitted.' });
       return;
     }
     if (room.mode === 'bot') {
       const rule = DECK.find((entry) => entry.label === room.secret)!;
-      room.examples.push({ word, inside: rule.check(word) });
+      room.examples.push({ word, inside: rule.check(word), author: player.id });
     } else {
       player.pendingWord = word;
     }
@@ -241,8 +252,8 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     const player = this.byId(msg.id);
     if (!player?.inGame || player.id === this.room.judge) return;
     if (msg.kind === 'word' && player.pendingWord && player.pendingWord === msg.text) {
-      if (this.room.examples.length < E.MAX_EXAMPLES) {
-        this.room.examples.push({ word: player.pendingWord, inside: msg.accept });
+      if (this.examplesFor(player.id).length < E.MAX_EXAMPLES) {
+        this.room.examples.push({ word: player.pendingWord, inside: msg.accept, author: player.id });
       }
       player.pendingWord = '';
     } else if (msg.kind === 'guess' && player.pendingGuess && player.pendingGuess === msg.text) {
@@ -271,6 +282,12 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     this.broadcast();
   }
 
+  private examplesFor(forId: string | null): Example[] {
+    const room = this.room;
+    if (room.shareTests || (forId !== null && forId === room.judge)) return room.examples;
+    return room.examples.filter((example) => !example.author || example.author === forId);
+  }
+
   protected view(forId: string | null): Msg {
     const room = this.room;
     const me = this.byId(forId);
@@ -281,10 +298,10 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     return {
       t: 'state',
       code: room.code, public: room.public, status: room.status, game: room.game, mode: room.mode,
-      crew: room.crew, crewStatus: room.crewStatus,
+      crew: room.crew, crewStatus: room.crewStatus, shareTests: room.shareTests,
       judge: inRound || revealed ? room.judge : null,
       secret: revealed || (judging && room.status === 'play') ? room.secret : '',
-      examples: room.examples,
+      examples: room.status === 'play' ? this.examplesFor(forId).map(({ word, inside }) => ({ word, inside })) : [],
       endsIn: inRound ? Math.max(0, room.roundEnds - now) : 0,
       result: revealed ? room.result : '',
       winner: revealed ? room.winner : null,
@@ -313,12 +330,13 @@ export const secretSauce: GameModule = {
   create(ctx, opts) {
     return new SecretSauceRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      mode: 'bot', judge: null, lastJudge: null, secret: '', optionLabels: [], examples: [], roundEnds: 0,
+      mode: 'bot', shareTests: true, judge: null, lastJudge: null, secret: '', optionLabels: [], examples: [], roundEnds: 0,
       winner: null, result: '', remainingRules: [], lastFamily: '', replayId: null,
     });
   },
   restore(ctx, snap) {
     const room = snap as Room;
+    room.shareTests ??= true;
     restoreSeats(ctx, room);
     return new SecretSauceRoom(ctx, room);
   },

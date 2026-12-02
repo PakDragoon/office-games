@@ -48,6 +48,51 @@ describe('The Secret Sauce', () => {
     expect(await insideRoom(code, (i) => i.game.room.secret)).not.toBe(secret);
   });
 
+  it('gives each player their own tests in private rooms and lets others test the same word', async () => {
+    const { clients } = await room(GAME, ['Ann', 'Bob', 'Cat']);
+    const [ann, bob, cat] = clients;
+    ann.send({ t: 'testVisibility', shared: false });
+    await cat.state((s) => s.shareTests === false);
+    ann.send({ t: 'begin' });
+    const start = await ann.state((s) => s.status === 'play');
+    expect(start.shareTests).toBe(false);
+    const game = start.game;
+    const seeds = (start.examples as { word: string }[]).map(({ word }) => word);
+    const [first, second] = ['zebra', 'tomato', 'penguin', 'pancake'].filter((word) => !seeds.includes(word));
+    ann.send({ t: 'word', game, word: first });
+    await ann.state((s) => (s.examples as unknown[])?.length === 3);
+    bob.send({ t: 'word', game, word: first });
+    await bob.state((s) => (s.examples as unknown[])?.length === 3);
+    bob.send({ t: 'word', game, word: second });
+    await bob.state((s) => (s.examples as unknown[])?.length === 4);
+    const before = cat.msgs.filter((s) => s.status === 'play');
+    expect(before.length).toBeGreaterThan(0);
+    for (const s of before) expect(s.examples).toEqual(start.examples);
+    const after = await ann.state((s) => (s.examples as unknown[])?.length === 3);
+    expect(after.examples).not.toContainEqual(expect.objectContaining({ word: second }));
+  });
+
+  it('shows private human tests to the judge and tester while keeping them from other players', async () => {
+    const { clients, ids } = await room(GAME, ['Ann', 'Bob', 'Cat']);
+    const [ann, bob, cat] = clients;
+    ann.send({ t: 'mode', mode: 'human' });
+    ann.send({ t: 'testVisibility', shared: false });
+    await cat.state((s) => s.mode === 'human' && s.shareTests === false);
+    ann.send({ t: 'begin' });
+    const { game } = await ann.state((s) => s.status === 'setup');
+    ann.send({ t: 'rule', game, rule: 'Double letter', inside: 'coffee', outside: 'tea' });
+    const initial = await cat.state((s) => s.status === 'play');
+    cat.drain();
+    bob.send({ t: 'word', game, word: 'llama' });
+    await ann.state((s) => (s.submissions as { word: string }[]).some((p) => p.word === 'llama'));
+    ann.send({ t: 'verdict', game, kind: 'word', text: 'llama', id: ids[1], accept: true });
+    const tested = { word: 'llama', inside: true };
+    expect((await ann.state((s) => (s.examples as unknown[])?.length === 3)).examples).toContainEqual(tested);
+    expect((await bob.state((s) => (s.examples as unknown[])?.length === 3)).examples).toContainEqual(tested);
+    const other = await cat.state((s) => s.status === 'play');
+    expect(other).toMatchObject({ examples: initial.examples, submissions: [] });
+  });
+
   it('honors each ten-second window after the round clock, then expires the attempt', async () => {
     const { code, clients } = await room(GAME, ['Ann', 'Bob']);
     const [ann, bob] = clients;
