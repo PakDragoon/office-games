@@ -10,6 +10,7 @@ import { liar } from './liar';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
 import { rotten } from './rotten';
+import { secretSauce } from './the-secret-sauce';
 import { thulla } from './thulla';
 
 /** Games that run on the server, by URL path. */
@@ -25,5 +26,6 @@ export const GAMES: Record<string, GameModule> = {
   forehead,
   'a-to-zap': atozap,
   alzheimers,
+  'the-secret-sauce': secretSauce,
   ludo,
 };

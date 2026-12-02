@@ -99,6 +99,12 @@
       display: grid; place-items: center; height: 150px; border-bottom: 1px solid var(--line);
       background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 0) 0 0 / 18px 18px, var(--art);
     }
+    .sauce-board { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: min(15rem, 88%); }
+    .sauce-board > div { display: grid; gap: 0.18rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+    .sauce-board b { padding: 0.1rem 0.35rem; border-radius: 5px; font-size: 0.84rem; }
+    .sauce-board span { padding-inline: 0.35rem; font-weight: 700; }
+    .sauce-in b { background: #dcefe2; color: #18513c; }
+    .sauce-out b { background: #f8ddd5; color: #8b2e29; }
     .body { display: grid; gap: 0.6rem; align-content: start; padding: 1.1rem 1.2rem 1.25rem; }
     .title { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .title h2 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -243,6 +249,22 @@
 
   <ul class="games">
     <li>
+      <a class="game" href="/the-secret-sauce/">
+        <div class="art sauce" aria-hidden="true">
+          <div class="sauce-board">
+            <div class="sauce-in"><b>✓ In</b><span>coffee</span><span>llama</span></div>
+            <div class="sauce-out"><b>× Out</b><span>tea</span><span>tiger</span></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title"><h2>The Secret Sauce</h2></div>
+          <p>Coffee is in. Tea is out. Test a word and see if you can crack the secret rule before everyone else.</p>
+          <ul class="facts"><li>2 to 8 players</li><li>Word deduction</li><li>Human or bot judge</li></ul>
+          <span class="play">Play The Secret Sauce</span>
+        </div>
+      </a>
+    </li>
+    <li>
       <a class="game" href="/the-liar/">
         <div class="art liar" aria-hidden="true">
           <div class="tiles">
@@ -295,7 +317,7 @@
           </svg>
         </div>
         <div class="body">
-          <div class="title"><h2>Alzheimer’s</h2><span class="beta">BETA</span></div>
+          <div class="title"><h2>Alzheimer’s</h2></div>
           <p>The player before you picks 12 things; each flashes for a moment and you doodle it in a box. Then a box lights up: what did you draw there?</p>
           <ul class="facts"><li>2 to 8 players</li><li>Drawing and memory</li><li>About 4 minutes a round</li></ul>
           <span class="play">Play Alzheimer’s</span>
@@ -358,7 +380,7 @@
           </div>
         </div>
         <div class="body">
-          <div class="title"><h2>Fast Fingers</h2><span class="new">NEW</span></div>
+          <div class="title"><h2>Fast Fingers</h2></div>
           <p>Everyone types the same paragraph at the same moment. A wrong key doesn’t count, so type it first and type it right.</p>
           <ul class="facts"><li>1 to 8 players</li><li>Short, medium or long</li><li>Solo practice too</li></ul>
           <span class="play">Play Fast Fingers</span>

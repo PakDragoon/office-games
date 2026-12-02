@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Test words and crack the hidden rule before your coworkers do.">
+  <title>The Secret Sauce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="topbar"><a href="/">← All games</a><button class="btn quiet" id="account" type="button">Sign in</button></header>
+    <div class="home-grid">
+      <section class="intro">
+        <h1>The Secret<br>Sauce<span aria-hidden="true">.</span></h1>
+        <p>Test words. Spot the pattern. Crack the rule before your friends do.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <button class="btn quiet" type="button" data-rules>How to play</button>
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="topbar room-bar">
+      <div class="room-heading"><b>The Secret Sauce</b><span id="room-code" class="room-code"></span></div>
+      <div class="actions">
+        <button class="btn quiet" type="button" data-rules>Rules</button>
+        <button class="btn quiet" type="button" id="leave">Leave</button>
+      </div>
+    </header>
+    <div class="room-grid">
+      <div class="stack">
+        <section class="card stack" id="lobby" hidden>
+          <h1>Set the table</h1>
+          <div id="host-settings" class="stack">
+            <div class="mode-picker" role="group" aria-label="Judge mode">
+              <button class="btn" id="bot" type="button" data-mode="bot">Bot Judge</button>
+              <button class="btn" id="human" type="button" data-mode="human">Human Judge</button>
+            </div>
+            <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+            <form id="crew-form" class="stack">
+              <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+              <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+              <p class="muted" id="crew-status"></p>
+            </form>
+            <button class="btn primary" type="button" id="start">Start round</button>
+            <p id="start-note" class="muted">At least 2 players needed.</p>
+          </div>
+          <p id="mode-summary" class="muted"></p>
+          <p id="wait-host" class="muted">Waiting for the host to start.</p>
+        </section>
+
+        <section class="card stack" id="setup" hidden>
+          <div class="section-head"><h1 id="setup-title"></h1><time class="clock round-clock"></time></div>
+          <form id="rule-form" class="stack">
+            <div><label for="rule">Secret rule</label><input id="rule" maxlength="120" required placeholder="e.g. Contains a double letter"></div>
+            <div class="seed-fields">
+              <div><label for="inside">A word that’s In</label><input id="inside" maxlength="40" pattern="[A-Za-z]+" required placeholder="coffee"></div>
+              <div><label for="outside">A word that’s Out</label><input id="outside" maxlength="40" pattern="[A-Za-z]+" required placeholder="tea"></div>
+            </div>
+            <button class="btn primary" type="submit">Open the round</button>
+          </form>
+        </section>
+
+        <div class="stack" id="play" hidden>
+          <section class="card stack play-controls">
+            <div class="section-head"><h1 id="play-title">Crack the rule</h1><time class="clock round-clock"></time></div>
+            <p id="private-rule" class="secret" hidden></p>
+            <form id="word-form" class="stack" hidden>
+              <label for="word">Test a word</label>
+              <div class="field-row"><input id="word" pattern="[A-Za-z]+" required maxlength="40" autocomplete="off" placeholder="e.g. llama"><button class="btn" type="submit">Test</button></div>
+            </form>
+            <div id="bot-solve" class="stack" hidden>
+              <button class="btn primary" type="button" id="solve">Solve</button>
+              <p class="muted">One attempt. Once you start, you have 10 seconds to choose.</p>
+            </div>
+            <section id="choices" class="stack" hidden aria-label="Choose a rule">
+              <div class="section-head"><h2 id="options-heading" tabindex="-1">Which is the rule?</h2><time class="clock" id="solve-clock"></time></div>
+              <div id="options" class="options"></div>
+            </section>
+            <form id="guess-form" class="stack" hidden>
+              <label for="guess">Guess the rule privately</label>
+              <div class="field-row"><input id="guess" maxlength="120" required autocomplete="off" placeholder="I think the rule is…"><button type="submit" class="btn primary">Guess</button></div>
+            </form>
+            <div id="verdicts" class="stack" hidden><h2>Submissions to judge</h2><div id="queue" class="stack"></div></div>
+            <p id="play-note" class="muted" aria-live="polite"></p>
+          </section>
+          <section class="card board" aria-label="Tested words">
+            <div><h2 class="tag in">In</h2><ul id="in-list" class="words"></ul></div>
+            <div><h2 class="tag out">Out</h2><ul id="out-list" class="words"></ul></div>
+          </section>
+        </div>
+
+        <section class="card stack" id="result" hidden>
+          <h1 id="result-title"></h1>
+          <p id="winner"></p>
+          <p id="revealed-rule" class="secret"></p>
+          <div class="actions" id="result-actions">
+            <button class="btn primary" type="button" id="next">Next round</button>
+            <button class="btn" type="button" id="back">Back to lobby</button>
+          </div>
+          <p id="result-wait" class="muted">Waiting for the host.</p>
+        </section>
+      </div>
+      <aside class="card stack">
+        <h2>Players</h2>
+        <ul id="players" class="players"></ul>
+        <button class="btn" type="button" id="invite">Copy invite link</button>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <p>Every round starts with a secret rule and two example words. Test a new word to see whether it’s In or Out. Both lists are shared with the room. The first player to crack the rule wins the round.</p>
+      <p><b>Bot Judge.</b> Everyone guesses. Select Solve to commit your only attempt. You have 10 seconds to choose one of four rules.</p>
+      <p><b>Human Judge.</b> One player makes the rule and judges each word. Type the rule in your own words to guess it privately. The judge rotates next round.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

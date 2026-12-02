@@ -297,7 +297,6 @@ a.btn { display: inline-block; text-align: center; text-decoration: none; }
 .logo-mark .fade.d2 { animation-delay: 1.2s; } .logo-mark .fade.d3 { animation-delay: 2.4s; }
 @keyframes fade-doodle { 0%, 55%, 100% { opacity: 1; } 70%, 85% { opacity: 0.12; } }
 .logo-word { align-self: end; font-size: clamp(2.4rem, 8.5vw, 3.6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
-.beta-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; vertical-align: super; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border-radius: 6px; background: #f4b63f; color: #2b1d00; }
 
 /* ---------- Game layout ---------- */
 .arena {
