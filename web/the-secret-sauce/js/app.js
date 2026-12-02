@@ -15,6 +15,12 @@ let toastTimer;
 let busy = false;
 let confirmingSolve = false;
 
+const gavel = document.querySelector('.gavel');
+gavel.querySelector('.gavel-hammer').addEventListener('animationend', () => gavel.classList.remove('is-tapping'));
+gavel.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'touch') gavel.classList.add('is-tapping');
+});
+
 function toast(text) {
   write('toast', text);
   show('toast', true);

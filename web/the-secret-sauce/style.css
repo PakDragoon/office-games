@@ -117,6 +117,31 @@ button, a, input { touch-action: manipulation; }
   .gavel { color: #3c1e1b; }
   .gavel-tile { fill: var(--accent); }
 }
+.gavel-hammer { transform-box: view-box; transform-origin: 44px 43px; }
+.gavel-impact { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gavel.is-tapping .gavel-hammer { animation: gavel-tap 0.86s 0.18s both; }
+  .gavel.is-tapping .gavel-impact { animation: gavel-impact 0.86s 0.18s both; }
+  .wordmark:has(.gavel.is-tapping) .wordmark-text { animation: gavel-letter-shake 0.86s 0.18s both; }
+}
+@keyframes gavel-tap {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(25deg); animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.55); }
+  34%, 37% { transform: rotate(-17deg); }
+  58% { transform: rotate(20deg); animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.55); }
+  73%, 76% { transform: rotate(-17deg); }
+  87% { transform: rotate(5deg); }
+}
+@keyframes gavel-impact {
+  0%, 33%, 50%, 72%, 90%, 100% { opacity: 0; }
+  34%, 73% { opacity: 1; }
+}
+@keyframes gavel-letter-shake {
+  0%, 72%, 90%, 100% { transform: translate(0, 0); }
+  74% { transform: translate(1.5px, 1px); }
+  79% { transform: translate(-1px, 0); }
+  84% { transform: translate(0.5px, 0); }
+}
 .intro > p { max-width: 42ch; font-size: 1.12rem; }
 .intro label { margin-bottom: -0.65rem; }
 .stack { display: grid; align-content: start; gap: 0.85rem; min-width: 0; }
