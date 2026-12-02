@@ -1,5 +1,6 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
+import { DECK, isTopic } from '../src/games/the-secret-sauce-deck.js';
 import { playersOf, room } from './helpers';
 
 const GAME = 'the-secret-sauce';
@@ -27,6 +28,7 @@ describe('The Secret Sauce', () => {
     expect(start.examples).toHaveLength(2);
 
     const secret = await insideRoom(code, (i) => i.game.room.secret);
+    expect(DECK.some((rule) => rule.label === secret && isTopic(rule.family))).toBe(true);
     ann.send({ t: 'solve', game });
     const choosing = await ann.state((s) => s.attempt === 'choosing');
     expect(choosing.choices).toHaveLength(4);
@@ -45,7 +47,8 @@ describe('The Secret Sauce', () => {
 
     ann.send({ t: 'begin' });
     await ann.state((s) => s.status === 'play' && s.game === 2);
-    expect(await insideRoom(code, (i) => i.game.room.secret)).not.toBe(secret);
+    const nextSecret = await insideRoom(code, (i) => i.game.room.secret);
+    expect(DECK.some((rule) => rule.label === nextSecret && !isTopic(rule.family))).toBe(true);
   });
 
   it('gives each player their own tests in private rooms and lets others test the same word', async () => {

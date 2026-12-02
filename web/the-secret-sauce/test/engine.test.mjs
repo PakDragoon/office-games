@@ -1,12 +1,26 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cleanWord } from '../js/engine.js';
-import { DECK, judgeOptions } from '../../../server/src/games/the-secret-sauce-deck.js';
+import { DECK, isTopic, judgeOptions } from '../../../server/src/games/the-secret-sauce-deck.js';
 
 test('normalizes one word without truncating invalid entries', () => {
   assert.equal(cleanWord(' COFFEE '), 'coffee');
   for (const input of ['coffee tea', '123', 'café', 'a'.repeat(41), null]) {
     assert.equal(cleanWord(input), '');
+  }
+});
+
+test('everyday categories recognize common examples and plural forms', () => {
+  assert.ok(DECK.filter((rule) => isTopic(rule.family)).length >= 60);
+  for (const [label, inside, outside] of [
+    ['Is a fruit', ['apple', 'blueberries', 'mangoes'], ['broom', 'broccoli']],
+    ['Is a fruit commonly yellow when ripe or cut open', ['banana', 'lemons', 'pineapple'], ['raspberry', 'lime', 'yellow']],
+    ['Is an animal commonly known for running fast', ['cheetah', 'horses', 'grayhound'], ['tortoise', 'train']],
+  ]) {
+    const rule = DECK.find((entry) => entry.label === label);
+    assert.ok(rule);
+    for (const word of inside) assert.ok(rule.check(word), label + ': ' + word);
+    for (const word of outside) assert.ok(!rule.check(word), label + ': ' + word);
   }
 });
 
