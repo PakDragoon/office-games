@@ -21,8 +21,9 @@ export const fastfingersDaily: DailyGame<FastDaily> = {
   order: 'desc',
   streak: true,
   number: (day) => E.dayNumber(day),
-  start(_day, key) {
-    return { text: E.dailyText(key), startedAt: 0, done: false, pos: 0, err: 0, ms: 0 };
+  start(day, key) {
+    // The day picks the passage pool, so adding passages never changes today's or an earlier day's paragraph
+    return { text: E.dailyText(key, day),startedAt: 0, done: false, pos: 0, err: 0, ms: 0 };
   },
   view(s, now) {
     const started = s.startedAt > 0;

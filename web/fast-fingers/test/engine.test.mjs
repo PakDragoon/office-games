@@ -144,6 +144,52 @@ test('the daily paragraph: from the seed, about 45 words of whole sentences, var
   eq(E.dayNumber('2026-11-25'), 8);
 });
 
+test('every passage works with every length, capitals and punctuation setting', () => {
+  ok(E.PASSAGES.length >= 100, `only ${E.PASSAGES.length}`);
+  for (const [i, p] of E.PASSAGES.entries()) {
+    // Plain keys only: no curly quotes, long dashes, tabs, accents or other odd characters
+    ok(/^[A-Za-z0-9 .,?!:;"'-]+$/.test(p), `passage ${i} has an odd character`);
+    ok(!/\.\d|\b(Mr|Mrs|Dr|St|etc|e\.g|i\.e)\./.test(p), `passage ${i} has a full stop that would cut a sentence short`);
+    const total = E.wordCount(p);
+    ok(total >= 90 && total <= 135, `passage ${i}: ${total} words`);
+    for (const length of ['short', 'medium', 'long']) {
+      for (const caps of ['on', 'off']) {
+        for (const punct of ['on', 'off']) {
+          const st = { length, caps, punct, mistakes: 'fix' };
+          const t = E.makeText(i, st);
+          const n = E.wordCount(t);
+          ok(n >= E.TARGET_WORDS[length], `passage ${i} ${length}/${caps}/${punct}: ${n} words`);
+          ok(t === t.trim() && !/ {2}/.test(t), `passage ${i} ${length}/${caps}/${punct}: spacing`);
+          if (punct === 'off') ok(/^[A-Za-z0-9]+( [A-Za-z0-9]+)*$/.test(t), `passage ${i} ${length}/${caps}/punct off: ${t.slice(0, 40)}`);
+          if (caps === 'off') ok(t === t.toLowerCase(), `passage ${i} ${length}/caps off has capitals`);
+          ok(E.limitMs(t) >= 45000, 'time limit');
+        }
+      }
+    }
+  }
+});
+
+test('the daily: adding passages never changes an earlier day, new ones join from a later date', () => {
+  // Paragraphs the daily gave before more passages were added (hash of the text, Dec 3 2026)
+  const before = { 'seed-one': 1897599525, k1: 2616570450, k2: 1803410117, abc123: 2244752101, 'daily-key-xyz': 1293155992 };
+  for (const day of [E.DAILY_ONE, '2026-12-03', '2026-12-09']) {
+    for (const [seed, hash] of Object.entries(before)) eq(E.hashString(E.dailyText(seed, day)), hash, `${seed} on ${day}`);
+  }
+  // The pool table: dates go forward, pools only grow, and the last one covers every passage
+  for (let k = 1; k < E.DAILY_POOLS.length; k++) {
+    ok(E.DAILY_POOLS[k][0] > E.DAILY_POOLS[k - 1][0] && E.DAILY_POOLS[k][1] > E.DAILY_POOLS[k - 1][1], 'pools in order');
+  }
+  eq(E.DAILY_POOLS.at(-1)[1], E.PASSAGES.length, 'add a DAILY_POOLS row (with a future date) when adding passages');
+  eq(E.dailyPool('2026-11-01'), 24);
+  eq(E.dailyPool(E.DAILY_POOLS.at(-1)[0]), E.PASSAGES.length);
+  // From the new date, the new passages are reachable
+  const day = E.DAILY_POOLS.at(-1)[0];
+  const old = new Set(E.PASSAGES.slice(0, 24).flatMap(E.sentences));
+  let fresh = 0;
+  for (let i = 0; i < 200; i++) if (!E.sentences(E.dailyText(`k${i}`, day)).every((s) => old.has(s))) fresh++;
+  ok(fresh > 100, `only ${fresh} of 200 days used a new passage`);
+});
+
 test('the daily score: finishes by speed, an unfinished run under every finish', () => {
   eq(E.dailyScore(250, 250, 60000, true), 50);
   ok(E.dailyScore(200, 250, 90000, false) < 1);

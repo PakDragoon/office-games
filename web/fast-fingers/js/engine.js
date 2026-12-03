@@ -185,14 +185,34 @@ export function hashString(s) {
 }
 
 /**
+ * How many passages (the first N of PASSAGES) the daily picks from, by UTC day. A day's paragraph
+ * must never change once players may have seen it (leaderboards, shared results, and anyone who
+ * opens the daily later that day), so adding passages must not change the pool for today or any
+ * earlier day. New passages are appended to PASSAGES and join the daily from a later date: add a
+ * row here with a start date AFTER the day the change is deployed (a test checks the last row
+ * covers every passage).
+ */
+export const DAILY_POOLS = [
+  ['2026-11-18', 24],
+  ['2026-12-10', 118],
+];
+
+export function dailyPool(day) {
+  let size = DAILY_POOLS[0][1];
+  for (const [from, n] of DAILY_POOLS) if (day >= from) size = n;
+  return Math.min(size, PASSAGES.length);
+}
+
+/**
  * Today's paragraph, from the server's secret seed: whole sentences of one passage, starting at a
  * sentence the seed picks and going round to the start if needed, until it has about 45 words.
  * Starting mid-passage means it isn't just the opening of a paragraph you practised.
+ * `day` (YYYY-MM-DD, UTC) picks the passage pool, see DAILY_POOLS.
  */
-export function dailyText(seed) {
+export function dailyText(seed, day = utcDay()) {
   const rnd = mulberry32(hashString(`fast-fingers:${seed}`));
   rnd();
-  const ss = sentences(PASSAGES[Math.floor(rnd() * PASSAGES.length)]);
+  const ss = sentences(PASSAGES[Math.floor(rnd() * dailyPool(day))]);
   const start = Math.floor(rnd() * ss.length);
   const out = [];
   let words = 0;
