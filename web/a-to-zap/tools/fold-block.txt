@@ -1,0 +1,6 @@
+# Words that must never be accepted through the loose Roman Urdu spelling match (build-lists.mjs drops any folded
+# key one of these folds to). LDNOOBW covers English; this adds crude and abusive Roman Urdu it doesn't have.
+# Kept here only as a filter; none of them is ever a list entry.
+phallus, phalli, lun, lund, lauda, lora, gaand, gand, gandu, chut, choot, chutiya, chutia, phuddi, phudi, bhosda, bhosdi
+randi, kanjar, kanjri, harami, haramzada, haramzadi, kamina, kamini, kutti, kuttiya, suar, suwar, tatti, lulli, mamay
+madarchod, behenchod, bhenchod, chod, chodu

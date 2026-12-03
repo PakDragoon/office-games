@@ -24,3 +24,6 @@ walnut, water chestnut, watercress, watermelon, wax apple, wheat, white currant,
 xigua, ximenia, xoconostle, xanthosoma
 yam, yellow pepper, yuzu, yardlong bean, yacon, youngberry, yellow squash
 zucchini, zest, ziziphus, zante currant, zapote
+
+# Added Dec 3
+wax bean, kiwifruit, key lime, napa cabbage, scallion, sharon fruit, sugar snap pea, sweetcorn, galia melon

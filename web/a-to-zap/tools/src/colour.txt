@@ -24,3 +24,6 @@ walnut, wheat, white, wine, wisteria, watermelon, wenge, windsor tan, willow gre
 xanadu, xanthic, xanthous
 yellow, yellow green, yellow orange, yale blue, yellow ochre, yinmn blue, yam, yolk, young green
 zaffre, zomp, zucchini, zinc, zinc yellow, zafferano, zebra white
+
+# Added Dec 3
+burnt umber, vermillion, jet, ocher

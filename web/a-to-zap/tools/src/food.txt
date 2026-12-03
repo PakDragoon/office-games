@@ -24,3 +24,6 @@ waffle, waffles, wrap, wonton, wings, walnut cake, welsh rarebit, white karahi, 
 xacuti, xiaolongbao, xiao long bao, xinjiang noodles
 yakitori, yogurt, yoghurt, yorkshire pudding, yakhni pulao, yakhni, yellow curry, yam fries, yellow dal, yakisoba
 zarda, zucchini fritters, zeera rice, ziti, zabaglione, zeppole, zinger burger, zinger
+
+# Added Dec 3
+upside down cake, vol au vent, chicken kiev, oats, nougat, gingerbread, hash brown, lasagne, meatball, mousse, mashed potato, roast, cereal, fruit cake, hotpot

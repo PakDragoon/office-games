@@ -1,11 +1,23 @@
+aankh
+aankhein
+aant
+aantein
 abdomen
+abru
 abs
+achilles
 achilles tendon
 adams apple
 adenoids
 adipose tissue
 adrenal gland
+airi
 alveoli
+angootha
+angutha
+anguthaa
+ankh
+ankhen
 ankle
 anklebone
 anus
@@ -19,12 +31,17 @@ artery
 atrium
 auricle
 axilla
+baal
+baazu
 back
 backbone
+bazu
 beard
 belly
 belly button
 bellybutton
+bhanwein
+bhaun
 bicep
 biceps
 bladder
@@ -52,8 +69,12 @@ cell
 cerebellum
 cerebrum
 cervix
+chaati
+chati
 cheek
 cheekbone
+chehra
+chehraa
 chest
 chin
 clavicle
@@ -66,11 +87,19 @@ cranium
 crown
 cuspid
 cuticle
+daant
+daarhi
+dadhi
+dant
+darhi
 deltoid
 dentine
 dermis
 diaphragm
 digit
+dil
+dimaag
+dimagh
 dimple
 disc
 dorsal
@@ -80,10 +109,12 @@ ear canal
 eardrum
 eardum
 earlobe
+edi
 elbow
 enamel
 epidermis
 epiglottis
+eri
 esophagus
 eye
 eye socket
@@ -111,9 +142,15 @@ forehead
 foreskin
 frontal lobe
 funny bone
+gaal
+gala
 gall bladder
 gallbladder
 ganglion
+gardan
+ghutna
+ghutnaa
+ghutnay
 gizzard
 gland
 glute
@@ -123,18 +160,27 @@ groin
 gullet
 gum
 gums
+gurda
 gut
+haath
+haddi
+haddiyan
 hair
 hairline
 hamstring
 hand
 hand bone
+hath
+hatheli
 head
 heart
 heartbeat
 heel
 hip
 hippocampus
+hont
+honth
+hoont
 humerus
 hypothalamus
 ileum
@@ -149,14 +195,28 @@ intestine
 intestines
 iris
 ischium
+jabra
 jaw
 jawbone
 jejunum
+jigar
+jild
 joint
 jowl
 jugular
 jugular vein
+kaan
+kalaai
+kalai
+kaleja
+kamar
+kan
+kandha
+kandhay
+kanpati
 keratin
+khoon
+khopri
 kidney
 kidneys
 knee
@@ -164,6 +224,7 @@ knee joint
 kneecap
 knuckle
 knuckles
+kohni
 lap
 larynx
 lash
@@ -171,6 +232,7 @@ leg
 lens
 ligament
 lip
+little finger
 liver
 lobe
 lower back
@@ -179,22 +241,39 @@ lung
 lungs
 lymph
 lymph node
+maatha
+maida
 mandible
 marrow
+masoora
+matha
 maxilla
 medulla
+mehda
 meniscus
 metacarpal
 metatarsal
 middle finger
 molar
 mole
+mooch
+moonchh
+moonh
 moustache
 mouth
+muh
+munh
 muscle
 mustache
+mutthi
+naak
+naakhun
 nail
+nak
+nakhoon
+nakhun
 nape
+nas
 nasal bone
 nasal cavity
 navel
@@ -213,23 +292,39 @@ organ
 outer ear
 ovaries
 ovary
+paaon
+pair
+palak
 palate
+palkain
+palkein
 palm
 pancreas
+pao
+paon
 parietal
+pasli
 patella
 pectoral
 pectorals
+peeth
 pelvic bone
 pelvis
 penis
+pet
 phalanges
 pharynx
+phephra
+phephre
+phepra
 philtrum
 pimple
+pindli
 pinkie
 pinky
 pinna
+pith
+pitta
 pituitary
 plantar
 plasma
@@ -238,11 +333,13 @@ pore
 prostate
 pulse
 pupil
+putli
 quad
 quadricep
 quadriceps
 quads
 radius
+rag
 rectum
 red blood cell
 retina
@@ -251,14 +348,17 @@ rib
 rib cage
 ribcage
 ribs
+ring finger
 rotator cuff
 rump
 sacrum
 saliva
+sar
 scalp
 scapula
 scar
 sebaceous gland
+seena
 septum
 shin
 shinbone
@@ -266,7 +366,9 @@ shoulder
 shoulder blade
 shoulders
 side
+sina
 sinus
+sir
 skeleton
 skin
 skull
@@ -281,7 +383,11 @@ spleen
 sternum
 stomach
 sweat gland
+taang
 tailbone
+tallu
+talwa
+tang
 tarsal
 taste bud
 tear duct
@@ -291,11 +397,14 @@ tendon
 testicle
 thigh
 thigh bone
+thodi
+thori
 throat
 thumb
 thymus
 thyroid
 tibia
+tilli
 tissue
 toe
 toenail
@@ -313,7 +422,10 @@ trunk
 tummy
 ulna
 umbilical cord
+umbilicus
 underarm
+ungli
+ungliyan
 upper arm
 upper back
 ureter
@@ -342,6 +454,10 @@ womb
 wrist
 xiphoid
 xiphoid process
+zaban
 zona pellucida
+zubaan
+zuban
+zulf
 zygoma
 zygomatic bone

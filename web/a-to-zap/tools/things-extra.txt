@@ -24,3 +24,6 @@ wagon, waistcoat, walker, walking stick, wall, wall clock, wallet, wallpaper, wa
 x ray, x ray machine, xylophone, xerox, xbox, x ray film, xmas tree, xmas card, x frame, xenon lamp, xylophone mallet, xerox machine
 yacht, yard, yardstick, yarn, yellow pages, yo yo, yoga mat, yoke, yurt, yoghurt maker, yarn ball, yacht club, yachting cap, yankee candle, yard sale, yard broom, yellow card, yen, yoga block, yoga ball, yarmulke, yak wool, y fronts, yoyo
 zeppelin, zip, zipper, zip tie, zither, zebra crossing, zimmer frame, zoom lens, zoetrope, zodiac, zone, zorbing ball, zinc, zip line, zipline, zip file, zoo, zucchetto, zari, zardozi, zulu shield, zamzam bottle, zip lock bag, ziplock bag
+
+# Added Dec 3
+quiz book, inhaler, egg cup

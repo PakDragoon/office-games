@@ -1,11 +1,19 @@
 aaliyah
+aamir
 aaron
 abbas
 abbey
 abby
 abdul
+abdul basit
+abdul hadi
+abdul qadir
+abdul rahman
+abdul rehman
 abdullah
+abdur rahman
 abdur rehman
+abeeha
 abel
 abid
 abida
@@ -13,6 +21,7 @@ abigail
 abraham
 abrar
 abu bakar
+abu bakr
 abubakar
 ada
 adam
@@ -26,6 +35,7 @@ adnan
 adrian
 adriana
 adrienne
+aesha
 afia
 afreen
 afridi
@@ -37,8 +47,10 @@ agnes
 ahmad
 ahmed
 ahsan
+ahtisham
 aiden
 aileen
+aiman
 aimee
 aimen
 aisha
@@ -53,6 +65,7 @@ alana
 alba
 albert
 alec
+aleena
 alejandro
 alena
 alessandra
@@ -71,6 +84,8 @@ alishba
 alison
 aliya
 aliyah
+aliyan
+aliza
 alizeh
 allan
 allen
@@ -121,8 +136,10 @@ anum
 anwar
 aqeel
 aqib
+aqsa
 areeba
 areej
+arfa
 arham
 ari
 ariana
@@ -146,6 +163,7 @@ asad
 asghar
 ash
 asher
+ashfaq
 ashley
 ashraf
 ashton
@@ -159,6 +177,7 @@ atif
 atiq
 atiqa
 atta
+attiya
 aubrey
 audrey
 august
@@ -167,12 +186,16 @@ aurora
 austin
 ava
 avery
+awais
 ayaan
 ayan
+ayat
 ayesha
+ayeshah
 ayla
 ayman
 ayra
+aysha
 ayub
 azaan
 azam
@@ -181,6 +204,7 @@ azeem
 azhar
 aziz
 aziza
+azlan
 azra
 babar
 babur
@@ -196,10 +220,12 @@ batool
 beatrice
 beau
 becky
+beenish
 bella
 ben
 benazir
 benedict
+benish
 benjamin
 bernard
 bertie
@@ -235,6 +261,7 @@ brooke
 bruce
 bruno
 bryan
+burhan
 bushra
 cadence
 caleb
@@ -313,6 +340,7 @@ damian
 damon
 dan
 dana
+dania
 daniel
 daniela
 danish
@@ -329,6 +357,7 @@ dave
 david
 dawn
 dawood
+dawud
 dean
 deborah
 debra
@@ -361,6 +390,7 @@ douglas
 drew
 dua
 duaa
+durdana
 dustin
 dwayne
 dylan
@@ -378,6 +408,7 @@ edwin
 eesha
 effie
 ehsan
+ehtisham
 eileen
 eisha
 ejaz
@@ -392,6 +423,7 @@ elisabeth
 elizabeth
 ella
 ellen
+ellie
 elliot
 elliott
 ellis
@@ -423,8 +455,10 @@ erik
 erin
 ernest
 ernie
+erum
 esha
 eshaal
+eshal
 esme
 esperanza
 estelle
@@ -438,11 +472,13 @@ eve
 evelyn
 everett
 ezra
+ezza
 faaiz
 faakhir
 fabian
 fahad
 fahd
+faheem
 fahim
 fahmida
 faisal
@@ -454,6 +490,7 @@ fakhra
 falak
 farah
 faraz
+fareeha
 farhad
 farhan
 farhana
@@ -480,6 +517,8 @@ fiza
 flora
 florence
 floyd
+fouzia
+fozia
 francesca
 francis
 frank
@@ -490,6 +529,7 @@ freddie
 frederick
 freya
 fuad
+furqan
 gabriel
 gabriella
 gabrielle
@@ -512,6 +552,7 @@ gerard
 gertrude
 ghalib
 ghani
+ghazal
 ghazala
 ghazi
 ghufran
@@ -551,10 +592,13 @@ gwendolyn
 habib
 habiba
 hadi
+hadia
 hadiqa
 hadiya
 hafiz
+hafiza
 hafsa
+hafsah
 haider
 hajira
 hala
@@ -572,11 +616,14 @@ hana
 hanan
 hania
 hanif
+haniya
 hanna
 hannah
 hans
 harbans
+hareem
 harini
+haris
 harley
 harold
 haroon
@@ -584,8 +631,12 @@ harper
 harris
 harrison
 harry
+harun
 harvey
 hasan
+haseeb
+hashim
+hashir
 hasnain
 hassaan
 hassan
@@ -610,25 +661,31 @@ hibah
 hina
 hira
 holly
+hoorain
 hope
 howard
+hozaifa
 hubert
 hudson
 hugh
 hugo
+huma
 humaira
 humayun
 hunain
 hunter
+husain
 husna
 hussain
 hussein
 huzaifa
+huzefa
 hyder
 ian
 ibrahim
 ida
 idrees
+idris
 iffat
 ifra
 iftikhar
@@ -645,6 +702,9 @@ imani
 imran
 imtiaz
 ina
+inaaya
+inam
+inaya
 inayat
 india
 indira
@@ -654,10 +714,13 @@ ingrid
 intisar
 iqbal
 iqra
+iram
 irene
 irfan
 iris
 irma
+irshad
+irtaza
 isaac
 isabel
 isabella
@@ -697,6 +760,8 @@ jameel
 jameela
 james
 jamie
+jamil
+jamila
 jamshed
 jan
 jane
@@ -711,8 +776,10 @@ jasper
 javaid
 javed
 javeria
+javeriya
 jawad
 jawed
+jaweria
 jay
 jayden
 jazib
@@ -780,9 +847,11 @@ june
 junior
 justin
 kabir
+kai
 kaif
 kainat
 kajal
+kaleem
 kalsoom
 kamaal
 kamal
@@ -836,6 +905,7 @@ khan
 khizar
 khurram
 khurshid
+kian
 kiara
 kiera
 kim
@@ -846,9 +916,11 @@ kinzah
 kiran
 kirk
 kirsten
+kirsty
 kishwar
 kitty
 komal
+kosar
 kourosh
 kris
 krishna
@@ -856,6 +928,7 @@ kristen
 kristin
 kristina
 kristopher
+kulsoom
 kurt
 kyle
 kylie
@@ -892,6 +965,7 @@ lester
 leticia
 lewis
 liam
+liaqat
 libby
 lila
 lilian
@@ -945,6 +1019,7 @@ maaz
 mabel
 maddie
 madeline
+madiha
 madison
 maeve
 mahad
@@ -955,6 +1030,7 @@ mahek
 mahir
 mahira
 mahmood
+mahmud
 mahnoor
 mahreen
 mahrukh
@@ -971,10 +1047,13 @@ maliha
 malik
 mallory
 mamoona
+manahil
 manal
 mannan
 mansoor
+mansur
 manzoor
+maqsood
 mara
 marc
 marcel
@@ -1000,6 +1079,7 @@ marshall
 martha
 martin
 marvin
+marwa
 mary
 maryam
 mashal
@@ -1021,6 +1101,7 @@ mazin
 meera
 megan
 mehak
+mehboob
 mehdi
 mehmood
 mehr
@@ -1063,30 +1144,37 @@ mitchell
 mo
 moeen
 moeez
+mohamed
 mohammad
 mohammed
 mohsin
 moin
 moiz
+momina
 mona
 monica
 monir
 monty
+moosa
 morgan
 moses
+muaz
 mubarak
 mubashir
 mubeen
 mudasir
 mudassar
+mudassir
 mueez
 mughal
 muhammad
+muhammed
 mujahid
 mujtaba
 mukhtar
 mumtaz
 munawar
+munazza
 muneeb
 muneer
 munir
@@ -1097,8 +1185,10 @@ musa
 mushtaq
 mustafa
 muzamil
+muzammil
 myra
 nabeel
+nabeela
 nabila
 nadeem
 nadia
@@ -1112,6 +1202,7 @@ naila
 nailah
 naima
 najam
+najeeb
 najma
 nakul
 nameera
@@ -1131,6 +1222,7 @@ nate
 nathan
 nathaniel
 nauman
+nauroz
 naveed
 navid
 nawaz
@@ -1138,6 +1230,7 @@ nayab
 nayla
 nazia
 nazim
+nazish
 nazneen
 neal
 ned
@@ -1160,11 +1253,13 @@ nicolas
 nicole
 nida
 nigel
+nighat
 nikita
 nikki
 nimra
 nimrah
 nina
+nisar
 nisha
 nitin
 noah
@@ -1188,10 +1283,13 @@ nyla
 oakley
 obaid
 obaidullah
+octavia
+odette
 olga
 olive
 oliver
 olivia
+ollie
 omaima
 omair
 omar
@@ -1205,13 +1303,18 @@ orson
 osama
 oscar
 osman
+oswald
 otis
 otto
 ovais
+owais
 owen
 oz
 ozair
+ozzy
 paige
+pakeeza
+pakeezah
 palwasha
 pamela
 pansy
@@ -1219,6 +1322,7 @@ pari
 paris
 parisa
 parveen
+parvez
 pascal
 pat
 patricia
@@ -1235,6 +1339,7 @@ percy
 perry
 pervaiz
 pervaiz elahi
+perveen
 pervez
 pete
 peter
@@ -1256,8 +1361,10 @@ priya
 qadeer
 qadir
 qais
+qaisar
 qaiser
 qamar
+qandeel
 qasid
 qasim
 qasim ali
@@ -1274,17 +1381,22 @@ quinn
 qurat ul ain
 quratulain
 qureshi
+rabail
 rabia
 rabiya
 rachael
 rachel
 radia
 rae
+raees
 rafay
 rafe
 rafia
 rafiq
+rafique
 rahat
+raheel
+raheela
 raheem
 rahim
 rahima
@@ -1296,6 +1408,7 @@ raja
 rajab
 rajesh
 ralph
+rameen
 rameez
 ramiz
 ramla
@@ -1310,9 +1423,13 @@ rasheed
 rashid
 rashida
 rasool
+rauf
 raven
 ray
+rayan
+rayhan
 raymond
+rayyan
 raza
 razi
 razia
@@ -1343,6 +1460,7 @@ rob
 robert
 roberta
 robin
+robina
 rocky
 rodney
 roger
@@ -1380,7 +1498,9 @@ ruth
 ryan
 ryker
 saad
+saadia
 saba
+sabah
 sabeen
 saber
 sabir
@@ -1419,11 +1539,15 @@ sam
 samantha
 samar
 samee
+sameena
 sameer
+sami
 samia
 samina
+samir
 samira
 sammy
+samreen
 samson
 samuel
 sana
@@ -1439,6 +1563,7 @@ saqib
 sara
 sarah
 sarfaraz
+sarfraz
 sarmad
 sarwar
 saud
@@ -1451,20 +1576,26 @@ scarlett
 scott
 sean
 sebastian
+sehar
+seher
+sehrish
 selena
 selma
 seraphina
 serena
 sergio
 seth
+shaan
 shabana
 shabbir
 shabir
+shabnam
 shad
 shadab
 shafaq
 shafiq
 shafqat
+shagufta
 shah
 shahbaz
 shaheen
@@ -1477,6 +1608,7 @@ shahnaz
 shahrukh
 shahzad
 shahzaib
+shaista
 shakeel
 shakil
 shakir
@@ -1498,6 +1630,7 @@ shazia
 sheeba
 sheena
 sheharyar
+shehla
 shehroz
 shehryar
 shehzad
@@ -1507,6 +1640,7 @@ shelby
 sheldon
 shelly
 sher
+sheraz
 sherlock
 sherry
 sherzaman
@@ -1530,6 +1664,8 @@ silas
 simon
 simone
 sinan
+siraj
+sobia
 sofia
 sohaib
 sohail
@@ -1552,12 +1688,16 @@ stewart
 stuart
 subhan
 sufyan
+sughra
+suhaib
+suhail
 sultan
 sultana
 sumaira
 sumaiya
 sumayya
 sumbal
+sumbul
 sumera
 sundas
 sunil
@@ -1580,6 +1720,7 @@ tahira
 tahmid
 tahmina
 tahreem
+taimoor
 taimur
 tajamul
 talal
@@ -1623,6 +1764,7 @@ tia
 tiffany
 tim
 timothy
+timur
 tina
 tobias
 toby
@@ -1654,23 +1796,28 @@ uma
 umaima
 umair
 umar
+umberto
 umbreen
 umer
 umm e kulsoom
 umme
 ummehani
+una
 unaiza
 uneeb
 unsa
 upasana
 urban
 urfa
+uri
 uriah
 urooj
+uroosa
 ursula
 urwa
 usama
 usman
+uwais
 uzaima
 uzair
 uzma
@@ -1682,6 +1829,7 @@ vaneeza
 vanessa
 vanya
 vasco
+vaughn
 venus
 vera
 vernon
@@ -1721,6 +1869,7 @@ waleeha
 wali
 walid
 walter
+wanda
 wania
 waqar
 waqas
@@ -1728,7 +1877,9 @@ waqif
 warda
 wardah
 wardha
+waris
 warisha
+warren
 waseem
 wasif
 wasim
@@ -1774,6 +1925,7 @@ yamin
 yamna
 yan
 yaqoob
+yaqub
 yara
 yarah
 yaseen
@@ -1785,11 +1937,14 @@ yasmin
 yasmina
 yasmine
 yasser
+yawar
 yazan
 yazid
 yohan
 yoko
 yolanda
+younis
+younus
 yousaf
 youssef
 yousuf
@@ -1799,6 +1954,7 @@ yunus
 yuri
 yusra
 yusuf
+yves
 yvette
 yvonne
 zaara
@@ -1806,6 +1962,7 @@ zabeen
 zachary
 zack
 zackary
+zaeem
 zafar
 zahabiya
 zaheer
@@ -1813,29 +1970,35 @@ zahid
 zahida
 zahra
 zahrah
+zaid
 zain
 zainab
 zaineb
 zainub
 zainul
+zak
 zaki
 zakia
 zakir
+zakiya
 zaman
 zameer
 zamir
+zane
 zanib
 zara
 zarah
 zarina
 zarmina
 zarnish
+zartasha
 zaviyar
 zawar
 zayaan
 zayan
 zayd
 zayn
+zaynab
 zayyan
 zeba
 zebunnisa
@@ -1847,6 +2010,7 @@ zeinab
 zeke
 zelda
 zena
+zenab
 zeshan
 zia
 ziad
@@ -1859,6 +2023,7 @@ zinnia
 zion
 zoe
 zoey
+zoha
 zohaib
 zohair
 zohan
@@ -1870,6 +2035,7 @@ zubair ahmed
 zufishan
 zuha
 zuhaa
+zuhaib
 zuhair
 zuhayr
 zulaikha

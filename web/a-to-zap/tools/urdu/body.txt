@@ -1,0 +1,20 @@
+# Roman Urdu answers for body, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+aankh, aankhein, aant, aantein, abru, airi, angootha, angutha, anguthaa, ankh, ankhen
+baal, baazu, bazu, bhanwein, bhaun
+chaati, chati, chehra, chehraa
+daant, daarhi, dadhi, dant, darhi, dil, dimaag, dimagh
+edi, eri
+gaal, gala, gardan, ghutna, ghutnaa, ghutnay, gurda
+haath, haddi, haddiyan, hath, hatheli, hont, honth, hoont
+jabra, jigar, jild
+kaan, kalaai, kalai, kaleja, kamar, kan, kandha, kandhay, kanpati, khoon, khopri, kohni
+maatha, maida, masoora, matha, mehda, mooch, moonchh, moonh, muh, munh, mutthi
+naak, naakhun, nak, nakhoon, nakhun, nas
+paaon, pair, palak, palkain, palkein, pao, paon, pasli, peeth, pet, phephra, phephre, phepra, pindli, pith, pitta, putli
+rag
+sar, seena, sina, sir
+taang, tallu, talwa, tang, thodi, thori, tilli
+ungli, ungliyan
+zaban, zubaan, zuban, zulf

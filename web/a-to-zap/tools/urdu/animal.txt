@@ -1,0 +1,22 @@
+# Roman Urdu answers for animal, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+ajgar
+baaz, bachhda, bachhra, bagla, bail, bakra, bakri, bandar, bataakh, batak, batakh, bater, baz, bhaalu, bhains, bhainse, bhalu, bhanwra, bhed, bhedia, bhens, bher, bheriya, bichhu, bichoo, bichu, bili, billi, bulbul
+chakor, chamgadad, chamgadar, cheel, cheenti, cheeta, chhachhundar, chhipkali, chidiya, chipkali, chiriya, chirya, chiunti, chooha, choohay, chooza, chuha, chuhiya, chuza
+dariyai ghora, dolphin, dumba
+fakhta
+gaay, gaaye, gadha, gadhaa, gai, gainda, gaindaa, gaye, geedar, ghariyal, ghoda, ghonga, ghora, gidar, giddh, gidh, gilehri, gilheri, gulehri
+haathi, hans, haran, hathi, hiran, hudhud
+jheenga, jhinga, jonk, jugnu
+kabootar, kabutar, kachhua, kachua, kachwa, kaua, kauwa, kawa, kawwa, keera, keeray, kekda, kekra, khachar, khargosh, kobra, koel, kutta
+lakarbagga, lakarbaggha, lomdi, lomri
+machar, machhar, machhli, machli, magar mach, magarmach, maina, maindak, makdi, makhi, makkhi, makri, markhor, meindak, mendak, mor, murga, murgha, murghi, murgi
+nag, neelgai, neola, nevla, nilgai
+oont, oud bilao
+phaakhta
+reech
+saahi, saand, saanp, samandri ghora, sanp, sehi, shair, sher, shuturmurg
+teetar, tidda, tiddi, titar, titli, tota, totaa
+udbilao, ulloo, ullu, unt
+zarafa

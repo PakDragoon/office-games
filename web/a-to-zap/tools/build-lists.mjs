@@ -10,8 +10,15 @@
 // WordNet sense is an artifact (a made object: chair, kettle, ladder) and is not on LDNOOBW's blocked list, minus
 // tools/things-skip.txt (names, acronyms and abstract words the rule lets through), plus tools/things-extra.txt
 // (hand-picked things, including natural objects, for the letters the rule is thin on).
+//
+// Roman Urdu: tools/urdu/<category>.txt (same format) is added to the category's list too, and also written to
+// words/folded.txt as "<category>:<fold(entry)>" lines, so a different spelling of it (aaloo, alu, aalu) still
+// matches (engine.js fold() and judge()). Every name and place goes to folded.txt as well (FOLD_ALL).
+// A key is left out when an everyday English word that isn't a valid answer for that category folds to it too
+// (Google's 20,000 most common words), or any word on LDNOOBW's list or tools/fold-block.txt does: "gay" folds like gai (cow), "bed"
+// like bhed (sheep), "lion" like Lyon. Those entries still match exactly as written; only the loose match goes.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { CATEGORY_IDS, normalize } from '../js/engine.js';
+import { CATEGORY_IDS, FOLD_ALL, fold, listForms, normalize } from '../js/engine.js';
 
 const DIR = 'web/a-to-zap';
 const CACHE = `${DIR}/tools/.cache`;
@@ -55,13 +62,39 @@ async function thingsFromData() {
   return out;
 }
 
+// Which everyday or blocked words land on each folded key (and how they're written), to keep them off it.
+const clash = new Map();
+const note = (w, blocked) => {
+  for (const f of listForms(w)) {
+    const key = fold(f);
+    if (!clash.has(key)) clash.set(key, []);
+    clash.get(key).push({ w, blocked });
+  }
+};
+for (const w of (await get('common')).split('\n').map((s) => normalize(s))) if (/^[a-z]{2,}$/.test(w)) note(w, false);
+for (const w of (await get('bad')).split('\n').map((s) => normalize(s))) if (w) note(w, true);
+for (const w of entries(read(`${DIR}/tools/fold-block.txt`))) note(w, true);   // crude Roman Urdu LDNOOBW lacks
+
+const folded = [];
+let dropped = 0;
 for (const id of CATEGORY_IDS) {
   let words = entries(read(`${DIR}/tools/src/${id}.txt`));
   if (id === 'thing') {
     const skip = new Set(entries(read(`${DIR}/tools/things-skip.txt`)));
     words = [...(await thingsFromData()).filter((w) => !skip.has(w)), ...entries(read(`${DIR}/tools/things-extra.txt`))];
   }
-  const list = [...new Set(words)].sort();   // default sort is by code unit, the same as LC_ALL=C
+  const urdu = entries(read(`${DIR}/tools/urdu/${id}.txt`));
+  const list = [...new Set([...words, ...urdu])].sort();   // default sort is by code unit, the same as LC_ALL=C
   writeFileSync(`${DIR}/words/${id}.txt`, `${list.join('\n')}\n`);
   console.log(`${id}.txt: ${list.length}`);
+  const onList = new Set(list);
+  for (const w of FOLD_ALL.includes(id) ? list : urdu) {
+    const key = fold(w);
+    const bad = (clash.get(key) || []).some((c) => c.blocked || !listForms(c.w).some((f) => onList.has(f)));
+    if (bad) dropped++;
+    else folded.push(`${id}:${key}`);
+  }
 }
+const foldList = [...new Set(folded)].sort();
+writeFileSync(`${DIR}/words/folded.txt`, `${foldList.join('\n')}\n`);
+console.log(`folded.txt: ${foldList.length} (${dropped} entries kept to their exact spelling: an everyday or blocked word folds the same)`);

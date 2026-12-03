@@ -2,6 +2,8 @@ accountant
 actor
 actress
 actuary
+adakar
+adakara
 administrator
 advocate
 agent
@@ -18,26 +20,34 @@ apprentice
 arborist
 architect
 archivist
+arhti
 artist
 assistant
 astronaut
 astronomer
 athlete
+attar
 attorney
 au pair
 auctioneer
 auditor
 author
 aviator
+aya
+ayah
 babysitter
+baghban
 baker
 banker
 barber
+barhai
 barista
 barrister
 bartender
+bawarchi
 beautician
 bellhop
+beopari
 bike courier
 biochemist
 bioengineer
@@ -60,6 +70,7 @@ businessman
 businesswoman
 butcher
 butler
+byopari
 cab driver
 call centre agent
 cameraman
@@ -71,11 +82,17 @@ carpenter
 cartographer
 cartoonist
 cashier
+chai wala
+chaiwala
+chaprasi
+charwaha
 chauffeur
+chaukidar
 chef
 chemist
 chiropractor
 choreographer
+chowkidar
 cinematographer
 civil servant
 cleaner
@@ -86,6 +103,7 @@ coach
 cobbler
 comedian
 composer
+compounder
 conductor
 constable
 consultant
@@ -105,8 +123,14 @@ curator
 customs officer
 cybersecurity analyst
 cyclist
+daai
+daakia
+dai
 dairy farmer
+dakia
 dancer
+darban
+darzi
 data analyst
 data scientist
 deckhand
@@ -117,6 +141,8 @@ dermatologist
 designer
 detective
 developer
+dhobi
+dhuniya
 dietitian
 diplomat
 director
@@ -126,6 +152,8 @@ diver
 dj
 dockworker
 doctor
+doodh wala
+doodhwala
 doorman
 drafter
 draughtsman
@@ -133,6 +161,8 @@ dressmaker
 driver
 driving instructor
 drummer
+dukaandar
+dukandar
 ecologist
 economist
 editor
@@ -155,6 +185,7 @@ explorer
 exterminator
 farmer
 fashion designer
+fauji
 film director
 financial advisor
 firefighter
@@ -178,11 +209,15 @@ funeral director
 furniture maker
 game warden
 gardener
+gawaiya
+gawala
 genealogist
 general
 geneticist
 geographer
 geologist
+ghari saz
+gharisaz
 glassblower
 glazier
 goldsmith
@@ -197,15 +232,22 @@ groundskeeper
 guard
 guide
 guitarist
+gulukar
 gunsmith
+gwala
 gym instructor
 gynaecologist
+gynecologist
 hafiz
 hairdresser
 hairstylist
+hajjam
 hakeem
+hakim
+halwai
 handyman
 harpist
+hawaldar
 hawker
 headmaster
 headteacher
@@ -239,29 +281,53 @@ investor
 ironmonger
 it consultant
 itinerant
+jadugar
 jailer
 jam maker
 janitor
+jarrah
+jeweler
 jeweller
 jockey
 joiner
+joota saz
 journalist
 judge
 juggler
+julaha
 junior doctor
 jurist
 justice of the peace
+kaarigar
 kabaddi player
+kabadi
+kabari
+kabariwala
 karate instructor
+karigar
+kasai
 kebab seller
 keeper
 kennel worker
+khakroob
+khalasi
+khansama
+khateeb
+khatib
+khazanchi
+khidmatgar
+khiladi
 kindergarten teacher
+kisan
 kitchen assistant
 knight
 knitter
+kotwal
+kumhar
 lab technician
+laborer
 labourer
+lakarhara
 landlord
 landscaper
 laundress
@@ -276,25 +342,39 @@ linguist
 loan officer
 locksmith
 logistician
+lohar
 lorry
 lorry driver
 lumberjack
 lyricist
+maali
+maasi
+machera
+machhera
 machinist
+madari
 magazine editor
 magician
 magistrate
 maid
 mailman
 makeup artist
+malah
+mali
+mallah
 manager
 manicurist
 marine biologist
 marketing manager
+mashki
+masi
 mason
 masseur
 mathematician
+maulvi
 mayor
+mazdoor
+mazdur
 mechanic
 medic
 merchant
@@ -304,18 +384,35 @@ milkman
 miller
 miner
 minister
+mistri
+moazzin
+mochi
 model
+mohafiz
+molvi
 moneylender
 monk
 mortician
 motorcyclist
+moulvi
 mountaineer
 mover
+muallim
+muezzin
 mufti
 mullah
+munshi
+munsif
+musawwir
 musician
+naai
+naanbai
+nai
+nambardar
+nanbai
 nanny
 naturalist
+naukar
 naval officer
 navigator
 negotiator
@@ -324,9 +421,12 @@ neurologist
 neurosurgeon
 newsreader
 night watchman
+nigran
+nokar
 notary
 novelist
 nuclear physicist
+numberdar
 nun
 nurse
 nutritionist
@@ -351,8 +451,10 @@ otolaryngologist
 outfielder
 owner
 paediatrician
+pahalwan
 painter
 pandit
+pansari
 paramedic
 park ranger
 pastor
@@ -362,10 +464,13 @@ patwari
 paver
 pediatrician
 pedicurist
+pehlwan
 peon
 perfumer
 personal trainer
+pesh imam
 pest controller
+phal wala
 pharmacist
 philosopher
 photographer
@@ -401,6 +506,11 @@ psychologist
 publisher
 puppeteer
 qari
+qasaai
+qasai
+qasid
+qassab
+qawwal
 qazi
 quality inspector
 quantity surveyor
@@ -414,8 +524,12 @@ rabbi
 radiographer
 radiologist
 rag picker
+raj mistri
 rancher
+rang saz
 ranger
+rangrez
+rangsaz
 realtor
 receptionist
 recruiter
@@ -425,6 +539,7 @@ researcher
 restaurateur
 retailer
 rickshaw driver
+rickshaw wala
 rider
 riveter
 roadie
@@ -432,6 +547,9 @@ robotics engineer
 roofer
 rower
 runner
+sabzi farosh
+sabzi wala
+sabziwala
 sadhu
 safety officer
 sailor
@@ -440,6 +558,10 @@ sales manager
 salesman
 saleswoman
 sanitary worker
+sapera
+saqqa
+sarraf
+saudagar
 scaffolder
 scientist
 scout
@@ -451,6 +573,8 @@ security guard
 senator
 serf
 sergeant
+shair
+shayar
 sheikh
 shepherd
 sheriff
@@ -459,6 +583,7 @@ shopkeeper
 shopper
 signalman
 singer
+sipahi
 skier
 skipper
 social worker
@@ -466,6 +591,7 @@ software engineer
 soldier
 solicitor
 sommelier
+sonar
 songwriter
 speech therapist
 sprinter
@@ -477,21 +603,30 @@ stonemason
 student
 stuntman
 sufi
+sunar
 supervisor
 surgeon
 surveyor
 sweeper
 sweet maker
 swimmer
+tabeeb
 tailor
+tajir
+tarkhaan
+tarkhan
 tattoo artist
 tax inspector
 taxi driver
 taxidermist
 teacher
 technician
+tehsildar
 telephone operator
 television presenter
+thanedar
+theekedar
+thekedar
 therapist
 thief
 tiler
@@ -526,8 +661,11 @@ upholsterer
 urban planner
 urologist
 usher
+ustaad
 ustad
+ustani
 vaccinator
+vakeel
 valet
 vegetable seller
 vendor
@@ -537,6 +675,7 @@ vicar
 vice president
 video editor
 video game designer
+videographer
 vintner
 violinist
 vlogger
@@ -544,6 +683,8 @@ vocalist
 volunteer
 waiter
 waitress
+wakeel
+wakil
 warden
 warehouse worker
 watchmaker

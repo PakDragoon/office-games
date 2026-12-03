@@ -1,9 +1,11 @@
 4th road
 6th road
 aachen
+abbotabad
 abbottabad
 abbottabad city
 aberdeen
+abha
 abidjan
 abu dhabi
 abuja
@@ -25,7 +27,11 @@ ahmedabad
 ahmedpur east
 aix en provence
 ajaccio
+ajman
 akbari gate
+al ain
+al khobar
+al quds
 alabama
 alaska
 albania
@@ -59,6 +65,7 @@ andorra
 andorra la vella
 angola
 ankara
+antalya
 antananarivo
 antarctica
 antigua and barbuda
@@ -139,6 +146,7 @@ baku
 bala hisar
 baldia
 baldia town
+bali
 balkans
 balochistan
 baltic sea
@@ -161,6 +169,7 @@ basel
 basra
 basseterre
 bath
+batkhela
 battagram
 batura
 bavaria
@@ -184,6 +193,7 @@ bergen
 berlin
 bermuda
 bern
+besham
 bhakkar
 bhalwal
 bhara kahu
@@ -209,10 +219,12 @@ boat basin
 bogota
 bohri bazaar
 bolan
+bolan pass
 bolivia
 bologna
 bombay
 bonn
+booni
 bordeaux
 bosnia
 bosnia and herzegovina
@@ -243,10 +255,12 @@ buenos aires
 buffalo
 buffer zone
 bujumbura
+bukhara
 bukhari commercial
 bulgaria
 bumburet
 buner
+buraidah
 burewala
 burgas
 burkina faso
@@ -294,6 +308,7 @@ chad
 chagai
 chak shahzad
 chaklala
+chakri
 chakri road
 chakswari
 chakwal
@@ -305,6 +320,7 @@ charlotte
 charsadda
 charsadda road
 chauburji
+chaukhandi
 chenab
 chengdu
 chennai
@@ -369,6 +385,7 @@ dallas
 daman e koh
 damascus
 damascus city
+dammam
 danang
 danube
 dardanelles
@@ -376,6 +393,7 @@ darwin
 daska
 data darbar
 data ganj bakhsh
+daud khel
 davao
 dead sea
 dean trade centre
@@ -395,6 +413,7 @@ dera ghazi khan
 dera ismail khan
 dera murad jamali
 detroit
+dg khan
 dha
 dha islamabad
 dha karachi
@@ -407,9 +426,11 @@ dhok hassu
 dhok ratta
 dhoke kala khan
 dhoke khabba
+di khan
 diamer
 digri
 dili
+dina
 dinga
 diplo
 dir
@@ -451,6 +472,7 @@ egypt
 eindhoven
 el salvador
 eminabad
+emirates
 emporium mall
 empress market
 england
@@ -489,12 +511,14 @@ finland
 florence
 florida
 fort abbas
+fort munro
 fortress stadium
 france
 frankfurt
 freetown
 french beach
 frere hall
+fujairah
 fuji
 fukuoka
 funafuti
@@ -521,12 +545,14 @@ gandava
 gangal
 ganges
 ganj mandi
+garam chashma
 garden
 garden town
 garhi shahu
 garho
 gasherbrum
 gawalmandi
+gaza
 geneva
 genoa
 georgetown
@@ -588,6 +614,7 @@ gulistan e johar
 gulistan e sajjad
 gulmit
 gulraiz
+gulshan
 gulshan e hadeed
 gulshan e iqbal
 gulshan e lahore
@@ -625,8 +652,10 @@ haroonabad
 haryana
 hasan abdal
 hasilpur
+hassan abdal
 havana
 havana city
+haveli lakha
 hawaii
 hawks bay
 hayatabad
@@ -636,9 +665,11 @@ hazarganji
 heerabad
 heidelberg
 helsinki
+herat
 himachal pradesh
 himalayas
 hindu kush
+hingol
 hirabad
 hiroshima
 hispar
@@ -709,6 +740,7 @@ jahanian
 jail road
 jaipur
 jakarta
+jalalabad
 jalalpur jattan
 jallo
 jallo park
@@ -724,8 +756,10 @@ jand
 japan
 jaranwala
 jati
+jatoi
 jauharabad
 jeddah
+jersey
 jerusalem
 jhal magsi
 jhanda chichi
@@ -734,10 +768,12 @@ jharkhand
 jhelum
 jhelum river
 jhuddo
+jiddah
 jinnah garden
 jinnah super
 jinnah supermarket
 jiwani
+jizan
 johannesburg
 johar
 johar town
@@ -745,8 +781,10 @@ johar town lahore
 johi
 jordan
 juba
+jubail
 jungshahi
 k2
+kabirwala
 kabul
 kabul city
 kaghan
@@ -754,15 +792,20 @@ kahror pakka
 kahuta
 kala pul
 kala shah kaku
+kalabagh
 kalam
 kalash
 kalat
+kallar kahar
 kallar syedan
 kalma chowk
+kamalia
 kambar
 kamoke
 kamoke city
 kampala
+kamra
+kandahar
 kandhkot
 kandiaro
 kandy
@@ -771,18 +814,22 @@ kansas city
 karachi
 karak
 karakoram
+karbala
 karimabad
 karnataka
 karsaz
+kashgar
 kashmir
 kashmore
 kasur
 kasur city
+katas raj
 kathmandu
 kazakhstan
 kazan
 keamari
 kech
+keenjhar
 kemari
 kentucky
 kenya
@@ -794,12 +841,15 @@ khanewal
 khanna
 khanna pul
 khanpur
+khanpur dam
 khaplu
 kharan
 kharian
 khartoum
 khayaban e ittehad
 khayaban e shamsheer
+khewra
+khobar
 khudian
 khunjerab
 khushab
@@ -807,6 +857,7 @@ khuzdar
 khuzdar city
 khyber
 khyber pakhtunkhwa
+khyber pass
 kiev
 kigali
 kilimanjaro
@@ -815,6 +866,7 @@ killa saifullah
 kingston
 kingston upon hull
 kingstown
+kinjhar
 kinshasa
 kiribati
 kobe
@@ -837,11 +889,15 @@ kot lakhpat
 kot lakhpat city
 kot momin
 kotli
+kotli sattian
 kotri
 kpk
 krakow
 krishan nagar
 kuala lumpur
+kumrat
+kumrat valley
+kund malir
 kunhar
 kunri
 kurdistan
@@ -868,6 +924,7 @@ lake garda
 lake geneva
 lake michigan
 lake saif ul malook
+lake saiful muluk
 lake superior
 lake tahoe
 lake victoria
@@ -876,9 +933,11 @@ lakki marwat
 lakson square
 lal kurti
 lala musa
+lalamusa
 lalazar
 lalian
 landhi
+landi kotal
 laos
 lapland
 larkana
@@ -929,8 +988,10 @@ lower dir
 luanda
 lucknow
 lusaka
+luton
 luxembourg
 luxembourg city
+lyallpur
 lyari
 lyon
 macau
@@ -938,6 +999,9 @@ macedonia
 mach
 madagascar
 madhya pradesh
+madina
+madinah
+madras
 madrid
 madurai
 madyan
@@ -947,6 +1011,7 @@ mailsi
 main market
 maine
 majuro
+makka
 makkah
 makli
 malabo
@@ -967,10 +1032,12 @@ malmo
 malta
 managua
 manama
+manchar
 manchester
 mandalay
 mandi bahauddin
 mandi bahauddin city
+mangla
 manila
 manipur
 manitoba
@@ -981,6 +1048,7 @@ mardan
 mardan city
 margalla
 margalla hills
+mari
 marrakech
 marseille
 marshall islands
@@ -988,8 +1056,10 @@ martin quarters
 maryland
 maseru
 masherbrum
+mashhad
 mashkai
 massachusetts
+mastuj
 mastung
 matiari
 matterhorn
@@ -997,6 +1067,7 @@ mauripur
 mauritania
 mauritius
 mazar e quaid
+mazar e sharif
 mbabane
 mecca
 media town
@@ -1016,6 +1087,8 @@ mesopotamia
 mexico
 mexico city
 miami
+mian channu
+miandam
 mianwali
 michigan
 micronesia
@@ -1027,6 +1100,7 @@ minar e pakistan
 minchinabad
 mingora
 mingora city
+minimarg
 minneapolis
 minnesota
 minsk
@@ -1034,6 +1108,7 @@ mirpur
 mirpur khas
 mirpur mathelo
 mirpurkhas
+mississauga
 mississippi
 mississippi state
 missouri
@@ -1042,8 +1117,10 @@ mithi
 mochi gate
 model colony
 model town
+moenjodaro
 mogadishu
 mohanpura
+mohenjo daro
 mohmand
 moldova
 mombasa
@@ -1095,6 +1172,8 @@ nagarparkar
 nagoya
 nagpur
 nairobi
+najaf
+najran
 nal
 naltar
 namak mandi
@@ -1109,6 +1188,7 @@ nashville
 nasirabad
 nassau
 nathia gali
+nathiagali
 national highway
 nauru
 naushahro feroze
@@ -1150,6 +1230,7 @@ nishat commercial
 nishtar colony
 nishtar town
 nishtarabad
+nizwa
 north america
 north carolina
 north dakota
@@ -1212,6 +1293,7 @@ panama city
 panjgur
 pano aqil
 papua new guinea
+parachinar
 paradise point
 paraguay
 paramaribo
@@ -1239,10 +1321,13 @@ philadelphia
 philippines
 phnom penh
 phoenix
+phuket
 pia housing society
 pia society
 pind dadan khan
+pindi
 pindi gheb
+piplan
 pir sohawa
 pirwadhai
 pisa
@@ -1279,11 +1364,13 @@ pyongyang
 qaddafi stadium
 qambar
 qasimabad
+qassim
 qatar
 qila gujjar singh
 qila saifullah
 qissa khawani
 qissa khwani
+qom
 quaidabad
 quebec
 quebec city
@@ -1305,6 +1392,8 @@ ramnagar
 ranchore line
 rang mahal
 rani pur
+ranikot
+ras al khaimah
 ratodero
 ratti gali
 ravi
@@ -1333,6 +1422,8 @@ rizvia
 rockies
 rocky mountains
 rohri
+rohtas
+rohtas fort
 romania
 rome
 roseau
@@ -1359,13 +1450,16 @@ saidpur
 saidpur village
 saidu sharif
 saif ul malook
+saiful muluk
 saint kitts and nevis
 saint lucia
 saint petersburg
 saint vincent and the grenadines
+salalah
 salvador
 salzburg
 samanabad
+samarkand
 sambrial
 sambrial city
 samoa
@@ -1400,6 +1494,7 @@ saskatchewan
 satellite town
 saudabad
 saudi arabia
+saudia
 scandinavia
 scheme 3
 scheme 33
@@ -1447,6 +1542,7 @@ shangrila
 sharda
 sharea faisal
 sharifabad
+sharjah
 sheffield
 shehzad town
 sheikhupura
@@ -1456,6 +1552,7 @@ shigar
 shikarpur
 shiraz
 shogran
+shorkot
 sialkot
 siberia
 sibi
@@ -1473,10 +1570,12 @@ siri paye
 site
 skardu
 skopje
+slough
 slovakia
 slovenia
 soan garden
 sofia
+sohar
 sohrab goth
 soldier bazaar
 solomon islands
@@ -1501,6 +1600,7 @@ spinzar
 split
 sri jayawardenepura kotte
 sri lanka
+srinagar
 steel mill
 stockholm
 strait of gibraltar
@@ -1532,8 +1632,10 @@ switzerland
 sydney
 syria
 tabriz
+tabuk
 taftan
 taichung
+taif
 taipei
 taiwan
 tajikistan
@@ -1552,6 +1654,7 @@ tank
 tanzania
 taramri
 tarawa
+tarbela
 tariq road
 tarlai
 tarnol
@@ -1588,15 +1691,19 @@ tibet
 tigris
 tijuana
 timbuktu
+timergara
 timor leste
 tipu sultan road
 tirah
 tirana
+tirich mir
+toba tek singh
 togo
 tokyo
 toledo
 tonga
 torghar
+torkham
 toronto
 toulouse
 township
@@ -1634,6 +1741,7 @@ ultar
 uluru
 uluwatu
 umerkot
+umm al quwain
 united arab emirates
 united kingdom
 united states
@@ -1730,17 +1838,20 @@ xanthi
 xiamen
 xian
 xining
+xinjiang
 xochimilco
 yakatoot
 yalta
 yamagata
 yamoussoukro
+yanbu
 yangon
 yangtze
 yantai
 yaounde
 yaroslavl
 yazd
+yazman
 yekaterinburg
 yellowstone
 yemen
@@ -1751,6 +1862,7 @@ yinchuan
 yogyakarta
 yokohama
 york
+yorkshire
 yosemite
 yukon
 zadar

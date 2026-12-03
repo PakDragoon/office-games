@@ -1,0 +1,19 @@
+# Roman Urdu answers for colour, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+aabi, aasmani, angoori, asmani
+badami, banafshi, bhoora, bhura
+fakhtai, ferozi, firozi
+gajri, gulabi
+hara, haraa, hari
+jamni
+kaala, kaali, kaasni, kala, kapasi, kasni, kathai, kesari, khaki
+laal, lajward, lajwardi, lal
+malai, mehndi, mehroon
+narangi, naranji, neela, neeli, nila
+peela, peeli, pila, piyazi
+rupehla, rupehri
+sabz, safaid, safed, sandli, shangarfi, sharbati, siyah, sufaid, sufed, sunehra, sunehri, sunheri, surkh, surmai
+tota rang, totai
+unnabi
+zaitooni, zaituni, zard

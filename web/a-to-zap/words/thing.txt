@@ -1,3 +1,5 @@
+aaina
+aara
 aba
 abacus
 abbey
@@ -5,6 +7,7 @@ absorbent
 accelerator
 accessory
 accordion
+achkan
 acoustic
 adapter
 adaptor
@@ -12,6 +15,8 @@ addition
 address book
 afghan
 aggregate
+aina
+ainak
 air conditioner
 air freshener
 air fryer
@@ -20,10 +25,13 @@ aircraft
 airline
 airplane
 airport
+ajrak
+akhbar
 alarm clock
 album
 album cover
 alley
+almari
 almirah
 altar
 aluminium foil
@@ -32,6 +40,10 @@ americana
 amplifier
 analyzer
 anchor
+angeethi
+angithi
+angoothi
+anguthi
 anklet
 annex
 antenna
@@ -65,23 +77,30 @@ automobile
 awning
 axe
 axle
+baalti
 baby bottle
 backpack
 backyard
 badge
 bag
 bag pack
+bail gari
+bailgari
+bakas
 bakery
+baksa
 balcony
 ball
 balloon
 ballroom
+balti
 bamboo
 bandage
 bandana
 bangle
 banknote
 banner
+bansuri
 bar
 barbecue grill
 barbell
@@ -95,11 +114,15 @@ basin
 basket
 basketball
 bassinet
+basta
 bat
 bath
 bathtub
 baton
 battery
+batti
+batua
+batwa
 bbs
 beach ball
 bead
@@ -113,6 +136,8 @@ bedroom
 bedsheet
 bedside table
 bedspread
+belan
+belcha
 bell
 belmont
 belt
@@ -128,6 +153,7 @@ bird cage
 bird feeder
 biro
 biscuit tin
+bistar
 blackboard
 blade
 blanket
@@ -154,6 +180,8 @@ bookstore
 boomerang
 boot
 booth
+bori
+botal
 botanical
 bottle
 bottle opener
@@ -190,7 +218,9 @@ bullet
 bumper
 bungalow
 bunk bed
+burka
 burner
+burqa
 bus
 bus stop
 button
@@ -246,23 +276,59 @@ cellar
 cellphone
 central
 ceramic
+chaabi
+chaadar
+chaaku
+chabi
+chadar
+chaddar
 chain
 chains
 chair
+chakki
+chakla
+chaku
 chalk
 chalkboard
+chalni
+chamach
 chamber
+chamcha
+chammach
 chandelier
 chapel
+chappal
+charagh
 charger
+charkhi
 charm
+charpai
+charpoy
+chashma
+chatai
+chatri
 chess board
 chest
 chest of drawers
+chhalla
+chhalni
+chhat
+chhatri
+chhuri
 chimney
+chimta
+chingchi
+chirag
+chiragh
 chisel
+choolha
+choori
 chopping board
 chopsticks
+chudi
+chulha
+chunri
+churi
 cigar
 cigarette
 circuit
@@ -361,17 +427,27 @@ cutter
 cutting board
 cycle
 cymbal
+dabba
 dagger
 dairy
 dam
+daranti
+dari
+darranti
 dart
 dartboard
+darwaaza
+darwaza
 dashboard
 dat
+dawat
 deck
 deck chair
 decor
 decoration
+deewar
+degchi
+dekchi
 deli
 denim
 depot
@@ -380,12 +456,18 @@ desk lamp
 detector
 detergent
 device
+dhaaga
+dhaga
+dhol
+dholak
+dhoti
 diagram
 dial
 diamond
 diaper
 diary
 diazepam
+dibba
 dice
 dictionary
 die
@@ -399,6 +481,9 @@ dispenser
 display
 disposable
 diving board
+diwan
+diwar
+diya
 dock
 dog bowl
 dog collar
@@ -411,6 +496,7 @@ door handle
 door knob
 doorbell
 doormat
+dor
 dose
 drain
 drawer
@@ -429,6 +515,7 @@ dumbbell
 dumpster
 dune buggy
 dungeon
+dupatta
 duplex
 duplicate
 duplication
@@ -454,6 +541,7 @@ ebook reader
 edge trimmer
 eds
 egg beater
+egg cup
 egg timer
 elastic
 elastic band
@@ -498,6 +586,7 @@ fake
 fan
 fan belt
 fanny pack
+fanoos
 farm
 faucet
 fax
@@ -584,15 +673,23 @@ fuse
 fuse box
 futon
 futon bed
+gaadi
+gaari
+gadda
+gaddi
 gadget
+gajra
+galeecha
 game controller
 gamepad
+gao takiya
 garage
 garbage can
 garden
 garden chair
 garden gnome
 garden hose
+gari
 garland
 garlic press
 garment
@@ -608,11 +705,24 @@ gear
 gel pen
 gem
 generator
+ghadi
+ghanti
+ghara
+gharara
+ghari
+gharra
+gharri
+ghilaf
+ghubara
+ghulel
+ghungroo
+ghungru
 giant wheel
 gift
 gift box
 gift card
 gig
+gilaf
 gingham
 glass
 glasses
@@ -645,13 +755,18 @@ grill
 grinder
 grocery
 grocery bag
+gubbara
+gudiya
 guitar
 guitar pick
+gulel
 gumboots
 gun
+guriya
 gurney
 gutter
 gym
+haar
 hacksaw
 hair clip
 hair dryer
@@ -674,6 +789,7 @@ hand towel
 hand truck
 handbag
 handcuffs
+handi
 handkerchief
 handle
 handrail
@@ -685,14 +801,18 @@ hardback
 hardcover
 hardhat
 harmonica
+harmonium
 harness
 harp
 harvard
 hat
 hat box
 hatchet
+hathoda
+hathora
 hatstand
 haven
+hawai jahaz
 headband
 headboard
 headlight
@@ -713,6 +833,7 @@ hi fi
 high heels
 highchair
 highway
+hijab
 hiking boots
 hinge
 hip flask
@@ -744,8 +865,10 @@ housing
 hovercraft
 hub
 hubcap
+hukka
 hula hoop
 humidifier
+huqqa
 hurricane lamp
 hut
 hypodermic
@@ -772,6 +895,7 @@ incense stick
 inflatable
 infrastructure
 ingredient
+inhaler
 ink
 ink pad
 inkwell
@@ -797,13 +921,22 @@ irons
 ironware
 island
 isolator
+istree
+istri
 ivory
+jaali
 jack
 jack in the box
 jacket
 jackhammer
+jahaaz
+jahaz
+jai namaz
 jail
+jainamaz
+jali
 jam jar
+janamaz
 jar
 jar lid
 javelin
@@ -821,6 +954,14 @@ jewel case
 jewellery
 jewellery box
 jewelry
+jhaadu
+jhadu
+jhanda
+jharu
+jhoola
+jhula
+jhumka
+jhumkay
 jigsaw
 jigsaw puzzle
 jimmy
@@ -828,6 +969,8 @@ jingle bell
 jodhpurs
 jogging shoes
 john
+joota
+jootay
 journal
 joystick
 joystick controller
@@ -841,10 +984,26 @@ jumpsuit
 junction
 jungle gym
 junk
+juta
 jute bag
+kaaghaz
+kaddu kash
+kaddukash
+kagaz
+kaghaz
+kainchi
+kalam
+kaleen
+kambal
 kameez
+kancha
+kangan
+kanghi
+kangi
 karahi pot
+kashti
 kayak
+keel
 kettle
 kettle drum
 kettlebell
@@ -854,15 +1013,26 @@ keyboard
 keychain
 keyhole
 keypad
+khat
+khes
+khidki
+khilona
+khirki
+khurpi
+khussa
 kickstand
+kil
 kiln
 kilogram
 kilt
 kimono
 kiosk
 kirk
+kishti
 kit
 kit bag
+kitaab
+kitab
 kitbag
 kitchen
 kitchen knife
@@ -886,8 +1056,12 @@ knocker
 knuckle duster
 koto
 kris
+kulhaadi
 kulhad
+kulhari
+kursi
 kurta
+kurti
 lab
 lab coat
 label
@@ -895,6 +1069,8 @@ laboratory
 lace
 ladder
 ladle
+laltain
+lalten
 lamp
 lamp post
 lampshade
@@ -908,6 +1084,8 @@ laptop
 laser
 laser pointer
 lasso
+latoo
+lattu
 launch
 laundry
 laundry basket
@@ -923,6 +1101,7 @@ led
 leg warmer
 leggings
 lego
+lehenga
 lens
 letter
 letter box
@@ -932,6 +1111,7 @@ lever
 levitra
 library
 lid
+lifafa
 life jacket
 life raft
 lifeboat
@@ -972,6 +1152,7 @@ loo roll
 loom
 loop
 lorry
+lota
 lotion
 loudspeaker
 lounge
@@ -982,12 +1163,15 @@ lowrider
 luggage
 lunch box
 lunchbox
+lungi
 lute
 lyre
+maachis
 mac
 macaroni
 machine
 machinery
+machis
 macintosh
 mack
 magazine
@@ -998,6 +1182,7 @@ magnifying glass
 mailbag
 mailbox
 mailman
+maiz
 makeup
 mall
 mallet
@@ -1014,11 +1199,13 @@ marker
 mart
 mascara
 mask
+masnad
 masterpiece
 mat
 match
 matchbox
 matchstick
+matka
 mattress
 max
 maze
@@ -1045,6 +1232,7 @@ metallic
 meter
 metro
 metronome
+mez
 mic
 microchip
 microfiber
@@ -1075,14 +1263,18 @@ moccasin
 model
 modeling
 modem
+mom batti
+mombatti
 money
 money box
 monitor
 monocle
 monument
 moon buggy
+moorha
 mop
 moped
+mora
 mosaic
 mosque
 motel
@@ -1101,6 +1293,8 @@ muffler
 mug
 mulch
 mummy
+murha
+musalla
 museum
 music box
 musical box
@@ -1110,11 +1304,14 @@ nail clipper
 nail file
 nail gun
 nail polish
+nalka
 name badge
 name tag
 napkin
 napkin ring
 nappy
+naqab
+naqsha
 navigation
 neck pillow
 neckband
@@ -1215,6 +1412,7 @@ oxygen
 oxygen mask
 oxygen tank
 oyster knife
+paayal
 pacifier
 pad
 padded envelope
@@ -1223,6 +1421,8 @@ paddle
 paddle board
 padlock
 page
+pagg
+pagri
 pail
 paint
 paint roller
@@ -1231,14 +1431,18 @@ paintball
 paintbox
 paintbrush
 painting
+pajama
 pajamas
 palace
+palang
 pale
 palette
 palm pilot
 pan
 pancake pan
 panel
+pankha
+pankhaa
 pantry
 pants
 pantyhose
@@ -1253,6 +1457,8 @@ paperweight
 parachute
 parasol
 parcel
+parda
+pardah
 parka
 parking meter
 parking ticket
@@ -1260,12 +1466,16 @@ parkway
 partition
 passport
 pastry brush
+patang
 patch
+pateela
+patila
 patio
 pavement
 pavilion
 pawn
 paxil
+payal
 paycheck
 payload
 pda
@@ -1273,8 +1483,12 @@ pea shooter
 peacock feather
 pearl
 pebble
+pech
+pechkas
 pedal
 peeler
+peerhi
+peeri
 peg
 pen
 pen drive
@@ -1294,6 +1508,7 @@ peripheral
 pet bed
 pet carrier
 pharmaceutical
+phawra
 phone
 phone box
 phone case
@@ -1333,6 +1548,7 @@ pitcher
 pitchfork
 pix
 pixel
+piyala
 pizza cutter
 place mat
 placebo
@@ -1342,6 +1558,7 @@ planner
 plant
 plant pot
 plaque
+plass
 plaster
 plastic bag
 plate
@@ -1354,6 +1571,7 @@ plumbing
 plunger
 plush
 plywood
+pocha
 pocket
 pocket calculator
 pocket knife
@@ -1419,9 +1637,17 @@ push pin
 pushchair
 puzzle
 puzzle box
+pyala
+pyali
+pyjama
 pyjamas
 pylon
+qainchi
+qalam
+qaleen
+qameez
 qibla compass
+qingqi
 quad
 quad bike
 quadcopter
@@ -1438,8 +1664,10 @@ quill
 quilt
 quilting frame
 quiver
+quiz book
 quoit
 quran stand
+rabab
 rack
 racket
 radar
@@ -1457,11 +1685,17 @@ rain boots
 rain gauge
 rainbow
 raincoat
+rajai
+rakabi
 rake
+ralli
 ram
 ramp
 ranch
+randa
+rassi
 rattle
+razai
 razor
 razor blade
 reading lamp
@@ -1478,6 +1712,8 @@ refill
 reflector
 refrigerator
 regulator
+rehdi
+rehri
 remote
 remote control
 replica
@@ -1489,11 +1725,14 @@ rickshaw
 riding boots
 rifle
 rig
+riksha
+rilli
 rim
 ring
 ring binder
 rings
 rink
+risala
 road
 road sign
 roadblock
@@ -1548,6 +1787,9 @@ rum bottle
 running shoes
 runway
 rv
+saabun
+saari
+sabun
 sachet
 sack
 saddle
@@ -1555,6 +1797,7 @@ safe
 safety goggles
 safety helmet
 safety pin
+saikal
 sail
 sailboat
 salad bowl
@@ -1562,14 +1805,19 @@ salon
 saloon
 salt
 salt shaker
+salwar
 sam
 sampan
 sanctuary
 sand
 sandal
 sandbag
+sandook
+sandooq
 sandpaper
+sanduq
 sanitizer
+sarangi
 sari
 sash
 satchel
@@ -1630,19 +1878,25 @@ sewing machine
 sextant
 shack
 shaker
+shalwar
+shalwar kameez
 shampoo
 shampoo bottle
+sharara
 shaving cream
 shaving foam
 shawl
 shears
 shed
 sheepskin
+sheesha
 sheet
+shehnai
 shelf
 shell
 shelter
 sheraton
+sherwani
 shield
 shin guard
 shin pads
@@ -1650,6 +1904,7 @@ ship
 shipment
 shipping container
 shirt
+shisha
 shoe
 shoe box
 shoe lace
@@ -1683,10 +1938,12 @@ sieve
 sights
 sign
 signpost
+sikka
 silk
 silverware
 sink
 siren
+sitar
 skate
 skateboard
 skates
@@ -1862,6 +2119,7 @@ subsection
 subway
 subwoofer
 sugar bowl
+sui
 suit
 suitcase
 sun hat
@@ -1870,6 +2128,7 @@ sunglasses
 sunroof
 sunscreen
 supermarket
+surahi
 surface
 surfboard
 surfboard wax
@@ -1896,6 +2155,8 @@ sword
 sword belt
 syringe
 system
+taala
+taar
 tabla
 table
 table cloth
@@ -1912,25 +2173,43 @@ tacks
 tag
 tail light
 tailor dummy
+takhat
+takht
+takhti
+takia
+takiya
+takya
+tala
 talcum powder
 talisman
 tambour
 tambourine
 tampon
 tandoor
+tanga
 tank
 tank top
 tannoy
+tanoor
 tap
 tape
 tape deck
 tape measure
 tape recorder
 tapestry
+taraazu
+tarazu
 tarot
 tarp
+tasbeeh
+tasbih
+tasla
 tassel
+tasveer
+tasweer
+tauliya
 tavern
+tawa
 taxi
 tea bag
 tea cosy
@@ -1948,6 +2227,7 @@ teaspoon
 technical
 teddy
 teddy bear
+tehmad
 telegraph
 telephone
 telephone booth
@@ -1967,7 +2247,11 @@ terminal
 terrace
 test tube
 textile
+thaal
+thaila
+thali
 theater
+thela
 therapeutic
 thermal
 thermometer
@@ -1989,6 +2273,7 @@ tie
 tie clip
 tie pin
 tights
+tijori
 tile
 tiller
 timer
@@ -2010,10 +2295,15 @@ toilet brush
 toilet paper
 toilet seat
 token
+tokri
+tolia
+toliya
 tomb
 tombstone
+tonga
 tongs
 tonic
+tonti
 tool
 tool belt
 tool box
@@ -2025,8 +2315,10 @@ toothpaste
 toothpick
 top
 top hat
+topi
 torch
 torpedo
+toshak
 total
 tote
 tote bag
@@ -2384,6 +2676,8 @@ yoke
 yoyo
 yurt
 zamzam bottle
+zanjeer
+zanjir
 zardozi
 zari
 zebra crossing

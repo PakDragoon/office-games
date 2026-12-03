@@ -24,3 +24,6 @@ wakeboarding, walking, water polo, water skiing, weightlifting, windsurfing, wre
 xiangqi
 yachting, yoga, yacht racing, yabusame, yo yo
 zorbing, zumba, zip lining, zipline, zurkhaneh, zone ball
+
+# Added Dec 3
+wingsuit flying, bungee jumping

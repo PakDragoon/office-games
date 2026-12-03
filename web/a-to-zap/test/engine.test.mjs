@@ -75,6 +75,25 @@ test('judge: plurals are checked against the singular', () => {
   eq(E.judge('B', 'animal', 'berries', has).status, 'list');
   eq(E.judge('Z', 'animal', 'zs', has).status, 'unknown');
 });
+test('fold: Roman Urdu spellings meet, distinct sounds stay apart', () => {
+  for (const [a, b] of [['aaloo', 'alu'], ['aalu', 'aloo'], ['peela', 'pila'], ['biryani', 'biriyani'], ['bhindi', 'bindi'],
+    ['qeema', 'keema'], ['fatimah', 'fatima'], ['billi', 'bili'], ['gilli danda', 'gillidanda'], ['saleem', 'salim']]) {
+    eq(E.fold(a), E.fold(b), `${a} / ${b}`);
+  }
+  ok(E.fold('khana') !== E.fold('kana'), 'kh is kept');
+  ok(E.fold('bath') !== E.fold('bat'), 'th is kept');
+  ok(E.fold('ghora') !== E.fold('gora'), 'gh is kept');
+});
+test('judge: the folded list is asked by "<category>:<key>", only for keys of 3+ letters', () => {
+  const asked = [];
+  const h = (cat, w) => { asked.push(`${cat}|${w}`); return cat === E.FOLDED && w === 'produce:alu'; };
+  eq(E.judge('A', 'produce', 'Aaloo', h).status, 'list');
+  eq(E.judge('A', 'animal', 'Aaloo', h).status, 'unknown', 'the key is per category');
+  ok(asked.includes('produce|aaloo') && asked.includes(`${E.FOLDED}|produce:alu`));
+  asked.length = 0;
+  eq(E.judge('A', 'produce', 'aam', h).status, 'unknown');
+  ok(!asked.some((a) => a.startsWith(E.FOLDED)), '"aam" folds to "am": too short to look up');
+});
 test('judge: a single letter is never taken from a list', () => {
   eq(E.judge('A', 'animal', 'a', () => true).status, 'unknown');
 });
@@ -270,6 +289,35 @@ test('lists: Pakistani names, places and dishes are there', () => {
   ok(listFor('name').includes('hassan') && listFor('name').includes('ayesha') && listFor('name').includes('zubair'));
   ok(listFor('place').includes('lahore') && listFor('place').includes('hunza') && listFor('place').includes('gulshan e iqbal'));
   ok(listFor('food').includes('biryani') && listFor('food').includes('nihari') && listFor('food').includes('haleem'));
+});
+
+const folded = new Set(listFor(E.FOLDED));
+const realHas = (cat, w) => (cat === E.FOLDED ? folded : new Set(listFor(cat))).has(w);
+test('list folded: "<category>:<key>" lines, sorted in code-unit order, every key already folded', () => {
+  const lines = listFor(E.FOLDED);
+  ok(lines.length > 3000, `only ${lines.length} keys`);
+  for (let i = 0; i < lines.length; i++) {
+    const [cat, key, extra] = lines[i].split(':');
+    if (!E.CATEGORY_IDS.includes(cat) || !key || extra !== undefined || E.fold(key) !== key) throw new Error(`bad line ${JSON.stringify(lines[i])}`);
+    if (i && !(lines[i - 1] < lines[i])) throw new Error(`out of order or duplicate at ${JSON.stringify(lines[i])}`);
+  }
+});
+test('lists: Roman Urdu answers are accepted without a vote, in the spellings people type', () => {
+  const yes = [['produce', 'aloo'], ['produce', 'Aalu'], ['produce', 'gobhi'], ['produce', 'bhindi'], ['produce', 'amrood'], ['produce', 'kela'],
+    ['produce', 'Tarbooz'], ['produce', 'pyaz'], ['animal', 'bakri'], ['animal', 'billi'], ['animal', 'ullu'], ['animal', 'gaye'], ['animal', 'Haathi'],
+    ['colour', 'laal'], ['colour', 'neela'], ['colour', 'peela'], ['colour', 'Pila'], ['colour', 'hara'], ['colour', 'gulabi'],
+    ['body', 'haath'], ['body', 'sar'], ['body', 'aankh'], ['body', 'ankh'], ['job', 'darzi'], ['job', 'nai'], ['job', 'mochi'], ['job', 'dhobi'],
+    ['food', 'biryani'], ['food', 'biriyani'], ['food', 'nihari'], ['food', 'haleem'], ['food', 'karahi'], ['food', 'samosa'], ['food', 'jalebi'], ['food', 'Jalaibi'],
+    ['sport', 'kabaddi'], ['sport', 'gilli danda'], ['sport', 'Gulli Danda'], ['thing', 'charpai'], ['thing', 'chamach'], ['thing', 'Takiya'],
+    ['name', 'Bilal'], ['name', 'Zainab'], ['name', 'Hamza'], ['name', 'Ayesha'], ['name', 'Fatimah'], ['name', 'Saleem'], ['name', 'Saliim'],
+    ['place', 'Sharjah'], ['place', 'Abbotabad'], ['place', 'Madinah'], ['place', 'Sialkot']];
+  for (const [cat, raw] of yes) eq(E.judge(raw[0], cat, raw, realHas).status, 'list', `${cat} ${raw}`);
+});
+test('lists: wrong answers still go to the vote (the loose match never reaches English words or rude ones)', () => {
+  const no = [['animal', 'ship'], ['animal', 'gay'], ['animal', 'bed'], ['animal', 'rich'], ['animal', 'chill'], ['place', 'lion'], ['place', 'deer'],
+    ['thing', 'sheep'], ['produce', 'tory'], ['body', 'much'], ['job', 'day'], ['colour', 'harry'], ['produce', 'phalli'], ['food', 'zorblax'],
+    ['animal', 'kutti'], ['produce', 'apple pie'], ['colour', 'kela']];
+  for (const [cat, raw] of no) eq(E.judge(raw[0], cat, raw, realHas).status, 'unknown', `${cat} ${raw}`);
 });
 
 console.log(`${passed} passed, ${failed} failed`);
