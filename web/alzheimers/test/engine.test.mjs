@@ -129,4 +129,12 @@ ok('suggestions avoid what is already written', () => {
   assert.ok(!s.includes('pizza'));
 });
 
+ok('filled and suggested words are always ones wordsProblem accepts (no 4-word Liar entries)', () => {
+  for (let i = 0; i < 50; i++) {
+    assert.equal(E.wordsProblem(E.fillWords([], rnd)), '');
+    assert.equal(E.wordsProblem(E.suggestions(rnd)), '');
+  }
+  for (const w of E.suggestions(rnd, 5000)) assert.equal(E.cleanWord(w), w, `"${w}" changes when cleaned`);
+});
+
 console.log(`${n} passed, 0 failed`);

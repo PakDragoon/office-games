@@ -15,7 +15,7 @@ for (const d of E.DECKS.filter((x) => !x.numbers)) {
   const lines = text.split('\n').filter(Boolean);
   const sorted = [...lines].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));   // plain code-unit order, like LC_ALL=C sort
   assert.deepEqual(lines, sorted, `${d.id}.txt is not sorted with LC_ALL=C sort`);
-  assert.ok(lines.length >= 130 && lines.length <= 300, `${d.id} has ${lines.length} cards`);
+  assert.ok(lines.length >= 250 && lines.length <= 400, `${d.id} has ${lines.length} cards`);
   const deck = deckOf(d.id);
   assert.equal(deck.entries.length, lines.length);
   const seen = new Map();
@@ -162,6 +162,16 @@ assert.ok(find(animals, 'Walrus') >= 0 && find(animals, 'Wallaby') >= 0);
 // aliases are tolerant by their own length
 assert.ok(match(famous, 'Albert Einstein', 'einstien'), 'alias: 8 letters, a swap');
 assert.ok(!match(famous, 'Albert Einstein', 'einsten x'));
+// alternate spellings of the newer cards: desi dishes, Pakistani names, objects with local names
+assert.ok(match(food, 'Gol Gappay', 'pani puri') && match(food, 'Gol Gappay', 'golgappe'));
+assert.ok(match(food, 'Keema', 'qeema') && match(food, 'Okra', 'bhindi'));
+assert.ok(!match(food, 'Zinger Burger', 'ginger'), 'another card, not a typo');
+assert.ok(match(famous, 'Misbah-ul-Haq', 'misbah ul haq') && match(famous, 'Misbah-ul-Haq', 'Misbah'));
+assert.ok(match(famous, 'Arshad Nadeem', 'arshad nadim'), '1 edit');
+assert.ok(match(famous, 'Saladin', 'salahuddin ayyubi'));
+assert.ok(match(objects, 'USB Drive', 'pen drive') && match(objects, 'Wardrobe', 'almirah'));
+assert.ok(!match(objects, 'Tablet', 'table'), 'Table is its own card');
+assert.ok(match(jobs, 'Night Watchman', 'chowkidar') && match(animals, 'T-Rex', 't rex'));
 // bad input never throws
 for (const bad of [undefined, null, 5, {}, [], 'a'.repeat(5000)]) assert.equal(E.guessMatches(bad, animals, 0), false);
 assert.equal(E.guessMatches('cat', animals, 99999), false);

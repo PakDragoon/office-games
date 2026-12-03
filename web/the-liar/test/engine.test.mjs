@@ -16,8 +16,8 @@ for (const [cat, words] of Object.entries(CATEGORIES)) {
     total++;
   }
 }
-assert.ok(total >= 1500, `only ${total} words`);
-assert.ok(CATEGORY_NAMES.length >= 25);
+assert.ok(total >= 2200, `only ${total} words`);
+assert.ok(CATEGORY_NAMES.length >= 35);
 
 // 2. Picking words: no repeats until a category runs out, then it starts over
 let rnd = E.mulberry32(1);

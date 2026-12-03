@@ -61,6 +61,10 @@ export function cleanWord(raw) {
 /** How two words are compared for repeats: lower case, letters and numbers only. */
 export const wordKey = (w) => String(w ?? '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '');
 
+// The Liar's words that also pass cleanWord as they are (at most 3 words and 24 characters), so a filled or
+// suggested box is never one wordsProblem turns down ("man of the match" is 4 words)
+const DRAWABLE = CATEGORY_NAMES.flatMap((c) => CATEGORIES[c]).filter((w) => cleanWord(w) === w);
+
 /**
  * A list of 12 from what someone typed: cleaned, repeats and blanks dropped and the gaps filled with random things
  * that are easy to draw (The Liar's word list), never one already in the list.
@@ -73,7 +77,7 @@ export function fillWords(raw, rnd) {
     const k = wordKey(c);
     if (c && !seen.has(k)) { out.push(c); seen.add(k); }
   }
-  const pool = CATEGORY_NAMES.flatMap((c) => CATEGORIES[c]).filter((w) => !seen.has(wordKey(w)));
+  const pool = DRAWABLE.filter((w) => !seen.has(wordKey(w)));
   for (const w of shuffle(pool, rnd)) {
     if (out.length >= BOXES) break;
     if (!seen.has(wordKey(w))) { out.push(w); seen.add(wordKey(w)); }
@@ -93,7 +97,7 @@ export function wordsProblem(raw) {
 /** Suggestions for an empty box: a few random things to draw. */
 export function suggestions(rnd, n = BOXES, avoid = []) {
   const skip = new Set(avoid.map(wordKey));
-  return shuffle(CATEGORY_NAMES.flatMap((c) => CATEGORIES[c]).filter((w) => !skip.has(wordKey(w))), rnd).slice(0, n);
+  return shuffle(DRAWABLE.filter((w) => !skip.has(wordKey(w))), rnd).slice(0, n);
 }
 
 // ---------- The drawing timeline ----------

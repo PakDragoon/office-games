@@ -1,16 +1,21 @@
+Air Conditioner|ac|aircon
 Alarm Clock
 Ambulance
 Anchor
 Apron
 Axe
 Backpack|rucksack|school bag
+Ball
 Balloon
 Bandage|band-aid
+Barbecue Grill|bbq|barbecue
+Baseball Bat
 Basket
 Basketball
 Bathtub|bath
 Battery
 Bed
+Bedsheet|bed sheet
 Bell
 Belt
 Bench
@@ -18,108 +23,179 @@ Bicycle|bike
 Binoculars
 Blanket
 Blender
+Board Game
 Book
+Bookmark
+Bookshelf|bookcase
 Boot|boots
 Bottle
 Bowl
 Box
 Bracelet
+Brick
+Briefcase
 Broom
 Brush
+Bubble Wrap
 Bucket
 Bulb|light bulb
+Bunk Bed
 Bus
 Button
 Calculator
 Calendar
 Camera
+Can Opener|tin opener
 Candle
 Cap|baseball cap
 Car
 Carpet|rug
 Chair
 Chalk
+Chandelier
 Charger|phone charger
+Chess Board|chessboard
+Chopsticks
+Clipboard
 Clock
+Clothes Peg|clothespin
 Cloud
 Coat|jacket
+Coin
 Comb
 Compass
 Computer Mouse|mouse
 Computer|pc
 Cooler
+Cotton Buds|cotton swab
 Couch|sofa
 Crayon
+Credit Card|debit card|atm card
 Crown
+Crutches
 Cup|mug
 Curtain
 Cushion|pillow
+Cutting Board|chopping board
+Dartboard|dart board
+Deodorant|deo|body spray
 Desk
 Diary
 Dice
 Dishwasher
 Doll
 Door
+Doorbell|door bell
+Doormat
+Drawer
 Drill
 Drum
+Dumbbell
 Dustbin|trash can|rubbish bin
 Earphones|headphones
+Earrings
 Eraser|rubber
+Extension Cord|extension board|extension lead
+Fairy Lights|string lights
 Fan|ceiling fan
 Fence
+File Folder|folder
 Fire Extinguisher
+Fishing Rod|fishing pole
 Flag
 Flashlight|torch
+Flower Pot|plant pot|gamla
 Flute
+Football|soccer ball
 Fork
 Fridge|refrigerator
 Frying Pan|pan
+Funnel
+Game Controller|controller|gamepad
+Gas Cylinder
 Gate
+Generator
 Glasses|spectacles
+Globe
 Gloves
 Glue
+Goggles
+Grater
 Guitar
+Hair Clip
+Hairbrush|hair brush
 Hairdryer|hair dryer
 Hammer
+Hammock
+Hand Sanitizer|sanitizer
 Handbag|ladies bag
 Hanger|coat hanger
 Hat
+Heater
 Helmet
+High Heels|heels
+Highlighter
+Hockey Stick
 Hose
+Hourglass|sand timer
+Hula Hoop
+ID Card|identity card|cnic
+Ironing Board
 Iron|clothes iron
 Jar
 Jeans
+Jigsaw Puzzle|jigsaw
+Jug|pitcher
+Jump Rope|skipping rope
 Kettle
 Key
 Keyboard
+Keychain|key ring|keyring
 Kite
 Knife
 Ladder
+Ladle
 Lamp
+Lantern
 Laptop
+Laundry Basket
 Lawnmower|lawn mower
 Letter|envelope
+Light Switch
 Lighter
+Lipstick
 Lock|padlock
+Lunch Box|lunchbox|tiffin
 Magnet
+Magnifying Glass|magnifier
 Map
 Marker
 Mask
 Matchbox|matches
 Mattress
+Measuring Tape|tape measure
+Megaphone
 Microphone|mic
 Microwave
 Mirror
 Mobile Phone|phone|smartphone|cell phone
 Monitor|screen
 Mop
+Mosquito Net
 Motorcycle|motorbike
+Mouse Trap|mousetrap
 Nail
+Nail Clipper|nail cutter
+Nail Polish|nail paint
+Napkin|serviette
 Necklace
 Needle
+Newspaper
 Notebook
 Oven
+Oven Mitt|oven glove
 Paintbrush
+Painting
 Paper
 Paperclip
 Parachute
@@ -127,83 +203,136 @@ Passport
 Pen
 Pencil
 Pencil Sharpener|sharpener
+Perfume|fragrance
+Photo Frame|picture frame
 Piano
+Piggy Bank
+Plastic Bag|polythene bag|shopper
 Plate
+Playing Cards|deck of cards
 Pliers
 Plug
+Plunger
 Pot|cooking pot
+Power Bank|powerbank
+Pram|stroller|pushchair
+Prayer Mat|prayer rug|jainamaz
+Pressure Cooker
 Printer
+Projector
 Radio
 Rain Boots|gumboots
 Raincoat
+Rake
 Razor
 Remote Control|remote|tv remote
 Ring
+Rocking Chair
+Rolling Pin|belan
 Rope
+Router|wifi router
+Rubber Band|elastic band
 Rubber Duck
 Ruler|scale
 Safety Pin
+Sandals
 Saw
 Scarf
 Scissors
+Screw
 Screwdriver
+Sewing Machine
 Shampoo
 Shirt|t-shirt
+Shoelace|shoe lace
 Shoe|shoes|sneakers
 Shopping Cart|trolley
 Shovel|spade
 Shower
+Sieve|strainer
 Sink
 Skateboard
+Sleeping Bag
 Slippers|flip flops
+Smartwatch|smart watch
+Snow Globe
 Soap
 Socks|sock
+Spatula
+Speaker|bluetooth speaker
+Sponge
 Spoon
+Spray Bottle
 Stamp
 Stapler
 Stethoscope
+Sticky Note|post it
+Stool
+Stopwatch
 Stove|cooker
+Straw|drinking straw
 Suitcase|luggage
 Sunglasses
+Sunscreen|sunblock|sun cream
 Sweater|jumper
 Swing
 Syringe
 Table
+Tablet|ipad
 Tape
 Tea Bag
 Teapot
 Teddy Bear
 Telephone|landline
 Telescope
+Tennis Ball
+Tennis Racket|racket|racquet
 Tent
 Thermometer
+Thermos|flask
 Thread
 Ticket
 Tie|necktie
 Tissue|tissues
 Toaster
 Toilet
+Toilet Paper|toilet roll
+Tongs
+Toolbox|tool box
 Toothbrush
 Toothpaste
+Toothpick
 Towel
 Toy Car
 Tractor
+Traffic Cone
 Train
 Tray
+Treadmill
 Tree House
 Trophy
 Trumpet
+Tweezers
+USB Drive|usb|flash drive|pen drive
 Umbrella
 Vacuum Cleaner|hoover|vacuum
 Vase
 Violin
+Walking Stick
 Wallet|purse
+Wardrobe|cupboard|almirah
 Washing Machine
 Watch|wristwatch
 Water Bottle
+Watering Can
+Webcam
+Wet Wipes|wipes
 Wheelbarrow
 Wheelchair
 Whistle
+Whiteboard|white board
 Windmill
 Window
+Wrench|spanner
+Yo-Yo|yoyo
 Zip|zipper

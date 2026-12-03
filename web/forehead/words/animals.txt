@@ -13,6 +13,7 @@ Baboon
 Badger
 Barracuda
 Bat
+Beagle
 Bear
 Beaver
 Beetle
@@ -23,29 +24,39 @@ Blue Whale|bluewhale
 Boar|wild boar
 Bobcat
 Buffalo|water buffalo
+Bulbul
 Bull
+Bulldog
+Bumblebee|bumble bee
 Butterfly
+Calf
 Camel
 Canary
 Capybara
 Cardinal
 Caribou
+Carp
 Caterpillar
 Catfish
 Cat|kitty|kitten
 Centipede
 Chameleon
 Cheetah
+Chick
 Chicken|hen
+Chihuahua
 Chimpanzee|chimp
 Chinchilla
 Chipmunk
+Cicada
 Clam
 Clownfish|nemo
 Cobra|king cobra
+Cockatoo
 Cockroach|roach
 Cod
 Condor
+Corgi
 Cow
 Coyote
 Crab
@@ -54,15 +65,20 @@ Cricket
 Crocodile|croc
 Crow
 Cuckoo
+Dachshund|sausage dog
+Dalmatian
 Deer
 Dingo
 Dinosaur
+Doberman
+Dodo
 Dog|puppy|doggy
 Dolphin
 Donkey
 Dove
 Dragonfly
 Duck
+Duckling
 Eagle|bald eagle
 Eel
 Elephant
@@ -73,30 +89,42 @@ Ferret
 Finch
 Firefly
 Flamingo
+Flea
 Fly|housefly
 Fox
 Frog
 Gazelle
 Gecko
 Gerbil
+German Shepherd|alsatian
+Gibbon
 Giraffe
 Goat
+Golden Retriever
 Goldfish
 Goose
 Gorilla
 Grasshopper
+Great Dane
+Greyhound
+Grizzly Bear|grizzly
 Guinea Pig
 Gull|seagull
+Hammerhead Shark|hammerhead
 Hamster
 Hare
 Hawk
 Hedgehog
+Hermit Crab
 Heron
 Hippo|hippopotamus
+Hoopoe|hudhud
 Hornet
 Horse|pony
 Hummingbird
+Husky|siberian husky
 Hyena
+Ibex
 Ibis
 Iguana
 Jackal
@@ -106,8 +134,11 @@ Kangaroo
 Kingfisher
 Kiwi
 Koala
+Koi|koi fish
 Komodo Dragon|komodo
+Labrador|labrador retriever
 Ladybug|ladybird
+Leech
 Lemming
 Lemur
 Leopard
@@ -115,12 +146,19 @@ Lion
 Lizard
 Llama
 Lobster
+Locust
+Lovebird|love bird
 Lynx
 Macaw
+Mackerel
 Magpie
+Mammoth|woolly mammoth
 Manatee|sea cow
 Mandrill
+Markhor
 Meerkat
+Millipede
+Mole
 Mongoose
 Monkey
 Moose
@@ -128,6 +166,8 @@ Mosquito
 Moth
 Mouse
 Mule
+Mussel
+Myna|mynah|maina
 Narwhal
 Newt
 Nightingale
@@ -142,63 +182,88 @@ Owl
 Ox|oxen
 Oyster
 Panda|giant panda
+Pangolin
 Panther|black panther
 Parakeet|budgie
 Parrot
+Partridge
 Peacock|peafowl
 Pelican
 Penguin
+Persian Cat
 Pheasant
 Pigeon
 Pig|piglet
 Piranha
 Platypus
 Polar Bear
+Pomeranian
+Poodle
 Porcupine
 Prawn
+Praying Mantis|mantis
+Pterodactyl
+Pufferfish|puffer fish|blowfish
 Puffin
+Pug
 Puma|cougar|mountain lion
 Python
 Quail
 Rabbit|bunny
 Raccoon
+Ram
 Rat
+Rattlesnake
 Raven
+Red Panda
 Reindeer
 Rhino|rhinoceros
 Roadrunner
 Robin
 Rooster|cockerel
+Rottweiler
+Saint Bernard|st bernard
 Salamander
 Salmon
 Sardine
 Scorpion
+Sea Lion
+Sea Urchin
 Seahorse
 Seal
 Shark|great white
 Sheep|lamb
 Shrimp
+Siamese Cat
+Silkworm
 Skunk
 Sloth
 Slug
 Snail
 Snake
+Snow Leopard
 Sparrow
 Spider
 Squid
 Squirrel
 Starfish|sea star
+Stick Insect
 Stingray
 Stork
 Swallow
 Swan
+Swordfish
+T-Rex|t rex|tyrannosaurus|tyrannosaurus rex
+Tadpole
 Tapir
 Tarantula
+Tasmanian Devil
 Termite
 Tiger
 Toad
 Tortoise
 Toucan
+Triceratops
 Trout
 Tuna
 Turkey
@@ -210,6 +275,8 @@ Warthog
 Wasp
 Weasel
 Whale
+Whale Shark
+Wildebeest|gnu
 Wolf
 Wolverine
 Wombat
