@@ -14,4 +14,10 @@ export interface Env {
   FIREBASE_PROJECT: string;
   /** HMAC key for guest ids and daily seeds (wrangler secret). */
   SERVER_SECRET?: string;
+  /** "1" closes the site with a maintenance page (dashboard variable; see server/src/maintenance.ts). */
+  MAINTENANCE?: string;
+  /** Optional one line shown on the maintenance page. */
+  MAINTENANCE_MESSAGE?: string;
+  /** Optional secret: ?bypass=<key> lets that browser in while the site is closed. */
+  MAINTENANCE_KEY?: string;
 }

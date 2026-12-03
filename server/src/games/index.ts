@@ -7,8 +7,10 @@ import { forehead } from './forehead';
 import { guesstimate } from './guesstimate';
 import { lettuce } from './lettuce';
 import { liar } from './liar';
+import { lowball } from './lowball';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
+import { peckingOrder } from './pecking-order';
 import { pinDrop } from './pin-drop';
 import { rotten } from './rotten';
 import { secretSauce } from './the-secret-sauce';
@@ -28,6 +30,8 @@ export const GAMES: Record<string, GameModule> = {
   'a-to-zap': atozap,
   alzheimers,
   'the-secret-sauce': secretSauce,
+  'pecking-order': peckingOrder,
   'pin-drop': pinDrop,
   ludo,
+  lowball,
 };

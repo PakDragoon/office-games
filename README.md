@@ -15,6 +15,8 @@ Free real-time multiplayer browser games, served by one Cloudflare Worker:
 | `/fast-fingers/` | Fast Fingers | rooms, Quick Play | practice |
 | `/lettuce-party/` | Lettuce Party | rooms, Quick Play | – |
 | `/a-to-zap/` | A to Zap | rooms, Quick Play | – |
+| `/lowball/` | Lowball | rooms, Quick Play | – |
+| `/pecking-order/` | Pecking Order | rooms, Quick Play | – |
 | `/pin-drop/` | Pin Drop | rooms, Quick Play | – |
 
 Every room is a Durable Object: the server holds the secrets, checks every move, runs the timers,

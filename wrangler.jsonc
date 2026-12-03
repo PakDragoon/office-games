@@ -10,7 +10,9 @@
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",
-    "run_worker_first": ["/*/ws", "/api/*"]
+    // Pages (paths ending in / or .html) also run the Worker so the maintenance switch can close them; CSS, JS,
+    // images and word lists still come straight from the asset layer without counting as Worker requests.
+    "run_worker_first": ["/*/ws", "/api/*", "/", "/*/", "/**.html"]
   },
   // Word lists are bundled as plain strings and searched in place (see server/src/core/words.ts)
   "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
@@ -37,5 +39,7 @@
   // "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "office_games_events" }],
   "triggers": { "crons": ["5 0 * * *"] },
   "vars": { "FIREBASE_PROJECT": "wordle-party-81870" },
+  // Deploys keep variables set in the dashboard: MAINTENANCE (and MAINTENANCE_MESSAGE) live only there, never here.
+  "keep_vars": true,
   "observability": { "enabled": true }
 }

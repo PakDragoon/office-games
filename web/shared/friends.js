@@ -19,8 +19,10 @@ const GAME_NAMES = {
   'a-to-zap': 'A to Zap',
   alzheimers: 'Alzheimer’s',
   'the-secret-sauce': 'The Secret Sauce',
+  'pecking-order': 'Pecking Order',
   'pin-drop': 'Pin Drop',
   ludo: 'Ludo',
+  lowball: 'Lowball',
 };
 const gameName = (id) => GAME_NAMES[id] || id;
 
