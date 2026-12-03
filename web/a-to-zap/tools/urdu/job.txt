@@ -1,0 +1,25 @@
+# Roman Urdu answers for job, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+adakar, adakara, arhti, attar, aya, ayah
+baghban, barhai, bawarchi, beopari, byopari
+chai wala, chaiwala, chaprasi, charwaha, chaukidar, chemist, chowkidar, compounder, conductor
+daai, daakia, dai, dakia, darban, darzi, dhobi, dhuniya, doodh wala, doodhwala, driver, dukaandar, dukandar
+fauji
+gawaiya, gawala, ghari saz, gharisaz, gulukar, gwala
+hafiz, hajjam, hakeem, hakim, halwai, hawaldar
+imam
+jadugar, jarrah, joota saz, julaha
+kaarigar, kabadi, kabari, kabariwala, karigar, kasai, khakroob, khalasi, khansama, khateeb, khatib, khazanchi, khidmatgar, khiladi, kisan, kotwal, kumhar
+lakarhara, lohar
+maali, maasi, machera, machhera, madari, malah, mali, mallah, mashki, masi, maulvi, mazdoor, mazdur, mistri, moazzin, mochi, mohafiz, molvi, moulvi, muallim, muezzin, mufti, munshi, munsif, musawwir
+naai, naanbai, nai, nambardar, nanbai, naukar, nigran, nokar, numberdar, nurse
+pahalwan, pansari, patwari, pehlwan, peon, pesh imam, phal wala
+qari, qasaai, qasai, qasid, qassab, qawwal
+raj mistri, rang saz, rangrez, rangsaz, rickshaw wala
+sabzi farosh, sabzi wala, sabziwala, sapera, saqqa, sarraf, saudagar, shair, shayar, sipahi, sonar, sunar
+tabeeb, tajir, tarkhaan, tarkhan, tehsildar, thanedar, theekedar, thekedar
+ustaad, ustad, ustani
+vakeel
+wakeel, wakil
+zamindar

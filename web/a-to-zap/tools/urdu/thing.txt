@@ -1,0 +1,23 @@
+# Roman Urdu answers for thing, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+aaina, aara, achkan, aina, ainak, ajrak, akhbar, almari, almirah, angeethi, angithi, angoothi, anguthi
+baalti, bail gari, bailgari, bakas, baksa, balti, bansuri, basta, batti, batua, batwa, belan, belcha, bistar, bori, botal, burka, burqa
+chaabi, chaadar, chaaku, chabi, chadar, chaddar, chakki, chakla, chaku, chalni, chamach, chamcha, chammach, chappal, charagh, charkhi, charpai, charpoy, chashma, chatai, chatri, chhalla, chhalni, chhat, chhatri, chhuri, chimta, chingchi, chirag, chiragh, choolha, choori, chudi, chulha, chunri, churi
+dabba, daranti, dari, darranti, darwaaza, darwaza, dawat, deewar, degchi, dekchi, dhaaga, dhaga, dhol, dholak, dhoti, dibba, diwan, diwar, diya, dor, dupatta
+fanoos
+gaadi, gaari, gadda, gaddi, gajra, galeecha, gao takiya, gari, ghadi, ghanti, ghara, gharara, ghari, gharra, gharri, ghilaf, ghubara, ghulel, ghungroo, ghungru, gilaf, gubbara, gudiya, gulel, guriya
+haar, handi, harmonium, hathoda, hathora, hawai jahaz, hijab, hukka, huqqa
+istree, istri
+jaali, jahaaz, jahaz, jai namaz, jainamaz, jali, janamaz, jhaadu, jhadu, jhanda, jharu, jhoola, jhula, jhumka, jhumkay, joota, jootay, juta
+kaaghaz, kaddu kash, kaddukash, kagaz, kaghaz, kainchi, kalam, kaleen, kambal, kameez, kancha, kangan, kanghi, kangi, kashti, keel, khat, khes, khidki, khilona, khirki, khurpi, khussa, kil, kishti, kitaab, kitab, kulhaadi, kulhari, kursi, kurta, kurti
+laltain, lalten, latoo, lattu, lehenga, lifafa, lota, lungi
+maachis, machis, maiz, masnad, matka, mez, mom batti, mombatti, moorha, mora, murha, musalla
+nalka, naqab, naqsha
+paayal, pagg, pagri, pajama, palang, pankha, pankhaa, parda, pardah, patang, pateela, patila, payal, pech, pechkas, peerhi, peeri, phawra, piyala, plass, pocha, pyala, pyali, pyjama
+qainchi, qalam, qaleen, qameez, qingqi
+rabab, rajai, rakabi, ralli, randa, rassi, razai, rehdi, rehri, rickshaw, riksha, rilli, risala
+saabun, saari, sabun, saikal, salwar, sandook, sandooq, sanduq, sarangi, sari, shalwar, shalwar kameez, sharara, sheesha, shehnai, sherwani, shisha, sikka, sitar, sui, surahi
+taala, taar, tabla, takhat, takht, takhti, takia, takiya, takya, tala, tandoor, tanga, tanoor, taraazu, tarazu, tasbeeh, tasbih, tasla, tasveer, tasweer, tauliya, tawa, tehmad, thaal, thaila, thali, thela, tijori, tokri, tolia, toliya, tonga, tonti, topi, toshak
+waistcoat
+zanjeer, zanjir

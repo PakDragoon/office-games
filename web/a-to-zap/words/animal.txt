@@ -6,6 +6,7 @@ adder
 african elephant
 agama
 agouti
+ajgar
 albatross
 alligator
 alpaca
@@ -27,16 +28,29 @@ auk
 avocet
 axolotl
 aye aye
+baaz
 babbler
 baboon
+bachhda
+bachhra
 badger
+bagla
+bail
+bakra
+bakri
 bald eagle
+bandar
 bandicoot
 barnacle
 barracuda
 basilisk
 bass
 bat
+bataakh
+batak
+batakh
+bater
+baz
 bear
 beaver
 bedbug
@@ -45,7 +59,22 @@ bee eater
 beetle
 bengal fox
 bengal tiger
+bhaalu
+bhains
+bhainse
+bhalu
+bhanwra
+bhed
+bhedia
+bhens
+bher
+bheriya
+bichhu
+bichoo
+bichu
 bighorn
+bili
+billi
 bird
 bison
 bittern
@@ -100,21 +129,39 @@ catfish
 cattle
 centipede
 chaffinch
+chakor
 chameleon
+chamgadad
+chamgadar
 chamois
 char
 cheel
+cheenti
+cheeta
 cheetah
+chhachhundar
+chhipkali
 chick
 chickadee
 chicken
+chidiya
 chimp
 chimpanzee
 chinchilla
 chinkara
+chipkali
 chipmunk
+chiriya
+chirya
+chiunti
+chooha
+choohay
+chooza
 chough
+chuha
+chuhiya
 chukar
+chuza
 cicada
 cichlid
 civet
@@ -155,6 +202,7 @@ dachshund
 daddy longlegs
 dalmatian
 damselfly
+dariyai ghora
 deer
 desert fox
 dhole
@@ -175,6 +223,7 @@ dromedary
 duck
 duckling
 dugong
+dumba
 dung beetle
 dunlin
 eagle
@@ -192,6 +241,7 @@ elk
 emu
 ermine
 eurasian eagle owl
+fakhta
 falcon
 fantail
 fawn
@@ -215,16 +265,34 @@ frog
 fruit bat
 fruit fly
 fulmar
+gaay
+gaaye
 gadfly
+gadha
+gadhaa
+gai
+gainda
+gaindaa
 gannet
 gar
 garter snake
+gaye
 gazelle
 gecko
+geedar
 gerbil
 gharial
+ghariyal
+ghoda
+ghonga
+ghora
 gibbon
+gidar
+giddh
+gidh
 gila monster
+gilehri
+gilheri
 giraffe
 glow worm
 gnat
@@ -252,17 +320,22 @@ grub
 guanaco
 guillemot
 guinea pig
+gulehri
 gull
 guppy
 gurnard
 gyrfalcon
+haathi
 haddock
 hake
 halibut
 hamster
+hans
+haran
 hare
 harpy eagle
 harrier
+hathi
 hawk
 hedgehog
 hen
@@ -272,6 +345,7 @@ himalayan brown bear
 himalayan monal
 hippo
 hippopotamus
+hiran
 hobby
 hog
 honeybee
@@ -285,6 +359,7 @@ houbara bustard
 hound
 house sparrow
 housefly
+hudhud
 hummingbird
 husky
 hyena
@@ -293,12 +368,14 @@ ibex
 ibis
 iguana
 impala
+inchworm
 indian cobra
 indian elephant
 indian pangolin
 indian peafowl
 indian rhino
 indus dolphin
+indus river dolphin
 insect
 irish setter
 isopod
@@ -310,12 +387,31 @@ jaguar
 jay
 jellyfish
 jerboa
+jheenga
+jhinga
 john dory
+jonk
+jugnu
 jungle cat
 jungle crow
+kabootar
+kabutar
+kachhua
+kachua
+kachwa
 kangaroo
 katydid
+kaua
+kauwa
+kawa
+kawwa
+keera
+keeray
+kekda
+kekra
 kestrel
+khachar
+khargosh
 kid
 killer whale
 kingfish
@@ -328,6 +424,7 @@ kittiwake
 kiwi
 knot
 koala
+kobra
 kodiak
 koel
 koi
@@ -336,10 +433,13 @@ kookaburra
 krait
 krill
 kudu
+kutta
 labrador
 lacewing
 ladybird
 ladybug
+lakarbagga
+lakarbaggha
 lamb
 lammergeier
 lamprey
@@ -360,6 +460,8 @@ lizard
 llama
 lobster
 locust
+lomdi
+lomri
 loon
 loris
 louse
@@ -368,10 +470,22 @@ lynx
 lyrebird
 macaque
 macaw
+machar
+machhar
+machhli
+machli
 mackerel
+magar mach
+magarmach
 maggot
 magpie
 mahi mahi
+maina
+maindak
+makdi
+makhi
+makkhi
+makri
 mallard
 mamba
 manatee
@@ -386,6 +500,8 @@ mastiff
 mayfly
 mealworm
 meerkat
+meindak
+mendak
 midge
 milk snake
 mink
@@ -397,19 +513,28 @@ monitor lizard
 monkey
 moorhen
 moose
+mor
 mosquito
 moth
 mouse
 mugger crocodile
 mule
 mullet
+murga
+murgha
+murghi
+murgi
 muskrat
 mussel
 mustang
 myna
 mynah
+nag
 narwhal
 nautilus
+neelgai
+neola
+nevla
 newt
 nightingale
 nightjar
@@ -423,6 +548,7 @@ ocelot
 octopus
 okapi
 olm
+oont
 opossum
 orangutan
 orca
@@ -432,6 +558,7 @@ oryx
 osprey
 ostrich
 otter
+oud bilao
 ouzel
 owl
 ox
@@ -451,6 +578,7 @@ penguin
 perch
 periwinkle
 petrel
+phaakhta
 pheasant
 phoebe
 pig
@@ -502,6 +630,7 @@ red panda
 red snapper
 redpoll
 redstart
+reech
 reindeer
 rhea
 rhesus macaque
@@ -519,12 +648,17 @@ rose ringed parakeet
 rottweiler
 ruff
 russells viper
+saahi
+saand
+saanp
 sable
 sailfish
 salamander
 salmon
+samandri ghora
 sanderling
 sandpiper
+sanp
 sardine
 saw scaled viper
 sawfly
@@ -541,15 +675,19 @@ seagull
 seahorse
 seal
 secretary bird
+sehi
+shair
 shark
 shearwater
 sheep
 shelduck
+sher
 shikra
 shoveler
 shrew
 shrike
 shrimp
+shuturmurg
 siamese cat
 sidewinder
 silkworm
@@ -601,6 +739,7 @@ tapir
 tarantula
 tarsier
 teal
+teetar
 tench
 termite
 tern
@@ -608,13 +747,19 @@ terrier
 tetra
 thrush
 tick
+tidda
+tiddi
 tiger
 tiger shark
 tilapia
 tinamou
 tit
+titar
+titli
 toad
 tortoise
+tota
+totaa
 toucan
 tree frog
 treecreeper
@@ -626,9 +771,16 @@ turkey
 turnstone
 turtle
 uakari
+udbilao
 uguisu
+ulloo
+ullu
 umbrella bird
+umbrellabird
 unicorn fish
+unicornfish
+unt
+urchin
 urial
 uromastyx
 vampire bat
@@ -685,6 +837,7 @@ yellowhammer
 yellowjacket
 yorkshire terrier
 zander
+zarafa
 zebra
 zebra finch
 zebra shark

@@ -1,0 +1,13 @@
+# Roman Urdu answers for sport, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+buzkashi
+galli cricket, gatka, gilli danda, guli danda, gulli danda, gully cricket
+hard ball
+kabaddi, kabadi, kabbadi, kabootar bazi, kho kho, kushti
+malakhra
+neza bazi, nezabazi
+patang bazi, patangbazi, pehlwani, pithu garam, pitthu, pittu garam
+rassa kashi, rassakashi
+shatranj
+tape ball, tape ball cricket, tapeball, tent pegging

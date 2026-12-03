@@ -40,6 +40,7 @@ bowls
 boxing
 breaststroke
 bridge
+bungee jumping
 butterfly
 buzkashi
 calisthenics
@@ -110,6 +111,7 @@ freestyle
 frisbee
 futsal
 gaelic football
+galli cricket
 gatka
 ghulli danda
 gilli danda
@@ -122,12 +124,16 @@ golf
 grappling
 greco roman wrestling
 gridiron
+guli danda
+gulli danda
+gully cricket
 gymnastics
 hackysack
 hammer throw
 handball
 hang gliding
 hapkido
+hard ball
 heptathlon
 high jump
 hiking
@@ -167,7 +173,9 @@ jujitsu
 jump rope
 jumping
 kabaddi
+kabadi
 kabbadi
+kabootar bazi
 karate
 kayaking
 kendo
@@ -182,6 +190,7 @@ kneeboarding
 korfball
 krav maga
 kung fu
+kushti
 lacrosse
 land sailing
 laser tag
@@ -194,6 +203,7 @@ log rolling
 long jump
 longboarding
 luge
+malakhra
 mallakhamb
 marathon
 marbles
@@ -215,6 +225,8 @@ mountaineering
 muay thai
 mud running
 netball
+neza bazi
+nezabazi
 nine ball
 nine pin bowling
 ninepin
@@ -239,6 +251,8 @@ parachuting
 paragliding
 parasailing
 parkour
+patang bazi
+patangbazi
 pehlwani
 pentathlon
 pesapallo
@@ -247,6 +261,9 @@ pilates
 ping pong
 pistol shooting
 pitch and putt
+pithu garam
+pitthu
+pittu garam
 platform diving
 pole dancing
 pole vault
@@ -265,6 +282,8 @@ racewalking
 racquetball
 rafting
 rally
+rassa kashi
+rassakashi
 relay
 rhythmic gymnastics
 rifle shooting
@@ -288,6 +307,7 @@ sailing
 savate
 scuba diving
 sepak takraw
+shatranj
 shinty
 shooting
 shot put
@@ -327,9 +347,13 @@ table tennis
 taekwando
 taekwondo
 tai chi
+tape ball
+tape ball cricket
+tapeball
 tchoukball
 tennis
 tenpin bowling
+tent pegging
 test cricket
 tetherball
 thai boxing
@@ -373,6 +397,7 @@ whitewater rafting
 wiffle ball
 windsurfing
 wing foiling
+wingsuit flying
 winter sports
 woodchopping
 wrestling

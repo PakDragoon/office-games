@@ -1,0 +1,25 @@
+# Roman Urdu answers for food, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+achaar, achar, achari gosht, aloo bhujia, aloo chaat, aloo gosht, aloo keema, aloo palak, aloo paratha, aloo qeema, aloo tikki, anda, anda paratha, anda shami burger
+baingan bharta, bakarkhani, barfi, beef biryani, behari kabab, bharta, bhel puri, bhindi gosht, bhindi masala, bhuna gosht, bhutta, bihari boti, bihari kabab, biriani, biriyani, biryani, bombay biryani, boti, bun kabab, bun kebab, burfi
+chaat, chai, cham cham, chana, chana chaat, chana masala, chanay, chanay chawal, chanay ki daal, channay, chapati, chapatti, chapli kabab, chapli kebab, chargha, chatni, chawal, chicken biryani, chicken corn soup, chicken handi, chicken karahi, chicken manchurian, chicken roll, chicken tikka, chikki, cholay, chole, chow mein, chowmein, chutney
+daal, daal chawal, daal makhni, dahi, dahi baray, dahi bhalla, dahi bhallay, dal, dal chawal, dal makhani, do pyaza, doodh, doodh patti, dopiaza, dosa, dum aloo, dum pukht
+egg fried rice
+falafel, falooda, faluda, firni, fish fry, fruit chaat
+gajar ka halwa, gajrela, gol gappay, gol gappe, gola ganda, gola kabab, golgappay, gosht, gulab jamun, gur
+habshi halwa, haleem, haleem naan, halwa, halwa puri, handi, harees, hummus
+idli
+jalaibi, jalebi, jalfrezi, jeera rice, jilebi
+kabab, kabob, kabsa, kachori, kadai, kadhai, kadhi, kadhi pakora, kaju barfi, kalakand, kaleji, karahi, karahi gosht, karela gosht, karhai, karhi, kashmiri chai, kat a kat, katakat, kebab, keema, keema matar, keema naan, khao suey, khausa, kheer, khichdi, khichri, khoya, khubz, kima, kofta, koftay, kofte, korma, kulcha, kulfi, kunna
+laddoo, laddu, ladoo, lahori chargha, lassi, lobia, luqaimat
+machhli, machli, magaz, maghaz, makki ki roti, malai boti, malai tikka, manchurian, mandi, mash ki daal, masoor ki daal, matar pulao, matar qeema, mithai, mooli paratha, mughlai, murabba, murgh, murgh cholay, mutabbal, mutton, mutton biryani, mutton karahi
+naan, naan khatai, nalli nihari, nan, nankhatai, nehari, nihari, nimko
+omelette
+pakoda, pakode, pakora, pakoray, palak paneer, palao, paneer, pani puri, panjiri, papad, papri chaat, parata, paratha, paratha roll, parontha, patisa, paya, paye, peshawari naan, petha, pethay, phirni, pilau, pinni, poori, pulao, pulav, puri
+qeema, qeema naan, qorma, qulfi
+raan, rabdi, rabri, raita, rajma, ras malai, rasgulla, rasmalai, reshmi kabab, rewari, rewri, roghni naan, rogni naan, roll paratha, roti
+saag, sajji, salan, samosa, samosay, samose, sarson ka saag, sawaiyan, seekh kabab, seekh kebab, sewaiyan, shahi tukda, shahi tukray, shami burger, shami kabab, shami kebab, shawarma, sheer khurma, sheer korma, sheermal, shorba, sindhi biryani, siri paye, sohan halwa, sooji halwa, suji ka halwa
+tabbouleh, taftan, tahiri, tali machli, tandoori chicken, tawa chicken, tehari, tikka, tikka boti, tikka roll, til ke laddu
+yakhni, yakhni pulao
+zarda, zeera rice, zinger, zinger burger

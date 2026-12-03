@@ -847,6 +847,18 @@ describe('A to Zap: stats', () => {
   });
 });
 
+describe('A to Zap: Roman Urdu answers', () => {
+  it('the server accepts common Roman Urdu answers and their spellings without a vote', () => {
+    const cases: [string, string][] = [['produce', 'Aaloo'], ['produce', 'alu'], ['animal', 'Bakri'], ['colour', 'Laal'], ['colour', 'peela'],
+      ['body', 'Haath'], ['job', 'Darzi'], ['food', 'Biriyani'], ['food', 'Nihari'], ['sport', 'Kabaddi'], ['name', 'Zainab'], ['place', 'Sharjah']];
+    for (const [cat, raw] of cases) expect(E.judge(raw[0], cat, raw, onList).status, `${cat} ${raw}`).toBe('list');
+  });
+  it('wrong answers that only look alike still go to the vote', () => {
+    const cases: [string, string][] = [['animal', 'ship'], ['animal', 'gay'], ['animal', 'bed'], ['place', 'lion'], ['thing', 'sheep'], ['colour', 'kela']];
+    for (const [cat, raw] of cases) expect(E.judge(raw[0], cat, raw, onList).status, `${cat} ${raw}`).toBe('unknown');
+  });
+});
+
 describe('A to Zap: cost', () => {
   it('judging and scoring 8 players x 8 categories stays far below the 10 ms CPU limit', () => {
     const cats = E.CATEGORY_IDS.slice(0, 8);

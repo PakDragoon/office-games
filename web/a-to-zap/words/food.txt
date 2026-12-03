@@ -1,17 +1,25 @@
 achaar
 achar
+achari gosht
 alfredo
 almond milk
+aloo bhujia
 aloo bukhara chutney
+aloo chaat
 aloo gobi
+aloo gosht
 aloo keema
+aloo palak
 aloo paratha
+aloo qeema
 aloo samosa
 aloo tikki
 american pie
 anchovies
+anda
 anda burger
 anda paratha
+anda shami burger
 appam
 apple crumble
 apple juice
@@ -34,19 +42,29 @@ barfi
 batter
 bbq
 beans on toast
+beef biryani
 beef burger
 beef stew
 beef tikka
+behari kabab
 bhaji
+bharta
 bhatura
 bhel
 bhel puri
+bhindi gosht
 bhindi masala
 bhuna gosht
+bhutta
+bihari boti
+bihari kabab
+biriani
+biriyani
 biryani
 biscuit
 bisque
 bolognese
+bombay biryani
 boti
 bread
 breakfast
@@ -56,6 +74,7 @@ bruschella
 bruschetta
 bun
 bun kabab
+bun kebab
 buns
 burfi
 burger
@@ -70,16 +89,25 @@ calzone
 cannelloni
 caramel
 carbonara
+cereal
 chaat
 chai
 cham cham
+chana
 chana chaat
 chana masala
 chana pulao
+chanay
+chanay chawal
+chanay ki daal
 channay
 chapati
+chapatti
 chapli kabab
+chapli kebab
 chargha
+chatni
+chawal
 cheela
 cheese
 cheese naan
@@ -87,10 +115,13 @@ cheeseburger
 cheesecake
 chicken
 chicken biryani
+chicken corn soup
 chicken handi
 chicken karahi
+chicken kiev
 chicken korma
 chicken malai boti
+chicken manchurian
 chicken nuggets
 chicken pie
 chicken pulao
@@ -101,13 +132,16 @@ chicken tandoori
 chicken tikka
 chicken white karahi
 chicken wings
+chikki
 chili con carne
 chilli chicken
 chilli paneer
 chips
 chocolate
 cholay
+chole
 chow mein
+chowmein
 chum chum
 churros
 chutney
@@ -130,10 +164,12 @@ curry
 custard
 daal
 daal chawal
+daal makhni
 daal mash
 dahi
 dahi baray
 dahi bhalla
+dahi bhallay
 dal
 dal chawal
 dal makhani
@@ -144,15 +180,19 @@ dessert
 dhokla
 dim sum
 dinner
+do pyaza
 dolma
 doner
 donut
+doodh
 doodh jalebi
 doodh patti
+dopiaza
 dosa
 doughnut
 dum aloo
 dum biryani
+dum pukht
 dumpling
 eclair
 egg
@@ -191,21 +231,29 @@ fried fish
 fried rice
 fries
 frittata
+fruit cake
 fruit chaat
 fruit salad
 fudge
 gajar halwa
+gajar ka halwa
+gajrela
 galouti kabab
 garlic bread
 gazpacho
 gelatin
 gelato
 ghee
+gingerbread
 gnocchi
 gol gappa
+gol gappay
+gol gappe
 gola ganda
+gola kabab
 golgappa
 golgappay
+gosht
 goulash
 granola
 gravy
@@ -217,9 +265,11 @@ gumbo
 gur
 gyoza
 gyro
+habshi halwa
 haggis
 hakka noodles
 haleem
+haleem naan
 halva
 halwa
 halwa puri
@@ -227,11 +277,14 @@ ham
 hamburger
 handi
 hara bhara kabab
+harees
 harira
+hash brown
 hash browns
 honey
 hot dog
 hot pot
+hotpot
 hummus
 ice cream
 ice cream sandwich
@@ -246,6 +299,7 @@ irish stew
 iskender
 italian sausage
 jacket potato
+jalaibi
 jalebi
 jalfrezi
 jam
@@ -255,34 +309,55 @@ jelly
 jelly roll
 jerky
 jhatpat
+jilebi
 jollof rice
 juice
 kabab
+kabob
+kabsa
 kabuli pulao
 kachori
+kadai
+kadhai
 kadhi
+kadhi pakora
+kaju barfi
+kalakand
 kaleji
 kalori
 karahi
+karahi gosht
+karela gosht
 karhai
+karhi
 kashmiri chai
+kat a kat
+katakat
 katlama
 kebab
 kebab roll
 kedgeree
 keema
+keema matar
 keema naan
 keema paratha
 keema samosa
 ketchup
 ketchup chips
+khao suey
+khausa
 kheema
 kheer
 khichdi
 khichri
+khoya
+khubz
+kima
 kimchi
 kofta
 kofta curry
+koftay
+kofte
 korma
 kulcha
 kulfi
@@ -290,6 +365,7 @@ kunafa
 kunafeh
 kunna
 lachha paratha
+laddoo
 laddu
 ladoo
 lahori chana
@@ -299,33 +375,49 @@ lamb biryani
 lamb chops
 lamb curry
 lasagna
+lasagne
 lassi
 lemon tart
 lemonade
 lentil soup
 linguine
 liver
+lobia
 lobster roll
 lollipop
 lunch
+luqaimat
 mac and cheese
 macaroni
 macaroni cheese
+machhli
+machli
+magaz
+maghaz
 makki di roti
+makki ki roti
 malai boti
 malai kofta
+malai tikka
 malpua
+manchurian
+mandi
 mango lassi
 mango shake
 margarita
 marshmallow
 masala dosa
 mash dal
+mash ki daal
+mashed potato
 maska bun
 masoor dal
+masoor ki daal
 matar pulao
+matar qeema
 mattar paneer
 mayonnaise
+meatball
 meatballs
 meatloaf
 meethi roti
@@ -341,9 +433,15 @@ momos
 mooli paratha
 moong dal
 moussaka
+mousse
 muffin
+mughlai
+murabba
+murgh
 murgh cholay
+mutabbal
 mutter paneer
+mutton
 mutton biryani
 mutton chops
 mutton karahi
@@ -354,21 +452,27 @@ naan
 naan kabab
 naan khatai
 nachos
+nalli nihari
 namak para
 namkeen
+nan
 nankhatai
 nargisi kofta
 nasi goreng
+nehari
 nigiri
 nihari
 nimco
 nimki
+nimko
 noodles
+nougat
 nuggets
 nut roast
 nutella
 nutmeg tea
 oatmeal
+oats
 oden
 okra fry
 olive oil
@@ -383,20 +487,31 @@ oyster sauce
 paan
 pad thai
 paella
+pakoda
+pakode
 pakora
 pakora kadhi
 pakoray
+palak paneer
+palao
 pancake
 paneer
 pani
 pani puri
+panjiri
+papad
+papri chaat
 parantha
+parata
 paratha
+paratha roll
+parontha
 pasanda
 pasta
 pastry
 pate
 pathoray
+patisa
 patties
 patty
 pav bhaji
@@ -406,7 +521,10 @@ peanut butter
 peda
 penne
 pepperoni
+peshawari naan
 pesto
+petha
+pethay
 phirni
 pho
 pie
@@ -418,6 +536,7 @@ pitta
 pizza
 pizza roll
 pizza slice
+poori
 popcorn
 popcorn chicken
 porridge
@@ -438,6 +557,9 @@ quarter pounder
 quesadilla
 quiche
 quinoa salad
+qulfi
+raan
+rabdi
 rabri
 raita
 rajma
@@ -451,13 +573,18 @@ ravioli
 red velvet cake
 reshmi kabab
 reshmi tikka
+rewari
+rewri
 rice
 rice krispies
 rice pudding
 risotto
+roast
 roast beef
 roast chicken
 rogan josh
+roghni naan
+rogni naan
 roll paratha
 rolls
 rosti
@@ -465,35 +592,50 @@ roti
 rump roast
 rusk
 russian salad
+saag
 sabzi
 sajji
 salad
 salami
+salan
 salmon
 samosa
 samosay
+samose
 sandwich
 sandwiches
+sarson ka saag
 sausage
+sawaiyan
 schnitzel
 scone
 scrambled eggs
 seekh kabab
+seekh kebab
 sev
+sewaiyan
 shahi paneer
+shahi tukda
 shahi tukray
 shakshuka
 shami
+shami burger
 shami kabab
+shami kebab
 shawarma
 sheer khurma
+sheer korma
 sheermal
 shepherds pie
 sherbet
+shorba
+sindhi biryani
+siri paye
 sizzler
 sloppy joe
 smoothie
 smores
+sohan halwa
 sooji halwa
 sorbet
 soup
@@ -508,13 +650,18 @@ stir fry
 strudel
 sub
 suji halwa
+suji ka halwa
 sundae
 sushi
 sweet and sour
+tabbouleh
 taco
 tacos
 tadka
+taftan
 tahini
+tahiri
+tali machli
 tamale
 tandoori
 tandoori chicken
@@ -524,6 +671,7 @@ tart
 tawa chicken
 tawa pulao
 tea
+tehari
 tehri
 tempura
 teriyaki
@@ -531,6 +679,8 @@ thali
 tikka
 tikka boti
 tikka masala
+tikka roll
+til ke laddu
 tiramisu
 toast
 toffee
@@ -548,6 +698,7 @@ tzatziki
 udon
 unagi
 upma
+upside down cake
 urad dal
 usal
 uthappam
@@ -564,6 +715,7 @@ vermicelli
 vichyssoise
 victoria sponge
 vindaloo
+vol au vent
 wada
 waffle
 waffles

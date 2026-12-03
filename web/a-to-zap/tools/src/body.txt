@@ -23,3 +23,6 @@ vagina, valve, vein, vena cava, ventricle, vertebra, vertebrae, vocal cords, voi
 waist, windpipe, wrist, white blood cell, womb, wisdom tooth, wing bone, wart
 xiphoid, xiphoid process
 zygomatic bone, zygoma, zona pellucida
+
+# Added Dec 3
+umbilicus, little finger, ring finger, achilles

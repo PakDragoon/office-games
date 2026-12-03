@@ -24,3 +24,6 @@ waiter, waitress, warden, watchmaker, weaver, web designer, web developer, welde
 x ray technician, xylophonist, x ray operator, xerox operator
 yoga teacher, yoga instructor, youth worker, yachtsman, yacht captain, youtuber
 zookeeper, zoologist, zamindar, zumba instructor, zoo vet, zamindar
+
+# Added Dec 3
+videographer, jeweler, gynecologist, laborer

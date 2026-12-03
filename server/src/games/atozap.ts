@@ -6,6 +6,7 @@ import * as E from '../../../web/a-to-zap/js/engine.js';
 import BODY_TEXT from '../../../web/a-to-zap/words/body.txt';
 import ANIMAL_TEXT from '../../../web/a-to-zap/words/animal.txt';
 import COLOUR_TEXT from '../../../web/a-to-zap/words/colour.txt';
+import FOLDED_TEXT from '../../../web/a-to-zap/words/folded.txt';
 import FOOD_TEXT from '../../../web/a-to-zap/words/food.txt';
 import JOB_TEXT from '../../../web/a-to-zap/words/job.txt';
 import NAME_TEXT from '../../../web/a-to-zap/words/name.txt';
@@ -31,12 +32,13 @@ let LISTS: Record<string, SortedWords> | null = null;
 const TEXTS: Record<string, string> = {
   name: NAME_TEXT, place: PLACE_TEXT, animal: ANIMAL_TEXT, produce: PRODUCE_TEXT, thing: THING_TEXT,
   food: FOOD_TEXT, job: JOB_TEXT, colour: COLOUR_TEXT, sport: SPORT_TEXT, body: BODY_TEXT,
+  [E.FOLDED]: FOLDED_TEXT,   // Roman Urdu spelling keys, "<category>:<fold(entry)>" (engine.js judge)
 };
 function lists(): Record<string, SortedWords> {
   if (!LISTS) LISTS = Object.fromEntries(Object.entries(TEXTS).map(([id, text]) => [id, new SortedWords(text)]));
   return LISTS;
 }
-/** Is this normalized answer on the word list for the category? */
+/** Is this normalized answer on the word list for the category (or, for E.FOLDED, this key on the folded list)? */
 export const onList = (cat: string, norm: string): boolean => Boolean(lists()[cat]?.has(norm));
 
 interface Player extends Seat {

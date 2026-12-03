@@ -1,7 +1,10 @@
+aabi
+aasmani
 alabaster
 almond
 amber
 amethyst
+angoori
 anthracite
 antique white
 apple green
@@ -12,6 +15,7 @@ aquamarine
 arctic blue
 army green
 ash
+asmani
 asparagus
 aubergine
 auburn
@@ -19,8 +23,12 @@ avocado
 azure
 baby blue
 baby pink
+badami
+banafshi
 banana yellow
 beige
+bhoora
+bhura
 bisque
 black
 blue
@@ -44,6 +52,7 @@ buff
 burgundy
 burnt orange
 burnt sienna
+burnt umber
 butter
 cadet blue
 camel
@@ -115,11 +124,14 @@ espresso
 eton blue
 eucalyptus
 evergreen
+fakhtai
 fawn
 fern
 fern green
+ferozi
 fire engine red
 firebrick
+firozi
 flame
 flamingo
 flax
@@ -132,6 +144,7 @@ fuchsia
 fuchsia pink
 fuschia
 gainsboro
+gajri
 gamboge
 garnet
 ginger
@@ -149,8 +162,12 @@ green
 green apple
 green yellow
 grey
+gulabi
 gunmetal
 gunmetal grey
+hara
+haraa
+hari
 harlequin
 hazel
 hazelnut
@@ -176,20 +193,34 @@ iron grey
 ivory
 jade
 jam
+jamni
 jasmine
 jasper
 jean blue
+jet
 jet black
 jonquil
 jungle green
 juniper
+kaala
+kaali
+kaasni
+kala
+kapasi
+kasni
+kathai
 kelly green
+kesari
 khaki
 khaki green
 kingfisher blue
 kiwi
 kombu green
+laal
 lagoon
+lajward
+lajwardi
+lal
 lapis lazuli
 lavender
 lavender blue
@@ -214,6 +245,7 @@ magnolia
 mahogany
 maize
 malachite
+malai
 mandarin
 mango
 maple
@@ -221,6 +253,8 @@ marigold
 maroon
 mauve
 mauve pink
+mehndi
+mehroon
 melon
 metallic gold
 metallic silver
@@ -237,8 +271,12 @@ mulberry
 mushroom
 mustard
 naples yellow
+narangi
+naranji
 navy
 navy blue
+neela
+neeli
 neon
 neon blue
 neon green
@@ -247,6 +285,7 @@ neon pink
 neon yellow
 nickel
 night blue
+nila
 nile blue
 nude
 nude pink
@@ -254,6 +293,7 @@ nutmeg
 nyanza
 oatmeal
 ocean blue
+ocher
 ochre
 off white
 old gold
@@ -287,13 +327,17 @@ peacock blue
 pear
 pearl
 pearl white
+peela
+peeli
 periwinkle
 persian blue
 pewter
+pila
 pine green
 pink
 pink lemonade
 pistachio
+piyazi
 platinum
 plum
 poppy
@@ -327,12 +371,18 @@ rosy brown
 royal blue
 royal purple
 ruby
+rupehla
+rupehri
 russet
 rust
+sabz
+safaid
+safed
 saffron
 sage
 salmon
 sand
+sandli
 sandstone
 sandy brown
 sangria
@@ -345,9 +395,12 @@ seashell
 sepia
 sepia brown
 shamrock
+shangarfi
+sharbati
 shocking pink
 sienna
 silver
+siyah
 sky
 sky blue
 slate
@@ -362,11 +415,18 @@ spring green
 steel blue
 stone
 straw
+sufaid
+sufed
 sulfur
+sunehra
+sunehri
 sunflower
 sunglow
+sunheri
 sunset orange
 sunshine yellow
+surkh
+surmai
 tan
 tangerine
 taupe
@@ -381,6 +441,8 @@ titanium
 tomato
 topaz
 torquoise
+tota rang
+totai
 tropical green
 trout
 true blue
@@ -397,6 +459,7 @@ ultramarine blue
 umber
 unbleached
 university red
+unnabi
 upsdell red
 urobilin
 vanilla
@@ -404,6 +467,7 @@ vegas gold
 venetian red
 verdigris
 vermilion
+vermillion
 vine green
 violet
 viridian
@@ -437,6 +501,9 @@ yolk
 young green
 zafferano
 zaffre
+zaitooni
+zaituni
+zard
 zebra white
 zinc
 zinc yellow

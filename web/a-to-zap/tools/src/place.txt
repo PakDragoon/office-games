@@ -15,3 +15,26 @@ f 6, f 7, f 8, f 10, f 11, g 6, g 7, g 8, g 9, g 10, g 11, g 13, h 8, h 9, i 8, 
 saddar rawalpindi, satellite town, chaklala, committee chowk, raja bazaar, murree road, westridge, adiala, adiala road, bahria town phase 7, dhok ratta, peshawar road, tench bhatta, liaquat bagh, liaqat bagh, faizabad, faiz abad, pirwadhai, scheme 3, chandni chowk, commercial market, rawal dam, lalazar, lal kurti, gulzar e quaid, 6th road, 4th road, gulraiz, chakri road, khanna pul, khanna, i 9 industrial, taramri, chowk pindora, gawalmandi, mohanpura, arya mohallah, dhoke khabba, dhok hassu, dhoke kala khan, morgah, rawat rawalpindi, ghori, ghauri town, jhanda chichi, tulsa road, sadiqabad rawalpindi, gangal, gor, ganj mandi
 hyderabad sindh, latifabad, qasimabad, hirabad, tando yousuf, hali road, resham gali, pakka qila, kohsar, auto bhan road, saddar hyderabad, heerabad, cantonment hyderabad, gulistan e sajjad
 peshawar cantt, university town, hayatabad, hayatabad phase, saddar peshawar, qissa khwani, qissa khawani, bala hisar, chowk yadgar, namak mandi, dalazak road, ring road peshawar, gulbahar, gulberg peshawar, dean trade centre, jamrud, jamrud road, warsak, warsak road, charsadda road, nishtarabad, kohat road, ghanta ghar, mall road peshawar, shaheen town, arbab road, tehkal, regi model town, ramdas, yakatoot, shahi bagh
+
+# Added Dec 3: more Pakistani, Gulf and other well-known spellings and common English ones
+abbotabad, abha, ajman, al ain, al khobar, al quds, antalya
+bali, batkhela, besham, bolan pass, booni, bukhara, buraidah
+chakri, chaukhandi
+dammam, daud khel, dg khan, di khan, dina
+emirates
+fort munro, fujairah
+garam chashma, gaza, gulshan
+hassan abdal, haveli lakha, herat, hingol
+jalalabad, jatoi, jersey, jiddah, jizan, jubail
+kabirwala, kalabagh, kallar kahar, kamalia, kamra, kandahar, karbala, kashgar, katas raj, keenjhar, khanpur dam, khewra, khobar, khyber pass, kinjhar, kotli sattian, kumrat, kumrat valley, kund malir
+lake saiful muluk, lalamusa, landi kotal, luton, lyallpur
+madina, madinah, madras, makka, manchar, mangla, mari, mashhad, mastuj, mazar e sharif, mian channu, miandam, minimarg, mississauga, moenjodaro, mohenjo daro
+najaf, najran, nathiagali, nizwa
+parachinar, phuket, pindi, piplan
+qassim, qom
+ranikot, ras al khaimah, rohtas, rohtas fort
+saiful muluk, salalah, samarkand, saudia, sharjah, shorkot, slough, sohar, srinagar
+tabuk, taif, tarbela, timergara, tirich mir, toba tek singh, torkham
+umm al quwain
+xinjiang
+yanbu, yazman, yorkshire

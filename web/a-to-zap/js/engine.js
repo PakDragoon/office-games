@@ -126,16 +126,41 @@ export function listForms(norm) {
 }
 
 /**
+ * The loose spelling key for Roman Urdu (and for names and places, which are mostly transliterated): spaces
+ * dropped, ee → i, oo → u, y → i, q → k, the aspirates bh dh jh ph → b d j p, any doubled letter once, and a
+ * final h after a vowel dropped. So aaloo / aalu / alu, peela / pila, biryani / biriyani, bhindi / bindi,
+ * qeema / keema and Fatimah / Fatima meet. th, kh, gh, sh and ch are kept (they change the word, and English
+ * th would make Bath "bat"). Only the folded list (the Roman Urdu entries, all names, all places) is searched
+ * with it, never the English lists, so "ship" can never pass as "sheep".
+ */
+export function fold(norm) {
+  return String(norm).replace(/ /g, '').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/y/g, 'i').replace(/q/g, 'k')
+    .replace(/([bdjp])h/g, '$1').replace(/([a-z])\1+/g, '$1').replace(/([aeiou])h$/, '$1');
+}
+/** The categories whose every list entry is also on the folded list (the others only add their Roman Urdu words). */
+export const FOLD_ALL = ['name', 'place'];
+/** The word list `has()` is asked for folded keys, written `<category>:<fold(entry)>`. */
+export const FOLDED = 'folded';
+/** Folded keys shorter than this are never looked up: "aam" folds to "am", which is too little to go on. */
+export const MIN_FOLD = 3;
+
+/**
  * What one answer is: 'blank' (nothing typed), 'letter' (doesn't start with the round's letter), 'list' (on the
- * server's word list for the category, so accepted at once) or 'unknown' (goes to the room's vote).
- * `has(categoryId, normalized)` asks the word list.
+ * server's word list for the category, as typed or by its Roman Urdu spelling key, so accepted at once) or
+ * 'unknown' (goes to the room's vote). `has(listId, word)` asks a word list: a category's own, or FOLDED.
  */
 export function judge(letter, categoryId, raw, has) {
   const norm = normalize(raw);
   if (!norm) return { norm, status: 'blank' };
   if (!startsWith(norm, letter)) return { norm, status: 'letter' };
   if (norm.length < 2) return { norm, status: 'unknown' };
-  return { norm, status: listForms(norm).some((f) => has(categoryId, f)) ? 'list' : 'unknown' };
+  const forms = listForms(norm);
+  if (forms.some((f) => has(categoryId, f))) return { norm, status: 'list' };
+  const loose = forms.some((f) => {
+    const key = fold(f);
+    return key.length >= MIN_FOLD && has(FOLDED, `${categoryId}:${key}`);
+  });
+  return { norm, status: loose ? 'list' : 'unknown' };
 }
 
 /** The room's vote on one answer: a majority of thumbs-up or a tie (including nobody voting) accepts it. */

@@ -1,31 +1,54 @@
+aadu
+aaloo
+aalu
+aalu bukhara
 aam
+aaroo
 acai
 ackee
 acorn squash
 adrak
 ajwain
+akhrot
 alfalfa
 almond
 aloe vera
+aloo
 aloo bukhara
+alu
 alu bukhara
+alubukhara
 amla
+amrod
 amrood
+amrud
+anaar
+ananas
 anar
 angoor
+angur
 anise
+anjeer
+anjir
+annanas
 apple
 apricot
 arbi
 artichoke
+aru
 arugula
 arvi
 asparagus
 aubergine
 avocado
 babaco
+badaam
+badam
+baigan
 baingan
 banana
+band gobhi
+band gobi
 basil
 bathua
 bean
@@ -34,7 +57,12 @@ beans
 beet
 beetroot
 bell pepper
+bengan
+ber
+bhein
+bhendi
 bhindi
+bhutta
 bilberry
 bitter gourd
 bitter melon
@@ -63,9 +91,11 @@ cassava
 cauliflower
 celeriac
 celery
+chakotra
 chana
 chard
 chayote
+cheeku
 cherries
 cherry
 cherry tomato
@@ -74,11 +104,13 @@ chickpea
 chicory
 chikoo
 chiku
+chilgoza
 chili
 chilli
 chinese cabbage
 chives
 choti elaichi
+chukandar
 cilantro
 citron
 clementine
@@ -101,6 +133,7 @@ dandelion
 date
 dates
 dewberry
+dhania
 dhaniya
 dill
 dragon fruit
@@ -114,6 +147,7 @@ elderberry
 elephant apple
 endive
 escarole
+falsa
 farmers pea
 fava bean
 feijoa
@@ -126,10 +160,15 @@ flax
 french bean
 gajar
 galangal
+galia melon
 gandhari
 garlic
+garma
+ghia
 ghia tori
+ghiya
 ginger
+gobhi
 gobi
 gooseberry
 gourd
@@ -145,6 +184,8 @@ green pepper
 greengage
 guava
 habanero
+haldi
+hari mirch
 hazelnut
 hog plum
 honeydew
@@ -166,40 +207,70 @@ jerusalem artichoke
 jicama
 jujube
 juniper berry
+kachalu
 kachnar
+kaddu
+kaju
 kakdi
+kakri
 kale
+kamal kakri
+kamrakh
+kareela
 karela
 karonda
 kasuri methi
 kela
+key lime
+khajoor
+khajur
+kharbooza
+kharbuza
 kheera
+khira
+khobani
+khubani
+khumbi
 kidney bean
+kinno
 kinnow
+kishmish
 kiwi
 kiwi fruit
+kiwifruit
 kohlrabi
 kumquat
 lady finger
 ladyfinger
+lahsan
+lal mirch
 lasoda
 lauki
+leechi
 leek
+leemu
+lehsan
+lehsun
 lemon
 lentil
 lettuce
+lichi
 lima bean
 lime
 lingonberry
 litchi
 lobia
+lobiya
 loganberry
+loki
 longan
 loquat
 lotus root
 lychee
 macadamia
 maize
+makai
+makki
 malay apple
 malta
 mandarin
@@ -208,26 +279,37 @@ mangosteen
 marrow
 masoor
 matar
+mattar
 melon
 methi
 mint
 mirabelle
+mirch
+mirchi
 mooli
 moong
+moongphali
 mosambi
 mulberry
+muli
 mung bean
+mungphali
 mushroom
 muskmelon
 mustard
 mustard greens
+mutter
+napa cabbage
 nariyal
 naseberry
 nashi pear
+nashpaati
+nashpati
 navy bean
 nectarine
 neem
 nettle
+nimboo
 nimbu
 nutmeg
 ogden melon
@@ -241,9 +323,12 @@ oyster mushroom
 pak choi
 palak
 papaya
+papeeta
+papita
 parsley
 parsnip
 passion fruit
+payaz
 pea
 peach
 peanut
@@ -254,18 +339,26 @@ pecan
 peeli
 pepper
 persimmon
+phali
 phalsa
+phool gobhi
+phool gobi
+piaz
 pineapple
 pinto bean
+pista
 pistachio
+piyaz
 plantain
 plum
+podina
 pomegranate
 pomelo
 potato
 pudina
 pumpkin
 purple cabbage
+pyaaz
 pyaz
 quandong
 queen apple
@@ -290,13 +383,28 @@ romaine
 runner bean
 rutabaga
 saag
+saib
+santara
 santol
+santra
 sapodilla
 sapota
+sarda
 sarson
 satsuma
+saunf
+scallion
+seb
+sem
+shahtoot
+shakar kandi
+shakarkandi
+shalgam
 shaljam
 shallot
+sharifa
+sharon fruit
+shehtoot
 shimla mirch
 singhara
 snow pea
@@ -311,25 +419,36 @@ star fruit
 starfruit
 strawberry
 sugar cane
+sugar snap pea
 sugarcane
 sultana
 swede
 sweet corn
 sweet potato
+sweetcorn
 swiss chard
 tamarillo
 tamarind
+tamatar
+tamater
 tangelo
 tangerine
+tarbooz
+tarbuz
 taro
 tayberry
 thistle
 thyme
+timatar
 tinda
+tinday
+tindey
 tomatillo
 tomato
 toor
+toot
 tori
+turai
 turmeric
 turnip
 ube
@@ -349,6 +468,7 @@ water chestnut
 watercress
 watermelon
 wax apple
+wax bean
 wheat
 white currant
 white radish
@@ -367,6 +487,7 @@ yellow pepper
 yellow squash
 youngberry
 yuzu
+zaitoon
 zante currant
 zapote
 zest

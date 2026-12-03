@@ -24,3 +24,29 @@ wade, wafa, wafaa, wahab, waheed, waheeda, wajahat, wajid, wajiha, walayat, wali
 xander, xavier, xena, ximena, xiomara, xerxes, xia, xiao, xin, xanthe, xaviera, xiu, xabi, xochitl
 yahya, yaqoob, yaseen, yasin, yasir, yasmeen, yasmin, yasmine, yasser, yazan, yazid, yousaf, yousuf, youssef, yunus, yusra, yusuf, yvette, yvonne, yaaseen, yamin, yara, yashfa, yamna, yohan, yuri, yumna, yuki, yan, yoko, yolanda, yael, yasmina, yaman, yarah, yahyah
 zaara, zabeen, zachary, zack, zackary, zafar, zaheer, zahid, zahida, zahra, zahrah, zain, zainab, zaineb, zainul, zaki, zakir, zakia, zaman, zameer, zanib, zara, zarah, zarina, zarmina, zarnish, zawar, zayaan, zayan, zayn, zayyan, zeba, zebunnisa, zeeshan, zehra, zeinab, zeke, zelda, zena, zeshan, zia, ziad, ziaullah, ziauddin, zidane, zimal, zinnia, zion, zoe, zoey, zohaib, zohair, zohra, zoya, zubair, zubaida, zubair ahmed, zufishan, zuhair, zulfiqar, zulaikha, zunaira, zuha, zuhaa, zuhayr, zuleikha, zunair, zahabiya, zamir, zeenat, zainub, zeeshaan, zohan, zaviyar, zimaal, zayd
+
+# Added Dec 3: more Pakistani spellings and common English ones
+aamir, abdul basit, abdul hadi, abdul qadir, abdul rahman, abdul rehman, abdur rahman, abeeha, abu bakr, aesha, ahtisham, aiman, aleena, aliyan, aliza, aqsa, arfa, ashfaq, attiya, awais, ayat, ayeshah, aysha, azlan
+beenish, benish, burhan
+dania, dawud, durdana
+ehtisham, ellie, erum, eshal, ezza
+faheem, fareeha, fouzia, fozia, furqan
+ghazal
+hadia, hafiza, hafsah, haniya, hareem, haris, harun, haseeb, hashim, hashir, hoorain, hozaifa, huma, husain, huzefa
+idris, inaaya, inam, inaya, iram, irshad, irtaza
+jamil, jamila, javeriya, jaweria
+kai, kaleem, kian, kirsty, kosar, kulsoom
+liaqat
+madiha, mahmud, manahil, mansur, maqsood, marwa, mehboob, mohamed, momina, moosa, muaz, mudassir, muhammed, munazza, muzammil
+nabeela, najeeb, nauroz, nazish, nighat, nisar
+octavia, odette, ollie, oswald, owais, ozzy
+pakeeza, pakeezah, parvez, perveen
+qaisar, qandeel
+rabail, raees, rafique, raheel, raheela, rameen, rauf, rayan, rayhan, rayyan, robina
+saadia, sabah, sameena, sami, samir, samreen, sarfraz, sehar, seher, sehrish, shaan, shabnam, shagufta, shaista, shehla, sheraz, siraj, sobia, sughra, suhaib, suhail, sumbul
+taimoor, timur
+umberto, una, uri, uroosa, uwais
+vaughn
+wanda, waris, warren
+yaqub, yawar, younis, younus, yves
+zaeem, zaid, zak, zakiya, zane, zartasha, zaynab, zenab, zoha, zuhaib

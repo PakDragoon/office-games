@@ -1,0 +1,20 @@
+# Roman Urdu answers for produce, as people in Pakistan type them (a few common spellings each).
+# These go on the list AND get the loose spelling match (engine.js fold()), so "aaloo" finds "aloo".
+# Nothing rude, crude or a slur in any language: check a word's other meanings before adding it.
+aadu, aaloo, aalu, aalu bukhara, aam, aaroo, adrak, akhrot, aloo, alu, alubukhara, amla, amrod, amrood, amrud, anaar, ananas, anar, angoor, angur, anjeer, anjir, annanas, arbi, aru, arvi
+badaam, badam, baigan, baingan, band gobhi, band gobi, bengan, ber, bhein, bhendi, bhindi, bhutta
+chakotra, cheeku, chiku, chilgoza, chukandar
+dhania, dhaniya
+falsa
+gajar, garma, ghia, ghiya, gobhi, gobi
+haldi, hari mirch
+imli
+jamun
+kachalu, kaddu, kaju, kakri, kamal kakri, kamrakh, kareela, karela, karonda, kela, khajoor, khajur, kharbooza, kharbuza, kheera, khira, khobani, khubani, khumbi, kinno, kinnow, kishmish
+lahsan, lal mirch, lauki, leechi, leemu, lehsan, lehsun, lichi, lobia, lobiya, loki
+makai, makki, malta, matar, mattar, methi, mirch, mirchi, mooli, moongphali, muli, mungphali, mutter
+nariyal, nashpaati, nashpati, nimboo, nimbu
+palak, papeeta, papita, payaz, phali, phalsa, phool gobhi, phool gobi, piaz, pista, piyaz, podina, pudina, pyaaz, pyaz
+saag, saib, santara, santra, sarda, sarson, saunf, seb, sem, shahtoot, shakar kandi, shakarkandi, shalgam, shaljam, sharifa, shehtoot, shimla mirch, singhara
+tamatar, tamater, tarbooz, tarbuz, timatar, tinda, tinday, tindey, toot, tori, turai
+zaitoon
