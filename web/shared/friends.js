@@ -20,6 +20,7 @@ const GAME_NAMES = {
   alzheimers: 'Alzheimer’s',
   'the-secret-sauce': 'The Secret Sauce',
   ludo: 'Ludo',
+  lowball: 'Lowball',
 };
 const gameName = (id) => GAME_NAMES[id] || id;
 

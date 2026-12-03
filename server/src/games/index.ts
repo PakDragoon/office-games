@@ -7,6 +7,7 @@ import { forehead } from './forehead';
 import { guesstimate } from './guesstimate';
 import { lettuce } from './lettuce';
 import { liar } from './liar';
+import { lowball } from './lowball';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
 import { rotten } from './rotten';
@@ -28,4 +29,5 @@ export const GAMES: Record<string, GameModule> = {
   alzheimers,
   'the-secret-sauce': secretSauce,
   ludo,
+  lowball,
 };
