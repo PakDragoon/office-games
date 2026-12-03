@@ -841,3 +841,9 @@ button.tile:not(:disabled)::before { content: ''; position: absolute; inset: -3p
   .arena.hotcold .hot-history { max-height: 46dvh; }
   .game:has(.arena.hotcold) .game-bar { position: sticky; top: 0; z-index: 2; background: var(--bg); }
 }
+
+/* Arriving from the games page's "Today's dailies" row (/<game>/#daily-card): bring the daily into view and glow once */
+#daily-card { scroll-margin-top: 1.25rem; }
+#daily-card:target { animation: daily-here 1.3s ease-out 2; }
+@keyframes daily-here { 0% { box-shadow: 0 0 0 0 rgba(255, 176, 32, 0.6); } 100% { box-shadow: 0 0 0 16px rgba(255, 176, 32, 0); } }
+@media (prefers-reduced-motion: reduce) { #daily-card:target { animation: none; outline: 3px solid #ffb020; outline-offset: 3px; } }

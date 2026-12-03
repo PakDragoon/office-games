@@ -93,11 +93,25 @@ input[type=checkbox] { accent-color: var(--comb); width: 1.1rem; height: 1.1rem;
 .hen-beak { fill: var(--yolk); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
 .hen-eye { fill: var(--ink); }
 .hen-legs { stroke: var(--leg); }
-.hen-head { transform-box: view-box; transform-origin: 74px 44px; }
+/* The hen is drawn once in a <symbol> and shown with <use>, and selectors can't reach into a <use> copy. Custom
+   properties do inherit into it, so the mascot sets --peck / --bob / --blink and the parts inside read them. */
+.hen-head { transform-box: view-box; transform-origin: 74px 44px; animation: var(--peck, none); }
+.hen-all { transform-box: view-box; transform-origin: 60px 88px; animation: var(--bob, none); }
+.hen-eye { transform-box: fill-box; transform-origin: center; animation: var(--blink, none); }
 @media (prefers-reduced-motion: no-preference) {
-  .pecking .hen-head { animation: peck 3.2s ease-in-out infinite; }
-  .mascot.happy .hen-head { animation: peck 0.7s ease-in-out 3; }
+  .pecking { --peck: peck 3.2s ease-in-out infinite; --bob: hen-bob 3.2s ease-in-out infinite; --blink: hen-blink 4.1s linear infinite; }
+  .mascot.happy { --peck: peck 0.7s ease-in-out 3; --bob: hen-hop 0.7s ease-in-out 3; }
 }
+@keyframes hen-bob {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-1.5px) scaleY(1.02); }
+  60% { transform: none; }
+  68%, 77% { transform: scale(1.03, 0.96); }
+  72% { transform: none; }
+  83% { transform: none; }
+}
+@keyframes hen-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-9px); } 70% { transform: scale(1.05, 0.94); } }
+@keyframes hen-blink { 0%, 46%, 50%, 100% { transform: none; } 48% { transform: scaleY(0.1); } }
 @keyframes peck {
   0%, 62%, 100% { transform: rotate(0); }
   68% { transform: rotate(28deg) translate(3px, 3px); }
