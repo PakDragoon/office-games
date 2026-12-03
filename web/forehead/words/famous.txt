@@ -1,42 +1,68 @@
 A. R. Rahman|ar rahman|rahman
+AB de Villiers|ab devilliers|de villiers
 Aamir Khan|aamir
 Abdul Qadir
+Abdul Razzaq|razzaq
 Abdul Sattar Edhi|edhi|sattar edhi
 Abida Parveen
 Abraham Lincoln|lincoln
+Abrar-ul-Haq|abrar ul haq
 Ada Lovelace|lovelace
+Adam Gilchrist|gilchrist
+Adam Sandler|sandler
 Adele
 Agatha Christie|christie
+Ahmed Faraz|faraz
+Aishwarya Rai|aishwarya
+Al Pacino|pacino
+Alamgir
 Alan Turing|turing
 Albert Einstein|einstein
 Alexander Fleming|fleming
 Alexander Graham Bell|graham bell
+Alexander the Great
+Ali Sethi
 Ali Zafar
+Alia Bhatt
 Allama Iqbal|iqbal|muhammad iqbal
 Amelia Earhart|earhart
 Amitabh Bachchan|bachchan|big b
+Andrea Bocelli|bocelli
+Andy Murray
 Angelina Jolie|jolie
 Anne Hathaway
 Anthony Hopkins|hopkins
+Anwar Maqsood
 Archimedes
 Ariana Grande
 Arijit Singh|arijit
 Aristotle
+Arnold Schwarzenegger|schwarzenegger|arnold
+Arshad Nadeem|arshad
+Arthur Conan Doyle|conan doyle
+Asha Bhosle
 Atif Aslam
 Audrey Hepburn|hepburn
+Ayeza Khan|ayeza
 Ayrton Senna|senna
+BTS
 Babar Azam|babar
 Beethoven|ludwig van beethoven
 Ben Stokes|stokes
+Benedict Cumberbatch|cumberbatch
+Benjamin Franklin|ben franklin
 Beyonce|beyoncé
+Bill Gates
 Billie Eilish|eilish
 Bob Marley|marley
 Bob Ross
 Brad Pitt
 Brian Lara|lara
 Brian May
+Britney Spears|britney
 Bruce Lee
 Bruno Mars
+Bryan Adams
 Buzz Aldrin|aldrin
 Carl Sagan|sagan
 Celine Dion|dion
@@ -45,9 +71,14 @@ Charles Darwin|darwin
 Charles Dickens|dickens
 Charlie Chaplin|chaplin
 Chris Evans
+Chris Gayle|gayle
 Chris Hemsworth|hemsworth
+Cillian Murphy
 Claude Monet|monet
 Cleopatra
+Clint Eastwood|eastwood
+Coldplay
+Confucius
 Cristiano Ronaldo|ronaldo|cr7
 Daniel Craig
 Daniel Radcliffe|radcliffe
@@ -64,37 +95,64 @@ Dua Lipa
 Dwayne Johnson|the rock|rock
 Ed Sheeran|sheeran
 Eddie Murphy
+Edgar Allan Poe|poe
+Edmund Hillary|hillary
 Elton John
 Elvis Presley|elvis
 Emily Blunt
 Emma Stone
 Emma Watson
+Enrique Iglesias|enrique
 Eric Clapton|clapton
+Erling Haaland|haaland
+Ernest Hemingway|hemingway
+Fahad Mustafa
+Faiz Ahmed Faiz|faiz
 Fakhar Zaman
+Fatima Jinnah|madar e millat
 Fawad Khan
 Florence Nightingale|nightingale
 Frank Sinatra|sinatra
 Freddie Mercury|mercury
+Frida Kahlo|kahlo
 Gal Gadot|gadot
 Galileo|galileo galilei
+Genghis Khan|chinggis khan
+George Clooney|clooney
+George Orwell|orwell
+George Washington
 Ghalib|mirza ghalib
 Gordon Ramsay|ramsay
+Hadiqa Kiani
+Hania Aamir|hania
 Hanif Mohammad
+Hans Christian Andersen
+Haris Rauf|rauf
 Harrison Ford
 Harry Styles
+Hasan Ali
+Helen Keller
 Hrithik Roshan|hrithik
 Hugh Jackman|jackman
+Humayun Saeed
 Ian McKellen|mckellen
+Ibn Battuta
+Ibn Sina|avicenna
 Idris Elba|elba
 Inzamam-ul-Haq|inzamam|inzi
 Isaac Newton|newton
+J. R. R. Tolkien|tolkien|jrr tolkien
 Jackie Chan
+Jagjit Singh
 Jahangir Khan
 Jane Austen|austen
 Jane Goodall|goodall
 Jansher Khan
 Javed Miandad|miandad
+Jennifer Aniston|aniston
 Jennifer Lawrence
+Jennifer Lopez|j lo|jlo
+Jesse Owens
 Jim Carrey|carrey
 Jimi Hendrix|hendrix
 Joe Root|root
@@ -103,65 +161,100 @@ John Lennon|lennon
 Johnny Cash
 Judi Dench|dench
 Julia Roberts
+Julius Caesar|caesar
+Junaid Jamshed
 Justin Bieber|bieber
+Kajol
 Kane Williamson|williamson
+Kapil Dev
+Kareena Kapoor|kareena
+Kate Winslet|winslet
+Katrina Kaif|katrina
 Katy Perry
 Keanu Reeves|keanu
+Kevin Hart
 Kishore Kumar
 Kylian Mbappe|mbappe|mbappé
 Lady Gaga|gaga
 Lata Mangeshkar|mangeshkar|lata
 Lebron James|lebron
+Leo Tolstoy|tolstoy
 Leonardo DiCaprio|dicaprio
 Leonardo da Vinci|da vinci|leonardo|davinci
 Lewis Hamilton|hamilton
+Liaquat Ali Khan|liaquat
 Lionel Messi|messi|leo messi
 Louis Armstrong
 Louis Pasteur|pasteur
 Luciano Pavarotti|pavarotti
+Madhuri Dixit|madhuri
 Madonna
 Mahatma Gandhi|gandhi
 Mahendra Singh Dhoni|ms dhoni|dhoni|mahi
 Mahira Khan
+Marco Polo
 Margot Robbie
+Mariah Carey
 Marie Curie|curie|madame curie
 Marilyn Monroe|monroe
 Mark Ruffalo|ruffalo
 Mark Twain|twain
 Martin Luther King|mlk|martin luther king jr
+Matt Damon
 Mehdi Hassan
+Mehwish Hayat
 Meryl Streep|streep
 Michael Jordan|jordan
 Michael Phelps|phelps
 Michael Schumacher|schumacher
 Michelangelo
+Misbah-ul-Haq|misbah|misbah ul haq
+Mo Farah
 Mohamed Salah|salah
 Mohammad Hafeez|hafeez
+Mohammad Yousuf|yousuf
+Moin Akhtar
 Moin Khan
 Morgan Freeman
+Mother Teresa
 Mozart|wolfgang amadeus mozart
 Muhammad Ali Jinnah|jinnah|quaid e azam
+Muhammad Ali Sadpara|ali sadpara|sadpara
 Muhammad Ali|cassius clay
 Muhammad Rafi|rafi|mohammed rafi
 Muhammad Rizwan|rizwan
 Mushtaq Ahmed
+Muttiah Muralitharan|muralitharan|murali
+Napoleon|napoleon bonaparte
 Naseem Shah
+Natalie Portman
+Nazia Hassan
 Neil Armstrong|armstrong
 Neil deGrasse Tyson|tyson
+Nelson Mandela|mandela
 Neymar|neymar jr
+Nicole Kidman|kidman
 Nikola Tesla|tesla
 Noor Jehan|noor jahan|malika e tarannum
+Novak Djokovic|djokovic
 Nusrat Fateh Ali Khan|nusrat|nfak
 Oprah Winfrey|oprah
 Pablo Picasso|picasso
+Parveen Shakir
 Paul McCartney|mccartney
 Pele|pelé
+Plato
 Prince
 Priyanka Chopra|priyanka
 Pythagoras
 Queen Elizabeth|queen elizabeth ii|queen elizabeth the second
+Queen Victoria
 Rafael Nadal|nadal
 Rahat Fateh Ali Khan|rahat
+Rahul Dravid|dravid
+Rajinikanth
+Ranbir Kapoor|ranbir
+Ranveer Singh|ranveer
 Rashid Khan
 Ricky Ponting|ponting
 Rihanna
@@ -170,50 +263,90 @@ Robert Downey Jr|robert downey|rdj|downey
 Robin Williams
 Roger Federer|federer
 Roger Moore
+Rohit Sharma
+Ronaldinho
+Rosa Parks
 Rowan Atkinson|mr bean|atkinson
 Rumi|jalaluddin rumi
+Ruth Pfau
+Ryan Gosling|gosling
 Ryan Reynolds|reynolds
+Saadat Hasan Manto|manto
+Saba Qamar
 Sachin Tendulkar|tendulkar|sachin
+Saeed Ajmal|ajmal
 Saeed Anwar
+Sajal Aly|sajal ali
+Sajjad Ali
+Saladin|salahuddin ayyubi|salahuddin
+Samina Baig
 Samuel L Jackson|samuel jackson
+Sana Mir
 Sandra Bullock
+Sania Mirza
 Saqlain Mushtaq|saqlain
 Sarfraz Ahmed|sarfaraz
 Scarlett Johansson|johansson
 Sean Connery|connery
 Selena Gomez
 Serena Williams|serena
+Shadab Khan|shadab
+Shafqat Amanat Ali|shafqat
+Shah Jahan|shahjahan
 Shah Rukh Khan|srk|shahrukh khan|shahrukh
 Shaheen Afridi|shaheen
 Shahid Afridi|afridi|boom boom
 Shakira
+Shane Warne|warne
 Shaquille O'Neal|shaq
 Shawn Mendes
+Shoaib Akhtar|rawalpindi express
+Shoaib Malik
+Shreya Ghoshal
 Simone Biles|biles
+Sir Syed Ahmed Khan|sir syed
+Socrates
+Sohail Abbas
 Sonu Nigam
+Sourav Ganguly|ganguly|dada
 Sridevi
 Stephen Curry|steph curry|curry
 Stephen Hawking|hawking
+Stephen King
 Steve Irwin|irwin
+Steve Jobs
 Stevie Wonder
 Sylvester Stallone|stallone|rocky
 Taylor Swift|swift
+Tenzing Norgay|tenzing
 The Beatles|beatles
+The Weeknd|weeknd
+Thierry Henry
 Thomas Edison|edison
 Tina Turner
 Tom Brady|brady
+Tom Cruise
 Tom Hanks|hanks
 Tom Holland
+Umar Gul
+Umer Sharif
 Usain Bolt|bolt
+Vin Diesel
 Vincent van Gogh|van gogh|vangogh
 Virat Kohli|kohli
+Viv Richards|vivian richards
+Waheed Murad
+Walt Disney|disney
 Waqar Younis|waqar
 Wasim Akram|wasim
+Wayne Rooney|rooney
 Whitney Houston
 William Shakespeare|shakespeare
 Wright Brothers
 Younis Khan
 Yuri Gagarin|gagarin
+Yuvraj Singh|yuvraj
 Zaheer Abbas
 Zendaya
 Zinedine Zidane|zidane
+Zubaida Apa

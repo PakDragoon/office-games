@@ -1,19 +1,29 @@
 Almond
+Aloo Gosht|aloo ghosht
+Aloo Tikki
 Apple
 Apricot
 Avocado
 Bacon
 Bagel
+Baked Potato|jacket potato
 Baklava
 Banana
+Banana Split
 Barbecue|bbq
+Barfi|burfi
+Beetroot|beet|chukandar
 Biryani
 Biscuit|cookie
+Bitter Gourd|karela
+Blackberry
 Blueberry
 Bread
 Broccoli
 Brownie
 Brownie Sundae
+Bun
+Bun Kebab|bun kabab
 Burger|hamburger
 Burrito
 Butter
@@ -21,73 +31,117 @@ Butter Chicken
 Cabbage
 Caesar Salad
 Cake
+Candy|sweets
+Caramel
 Carrot
 Carrot Cake
 Cashew
 Cauliflower
 Celery
 Cereal|cornflakes
+Chaat
+Chapli Kebab|chapli kabab
+Chargha
 Cheese
 Cheeseburger
 Cheesecake
 Cherry
+Chewing Gum|bubble gum
+Chicken
+Chicken Corn Soup
+Chicken Handi
 Chicken Karahi|karahi
+Chicken Manchurian|manchurian
 Chicken Nuggets|nuggets
+Chicken Roll|paratha roll
 Chicken Wings|wings
 Chickpeas|chana
 Chili|chilli
 Chocolate
 Chocolate Chip Cookie
+Chole|chana masala|cholay
 Chow Mein
 Churros
+Chutney
 Cinnamon
+Club Sandwich
 Coconut
 Coffee
+Cola|coke
+Coriander|dhania|cilantro
 Cornbread
 Corn|sweetcorn
 Cotton Candy|candy floss
 Crab Cake
+Crackers
 Cream
 Croissant
 Cucumber
 Cupcake
 Curry
 Custard
+Daal Chawal|dal chawal
+Dahi Bhalla|dahi baray|dahi bhalle
 Date|dates
 Donut|doughnut
+Dosa|masala dosa
+Dragon Fruit
 Dumpling
 Eggplant|aubergine|brinjal
 Egg|eggs
 Falafel
+Falooda|faluda
+Fig|anjeer
 Fish and Chips
 French Fries|fries|chips
+French Toast
+Fried Chicken
 Fried Rice
 Fruit Salad
 Garlic
 Garlic Bread
 Gelato
+Ghee|desi ghee
 Ginger
 Gnocchi
+Gol Gappay|gol gappe|golgappa|pani puri
+Gola Ganda|gola
+Grapefruit
 Grapes|grape
+Green Beans
 Grilled Cheese
 Guava
 Gulab Jamun
+Gummy Bears|gummies
+Haleem|daleem
 Halwa
+Halwa Puri|puri halwa
 Ham
+Hash Brown|hash browns
 Honey
 Hot Chocolate
 Hot Dog
 Hummus
 Ice Cream
+Idli
+Jackfruit
 Jalebi
 Jam
+Jamun|java plum
 Jelly
+Jelly Beans
+Kachori
+Kadhi Pakora|kadhi
 Kebab
+Keema|qeema
 Ketchup
 Kheer
+Khichdi|khichri
 Kiwi
 Kofta
+Korma|qorma
 Kulfi
+Ladoo|laddu|laddoo
 Lamb Chop
 Lasagna|lasagne
 Lassi
@@ -97,33 +151,48 @@ Lentils|daal|dal
 Lettuce
 Lime
 Lollipop
+Lychee|litchi
 Mac and Cheese|macaroni and cheese
+Malai Boti
 Mango
 Maple Syrup
 Marshmallow
+Mashed Potatoes|mashed potato
 Mayonnaise|mayo
 Meatball
 Melon
 Milk
 Milkshake
+Mint|pudina
+Muffin
+Mulberry|shahtoot
 Mushroom
 Mustard
 Naan
 Nachos
 Nihari
+Nimko|namkeen
 Noodles
 Nutella
 Oatmeal|porridge
+Okra|bhindi|lady finger
 Olive
 Omelette|omelet
 Onion
+Onion Rings
 Orange
+Orange Juice
 Oreo
 Pakora
+Palak Paneer
 Pancake
+Paneer
+Papad|papadum|poppadom
 Papaya
 Paratha
 Pasta
+Pav Bhaji
+Paya|paye|siri paye
 Peach
 Peach Cobbler
 Peanut
@@ -141,42 +210,65 @@ Pizza
 Plum
 Pomegranate
 Popcorn
+Popsicle|ice lolly|ice pop
 Pork
 Potato
+Potato Chips|crisps
+Prawns|shrimp
 Pretzel
 Pudding
+Pulao|pilau|pilaf
 Pumpkin
 Quesadilla
+Rabri|rabdi
+Radish|mooli
 Raisin
+Raita
 Ramen
+Rasmalai|ras malai
 Raspberry
 Ravioli
 Rice
 Risotto
+Roast Chicken
 Roti|chapati
+Rusk
+Saag|sarson ka saag
+Saffron|zafran
+Sajji
 Salad
 Salami
 Salt
 Samosa
 Sandwich
 Sausage
+Scrambled Eggs|scrambled egg
 Seekh Kebab
+Shami Kebab|shami kabab
 Shawarma
+Sheer Khurma|sheer korma
 Smoothie
 Soup
+Soy Sauce|soya sauce
 Spaghetti
 Spinach
+Spring Onion|green onion
 Spring Roll
 Sprinkles
 Steak
 Strawberry
 Sugar
+Sugarcane Juice|ganne ka juice
 Sushi
+Sweet Potato|shakarkandi
+Swiss Roll
 Taco
+Tandoori Chicken
 Tea|chai
 Tikka
 Tiramisu
 Toast
+Toffee
 Tofu
 Tomato
 Tortilla
@@ -184,11 +276,16 @@ Trifle
 Truffle
 Tuna Salad
 Turkey Sandwich
+Turmeric|haldi
+Turnip|shalgam
 Vanilla
 Vermicelli|seviyan
+Vinegar|sirka
 Waffle
 Walnut
 Watermelon
 Wrap
 Yogurt|yoghurt|dahi
+Zarda
+Zinger Burger|zinger
 Zucchini|courgette

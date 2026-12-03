@@ -1,27 +1,42 @@
 Accountant
+Acrobat
 Actor|actress
 Air Traffic Controller
+Ambulance Driver
+Animator
 Archaeologist
 Architect
+Army Officer
 Artist|painter
 Astronaut
+Astronomer
 Athlete
 Author|writer
 Baker
+Balloon Seller
+Bank Manager
 Bank Teller|teller
 Banker
 Barber
 Barista
 Bartender|barman
+Beekeeper
 Biologist
 Blacksmith
+Bodybuilder
 Bodyguard
 Bookkeeper
+Bouncer
+Boxer
 Builder|bricklayer
 Bus Conductor|conductor
 Bus Driver
 Bus Mechanic
 Butcher
+Butler
+CEO|chief executive
+Call Center Agent|call centre agent
+Calligrapher
 Camera Operator|cameraman
 Car Salesman
 Cardiologist|heart doctor
@@ -30,8 +45,12 @@ Carpenter
 Cartographer|mapmaker
 Cartoonist
 Cashier
+Caterer
+Chaiwala|tea seller
+Cheerleader
 Chef|cook
 Chemist
+Chess Player
 Chiropractor
 Choreographer
 Cleaner|janitor
@@ -42,18 +61,26 @@ Cobbler|shoemaker
 Comedian
 Computer Programmer|programmer|software developer|developer|coder
 Construction Worker
+Content Writer
 Counselor|counsellor
 Crane Operator
+Cricketer
+Customs Officer
+Cyclist
 Dairy Farmer
 Dancer
+Data Scientist
 Dentist
 Dermatologist|skin doctor
 Designer
 Detective
+Dhobi|washerman
 Dietitian|nutritionist
 Diver
 Doctor|physician
+Dog Trainer
 Dog Walker
+Doorman
 Driver
 Drummer
 Economist
@@ -61,6 +88,9 @@ Editor
 Electrician
 Engineer
 Estate Agent|real estate agent|realtor
+Event Manager
+Explorer
+Factory Worker
 Farmer
 Fashion Designer
 Film Director|director|movie director
@@ -69,71 +99,120 @@ Fisherman|fisher
 Fitness Trainer|personal trainer
 Flight Attendant|air hostess|stewardess|cabin crew
 Florist
+Food Critic
 Football Player|footballer|soccer player
 Forklift Driver
+Fortune Teller
+Fruit Seller
 Game Developer
+Gamer|pro gamer
+Garbage Collector
 Gardener
 Geologist
 Glassblower
+Goalkeeper|goalie
+Golfer
 Graphic Designer
+Grocer
+Guitarist
+HR Manager
 Hairdresser|hair stylist
+Halwai|sweet maker
+Handyman
 Historian
+Homemaker|housewife
 Hotel Manager
 Housekeeper
 IT Support|tech support
+Ice Cream Seller|ice cream man
+Illustrator
+Insurance Agent
 Interior Designer
+Intern
 Interpreter
 Inventor
 Jeweler|jeweller
+Jockey
 Journalist|reporter
 Judge
+Juggler
+Kindergarten Teacher
+Lab Technician
 Lawyer|attorney|advocate
+Lecturer
 Librarian
 Lifeguard
+Lion Tamer
 Locksmith
 Lumberjack
 Magician
 Mail Carrier|postman|mailman|postal worker
+Makeup Artist|make up artist
 Manager
 Marine Biologist
+Mason
 Mathematician
 Mechanic
 Meteorologist|weather presenter|weatherman
 Midwife
+Milkman|doodh wala
 Miner
 Model
+Mountaineer
 Musician
 Nanny
+Navy Officer
 News Anchor|newsreader
 Newspaper Seller
+Night Watchman|chowkidar
 Nurse
 Optician
 Orchestra Conductor
 Painter and Decorator|house painter
+Paleontologist
 Paramedic
 Park Ranger|ranger
+Parking Attendant
 Pastry Chef
 Pediatrician|paediatrician|children's doctor
+Personal Assistant
+Pest Controller|exterminator
 Pet Groomer
+Petrol Pump Attendant
 Pharmacist
+Philosopher
 Photographer
 Physicist
+Physiotherapist|physio
+Pianist
 Piano Teacher
 Pilot
 Pizza Delivery Driver|delivery driver
 Plumber
 Poet
 Police Officer|policeman|cop
+Pop Star
+Porter|coolie
 Potter
+Principal|headmaster|headteacher
+Prison Guard
 Producer
 Professor
+Project Manager
+Property Dealer
 Psychologist
+Puppeteer
+Racing Driver
 Radio Host|dj
 Radiologist
+Rapper
 Receptionist
+Recruiter
 Referee|umpire
+Rescue Worker
 Researcher
 Rickshaw Driver
+Roofer
 Sailor
 Salesperson|salesman|saleswoman
 Scientist
@@ -141,35 +220,58 @@ Sculptor
 Secretary
 Security Guard
 Shepherd
+Ship Captain
+Shoe Shiner
 Shopkeeper
 Singer
+Skydiver
+Snake Charmer
+Social Media Influencer|influencer
+Social Worker
 Soldier
 Sound Engineer
+Sports Commentator|commentator
+Spy
 Statistician
 Stockbroker|trader
+Street Sweeper
 Street Vendor
 Stunt Double
 Surgeon
 Surveyor
+Swimmer
 Tailor
 Tattoo Artist
 Taxi Driver|cab driver
 Teacher
 Teaching Assistant
+Telemarketer
+Tennis Player
 Therapist
+Ticket Collector
 Tour Guide
+Toy Maker
+Traffic Warden|traffic police
 Train Driver
 Translator
 Travel Agent
 Truck Driver|trucker
 Tutor
+Valet
+Vegetable Seller|sabzi wala
 Veterinarian|vet
 Veterinary Nurse
+Video Editor
+Violinist
 Voice Actor
 Waiter|waitress|server
+Watchmaker
+Weaver
 Web Developer
 Wedding Planner
 Welder
+Window Cleaner
+Wrestler
 Yoga Instructor
 YouTuber
 Zookeeper
