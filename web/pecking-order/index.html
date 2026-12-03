@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Five things, one question: oldest to newest, smallest to biggest. Drag them into order faster and better than your coworkers.">
+  <title>Pecking Order</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f4b63f'/><circle cx='18' cy='17' r='8' fill='%23fff'/><path d='M14 9q2-5 4-1q2-4 4 1z' fill='%23d8462b'/><path d='M25 16l5 2-5 2z' fill='%232b1d12'/><circle cx='20' cy='15' r='1.4' fill='%232b1d12'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- The hen, drawn once and reused (home, lobby, final screen) -->
+      <symbol id="hen" viewBox="0 0 120 112">
+        <g class="hen-legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M54 88v16m-6 0h12M70 88v16m-6 0h12" stroke-width="4"/>
+        </g>
+        <path class="hen-body" d="M24 46c-8-10-6-24 2-30 6 8 10 15 12 22 6-7 14-10 24-10 18 0 28 10 30 20 2 10 0 26-14 34-10 6-26 7-38 2C26 78 20 64 24 46Z"/>
+        <path class="hen-line" d="M46 62c8 10 20 12 30 4" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+        <g class="hen-head">
+          <path class="hen-comb" d="M74 14c1-6 7-8 9-3 2-5 9-4 9 2 5-1 7 5 3 8H76c-4-1-5-5-2-7Z"/>
+          <circle class="hen-body" cx="86" cy="30" r="15"/>
+          <path class="hen-beak" d="M99 26l13 5-13 5Z"/>
+          <path class="hen-comb" d="M96 38c4 0 5 6 1 9-4 1-6-4-4-8Z"/>
+          <circle class="hen-eye" cx="90" cy="27" r="2.8"/>
+        </g>
+      </symbol>
+      <symbol id="grip" viewBox="0 0 12 20"><g fill="currentColor"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></g></symbol>
+    </defs>
+  </svg>
+
+  <main id="home" class="screen">
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
+    <div class="home-grid">
+      <section class="intro">
+        <div class="brand">
+          <svg class="mascot pecking" aria-hidden="true"><use href="#hen"/></svg>
+          <h1 class="wordmark">Pecking<br>Order</h1>
+        </div>
+        <p>Five things, one question: oldest to newest, smallest to biggest. Drag them into order before the clock runs out.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <p>Find an open room, or host a private game for friends.</p>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+        <section class="card choice steps">
+          <h2>How to play</h2>
+          <ol class="how">
+            <li><b>Read the question</b><span>Five cards, like “oldest → newest invention”.</span></li>
+            <li><b>Put them in order</b><span>Drag the cards, or tap two to swap. Lock in within 30 seconds.</span></li>
+            <li><b>Score points</b><span>2 for each card in the right spot, 1 if it’s one off, +3 for a perfect order.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="topbar room-bar">
+      <b id="bar-code"></b>
+      <span id="bar-phase"></span>
+      <time class="clock" id="clock" aria-label="Seconds left"></time>
+      <button class="btn icon-btn" type="button" data-rules aria-label="How to play">?</button>
+      <button class="btn icon-btn" type="button" id="leave" aria-label="Leave room">×</button>
+      <div class="timebar" aria-hidden="true"><i id="timebar"></i></div>
+    </header>
+
+    <div class="room-grid">
+      <div class="stack main-col">
+        <!-- Lobby -->
+        <section class="stack" id="lobby" hidden aria-label="Room settings">
+          <div class="card how-card">
+            <h2>How to play</h2>
+            <ol class="how">
+              <li>You get five cards and a question, like <b>oldest → newest</b>.</li>
+              <li>Drag them into order (or tap two to swap) and lock in before the 30 seconds are up.</li>
+              <li><b>2 points</b> per card in the right spot, <b>1</b> if it’s one off, <b>+3</b> for a perfect order.</li>
+            </ol>
+          </div>
+          <div id="host-settings" class="stack">
+            <fieldset class="setting">
+              <legend>Rounds</legend>
+              <div class="seg" role="group" aria-label="Rounds">
+                <button class="btn" type="button" data-rounds="5">5</button>
+                <button class="btn" type="button" data-rounds="8">8</button>
+                <button class="btn" type="button" data-rounds="12">12</button>
+              </div>
+            </fieldset>
+            <fieldset class="setting">
+              <legend>Questions</legend>
+              <div class="seg" role="group" aria-label="Questions">
+                <button class="btn" type="button" data-deck="mix">Everything</button>
+                <button class="btn" type="button" data-deck="pk">Pakistan</button>
+                <button class="btn" type="button" data-deck="world">World</button>
+              </div>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+            <form id="crew-form" class="stack tight">
+              <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+              <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+              <p class="muted" id="crew-status"></p>
+            </form>
+            <button class="btn primary big" type="button" id="start">Start game</button>
+          </div>
+          <p id="settings-summary" class="muted center"></p>
+          <p id="wait-host" class="waiting">Waiting for the host to start.</p>
+        </section>
+
+        <!-- A round: sorting, then the reveal -->
+        <section class="card stack" id="play" hidden>
+          <div class="prompt">
+            <h1 id="prompt"></h1>
+            <p id="prompt-sub" class="muted"></p>
+          </div>
+          <div class="board" id="board">
+            <p class="end end-top" id="end-top"></p>
+            <ol class="cards" id="cards" aria-describedby="sort-hint"></ol>
+            <p class="end end-bottom" id="end-bottom"></p>
+          </div>
+          <p class="sr-only" id="announce" aria-live="assertive"></p>
+          <div id="sort-controls" class="stack tight">
+            <p class="hint" id="sort-hint">Drag the cards, or tap two to swap them.</p>
+            <button class="btn primary big" type="button" id="lock">Lock in</button>
+            <div id="locked-row" class="locked-row" hidden>
+              <p id="locked-note"><span class="tick" aria-hidden="true">✓</span> Locked in</p>
+              <button class="btn link" type="button" id="unlock">Change my order</button>
+            </div>
+          </div>
+          <div id="reveal-controls" class="stack tight" hidden>
+            <div class="round-score" id="round-score" aria-live="polite"></div>
+            <p class="note muted" id="note"></p>
+            <button class="btn primary big" type="button" id="next" hidden>Next round</button>
+            <p class="muted center" id="next-note"></p>
+          </div>
+        </section>
+
+        <!-- Final -->
+        <section class="card stack" id="final" hidden>
+          <h1 class="center">Final pecking order</h1>
+          <ol class="podium" id="podium"></ol>
+          <ol class="rest" id="rest"></ol>
+          <ul class="fun" id="fun"></ul>
+          <div class="actions center" id="final-actions">
+            <button class="btn primary" type="button" id="again">Play again</button>
+            <button class="btn" type="button" id="back">Back to lobby</button>
+          </div>
+          <p id="final-wait" class="waiting">Waiting for the host.</p>
+        </section>
+      </div>
+
+      <aside class="stack room-side">
+        <div class="stack lobby-head" id="lobby-head" hidden>
+          <svg class="mascot small pecking" aria-hidden="true"><use href="#hen"/></svg>
+          <p class="muted">Room code</p>
+          <strong id="room-code" class="room-code"></strong>
+          <button class="btn" type="button" id="invite">Copy invite link</button>
+        </div>
+        <h2 id="players-title">Players</h2>
+        <ul id="players" class="players"></ul>
+        <button class="btn link" type="button" id="leave-lobby" hidden>Leave room</button>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <p>Each round shows a question and five cards. Drag them into order, or tap one card and then another to swap them. You can also use the arrow keys. Lock in before the 30 seconds run out; if you don’t, your order as it stands counts.</p>
+      <p><b>Scoring:</b> 2 points for each card in the exact spot, 1 point if it’s one place off, and a 3-point bonus for a perfect order (13 points in all).</p>
+      <p>Then the cards slide into the right order and show their values. Most points after the last round wins.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
