@@ -96,8 +96,8 @@ test('ties share a finishing place', () => {
 });
 
 test('place data: large, valid, no duplicates, Pakistan inside Pakistan', () => {
-  assert.ok(WORLD.length >= 300, 'world has ' + WORLD.length);
-  assert.ok(PAKISTAN.length >= 150, 'pakistan has ' + PAKISTAN.length);
+  assert.ok(WORLD.length >= 550, 'world has ' + WORLD.length);
+  assert.ok(PAKISTAN.length >= 300, 'pakistan has ' + PAKISTAN.length);
   for (const [label, rows] of [['world', WORLD], ['pakistan', PAKISTAN]]) {
     const names = rows.map((r) => r[0].toLowerCase());
     assert.equal(new Set(names).size, names.length, label + ' has duplicate names: '
