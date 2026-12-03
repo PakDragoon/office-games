@@ -237,6 +237,35 @@ export function dailyLadder(text, seed) {
   return pickPair(text, dailyRandom(seed, 'ladder'));
 }
 
+/**
+ * From this day on, each mode's daily walks through its whole pool in a secret shuffled order, so nothing repeats
+ * until everything has been played (the picks above, by day key alone, can repeat within weeks). Days before it keep
+ * the word lists and picks they had, so a daily already being played never changes. Changing a pool (answers.txt,
+ * hotcold-targets.txt, ladders.txt) changes every day from here on: move this to a day after the change goes live.
+ */
+export const DAILY_POOLS_FROM = '2026-12-10';
+
+/** Days since DAILY_POOLS_FROM (0 on that day), or -1 for a day before it, which keeps the first lists and picks. */
+export function dailyStep(day) {
+  return day < DAILY_POOLS_FROM ? -1 : dayNumber(day) - dayNumber(DAILY_POOLS_FROM);
+}
+
+/**
+ * The day's place in a pool of n: step `step` in a shuffle of 0..n-1 made from the server's secret `orderKey`.
+ * Each full pass through the pool gets a fresh shuffle, and nothing repeats within a pass. One Fisher-Yates over n.
+ */
+export function dailyPlace(n, orderKey, mode, step) {
+  const pass = Math.floor(step / n);
+  const random = dailyRandom(`${orderKey}:${pass}`, mode);
+  const order = new Uint32Array(n);
+  for (let i = 0; i < n; i++) order[i] = i;
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    const t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+  return order[step - pass * n];
+}
+
 // One number ranks a finished daily, lower is better: solved first, by fewest guesses, then fastest.
 // Not solved ranks below every solve (by time). Time is capped just under 10,000 s.
 const SLOT = 1e7;

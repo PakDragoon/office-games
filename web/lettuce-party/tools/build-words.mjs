@@ -1,13 +1,19 @@
-// Builds the word files the game loads. Run from the repo root: node tools/build-words.mjs
+// Builds the word files the game loads. Run from web/lettuce-party: node tools/build-words.mjs
 //
-//   words/answers.txt  5-letter words that can be the secret word (SCOWL sizes 10, 20 and 35)
+//   words/answers.txt  5-letter words that can be the secret word (SCOWL sizes 10, 20 and 35, hand-tuned)
 //   words/valid.txt    every 5-letter word accepted as a guess (an-array-of-english-words + the above)
 //
 // SCOWL (wordlist-english) is split by how common a word is and keeps proper nouns in separate
 // lists, so answers are real, reasonably well-known words. Plurals, -ed/-ing forms and
 // comparatives whose base word exists are left out of the answers (they still count as guesses).
-// Offensive words (the LDNOOBW list) are never answers.
+// Offensive words (the LDNOOBW list) are never answers. Hand-made changes come from js/words.js: RETIRED_ANSWERS
+// (too obscure or awkward to be the secret word) are taken out, ADDED_ANSWERS (everyday words SCOWL misses) put in;
+// both stay valid guesses.
+//
+// Changing the answer list changes which word each daily gets (see dailyPools in server/src/games/lettuce.ts):
+// move DAILY_POOLS_FROM in js/engine.js to a day after the change goes live.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { ADDED_ANSWERS, BLOCKED_ANSWERS, RETIRED_ANSWERS } from '../js/words.js';
 
 const SCOWL = (n) => `https://cdn.jsdelivr.net/npm/wordlist-english@1.2.1/english-words-${n}.json`;
 const SOURCES = {
@@ -58,8 +64,16 @@ function isForm(w) {
 // Common words that look like forms but are words in their own right
 const KEEP = new Set(['water', 'paper', 'never', 'under', 'other', 'after', 'offer', 'enter', 'power', 'tower', 'river', 'cover', 'fever', 'lever', 'liver', 'lover', 'timer', 'tiger', 'super', 'upper', 'lower', 'outer', 'inner', 'later', 'layer', 'major', 'minor', 'cider', 'cyber', 'dryer', 'voter', 'baker', 'maker', 'owner', 'rider', 'ruler', 'tuner', 'joker', 'diner', 'boxer', 'poker', 'racer', 'mover', 'refer', 'eager', 'cedar', 'sugar', 'bless', 'bonus', 'focus', 'virus', 'basis', 'oasis', 'axis', 'crisis', 'bring', 'thing', 'swing', 'sling', 'sting', 'cling', 'king', 'speed', 'breed', 'bleed', 'greed', 'steed', 'tweed', 'seed', 'naked', 'wicked', 'sacred', 'rugged', 'jagged', 'crooked', 'beloved', 'forest', 'honest', 'chest', 'quest', 'guest', 'crest', 'arrest']);
 
-const answers = [...new Set(five([...s10, ...s20, ...s35]))].filter(clean).filter((w) => KEEP.has(w) || !isForm(w)).sort();
+const retired = new Set(RETIRED_ANSWERS);
 const valid = [...new Set(five([...en, ...s10, ...s20, ...s35]))].sort();
+const validSet = new Set(valid);
+for (const w of ADDED_ANSWERS) {
+  if (!validSet.has(w) || retired.has(w) || BLOCKED_ANSWERS.includes(w)) throw new Error(`ADDED_ANSWERS: "${w}" isn't a valid guess, or is retired or blocked`);
+}
+const scowl = [...new Set(five([...s10, ...s20, ...s35]))].filter(clean).filter((w) => KEEP.has(w) || !isForm(w));
+const missing = RETIRED_ANSWERS.filter((w) => !scowl.includes(w));
+if (missing.length) throw new Error(`RETIRED_ANSWERS not in the list anyway: ${missing.join(' ')}`);
+const answers = [...new Set([...scowl.filter((w) => !retired.has(w)), ...ADDED_ANSWERS])].sort();
 
 mkdirSync('words', { recursive: true });
 writeFileSync('words/answers.txt', answers.join('\n') + '\n');

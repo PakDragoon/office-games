@@ -1,2100 +1,2300 @@
-acorn shake 5 scorn score shore share
-acorn shame 5 scorn score shore share
-acorn shove 4 scorn score shore
-acorn snail 6 scorn score snore snare snarl
-acorn spade 5 scorn score spore spare
-acorn sport 4 scorn score spore
-acorn stack 6 scorn score store stare stark
+acorn choke 5 scorn score shore chore
+acorn prone 6 scorn score shore shone phone
+acorn scald 5 scorn score scare scale
+acorn shape 5 scorn score shore share
+acorn skate 6 scorn score store stare state
+acorn space 5 scorn score scare spare
 acorn stall 6 scorn score store stare stale
-adobe swore 6 adore adorn acorn scorn sworn
-adore scare 5 adorn acorn scorn score
-adore scope 5 adorn acorn scorn score
+acorn start 5 scorn score store stare
+acorn state 5 scorn score store stare
+acorn whose 6 scorn score shore chore chose
+adobe scare 6 adore adorn acorn scorn score
+adobe shore 6 adore adorn acorn scorn score
+adobe snore 6 adore adorn acorn scorn score
+adobe swoon 6 adore adorn acorn scorn sworn
+adore chore 6 adorn acorn scorn score shore
+adore shone 6 adorn acorn scorn score shore
+adore slope 6 adorn acorn scorn score scope
 adore snare 6 adorn acorn scorn score snore
-adore stare 6 adorn acorn scorn score store
-adore swoon 5 adorn acorn scorn sworn
-adore sword 5 adorn acorn scorn sworn
-adorn chord 6 acorn scorn score shore chore
+adore snore 5 adorn acorn scorn score
+adore store 5 adorn acorn scorn score
 adorn scald 6 acorn scorn score scare scale
-adorn scaly 6 acorn scorn score scare scale
+adorn scale 5 acorn scorn score scare
 adorn scary 5 acorn scorn score scare
+adorn shade 6 acorn scorn score shore share
+adorn shame 6 acorn scorn score shore share
+adorn share 5 acorn scorn score shore
 adorn snarl 6 acorn scorn score snore snare
 adorn snoop 6 acorn scorn sworn swoon swoop
-adorn story 5 acorn scorn score store
-alone chasm 5 clone close chose chase
+adorn stone 5 acorn scorn score store
+adorn stove 5 acorn scorn score store
+aglow alley 3 allow alloy
+alone chase 4 clone close chose
+alone globe 4 clone clove glove
 alone grave 5 clone clove glove grove
-alone scare 5 atone stone store score
-alone shout 6 atone stone shone shore short
-alone smoky 5 atone stone stoke smoke
-alone snarl 6 atone stone store snore snare
-alone sword 5 atone stone store swore
-alone whole 5 clone close chose whose
-along chafe 6 alone clone close chose chase
-along chore 5 alone clone close chose
-along clove 3 alone clone
-along storm 5 alone atone stone store
-along swore 5 alone atone stone store
-amble imply 3 ample amply
-ample aptly 3 apple apply
-aptly imply 3 apply amply
+alone grove 4 clone clove glove
+alone lease 6 clone close chose chase cease
+alone phase 5 clone close chose chase
+alone theme 6 clone close chose those these
+alone there 6 clone close chose those these
+along globe 5 alone clone clove glove
+along glove 4 alone clone clove
+along whose 5 alone clone close chose
+amble apply 3 ample apple
+arise drone 4 arose prose prone
+arise drove 4 arose prose prove
 arise grove 4 arose prose prove
-arise probe 3 arose prose
-arise prong 4 arose prose prone
-arise prune 4 arose prose prone
-arise wrong 5 arose prose prone prong
+arise shone 5 arose prose prone phone
+arose clove 5 prose prove grove glove
+arose crave 5 prose prove grove grave
 arose grave 4 prose prove grove
-arose wrung 5 prose prone prong wrong
-atone chase 5 alone clone close chose
-atone flaky 6 stone stoke stake slake flake
-atone scald 5 stone stole stale scale
-atone share 4 stone shone shore
-atone spite 5 stone shone shine spine
-atone sport 4 stone store spore
-atone stake 3 stone stoke
-atone suave 4 stone stove stave
-aural coral 3 mural moral
-aural medal 4 mural moral modal
-badly mangy 3 madly manly
+arose score 6 prose prone phone shone shore
+arose shine 5 prose prone phone shone
+arose shiny 6 prose prone phone shone shine
+arose shire 6 prose prone phone shone shine
+arose shone 4 prose prone phone
+arose store 6 prose prone phone shone stone
+arose stove 6 prose prone phone shone stone
+award awoke 3 aware awake
+badly salty 3 sadly sally
 badly silly 3 sadly sally
-bandy hairy 4 handy hardy harry
-bandy hurry 4 handy hardy harry
 barge bulge 3 badge budge
-basic oases 3 basis oasis
-basil oases 3 basis oasis
-baste jetty 5 paste pasty patty petty
-baste petty 4 paste pasty patty
-baste ratty 4 paste pasty patty
+barge fudge 3 badge budge
+barge judge 3 badge budge
+barge nudge 3 badge budge
 batch ditch 3 hatch hitch
-bawdy canny 3 bandy candy
-beach cinch 5 bench bunch punch pinch
-beach gulch 5 bench bunch munch mulch
+batch finch 4 patch pitch pinch
+batch harsh 4 match march marsh
+batch marsh 3 match march
+batch pinch 3 patch pitch
+beach coach 3 peach poach
+beach couch 4 peach poach coach
 beach hunch 3 bench bunch
-beach lease 3 leach leash
 beach mulch 4 bench bunch munch
-beach munch 3 bench bunch
-beach parch 3 peach perch
-beady weave 4 heady heavy heave
-beast bench 5 least leash leach beach
-beast chase 4 least lease cease
+beach plane 4 peach peace place
+beach plant 5 peach peace place plane
+beach pouch 3 peach poach
+beach punch 3 bench bunch
+beach torch 4 peach poach porch
+beach vouch 4 peach poach pouch
 beast heave 4 least lease leave
 beast leave 3 least lease
-beast poach 5 least leash leach peach
-beast porch 6 least leash leach peach poach
-beech cease 5 leech leach leash lease
-beech cinch 5 bench bunch punch pinch
+beast roost 3 boast roast
+beast tense 4 least lease tease
+beast weave 4 least lease leave
+beech coach 4 beach peach poach
+beech lunch 3 bench bunch
+beech mulch 4 bench bunch munch
 beech munch 3 bench bunch
-beech peace 3 beach peach
+beech perch 3 beach peach
+beech pinch 4 bench bunch punch
+beech poach 3 beach peach
 beech porch 4 beach peach poach
 beech pouch 4 beach peach poach
-beech tease 5 leech leach leash lease
-beech wince 6 bench bunch punch pinch winch
-belch chase 6 beach leach leash lease cease
+beech punch 3 bench bunch
+belch coach 4 beach peach poach
 belch couch 5 beach peach poach coach
-belch hutch 4 bench bunch hunch
-belch lurch 4 bench bunch lunch
 belch mulch 4 bench bunch munch
-belch parch 4 beach peach perch
-belch poach 3 beach peach
-belch terse 6 beach leach leash lease tease
-belly sulky 3 bully bulky
-bench feast 5 beach leach leash least
-bench hutch 3 bunch hunch
+belch pinch 4 bench bunch punch
+belch place 4 beach peach peace
+belch plane 5 beach peach peace place
+belch plank 6 beach peach peace place plane
+belch porch 4 beach peach poach
+belch pouch 4 beach peach poach
+belch react 3 beach reach
+belly curly 3 bully burly
+belly curry 4 bully burly curly
+belly holly 3 jelly jolly
+belly hotly 4 jelly jolly holly
+bench finch 4 bunch punch pinch
 bench mulch 3 bunch munch
-bench react 3 beach reach
-bench retch 3 beach reach
+bench pinch 3 bunch punch
+bench pitch 4 bunch punch pinch
+bench plant 6 beach peach peace place plane
+bench poach 3 beach peach
+bench porch 4 beach peach poach
+bench pouch 4 beach peach poach
+bench roach 3 beach reach
+bench witch 5 bunch punch pinch pitch
 black brain 5 blank bland brand braid
-black shire 5 slack shack shark shirk
-black shoot 5 slack shack shock shook
-black snide 5 slack slick slice slide
-black spook 5 slack shack shock shook
-black stole 5 slack stack stalk stale
-black swing 5 slack slick slink sling
-black wring 5 blank blink brink bring
-blade graze 3 glade grade
-blade grove 4 glade grade grave
-blade guide 3 glade glide
-blade prove 5 glade grade grave grove
-blame glide 3 blade glade
-blame shaky 5 flame flake slake shake
-blame slake 3 flame flake
-bland brawn 4 brand braid brain
-bland brook 4 blond blood brood
-bland flush 5 blank flank flask flash
-bland pence 6 blank plank plane place peace
+black score 6 slack shack shark share scare
+black shaky 6 slack shack shark share shake
+black shall 5 slack stack stalk stall
+black shore 5 slack shack shark share
+black small 5 slack stack stalk stall
+black spool 6 slack shack shock shook spook
+black spoon 6 slack shack shock shook spook
+black stage 5 slack stack stalk stale
+black story 5 slack stack stock stork
+blade flake 3 blame flame
+blade flaky 4 blame flame flake
+blade frame 3 blame flame
+blame flaky 3 flame flake
+blame graze 3 blaze glaze
+bland break 5 blend bleed breed bread
+bland fresh 6 blank flank flask flash flesh
+bland great 6 blend bleed breed greed greet
+bland greet 5 blend bleed breed greed
+bland groan 6 brand braid brain grain groin
+bland knack 5 blank black slack snack
 bland smash 6 blank flank flask flash slash
-bland stink 4 blind blink slink
-bland stint 5 blind blink slink stink
-bland whack 5 blank black slack shack
-blank crave 4 clank crank crane
-blank craze 4 clank crank crane
-blank flesh 4 flank flask flash
-blank frisk 4 blink brink brisk
-blank groom 6 bland blond blood brood broom
-blank plush 5 flank flask flash flush
-blank price 6 blink brink brine bride pride
-blank sloth 6 flank flask flash slash slosh
-blare fluke 3 flare flake
-blare flute 4 flare flake fluke
-blare guise 5 glare glade glide guide
-blare shaky 5 flare flake slake shake
-blare smoke 6 flare flake slake stake stoke
+bland stock 5 blank black slack stack
+bland thick 6 blind blink clink click chick
+bland trick 5 blind blink brink brick
+blank bloom 4 bland blond blood
+blank break 6 bland blend bleed breed bread
+blank broom 5 bland blond blood bloom
+blank crazy 5 clank crank crane craze
+blank groin 6 bland brand braid brain grain
+blank groom 6 bland blond blood bloom gloom
+blank peach 5 plank plane place peace
+blank slosh 5 flank flask flash slash
+blank tread 6 bland blend bleed breed bread
+blank wrung 5 blink brink bring wring
+blare flaky 3 flare flake
+blare frame 3 flare flame
+blare grape 4 glare glaze graze
+blare graph 5 glare glaze graze grape
+blare grate 4 glare glaze graze
+blare grave 4 glare glaze graze
+blare gravy 5 glare glaze graze grave
 blast cease 4 beast least lease
-blast leach 4 beast least leash
-blast leech 5 beast least leash leach
+blast heavy 6 beast least lease leave heave
+blast lease 3 beast least
+blast leash 3 beast least
+blast leave 4 beast least lease
+blast roost 3 boast roast
 blast tease 4 beast least lease
-blast tense 5 beast least lease tease
-blaze glide 3 glaze glade
+blaze drape 4 glaze graze grape
+blaze flake 3 blame flame
+blaze flaky 4 blame flame flake
+blaze frame 3 blame flame
+blaze grace 3 glaze graze
 blaze grade 3 glaze graze
-blaze grate 3 glaze graze
-bleak block 6 break creak croak cloak clock
-bleak cream 3 break creak
+blaze grape 3 glaze graze
+blaze graph 4 glaze graze grape
+blaze grove 4 glaze graze grave
+blaze trade 4 glaze graze grade
+bleak brook 5 break creak croak crook
+bleak cheek 4 break creak creek
+bleak cloak 4 break creak croak
+bleak creep 4 break creak creek
 bleak croak 3 break creak
-bleak flood 6 break bread broad brood blood
+bleak crook 4 break creak croak
 bleak greed 4 break bread breed
-bleat clock 6 bleak break creak croak cloak
+bleak greet 5 break bread breed greed
+bleak treat 4 break bread tread
+bleak trend 4 break bread tread
+bleat bread 3 bleak break
+bleat breed 4 bleak break bread
+bleat broad 4 bleak break bread
 bleat creak 3 bleak break
+bleat cream 4 bleak break creak
 bleat creek 4 bleak break creak
-bleat crest 4 cleat cheat chest
-bleat wrest 5 cleat cheat chest crest
-bleed bloom 4 blend blond blood
-bleed broad 3 breed bread
-bleed brood 4 breed bread broad
-bleed dread 3 breed bread
-bleed flunk 5 blend bland blank flank
-bleed prank 5 blend bland blank plank
-bleed snack 6 blend bland blank black slack
+bleat dread 4 bleak break bread
+bleat freak 3 bleak break
+bleat tread 4 bleak break bread
+bleed brick 5 blend blind blink brink
+bleed brine 5 blend blind blink brink
+bleed broom 5 blend blond blood bloom
+bleed crank 5 blend bland blank clank
+bleed croak 5 breed bread break creak
+bleed flank 4 blend bland blank
+bleed flash 6 blend bland blank flank flask
+bleed floor 5 blend blond blood flood
+bleed plant 5 blend bland blank plank
 bleed treat 4 breed bread tread
-blend brown 6 bland brand braid brain brawn
-blend drunk 5 blind blink brink drink
-blend frisk 5 blind blink brink brisk
+blend check 6 blind blink clink click chick
+blend chuck 6 blind blink clink click chick
+blend drain 5 bland brand braid brain
+blend flesh 6 bland blank flank flask flash
 blend giant 5 bland gland grand grant
-blend grant 4 bland gland grand
+blend groin 6 bland brand braid brain grain
+blend groom 5 blond blood bloom gloom
 blend knack 6 bland blank black slack snack
-blend stack 5 bland blank black slack
-blend wreck 6 bleed breed bread break wreak
-blind flush 6 bland blank flank flask flash
-blind freak 6 blend bleed breed bread break
-blind gaunt 6 bland gland grand grant grunt
-blind grunt 5 bland gland grand grant
-blind prawn 6 bland brand braid brain brawn
-blind track 5 blink brink brick trick
-blind truce 6 blink brink brick trick truck
-blind wreak 6 blend bleed breed bread break
+blend shock 6 bland blank black slack shack
+blend train 5 bland brand braid brain
+blind check 5 blink clink click chick
+blind drawn 6 bland brand braid brain drain
+blind dread 5 blend bleed breed bread
+blind dream 6 blend bleed breed bread dread
+blind flour 5 blond blood flood floor
+blind groom 5 blond blood bloom gloom
+blind place 5 bland blank plank plane
+blind slash 6 bland blank flank flask flash
+blind truck 5 blink brink brick trick
+blind whack 6 bland blank black slack shack
 blink brain 5 blank bland brand braid
-blink grand 4 blank bland gland
-blink prime 5 brink brine bride pride
-blink prude 5 brink brine bride pride
-blink scale 6 slink stink stank stalk stale
-blink stare 5 slink stink stank stark
-blink stock 4 slink stink stick
-blink taint 5 slink stink stint saint
-block breed 6 black blank bland blend bleed
+blink bread 5 blind blend bleed breed
+blink cheek 5 clink click chick check
+blink cheer 6 clink click chick check cheek
+blink craze 5 clink clank crank crane
+blink peach 6 blank plank plane place peace
+blink shock 5 blank black slack shack
+blink trace 5 brink brick trick track
+blink truce 5 brink brick trick truck
+blink whack 5 blank black slack shack
+block break 5 clock cloak croak creak
+block freak 5 clock cloak croak creak
+block scale 6 black slack stack stalk stale
+block shade 6 black slack shack shark share
+block shame 6 black slack shack shark share
 block shape 6 black slack shack shark share
-block shave 6 black slack shack shark share
-block staid 6 black slack stack stank stand
-block still 6 black slack stack stalk stall
-block store 6 black slack stack stock stork
-block thing 6 clock click chick thick think
-blond crank 4 bland blank clank
-blond flash 5 bland blank flank flask
-blond flour 4 blood flood floor
-blond gaunt 6 bland gland grand grant grunt
-blond prawn 6 bland brand braid brain brawn
-blond shock 6 bland blank black slack shack
-blond stint 5 blind blink slink stink
-blood braid 4 blond bland brand
-blood brisk 5 blond blind blink brink
-blood crank 5 blond bland blank clank
-blood flank 4 blond bland blank
-blood freak 5 brood broad bread break
+block sling 5 clock click clink cling
+block small 6 black slack stack stalk stall
+block spice 5 clock click slick slice
+block stink 5 clock click slick stick
+blond bribe 5 blind blink brink brine
+blond check 6 blind blink clink click chick
+blond drain 5 bland brand braid brain
+blond flick 5 blind blink clink click
+blond flush 6 bland blank flank flask flash
+blond greet 5 blend bleed breed greed
+blond plate 5 bland blank plank plane
+blond pride 6 blind blink brink brine bride
+blond stack 5 bland blank black slack
+blond stuck 6 bland blank black slack stack
+blood bribe 6 blond blind blink brink brine
+blood bride 6 blond blind blink brink brine
+blood brink 4 blond blind blink
+blood drain 6 blond bland brand braid brain
+blood drink 5 blond blind blink brink
+blood flash 6 blond bland blank flank flask
+blood flask 5 blond bland blank flank
+blood giant 6 blond bland gland grand grant
 blood grand 4 blond bland gland
-blood plank 4 blond bland blank
-blood urine 6 blond blind blink brink brine
-bloom clang 6 blood blond bland blank clank
-bloom clank 5 blood blond bland blank
+blood grind 5 blond bland gland grand
 bloom creak 5 broom brook crook croak
-bloom croon 4 broom brook crook
-bloom flout 5 blood flood floor flour
-bloom slink 5 blood blond blind blink
-bloom wreak 6 broom brood broad bread break
-blown braid 4 brown brawn brain
-blown croon 3 clown crown
+bloom croak 4 broom brook crook
+bloom crook 3 broom brook
+bloom floor 3 blood flood
+bloom flour 4 blood flood floor
+bloom frank 6 blood blond bland blank flank
+blown crowd 3 clown crown
 blown drain 4 brown drown drawn
-blown grain 4 brown grown groin
+blown drawn 3 brown drown
+blown groan 3 brown grown
 blown groin 3 brown grown
 blown growl 3 brown grown
-blown prawn 3 brown brawn
-blunt daunt 4 brunt grunt gaunt
+blown prowl 4 brown grown growl
+blunt giant 4 brunt grunt grant
+blunt grand 4 brunt grunt grant
 blunt grant 3 brunt grunt
-blunt haunt 4 brunt grunt gaunt
-blunt taunt 4 brunt grunt gaunt
-blurt haunt 5 blunt brunt grunt gaunt
-blush cloth 4 slush slosh sloth
+blurb brunt 3 blurt blunt
+blurb giant 6 blurt blunt brunt grunt grant
+blurb grant 5 blurt blunt brunt grunt
+blurb grunt 4 blurt blunt brunt
+blurt grant 4 blunt brunt grunt
+blurt grunt 3 blunt brunt
+blush brass 3 brush brash
+blush clink 6 flush flash flask flank clank
 blush crash 3 brush crush
-blush crust 3 brush crush
-blush dross 6 brush crush crash crass cross
-blush frank 5 flush flash flask flank
+blush crest 4 brush crush crust
+blush fresh 3 flush flesh
 blush grass 4 brush brash brass
+blush plank 5 flush flash flask flank
+blush sloth 3 slush slosh
+blush trash 3 brush brash
+board heart 3 hoard heard
+boast cease 4 beast least lease
+boast chase 5 beast least lease cease
+boast lease 3 beast least
+boast leash 3 beast least
+boast leave 4 beast least lease
 boast tease 4 beast least lease
 boast weave 5 beast least lease leave
+boost feast 3 boast beast
 boost lease 4 boast beast least
+boost leash 4 boast beast least
 boost least 3 boast beast
-bossy mouse 3 mossy mousy
-botch harsh 5 batch match march marsh
-botch mince 6 batch watch witch winch wince
-bough perch 5 cough couch pouch porch
+boost tease 5 boast beast least lease
+boost yeast 3 boast beast
+botch march 3 batch match
+botch marsh 4 batch match march
+botch witch 3 batch watch
+bough coach 3 cough couch
+bough peach 5 cough couch pouch poach
+bough porch 4 cough couch pouch
+bough pouch 3 cough couch
+bough reach 5 cough couch coach roach
+bough react 6 cough couch coach roach reach
 bough roach 4 cough couch coach
-bough rouse 3 rough rouge
-bough route 3 rough rouge
+bough torch 3 tough touch
 bough vouch 3 cough couch
-brace frail 5 trace tract trait trail
-brace glade 3 grace grade
+bound could 3 wound would
+bound count 3 mound mount
+bound world 3 wound would
+brace crate 3 grace grate
 brace globe 5 grace grave grove glove
-brace snide 6 grace grade glade glide slide
-brace thick 4 trace track trick
-brace trait 3 trace tract
-brace trawl 5 trace tract trait trail
-braid crown 4 brain brawn brown
+brace gravy 3 grace grave
+brace trunk 4 trace truce truck
 braid drown 4 brain drain drawn
-braid growl 5 brain grain groin grown
-braid haunt 6 brand grand grant grunt gaunt
-braid plank 4 brand bland blank
-braid tract 4 brain train trait
-brain clown 4 brawn brown crown
-brain flank 5 braid brand bland blank
-brain graft 5 braid brand grand grant
+braid flash 6 brand bland blank flank flask
+braid flock 6 brand bland blank black block
+braid floor 6 brand bland blond blood flood
+braid flunk 5 brand bland blank flank
+braid giant 4 brand grand grant
+braid groan 4 brain grain groin
+braid groin 3 brain grain
+braid plant 5 brand bland blank plank
+braid stack 6 brand bland blank black slack
+brain drown 3 drain drawn
+brain flood 6 braid brand bland blond blood
+brain giant 5 braid brand grand grant
 brain grant 4 braid brand grand
+brain grind 4 braid brand grand
+brain growl 4 grain groin grown
+brain grown 3 grain groin
 brain plank 5 braid brand bland blank
-brain trawl 3 train trail
-brake thick 5 brace trace track trick
+brake glove 4 brave grave grove
+brake grape 3 brace grace
+brake graph 4 brace grace grape
+brake gravy 3 brave grave
+brake gripe 4 brace grace grape
 brake trade 3 brace trace
-brake truce 3 brace trace
-brake truck 4 brace trace truce
-brand brawn 3 braid brain
-brand clang 4 bland blank clank
+brand clink 4 bland blind blink
+brand clung 5 bland blank clank clang
+brand flock 5 bland blank black block
 brand flood 4 bland blond blood
-brand graft 3 grand grant
-brand grunt 3 grand grant
-brand slink 4 bland blind blink
-brash grasp 3 brass grass
-brass clasp 3 crass class
+brand gloom 5 bland blond blood bloom
+brand grown 5 braid brain grain groin
+brand place 5 bland blank plank plane
+brand plane 4 bland blank plank
+brand shock 6 bland blank black slack shack
+brand stack 5 bland blank black slack
+brash champ 5 crash clash clasp clamp
+brash cheat 6 crash crush crust crest chest
+brash chest 5 crash crush crust crest
+brash clamp 4 crash clash clasp
+brash crest 4 crash crush crust
+brash crypt 6 crash crush crust crest crept
+brash gloss 4 brass grass glass
+brash gross 3 brass grass
+brash plush 3 brush blush
+brass floss 4 grass glass gloss
+brass flush 4 brash brush blush
 brass gloss 3 grass glass
+brass plush 4 brash brush blush
+brass slush 4 brash brush blush
+brave clang 5 crave crane crank clank
 brave clank 4 crave crane crank
-brave crazy 3 crave craze
-brave glare 4 grave grade glade
-brave glaze 3 grave graze
-brave glove 3 grave grove
-brave probe 4 grave grove prove
-bravo craze 3 brave crave
-bravo graze 3 brave grave
-brawl crown 3 brawn brown
-brawl drain 3 drawl drawn
-brawl flown 4 brawn brown frown
-brawl grain 3 brawn brain
-brawl groan 4 brawn brown grown
-brawl groin 4 brawn brown grown
-brawl grown 3 brawn brown
-brawl train 3 trawl trail
-brawn clown 3 brown crown
-brawn grand 4 brain braid brand
-brawn groin 3 brown grown
-brawn growl 3 brown grown
-bread broom 3 broad brood
-bread clack 6 break creak croak cloak clock
-bread frock 5 break creak croak crock
-bread greet 3 breed greed
-bread pleat 4 break bleak bleat
-bread slink 6 breed bleed blend blind blink
-break cloak 3 creak croak
-break clock 4 creak croak cloak
-break crock 3 creak croak
-break crown 5 creak croak crook croon
-break greed 3 bread breed
+brave clung 6 crave crane crank clank clang
+brave gripe 3 grave grape
+brave irate 3 crave crate
+bravo clank 5 brave crave crane crank
+bravo clink 6 brave crave crane crank clank
+bravo glaze 4 brave grave graze
+bravo glove 4 brave grave grove
+bravo graph 4 brave grave grape
+bravo phone 6 brave grave grove prove prone
+bravo track 4 brave brace trace
+bravo trick 5 brave brace trace track
+bravo truce 4 brave brace trace
+bravo truck 5 brave brace trace truce
+bread cheek 4 break creak creek
+bread chick 6 break creak creek cheek check
+bread clock 5 break creak croak cloak
+bread creek 3 break creak
+bread crook 4 break creak croak
+bread gland 5 breed bleed blend bland
+bread great 3 tread treat
+bread green 3 breed greed
+break brook 4 creak croak crook
+break check 4 creak creek cheek
+break cheer 4 creak creek cheek
+break chick 5 creak creek cheek check
+break crook 3 creak croak
+break great 4 bread tread treat
 break green 4 bread breed greed
-break plead 4 bleak bleat pleat
-breed clank 5 bleed blend bland blank
-breed clean 6 bread break bleak bleat cleat
-breed crook 5 bread broad brood brook
-breed frock 6 bread break creak croak crock
-breed plead 6 bread break bleak bleat pleat
+breed clink 5 bleed blend blind blink
+breed dream 3 bread dread
+breed flank 5 bleed blend bland blank
+breed floor 6 bleed blend blond blood flood
+breed gloom 6 bleed blend blond blood bloom
+breed great 3 greed greet
 breed treat 3 bread tread
-breed wreak 3 bread break
 bribe brick 3 brine brink
-bribe clink 4 brine brink blink
-bribe drank 4 brine brink drink
-bribe gripe 3 tribe tripe
+bribe plank 5 brine brink blink blank
 bribe price 3 bride pride
-bribe prude 3 bride pride
-bribe stunk 6 brine brink blink slink stink
-bribe white 4 tribe trite write
+bribe prime 3 bride pride
+bribe wrong 4 brine bring wring
+bribe wrung 4 brine bring wring
 brick bride 3 brink brine
 brick cling 4 brink blink clink
-brick slang 5 brink blink slink sling
-brick slunk 4 brink blink slink
+brick gland 5 brink blink blank bland
 brick thank 4 trick thick think
-brick urine 3 brink brine
-bride clack 6 brine brink blink clink clank
-bride cluck 6 brine brink blink clink click
-bride crude 3 pride prude
+brick thing 4 trick thick think
+brick think 3 trick thick
+brick trunk 3 trick truck
+brick wrung 4 brink bring wring
+bride champ 6 pride prime crime chime chimp
+bride chime 4 pride prime crime
+bride crime 3 pride prime
 bride drank 4 brine brink drink
-bride flank 5 brine brink blink blank
-bride primp 3 pride prime
-bride prone 4 pride prude prune
-brine flash 6 brink blink blank flank flask
-brine plant 5 brink blink blank plank
-brine slice 5 brink blink slink slick
+bride plank 5 brine brink blink blank
+bride slack 6 brine brink blink blank black
+bride wrong 4 brine bring wring
+bride wrung 4 brine bring wring
+brine clock 5 brink blink clink click
+brine flood 6 brink blink blind blond blood
+brine frisk 3 brink brisk
+brine price 3 bride pride
+brine prime 3 bride pride
+brine wrong 3 bring wring
 bring flask 5 brink blink blank flank
+bring frisk 3 brink brisk
+bring price 4 brine bride pride
 bring pride 3 brine bride
-bring prone 4 wring wrong prong
-bring prong 3 wring wrong
-bring smack 6 brink blink slink slick slack
-bring trunk 4 brink drink drunk
+bring prime 4 brine bride pride
+bring shack 6 brink blink blank black slack
+bring snack 6 brink blink blank black slack
+bring thick 4 brink brick trick
+bring tribe 3 brine bribe
+bring truck 4 brink brick trick
 brink clang 4 blink clink clank
-brink cluck 4 blink clink click
+brink clash 6 blink blank flank flask flash
+brink flash 5 blink blank flank flask
+brink flask 4 blink blank flank
+brink plane 4 blink blank plank
 brink price 4 brine bride pride
-brink shack 5 blink slink slick slack
-brink slang 4 blink slink sling
-brink stark 5 blink slink stink stank
-brink sting 4 blink slink stink
+brink shack 5 blink blank black slack
 brink think 4 brick trick thick
-briny flank 4 brink blink blank
-briny prude 4 brine bride pride
-briny skulk 6 brink blink slink slunk skunk
-briny stint 5 brink blink slink stink
-briny tribe 3 brine bribe
-briny trick 3 brink brick
-briny trunk 4 brink drink drunk
+brink truce 4 brick trick truck
+brisk gland 5 brink blink blank bland
+brisk think 4 brick trick thick
 brisk trace 4 brick trick track
 brisk truce 4 brick trick truck
-brisk wring 3 brink bring
-broad crock 4 brood brook crook
-broad gloom 4 brood blood bloom
+brisk trunk 4 brick trick truck
+brisk wrong 4 brink bring wring
+brisk wrung 4 brink bring wring
+broad creak 3 bread break
+broad creek 4 bread break creak
+broad great 4 bread tread treat
 broad greed 3 bread breed
 broad green 4 bread breed greed
-broad groom 3 brood broom
-broad plead 6 bread break bleak bleat pleat
+broad greet 4 bread breed greed
+broad treat 3 bread tread
+broad trend 3 bread tread
+broke crave 3 brake brave
 broke grace 3 brake brace
-brood cloak 4 brook crook croak
-brood clock 4 brook crook crock
-brood crown 4 brook crook croon
-brood float 6 blood flood floor flour flout
-brood flour 4 blood flood floor
-brood flout 5 blood flood floor flour
-brood greed 4 broad bread breed
-brook cream 4 crook croak creak
+broke grade 4 brake brace grace
+broke graph 5 brake brace grace grape
+broke grate 4 brake brace grace
+broke gravy 4 brake brave grave
+broke trace 3 brake brace
+broke track 4 brake brace trace
+broke truce 4 brake brace trace
+brook creak 3 crook croak
 brook creek 4 crook croak creak
-brook crowd 4 crook croon crown
-brook dread 4 brood broad bread
-brook grown 4 crook croon crown
-broom croak 3 brook crook
-broom pluck 6 brook crook crock clock cluck
-broom tread 4 brood broad bread
-broth sooty 3 booth booty
-brown crawl 3 brawn brawl
-brown grand 5 brawn brain braid brand
-brown train 3 brawn brain
-brush crass 3 crush crash
-brush cross 4 crush crash crass
+brook dream 5 crook croak creak cream
+brook freak 4 crook croak creak
+brook gloom 3 broom groom
+broom cloak 4 brook crook croak
+broom creak 4 brook crook croak
+broom flood 3 bloom blood
+broom floor 4 bloom blood flood
+broom flour 5 bloom blood flood floor
+brown grain 3 grown groin
+brown prowl 3 grown growl
+brunt giant 3 grunt grant
+brunt grand 3 grunt grant
+brush chest 4 crush crust crest
+brush class 4 crush crash clash
+brush crest 3 crush crust
+brush flank 5 blush flush flash flask
+brush glass 4 brash brass grass
 brush gloss 5 brash brass grass glass
+brush grasp 4 brash brass grass
+brush grass 3 brash brass
 brush sloth 4 blush slush slosh
 brush smash 4 blush slush slash
-build glide 4 guild guile guide
-build slime 6 guild guile guide glide slide
-bulky dolly 3 bully dully
-bully daily 3 dully dally
-bully doily 3 dully dolly
-bully hairy 5 dully dally daily dairy
-bumpy gummy 3 dumpy dummy
-bumpy mummy 3 dumpy dummy
-bunch cinch 3 punch pinch
+budge large 3 badge barge
+build quell 4 built quilt quill
+build quiet 3 built quilt
+build quill 3 built quilt
+built quell 3 quilt quill
+bulge large 4 budge badge barge
+bulky curly 3 bully burly
+bulky curry 4 bully burly curly
+bulky folly 3 bully fully
+bulky jelly 3 bully belly
+bulky jolly 4 bully fully folly
+bully carry 4 burly curly curry
+bully curry 3 burly curly
+bully jolly 3 fully folly
 bunch finch 3 punch pinch
-bunch leach 3 bench beach
+bunch leech 3 bench beech
+bunch peace 4 bench beach peach
+bunch perch 4 bench beach peach
 bunch pitch 3 punch pinch
-bunch reach 3 bench beach
+bunch poach 4 bench beach peach
 bunch react 4 bench beach reach
-bunch retch 4 bench beach reach
 bunch roach 4 bench beach reach
+bunch teach 3 bench beach
+bunch witch 4 punch pinch pitch
 burly carry 3 curly curry
-burly daily 4 bully dully dally
-burly dally 3 bully dully
-burly dolly 3 bully dully
-burly jolly 4 bully dully dolly
+burly folly 3 bully fully
+burly jelly 3 bully belly
+burly jolly 4 bully fully folly
 bushy misty 3 mushy musty
 carry ferry 3 marry merry
-carry handy 3 harry hardy
-carry surly 3 curry curly
+carry mercy 3 marry merry
 carve nurse 3 curve curse
-carve puree 4 curve curse purse
-carve solve 3 calve salve
-carve vague 4 calve valve value
-carve value 3 calve valve
-caste party 3 paste pasty
-caste patty 3 paste pasty
-catch peach 4 patch parch perch
-catch pinch 3 patch pitch
-catch place 6 patch parch perch peach peace
-catch winch 3 watch witch
-cause pulse 4 pause parse purse
+carve pulse 4 curve curse purse
+carve purse 3 curve curse
+catch ditch 3 hatch hitch
+catch marsh 3 match march
+catch punch 4 patch pitch pinch
+cause puree 4 pause parse purse
 cause purge 4 pause parse purse
-cease chaff 3 chase chafe
-cease chord 4 chase chose chore
-cease heave 3 lease leave
-cease leach 3 lease leash
+cause purse 3 pause parse
+cease clove 4 chase chose close
+cease heady 5 lease leave heave heavy
+cease heavy 4 lease leave heave
+cease shore 4 chase chose chore
+cease shout 6 chase chose chore shore short
 cease these 4 chase chose those
-cease verge 4 tease terse verse
-chafe leach 5 chase cease lease leash
+cease while 5 chase chose whose whole
+cease white 6 chase chose whose whole while
+chafe clone 4 chase chose close
+chafe lease 3 chase cease
+chafe leash 4 chase cease lease
+chafe least 4 chase cease lease
+chafe leave 4 chase cease lease
+chafe tease 3 chase cease
 chafe tense 4 chase cease tease
-chafe terse 4 chase cease tease
-chaff leave 5 chafe chase cease lease
-chaff tease 4 chafe chase cease
-champ chide 3 chimp chime
-champ class 3 clamp clasp
-champ flesh 5 clamp clasp clash flash
-champ gloss 5 clamp clasp class glass
-champ grime 4 chimp chime crime
-champ prime 4 chimp chime crime
+chafe these 4 chase chose those
+chafe weave 5 chase cease lease leave
+chaff clone 5 chafe chase chose close
+chaff heave 6 chafe chase cease lease leave
+chaff lease 4 chafe chase cease
+chaff leash 5 chafe chase cease lease
+chaff phase 3 chafe chase
+chaff tense 5 chafe chase cease tease
+chaff weave 6 chafe chase cease lease leave
+champ crush 5 clamp clasp clash crash
+champ flush 5 clamp clasp clash flash
+champ gripe 5 chimp chime crime grime
+champ plume 4 clamp clump plump
+champ price 5 chimp chime crime prime
+champ prize 5 chimp chime crime prime
+champ slush 5 clamp clasp clash slash
+champ trash 5 clamp clasp clash crash
+chant chasm 3 chart charm
+charm clone 5 chasm chase chose close
 charm lease 4 chasm chase cease
-charm leash 5 chasm chase cease lease
-charm those 4 chasm chase chose
-chase shoot 5 chose chore shore short
-chase shout 5 chose chore shore short
-chase snout 6 chose chore shore snore snort
-chase sport 5 chose chore shore spore
-chase yeast 4 cease lease least
-chasm clone 4 chase chose close
-chasm clove 4 chase chose close
-chasm leech 6 chase cease lease leash leach
-chasm score 5 chase chose chore shore
-chasm spoke 6 chase chose chore shore spore
-chasm stoke 6 chase chose chore shore store
-chasm theme 5 chase chose those these
-cheap chuck 4 cheep cheek check
-cheap clear 3 cheat cleat
-cheap clink 6 cheep cheek check chick click
-cheap cluck 5 cheep cheek check chuck
-cheap crest 3 cheat chest
-cheap sheet 3 cheep sheep
-cheap steal 5 cheep sheep steep steel
-cheap swept 5 cheep sheep sweep sweet
-cheat check 4 cheap cheep cheek
+charm phase 3 chasm chase
+charm tease 4 chasm chase cease
+chase heave 4 cease lease leave
+chase short 4 chose chore shore
+chase snort 5 chose chore shore snore
+chase sport 5 chose chore shore short
+chase story 5 chose chore shore store
+chase stout 6 chose chore shore short shout
+chase weave 4 cease lease leave
+chase white 5 chose whose whole while
+chasm glove 5 chase chose close clove
+chasm leash 4 chase cease lease
+chasm least 4 chase cease lease
+chasm leave 4 chase cease lease
+chasm shore 4 chase chose chore
+chasm stone 6 chase chose chore shore store
+chasm tense 4 chase cease tease
+chasm white 6 chase chose whose whole while
+chasm whole 4 chase chose whose
+cheap chess 3 cheat chest
+cheap crept 4 cheat chest crest
+cheap crush 5 cheat chest crest crust
+cheap crust 4 cheat chest crest
+cheat crash 5 chest crest crust crush
+cheat crepe 4 chest crest crept
+cheat crept 3 chest crest
 cheat crush 4 chest crest crust
-cheat crust 3 chest crest
-cheat plead 3 cleat pleat
-cheat sheep 3 cheap cheep
-cheat steer 5 cheap cheep sheep steep
-cheat sweep 4 cheap cheep sheep
-check clear 6 cheek cheep cheap cheat cleat
-check creep 3 cheek creek
-check sheet 4 cheek cheep sheep
-check snide 6 chick click slick slice slide
-check sweep 4 cheek cheep sheep
+cheat crypt 4 chest crest crept
+cheat trust 4 chest crest crust
+check cling 4 chick click clink
+check dream 5 cheek creek creak cream
+check glide 6 chick click slick slice slide
+check slide 5 chick click slick slice
+check slime 5 chick click slick slice
+check sting 6 chick click slick stick stink
 cheek cloak 4 creek creak croak
+cheek cream 3 creek creak
+cheek croak 3 creek creak
 cheek crook 4 creek creak croak
-cheek croon 5 creek creak croak crook
-cheek pluck 4 check chuck cluck
-cheek slick 4 check chick click
-cheek sling 6 check chick click slick slink
-cheek swept 5 cheep sheep sweep sweet
-cheek wreck 4 creek creak wreak
-cheep chunk 4 cheek check chuck
-cheep clean 4 cheap cheat cleat
-cheep croak 4 creep creek creak
-cheep dream 5 creep creek creak cream
-cheep glean 5 cheap cheat cleat clean
-cheep pleat 4 cheap cheat cleat
-cheep steal 4 sheep steep steel
-cheep wreak 4 creep creek creak
-chess cleat 3 chest cheat
-chess crust 3 chest crest
+cheek stink 6 check chick click slick stick
+cheek think 4 check chick thick
+cheek trick 4 check chick thick
+cheer chunk 4 cheek check chuck
+cheer cream 4 cheek creek creak
+cheer croak 4 cheek creek creak
+cheer crook 5 cheek creek creak croak
+cheer freak 4 cheek creek creak
+cheer thing 6 cheek check chick thick think
+chess crept 3 chest crest
+chess crush 4 chest crest crust
+chess crypt 4 chest crest crept
+chess trust 4 chest crest crust
 chess wheat 3 chest cheat
-chest cleft 3 cheat cleat
-chest creep 4 cheat cheap cheep
+chest clash 5 crest crust crush crash
 chest crepe 3 crest crept
-chest crush 3 crest crust
 chest crypt 3 crest crept
+chest slash 6 crest crust crush crash clash
 chest trust 3 crest crust
-chick cream 5 check cheek creek creak
-chick freak 5 check cheek creek creak
-chick guide 6 click slick slice slide glide
-chick sheep 4 check cheek cheep
-chick stink 4 click slick stick
-chick thing 3 thick think
-chide clamp 4 chime chimp champ
-chide grime 3 chime crime
-chide prime 3 chime crime
-chide slack 6 chime clime slime slice slick
-chime clamp 3 chimp champ
+chick grate 6 thick trick track trace grace
+chick slide 4 click slick slice
+chick slime 4 click slick slice
+chick sling 4 click clink cling
+chick space 5 click slick slice spice
+chick spike 5 click slick slice spice
+chick truce 4 thick trick truck
+chick trunk 4 thick trick truck
 chime clasp 4 chimp champ clamp
-chime flick 5 clime slime slice slick
-chime flock 6 clime slime slice slick flick
+chime cramp 3 chimp champ
+chime grimy 3 crime grime
+chime price 3 crime prime
 chime pride 3 crime prime
-chime primp 3 crime prime
-chime prize 3 crime prime
-chime slack 5 clime slime slice slick
+chime slash 6 chimp champ clamp clasp clash
+chimp clash 4 champ clamp clasp
+chimp glass 5 champ clamp clasp class
+chimp gloss 6 champ clamp clasp class glass
 chimp grime 3 chime crime
-chimp grimy 4 chime crime grime
-chimp slash 5 champ clamp clasp clash
-chimp slime 3 chime clime
-chimp snide 5 chime clime slime slide
-chimp tramp 3 champ cramp
-chirp pride 5 chimp chime crime prime
-chirp slice 5 chimp chime clime slime
-choke leach 6 chose chase cease lease leash
-choke slate 6 chore shore spore spare spate
-choke spike 5 chore shore spore spire
-choke spurt 5 chore shore spore sport
-choke start 5 chore shore store stare
-choke stave 5 chore shore store stare
-choke stout 5 chore shore short shout
-choke swoop 6 chore shore swore sworn swoon
-chord shade 4 chore shore share
-chord spire 4 chore shore spore
-chord state 5 chore shore store stare
-chord stove 4 chore shore store
-chord terse 6 chore chose chase cease tease
-chord whine 5 chore shore shire shine
-chore lease 4 chose chase cease
-chore scale 4 shore score scare
-chore scary 4 shore score scare
-chore spurt 4 shore spore sport
-chore suite 5 shore spore spire spite
-chore swift 5 shore shire shirt shift
-chore verse 6 chose chase cease tease terse
-chose drove 5 close clove glove grove
-chose heave 5 chase cease lease leave
-chose rhyme 5 those these theme thyme
-chose scalp 6 chore shore score scare scale
-chose skate 6 chore shore spore spare spate
-chose stank 6 chore shore store stare stark
-chose verge 6 chase cease tease terse verse
-chose write 5 whose whole while white
-chuck fling 5 cluck click clink cling
-chuck scale 6 shuck stuck stack stalk stale
-chuck small 6 shuck stuck stack stalk stall
-chuck snout 6 shuck shock shook shoot shout
-chuck stall 5 shuck stuck stack stalk
-chuck stank 4 shuck stuck stack
-chuck store 5 shuck stuck stock stork
-chunk flock 4 chuck cluck clock
-chunk knack 5 chuck shuck shack snack
-chunk sheep 5 chuck check cheek cheep
-chunk smock 4 chuck shuck shock
-cinch fifth 4 finch filch filth
-cinch gulch 5 pinch punch munch mulch
-cinch hatch 4 pinch pitch hitch
-cinch patch 3 pinch pitch
-cinch singe 4 winch wince since
-clack graze 5 crack track trace grace
-clack irate 5 crack crank crane crate
-clack scalp 6 slack stack stalk stale scale
-clack spare 5 slack shack shark spark
-clack stoke 6 slack stack stock stork store
-clack stole 5 slack stack stalk stale
-clamp crash 3 clasp clash
+chimp gripe 4 chime crime grime
+chimp price 4 chime crime prime
+chimp pride 4 chime crime prime
+chimp prime 3 chime crime
+chirp cramp 3 chimp champ
+chirp crime 3 chimp chime
+chirp glass 6 chimp champ clamp clasp class
+chirp grime 4 chimp chime crime
+chirp prime 4 chimp chime crime
+chirp prize 5 chimp chime crime prime
+choke heave 6 chose chase cease lease leave
+choke scald 6 chore shore score scare scale
+choke scarf 5 chore shore score scare
+choke scoop 6 chore shore short shoot scoot
+choke smack 6 chore shore share shark shack
+choke spine 5 chore shore shire spire
+choke spurn 6 chore shore short sport spurt
+choke stage 5 chore shore store stare
+choke suite 6 chore shore shire spire spite
+chord glove 5 chore chose close clove
+chord leave 6 chore chose chase cease lease
+chord scaly 6 chore shore score scare scale
+chord shift 5 chore shore shire shirt
+chord slate 6 chore shore store stare state
+chord spice 5 chore shore shire spire
+chord spicy 6 chore shore shire spire spice
+chord spurn 6 chore shore short sport spurt
+chord stake 5 chore shore store stare
+chord swoop 6 chore shore swore sworn swoon
+chore least 5 chose chase cease lease
+chore scalp 5 shore score scare scale
+chore slack 5 shore share shark shack
+chore spurn 5 shore short sport spurt
+chore stage 4 shore store stare
+chore stake 4 shore store stare
+chore swoon 4 shore swore sworn
+chore weave 6 chose chase cease lease leave
+chore white 5 shore shire shine whine
+chose scald 6 chore shore score scare scale
+chose slate 6 chore shore store stare state
+chose spade 5 chore shore share spare
+chose spark 5 chore shore share spare
+chose spice 5 chore shore shire spire
+chose spine 5 chore shore shire spire
+chose stale 5 chore shore store stare
+chose stall 6 chore shore store stare stale
+chose stony 5 chore shore store stone
+chose swift 6 chore shore shire shirt shift
+chuck creak 4 check cheek creek
+chuck creek 3 check cheek
+chuck creep 4 check cheek creek
+chuck glide 6 chick click slick slice slide
+chuck slide 5 chick click slick slice
+chuck slimy 6 chick click slick slice slime
+chuck space 6 chick click slick slice spice
+chuck spine 6 chick click slick slice spice
+chuck thing 4 chick thick think
+chunk creek 4 chuck check cheek
+chunk slice 5 chuck chick click slick
+chunk spice 6 chuck chick click slick slice
+cider diver 3 rider river
+cider lever 4 rider river liver
+cider rivet 3 rider river
+clamp crush 4 clasp clash crash
+clamp flesh 4 clasp clash flash
+clamp gloss 4 clasp class glass
 clamp grass 4 clasp class glass
-clamp plume 3 clump plump
+clamp slosh 4 clasp clash slash
 clamp slush 4 clasp clash slash
-clamp smash 4 clasp clash slash
-clamp stump 3 clump slump
+clamp stomp 4 clump slump stump
+clamp swamp 5 clump slump stump stamp
+clamp trash 4 clasp clash crash
+clang crate 4 clank crank crane
 clang crave 4 clank crank crane
-clang knack 5 clank clack slack snack
-clang pence 6 clank plank plane place peace
-clang skunk 4 slang slung slunk
-clang spent 5 slang slant scant scent
-clank crazy 4 crank crane craze
-clank flesh 4 flank flask flash
-clank graze 4 crank crane craze
-clank sting 4 clink slink stink
-clank truck 4 crank crack track
-clash crest 4 crash crush crust
-clash cross 3 crash crass
-clash fresh 3 flash flesh
-clash grass 3 crash crass
-clash plumb 5 clasp clamp clump plump
-clash sloth 3 slash slosh
-clasp flush 3 clash flash
-clasp gloss 3 class glass
+clang craze 4 clank crank crane
+clang faint 4 cling fling flint
+clang flirt 4 cling fling flint
+clang place 4 clank plank plane
+clang stunt 4 slang slung stung
+clang trick 5 clank crank crack track
+clank fresh 5 flank flask flash flesh
+clank greed 6 blank bland blend bleed breed
+clank peach 5 plank plane place peace
+clank perch 6 plank plane place peace peach
+clank smash 5 flank flask flash slash
+clank teach 6 plank plane place peace peach
+clank truce 5 crank crack track truck
+clank wring 5 blank blink brink bring
+clash cloth 4 slash slosh sloth
+clash flunk 4 flash flask flank
+clash grasp 4 class glass grass
+clash gross 4 class glass grass
+clash plump 4 clasp clamp clump
+clash slump 4 clasp clamp clump
+clash stump 5 clasp clamp clump slump
+clasp crust 4 clash crash crush
+clasp flank 4 clash flash flask
+clasp floss 4 class glass gloss
+clasp flunk 5 clash flash flask flank
+clasp fresh 4 clash flash flesh
 clasp plume 4 clamp clump plump
-clasp plump 3 clamp clump
+clasp sloth 4 clash slash slosh
+clasp stamp 5 clamp clump slump stump
 clasp stump 4 clamp clump slump
-clasp swamp 6 clamp clump slump stump stamp
-class clump 3 clasp clamp
+class cramp 3 clasp clamp
 class fresh 4 clash flash flesh
 class grasp 3 glass grass
-class smash 3 clash slash
-class tramp 4 clasp clamp cramp
-clean creek 6 cleat bleat bleak break creak
-clean plead 3 cleat pleat
-clean tread 6 cleat bleat bleak break bread
-clean wrest 5 cleat cheat chest crest
-clear gleam 3 clean glean
-clear plead 3 cleat pleat
-clear wheat 3 cleat cheat
-cleat creep 4 cheat cheap cheep
-cleat gleam 3 clean glean
-cleat wreck 5 bleat bleak break wreak
-cleat wrest 4 cheat chest crest
-cleft wheat 3 cleat cheat
-click gland 5 clack black blank bland
-click grate 6 clack crack track trace grace
-click guile 6 slick slice slide glide guide
-click spark 5 slick stick stack stark
-click state 6 slick stick stack stalk stale
-click story 5 slick stick stock stork
-click swore 6 slick stick stock stork store
-click thank 4 chick thick think
-climb grime 3 clime crime
-climb slack 5 clime slime slice slick
-climb stick 5 clime slime slice slick
-clime fleck 5 slime slice slick flick
-clime primp 3 crime prime
-clime stack 5 slime slice slick stick
-cling flask 4 clang clank flank
-cling fleck 4 clink click flick
-cling franc 5 clang clank flank frank
-cling snack 5 sling slink slick slack
-cling stark 5 sling sting stink stank
-cling stock 5 sling sting stink stick
+class gross 3 glass grass
+class plump 4 clasp clamp clump
+class slosh 3 clash slash
+class slump 4 clasp clamp clump
+class stomp 6 clasp clamp clump slump stump
+class trash 3 clash crash
+click crate 5 clink clank crank crane
+click cream 5 clock cloak croak creak
+click freak 5 clock cloak croak creak
+click graze 6 clink clank crank crane craze
+click sharp 5 slick slack shack shark
+click stale 5 slick stick stack stalk
+click still 6 slick stick stack stalk stall
+click store 5 slick stick stock stork
+click style 6 slick stick stack stalk stale
+click wrung 6 clink blink brink bring wring
+cling drank 4 clang clank crank
+cling flock 4 clink click flick
+cling joint 6 fling flint faint paint point
+cling plane 4 clang clank plank
+cling plant 4 clang clank plank
+cling slice 4 clink click slick
+cling stuck 5 sling sting stink stick
 cling thick 4 clink click chick
-clink flesh 5 clank flank flask flash
-clink franc 4 clank flank frank
-clink shunt 5 slink stink stunk stunt
-clink stung 4 slink stink stunk
-clink style 6 slink stink stank stalk stale
-clink trace 5 clank crank crack track
-cloak cream 3 croak creak
-cloak frock 3 croak crock
-cloak growl 6 croak crook croon crown grown
-cloak pluck 3 clock cluck
-cloak slide 5 clock click slick slice
-clock crane 4 crock crack crank
-clock staid 6 clack slack stack stank stand
-clock stale 5 clack slack stack stalk
-clock still 6 clack slack stack stalk stall
-clock style 6 clack slack stack stalk stale
-clone leash 6 close chose chase cease lease
-clone phase 4 close chose chase
-clone sport 6 alone atone stone store spore
+clink flash 4 clank flank flask
+clink frisk 4 blink brink brisk
+clink grave 5 clank crank crane crave
+clink pride 5 blink brink brine bride
+clink smash 6 clank flank flask flash slash
+clink think 4 click chick thick
+cloak creep 4 croak creak creek
+cloak glide 6 clock click slick slice slide
+cloak slice 4 clock click slick
+cloak space 6 clock click slick slice spice
+cloak spire 6 clock click slick slice spice
+cloak spite 6 clock click slick slice spice
+cloak thick 4 clock click chick
+clock cream 4 cloak croak creak
+clock fling 4 click clink cling
+clock slime 4 click slick slice
+clock sling 4 click clink cling
+clock spade 6 click slick slice spice space
+clock spike 5 click slick slice spice
+clock stink 4 click slick stick
+clock wring 6 click clink blink brink bring
+clone grave 4 clove glove grove
+clone gravy 5 clove glove grove grave
+clone score 5 close chose chore shore
+clone shoot 6 close chose chore shore short
+clone sport 6 close chose chore shore short
+clone tease 5 close chose chase cease
 clone these 4 close chose those
-close grace 5 clove glove grove grave
-close heave 6 chose chase cease lease leave
-close shade 5 chose chore shore share
-close shake 5 chose chore shore share
-close shirt 5 chose chore shore shire
-close snake 6 chose chore shore snore snare
-close spare 5 chose chore shore spore
-close stock 6 chose chore shore store stork
+close grape 5 clove glove grove grave
+close scale 6 chose chore shore score scare
+close scary 6 chose chore shore score scare
+close shift 6 chose chore shore shire shirt
+close shook 6 chose chore shore short shoot
+close skirt 6 chose chore shore shire shirt
+close snarl 6 chose chore shore snore snare
+close snort 5 chose chore shore snore
+close spark 6 chose chore shore share spare
+close stare 5 chose chore shore store
 cloth flush 4 sloth slosh slush
-cloth slash 3 sloth slosh
-cloth slush 3 sloth slosh
-clout floor 3 flout flour
+cloth plush 4 sloth slosh slush
 clove drive 4 glove grove drove
-clove drove 3 glove grove
-clove prove 3 glove grove
-clove there 5 close chose those these
-clown crack 5 crown croon crook crock
+clove grate 4 glove grove grave
+clove graze 4 glove grove grave
+clove least 6 close chose chase cease lease
+clove phase 4 close chose chase
+clove tease 5 close chose chase cease
+clove these 4 close chose those
+clove while 5 close chose whose whole
+clown drain 4 crown drown drawn
+clown drawn 3 crown drown
 clown grain 4 crown grown groin
 clown groan 3 crown grown
+clown groin 3 crown grown
 clown growl 3 crown grown
-cluck creak 4 clock crock croak
-cluck drank 4 clack crack crank
-cluck stint 5 click slick stick stink
-cluck stork 5 chuck shuck stuck stock
-cluck think 4 chuck chick thick
-clump crass 4 clamp clasp class
+clown prawn 4 crown drown drawn
+clown prowl 4 crown grown growl
+clump crush 5 clamp clasp clash crash
+clump crust 6 clamp clasp clash crash crush
 clump flask 5 clamp clasp clash flash
-clump flesh 5 clamp clasp clash flash
-clump fresh 6 clamp clasp clash flash flesh
+clump glass 4 clamp clasp class
+clump grass 5 clamp clasp class glass
+clump gross 6 clamp clasp class glass grass
 clump slash 4 clamp clasp clash
-clump stamp 3 slump stump
-clump tramp 3 clamp cramp
-clung faint 4 flung fling flint
-clung flash 5 flung flunk flank flask
-clung flask 4 flung flunk flank
-clung plane 4 clang clank plank
-clung scene 6 slung slang slant scant scent
-clung skulk 4 slung slunk skunk
-clung snack 5 clang clank clack slack
-clung spite 6 slung swung swing swine spine
-coach peace 3 poach peach
-coach place 4 poach peach peace
-coach react 3 roach reach
+clump slosh 5 clamp clasp clash slash
+clump smash 5 clamp clasp clash slash
+clump trash 5 clamp clasp clash crash
+clung craze 5 clang clank crank crane
+clung flesh 6 flung flunk flank flask flash
+clung graze 6 clang clank crank crane craze
+clung peace 6 clang clank plank plane place
+clung slice 5 cling clink click slick
+clung stick 5 slung stung sting stink
+clung stink 4 slung stung sting
+clung track 5 clang clank crank crack
+coach dough 3 couch cough
+coach rough 3 couch cough
+coach teach 3 poach peach
+coach torch 3 poach porch
+coach tough 3 couch touch
 coast feast 3 boast beast
+coast yeast 3 boast beast
+comet hover 3 covet cover
+comet lever 4 covet cover lover
 comet liver 4 covet cover lover
-coral model 3 moral modal
-couch march 4 pouch porch parch
-couch retch 4 coach roach reach
-cough louse 4 rough rouge rouse
+comet loser 4 covet cover lover
+comet lover 3 covet cover
+comet mover 3 covet cover
+couch peace 4 pouch poach peach
+couch react 4 coach roach reach
+cough peach 4 couch pouch poach
+cough perch 4 couch pouch porch
+cough place 6 couch pouch poach peach peace
 cough poach 3 couch pouch
-cough reuse 4 rough rouge rouse
+cough porch 3 couch pouch
+cough reach 4 couch coach roach
+cough roach 3 couch coach
+cough torch 3 tough touch
 could found 3 would wound
+could hound 3 would wound
 could pound 3 would wound
-count hound 3 fount found
-count world 5 fount found wound would
-court found 3 count fount
-court round 4 count fount found
-cover linen 4 lover liver liven
-cover liven 3 lover liver
-cover rebel 5 lover lever level revel
-crack creek 4 crock croak creak
-crack fling 5 clack click clink cling
-crack gland 5 clack black blank bland
-crack glaze 5 track trace grace graze
+could round 3 would wound
+could sound 3 would wound
+count hound 3 mount mound
+count pound 3 mount mound
+count round 3 mount mound
+count world 5 mount mound wound would
+count would 4 mount mound wound
+count wound 3 mount mound
+court hound 4 count mount mound
+court mound 3 count mount
+court round 4 count mount mound
+court sound 4 count mount mound
+court wound 4 count mount mound
+cover fever 3 lover lever
+cover laser 3 lover loser
+cover level 3 lover lever
+cover never 3 lover lever
+cover seven 4 lover lever sever
+cover sever 3 lover lever
+covet laser 4 cover lover loser
+covet level 4 cover lover lever
+covet lever 3 cover lover
+covet liver 3 cover lover
+covet lower 3 cover lover
+covet never 4 cover lover lever
+covet sever 4 cover lover lever
+crack flunk 4 crank frank flank
+crack grate 4 track trace grace
 crack grave 4 track trace grace
-crack stark 4 clack slack stack
-crack stint 6 clack slack stack stick stink
-craft gaunt 4 graft grant grunt
-craft giant 3 graft grant
-craft gland 4 graft grant grand
-craft jaunt 5 graft grant grunt gaunt
-cramp gloss 5 clamp clasp class glass
+crack gravy 5 track trace grace grave
+crack graze 4 track trace grace
+crack grove 5 track trace grace grave
+crack plant 4 crank prank plank
+crack slang 4 crank clank clang
+crack stung 6 crank clank clang slang slung
+crack thing 5 track trick thick think
+cramp floss 6 clamp clasp class glass gloss
+cramp flush 5 clamp clasp clash flash
+cramp glass 4 clamp clasp class
 cramp plump 3 clamp clump
+cramp slash 4 clamp clasp clash
 cramp slump 3 clamp clump
+cramp stump 4 clamp clump slump
+crane flung 5 crank frank flank flunk
+crane flush 6 crank frank flank flask flash
 crane glare 4 craze graze glaze
 crane glaze 3 craze graze
-crane glove 4 crave grave grove
-crane plank 3 crank prank
+crane grace 3 crate grate
+crane grade 3 crate grate
+crane gravy 3 crave grave
+crane plane 4 crank prank plank
 crane slang 4 crank clank clang
-crane slink 4 crank clank clink
 crane slung 5 crank clank clang slang
-crank flash 4 frank flank flask
+crank glove 5 crane crave grave grove
+crank grade 4 crane crate grate
+crank gravy 4 crane crave grave
 crank place 4 prank plank plane
-crank slice 5 clank clink slink slick
-crank sling 4 clank clink slink
-crank stuck 5 clank clack slack stack
-crank thick 4 crack track trick
+crank plush 6 frank flank flask flash flush
+crank sling 4 clank clink cling
+crank slung 4 clank clang slang
+crank stung 5 clank clang slang slung
+crank trade 4 crack track trace
+crash crept 4 crush crust crest
+crash crest 3 crush crust
+crash crypt 5 crush crust crest crept
 crash flung 6 clash flash flask flank flunk
-crash glass 3 clash class
-crash gloss 4 clash class glass
-crash slush 3 clash slash
-crash trust 3 crush crust
-crass gloss 3 grass glass
-crass plumb 6 class clasp clamp clump plump
-crate crock 4 crane crank crack
-crate flung 6 crane crank frank flank flunk
-crate franc 4 crane crank frank
-crate glide 4 grate grade glade
-crate grove 3 grate grave
-crate track 4 grate grace trace
-crate tract 4 grate grace trace
-crate truce 4 grate grace trace
-crave frank 3 crane crank
-crave glaze 3 grave graze
+crash plank 5 clash flash flask flank
+crash plump 5 clash clasp clamp clump
+crash slosh 3 clash slash
+crash sloth 4 clash slash slosh
+crate drink 4 crane crank drank
+crate flask 5 crane crank frank flank
+crate glare 4 grate graze glaze
+crate gripe 3 grate grape
+crate trace 3 grate grace
+crate trade 3 grate grade
+crate truck 5 grate grace trace truce
+crave drink 4 crane crank drank
+crave flung 6 crane crank frank flank flunk
+crave glare 4 grave graze glaze
 crave globe 4 grave grove glove
-crave pluck 6 crane crank clank clack cluck
-crave slink 5 crane crank clank clink
-crave stink 6 crane crank clank clink slink
-crawl flown 5 brawl brawn brown frown
-crawl grown 4 brawl brawn brown
-crawl prawn 3 brawl brawn
-craze drunk 4 crane crank drank
-craze glade 3 graze glaze
-craze plant 5 crane crank prank plank
+crave gripe 3 grave grape
+crave prose 4 grave grove prove
+crave slang 5 crane crank clank clang
+craze drink 4 crane crank drank
+craze flare 4 graze glaze glare
+craze gripe 3 graze grape
+craze prank 3 crane crank
+craze slung 6 crane crank clank clang slang
 craze trace 3 graze grace
-craze tract 4 graze grace trace
-crazy glide 5 craze graze glaze glade
-crazy prove 5 craze graze grave grove
-crazy slide 6 craze graze glaze glade glide
-crazy tract 5 craze graze grace trace
-creak crown 4 croak crook croon
-creak frock 3 croak crock
-creak pleat 4 break bleak bleat
-creak sheen 5 creek cheek cheep sheep
-creak track 4 croak crock crack
-cream creep 3 creak creek
-cream pluck 6 creak croak cloak clock cluck
+craze truck 5 graze grace trace truce
+crazy drank 4 craze crane crank
+crazy frank 4 craze crane crank
+crazy glare 4 craze graze glaze
+crazy grove 4 craze graze grave
+crazy trace 4 craze graze grace
+crazy track 5 craze graze grace trace
+crazy trade 4 craze graze grade
+crazy truce 5 craze graze grace trace
+crazy truck 6 craze graze grace trace truce
+creak think 6 creek cheek check chick thick
+creak tread 3 break bread
+creak treat 4 break bread tread
+creak trend 4 break bread tread
+cream great 5 dream dread tread treat
+cream groom 6 creak croak crook brook broom
 cream tread 3 dream dread
-creek sheep 3 cheek cheep
-creek sheet 4 cheek cheep sheep
-creek stuck 5 cheek check chuck shuck
-creek sweep 4 cheek cheep sheep
-creep croak 3 creek creak
+cream treat 4 dream dread tread
+cream trend 4 dream dread tread
+creek thing 6 cheek check chick thick think
+creek think 5 cheek check chick thick
+creep crook 4 creek creak croak
 creep dream 4 creek creak cream
-creep sheen 3 cheep sheep
-creep sweep 3 cheep sheep
-crepe wrist 4 crept crest wrest
-crest flash 5 crust crush crash clash
-crest steep 6 chest cheat cheap cheep sheep
-crest waist 3 wrest wrist
+creep thick 5 creek cheek check chick
+crepe crush 4 crept crest crust
+crepe trust 4 crept crest crust
+crepe wheat 5 crept crest chest cheat
+crept trust 3 crest crust
+crest plush 5 crust crush brush blush
+crest slash 5 crust crush crash clash
+crest trash 4 crust crush crash
 crest wheat 3 chest cheat
-croak crown 3 crook croon
-croak floor 6 crook brook brood blood flood
-croak slime 6 cloak clock click slick slice
-croak stick 5 cloak clock click slick
-crock dream 4 croak creak cream
-crock frown 4 crook croon crown
-crock pluck 3 clock cluck
-crook drain 5 croon crown drown drawn
-crook floor 5 brook brood blood flood
-crook flown 4 croon crown frown
-crook grain 5 croon crown grown groin
-crook groan 4 croon crown grown
-crook pluck 4 crock clock cluck
-croon drawn 3 crown drown
-croon flown 3 crown frown
-croon grain 4 crown grown groin
-croon groan 3 crown grown
+crime grape 3 grime gripe
+crime graph 4 grime gripe grape
+croak dread 4 creak break bread
+croak dream 3 creak cream
+croak groom 4 crook brook broom
+croak slick 4 cloak clock click
+croak slide 6 cloak clock click slick slice
+crook dream 4 croak creak cream
+crook freak 3 croak creak
+crook gloom 4 brook broom groom
 cross floss 3 gross gloss
-cross trash 3 crass crash
-crowd drawl 4 crown drown drawn
-crowd drawn 3 crown drown
-crowd groan 3 crown grown
+cross grasp 3 gross grass
+crowd drain 4 crown drown drawn
+crowd flown 3 crown frown
+crowd grain 4 crown grown groin
 crowd groin 3 crown grown
-crown flock 5 croon crook crock frock
-crown freak 5 croon crook croak creak
-crude price 3 prude pride
-crude prime 3 prude pride
-crude wrong 5 prude prune prone prong
-crush dross 4 crash crass cross
-crush grass 3 crash crass
-crush gross 4 crash crass grass
+crowd growl 3 crown grown
+crowd prawn 4 crown drown drawn
+crowd train 5 crown drown drawn drain
+crown drain 3 drown drawn
+crown grain 3 grown groin
+crown prowl 3 grown growl
+crown trail 5 drown drawn drain train
+crown train 4 drown drawn drain
+crush crypt 4 crust crest crept
+crush slosh 4 brush blush slush
 crush smash 4 crash clash slash
-crust flash 4 crush crash clash
 crust flask 5 crush crash clash flash
-crust plead 6 crest chest cheat cleat pleat
-curly tarry 3 curry carry
-curry dairy 4 hurry harry hairy
+crust glass 5 crush crash clash class
+crust plush 4 crush brush blush
+crust slash 4 crush crash clash
+crust slush 4 crush brush blush
+crust smash 5 crush crash clash slash
+crust wheat 4 crest chest cheat
+crypt trust 4 crept crest crust
+curly ferry 3 curry furry
+curly jelly 4 burly bully belly
+curly marry 3 curry carry
+curse pause 3 purse parse
 curse surge 3 purse purge
+curve parse 3 curse purse
+curve pulse 3 curse purse
+curve puree 3 curse purse
 curve purge 3 curse purse
-curve solve 4 carve calve salve
-curve surge 4 curse purse purge
-curve value 4 carve calve valve
 daddy hardy 3 dandy handy
-daily folly 3 doily dolly
-daily hardy 4 dairy hairy harry
-daily sadly 3 dally sally
-daily silly 3 dally sally
-daily tarry 4 dairy hairy harry
-dairy dandy 5 hairy harry hardy handy
-dairy sandy 5 hairy harry hardy handy
-dairy silly 4 daily dally sally
-dairy tarry 3 hairy harry
-daisy holly 4 daily doily dolly
-daisy hurry 4 dairy hairy harry
-daisy merry 5 dairy hairy harry marry
-daisy rally 3 daily dally
-daisy sally 3 daily dally
-daisy tarry 4 dairy hairy harry
-dally fairy 3 daily dairy
-dally harry 4 daily dairy hairy
-dally hotly 3 dolly holly
-dandy fairy 5 handy hardy harry hairy
-daunt giant 4 gaunt grunt grant
-daunt gland 5 gaunt grunt grant grand
+dandy tardy 3 handy hardy
 decay relax 3 delay relay
-decry reply 5 decay delay relay repay
-dense verse 3 tense terse
-ditch hunch 3 hitch hutch
+decay repay 3 delay relay
+decay reply 4 delay relay repay
+decoy relax 4 decay delay relay
+decoy relay 3 decay delay
+decoy repay 4 decay delay relay
+delay reply 3 relay repay
+diner level 4 diver liver lever
+diner lever 3 diver liver
+diner lover 3 diver liver
+diner major 4 miner minor manor
+diner manor 3 miner minor
+diner mayor 4 miner minor manor
+diner never 4 diver liver lever
+diner rider 3 diver river
+diner rivet 3 diver river
 ditch latch 3 hitch hatch
-ditch mince 4 witch winch wince
-ditch perch 4 pitch patch parch
-doily fairy 3 daily dairy
-doily filmy 4 dolly folly filly
-doily fully 3 dolly folly
-doily hilly 3 dolly holly
-doily hotly 3 dolly holly
-doily marry 5 daily dairy hairy harry
-doily salty 4 daily dally sally
-dolly filmy 3 folly filly
-dolly salty 3 dally sally
-dough douse 4 rough rouge rouse
-dough gauge 4 rough rouge gouge
-dough pouch 3 cough couch
-dough rouse 3 rough rouge
-dough route 3 rough rouge
+ditch punch 3 pitch pinch
+diver level 3 liver lever
+diver loser 3 liver lover
+diver lower 3 liver lover
+diver minor 3 diner miner
+diver mixer 3 diner miner
+dodge hedge 3 lodge ledge
+dough poach 4 cough couch pouch
+dough porch 4 cough couch pouch
+dough roach 4 cough couch coach
+dough torch 3 tough touch
 dough vouch 3 cough couch
-draft grand 3 graft grant
-draft jaunt 5 graft grant grunt gaunt
 drain flown 4 drawn drown frown
-drain groan 3 grain groin
-drain trace 4 train trait tract
-drain trawl 3 train trail
-drank glaze 5 crank crane craze graze
-drank place 4 prank plank plane
-drank stink 5 crank clank clink slink
-drank stung 6 crank clank clang slang slung
+drain grand 4 brain braid brand
+drain growl 4 grain groin grown
+drank frisk 4 drink brink brisk
+drank graze 4 crank crane craze
+drank slang 4 crank clank clang
+drank slate 5 prank plank plane plate
+drank slick 5 crank clank clink click
+drank sling 5 crank clank clink cling
 drank tribe 5 drink brink brine bribe
-drawl trait 3 trawl trail
+drape glare 4 grape graze glaze
+drape globe 5 grape grave grove glove
+drape grime 3 grape gripe
+drape grimy 4 grape gripe grime
+drape irate 3 grape grate
+drape prime 4 grape gripe grime
+drawn flown 3 drown frown
+drawn grand 5 drain brain braid brand
+drawn groan 3 drown grown
 drawn groin 3 drown grown
+drawn growl 3 drown grown
+drawn prowl 4 drown grown growl
+drawn trait 3 drain train
+dread great 3 tread treat
 dream great 4 dread tread treat
 dream treat 3 dread tread
-dream wreck 4 cream creak wreak
-drift grunt 4 draft graft grant
-drift taunt 6 draft graft grant grunt gaunt
-drill droop 3 droll drool
-drink flick 5 brink blink clink click
+dream trend 3 dread tread
+drink glaze 6 drank crank crane craze graze
 drink grate 5 drank crank crane crate
+drink plane 4 drank prank plank
 drink plant 4 drank prank plank
-drink prime 5 brink brine bride pride
-drink slice 5 brink blink slink slick
-drink stack 6 brink blink slink stink stank
-drink stand 6 brink blink slink stink stank
-drink wrong 4 brink bring wring
+drink pride 4 brink brine bride
+drink wrung 4 brink bring wring
 drive globe 4 drove grove glove
-drive prune 4 drove prove prone
+drone scare 6 prone phone shone shore score
 drone shave 5 prone phone shone shove
+drone shire 5 prone phone shone shine
+drone snore 5 prone phone shone shore
 drone snort 6 prone phone shone shore snore
-drone spike 6 prone phone shone shine spine
-drone wring 4 prone prong wrong
-drone wrong 3 prone prong
-droop grill 4 drool droll drill
-dross floss 3 gross gloss
-dross grasp 3 gross grass
-dross slush 6 cross crass class clash slash
-drove graze 3 grove grave
-drove snore 6 prove prone phone shone shore
-drove wring 5 prove prone prong wrong
-drown freak 6 crown croon crook croak creak
-drown trawl 3 drawn drawl
-drunk gravy 6 drank crank crane crave grave
-drunk scant 6 drank prank plank plant slant
-drunk slash 6 drank frank flank flask flash
-drunk sling 5 drink brink blink slink
-drunk trace 4 trunk truck track
-drunk tribe 5 drink brink brine bribe
-dully gaily 3 dally daily
-dully hairy 4 dally daily dairy
-dully madly 4 dally sally sadly
-dully sadly 3 dally sally
-dully salty 3 dally sally
-dusky misty 3 dusty musty
+drone sport 6 prone phone shone shore short
+drone stare 6 prone phone shone stone store
+drone storm 6 prone phone shone stone store
+drone swore 5 prone phone shone shore
+drove glaze 4 grove grave graze
+drove grace 3 grove grave
+drove grade 3 grove grave
+drove grape 3 grove grave
+drove irate 4 grove grave grate
+drove score 6 prove prone phone shone shore
+drove shire 6 prove prone phone shone shine
+drove stone 5 prove prone phone shone
+drove stony 6 prove prone phone shone stone
+drown grain 3 grown groin
+drown prowl 3 grown growl
+drown trail 4 drawn drain train
+drown trait 4 drawn drain train
+dusty pushy 3 musty mushy
+dwell shall 3 swell shell
+dwell shawl 4 swell shell shall
 dwell shelf 3 swell shell
-dwell small 3 swell smell
-dwell smelt 3 swell smell
 dwell spill 3 swell spell
-dwelt skill 4 dwell swell swill
-dwelt swill 3 dwell swell
-elope spark 6 slope scope score spore spare
-faint spark 6 saint stint stink stank spank
-faint staid 6 saint stint stink stank stand
-faint stark 5 saint stint stink stank
-fairy gully 5 dairy daily dally dully
-fairy hurry 3 hairy harry
-fairy marry 3 hairy harry
-fairy tardy 4 hairy harry tarry
-fairy tarry 3 hairy harry
-farce foray 4 force forte forty
+dwelt shall 4 dwell swell shell
+dwelt shelf 4 dwell swell shell
+dwelt shell 3 dwell swell
+dwelt small 4 dwell swell smell
+dwelt smell 3 dwell swell
+dwelt spell 3 dwell swell
+elope scare 4 slope scope score
+elope scarf 5 slope scope score scare
+elope spark 6 slope scope score scare spare
+elope sword 5 slope scope score swore
+faint flunk 4 flint fling flung
+faint joint 3 paint point
+faint slang 4 flint fling sling
+faint sling 3 flint fling
+faint slung 4 flint fling sling
+faint swing 4 flint fling sling
+fairy gaily 3 dairy daily
 farce forth 3 force forte
+farce forty 3 force forte
 farce gorge 3 force forge
-fatty taste 3 tatty tasty
-feast peach 4 least leash leach
-feint flunk 4 flint fling flung
-feint joint 4 faint paint point
-feint print 3 faint paint
-feint stunt 4 faint saint stint
-fence prank 6 pence peace place plane plank
-fence vouch 6 pence peace peach poach pouch
-fetch hence 6 retch reach peach peace pence
-fever liven 3 lever liver
-fifth finch 3 filth filch
-fifty winch 5 fifth filth filch finch
-filch hunch 4 finch pinch punch
-filch punch 3 finch pinch
-filmy madly 5 filly silly sally sadly
-filth hunch 5 filch finch pinch punch
-filth singe 6 filch finch winch wince since
-filth wince 4 filch finch winch
+farce gouge 4 force forge gorge
+farce north 4 force forte forth
+farce worth 4 force forte forth
+fatty jetty 3 patty petty
+feast heave 4 least lease leave
+feast leave 3 least lease
+feast toast 3 beast boast
+fever hover 3 lever lover
+fever lower 3 lever lover
+fever mover 3 lever lover
+fever power 4 lever lover lower
+fever tower 4 lever lover lower
 finch hunch 3 pinch punch
-finch mince 3 winch wince
 finch munch 3 pinch punch
-finch perch 5 pinch pitch patch parch
-finch since 3 winch wince
+finch patch 3 pinch pitch
+flair trail 3 flail frail
+flair train 4 flail frail trail
 flair trait 4 flail frail trail
-flake guile 6 flare glare glade glide guide
-flake scary 5 slake shake share scare
-flake score 5 slake shake share scare
-flake sharp 4 slake shake share
-flake smell 6 slake stake stale stall small
-flake smirk 6 slake shake share shire shirk
-flake smite 5 slake slate spate spite
-flake style 4 slake stake stale
-flaky glide 5 flake flare glare glade
-flaky guide 6 flake flare glare glade glide
-flaky shack 6 flake slake shake share shark
-flaky shade 4 flake slake shake
-flaky shove 5 flake slake shake shave
-flaky suave 5 flake slake shake shave
-flaky swore 6 flake slake shake share shore
-flame scale 5 flake slake stake stale
-flame shack 6 flake slake shake share shark
-flame shady 5 flake slake shake shade
-flame shore 5 flake slake shake share
-flame stole 5 flake slake stake stoke
-flank peach 5 plank plane place peace
-flank reach 6 plank plane place peace peach
-flank shunt 5 flunk slunk stunk stunt
-flank slosh 4 flask flash slash
-flare grade 3 glare glade
-flare grove 5 glare glade grade grave
-flare shaky 4 flake slake shake
-flare shave 4 flake slake shake
-flare snake 3 flake slake
-flare spate 4 flake slake slate
-flare stall 5 flake slake stake stale
-flash franc 4 flask flank frank
-flash slunk 4 flask flank flunk
-flask skunk 4 flank flunk slunk
-flask trash 4 flash clash crash
-flask urine 6 flank blank blink brink brine
-fleck slung 5 flick slick slink slunk
-fleck stock 4 flick slick stick
-fleck store 6 flick slick stick stock stork
-fleck stunt 6 flick slick stick stuck stunk
+flake graze 4 flare glare glaze
+flaky frame 3 flake flame
+flaky glare 3 flake flare
+flaky glaze 4 flake flare glare
+flank fresh 4 flask flash flesh
+flank greed 6 blank bland blend bleed breed
+flank grind 5 blank bland gland grand
+flank irate 5 clank crank crane crate
+flank slush 4 flask flash slash
+flank swung 4 flunk flung slung
+flare grape 4 glare glaze graze
+flare grate 4 glare glaze graze
+flare grave 4 glare glaze graze
+flash fling 5 flask flank flunk flung
+flash gland 5 flask flank blank bland
+flash grasp 5 clash class glass grass
+flash grass 4 clash class glass
+flash stung 6 flask flank flunk flung slung
+flask flood 6 flank blank bland blond blood
+flask grasp 6 flash clash class glass grass
+flask swung 5 flank flunk flung slung
+flask wring 6 flank blank blink brink bring
+fleet sheep 3 sleet sheet
 fleet smear 5 sleet sweet sweat swear
-flesh plump 6 flash clash clasp clamp clump
-flesh prank 5 flash flask flank plank
-flesh skunk 6 flash flask flank flunk slunk
-flick guile 6 slick slice slide glide guide
-flick shock 4 slick stick stock
-flick stalk 4 slick stick stack
-flick stunt 5 slick stick stuck stunk
-flick swung 5 slick slink slunk slung
-flick thank 5 click chick thick think
-fling joint 5 flint faint paint point
-fling plant 4 sling slang slant
+fleet steel 4 sleet sleep steep
+fleet steep 3 sleet sleep
+fleet swear 4 sleet sweet sweat
+fleet sweat 3 sleet sweet
+fleet sweep 3 sleet sweet
+fleet swept 3 sleet sweet
+fleet tweed 4 sleet sweet tweet
+fleet tweet 3 sleet sweet
+flesh flunk 4 flash flask flank
+flesh glass 4 flash clash class
+flesh grasp 6 flash clash class glass grass
+flesh slump 6 flash clash clasp clamp clump
+flesh trash 4 flash clash crash
+flick quite 6 slick slice spice spite suite
+flick scare 6 slick stick stack stark stare
+flick score 6 slick stick stock stork store
+flick shake 6 slick slack shack shark share
+flick share 5 slick slack shack shark
+flick shone 6 slick slice spice spine shine
+flick smart 6 slick stick stack stark start
+flick still 6 slick stick stack stalk stall
+flick swore 6 slick stick stock stork store
+fling flock 5 cling clink click flick
+fling flush 6 flung flunk flank flask flash
+fling paint 3 flint faint
 fling point 4 flint faint paint
-fling shove 6 sling swing swine shine shone
-fling slide 5 sling slink slick slice
-fling slunk 3 sling slung
-flint franc 6 fling flung flunk flank frank
-flint gaunt 4 faint taint taunt
+fling print 4 flint faint paint
+fling saint 3 flint faint
+fling stock 5 sling sting stink stick
+fling stunt 4 sling sting stung
+flint frank 5 fling flung flunk flank
+flint joint 4 faint paint point
+flint point 3 faint paint
 flint print 3 faint paint
-flint skulk 6 fling sling slung slunk skunk
-flint slick 4 fling sling slink
-flint taunt 3 faint taint
+flint slang 3 fling sling
+flint slung 3 fling sling
+flint sting 3 fling sling
+flint stink 4 fling sling sting
+flint stung 4 fling sling sting
+flint swung 4 fling sling swing
+flirt flunk 4 flint fling flung
+flirt paint 3 flint faint
+flirt point 4 flint faint paint
 flirt print 4 flint faint paint
 flirt saint 3 flint faint
-flirt stung 5 flint fling sling sting
-float flood 4 flout flour floor
-float floor 3 flout flour
-flock freak 5 clock crock croak creak
-flock guide 6 flick slick slice slide glide
-flock stint 5 flick slick stick stink
-flock stung 6 flick slick stick stuck stunk
-flock think 5 clock click chick thick
-flood flunk 6 blood blond bland blank flank
+flirt slang 4 flint fling sling
+flirt slung 4 flint fling sling
+flirt sting 4 flint fling sling
+flirt swing 4 flint fling sling
+flock slide 4 flick slick slice
+flock slime 4 flick slick slice
+flock slimy 5 flick slick slice slime
+flock spike 5 flick slick slice spice
+flock sting 5 flick slick stick stink
+flock stink 4 flick slick stick
 flood gloom 3 blood bloom
-flood plant 6 blood blond bland blank plank
-flood prank 6 blood blond bland blank plank
-floss grass 3 gloss gross
-flour gloat 3 flout float
+flood groom 4 blood bloom gloom
+flood plane 6 blood blond bland blank plank
+floor gloom 4 flood blood bloom
+floor grand 6 flood blood blond bland gland
+floor groom 5 flood blood bloom gloom
+floss grasp 4 gloss gross grass
+flown grain 4 frown grown groin
+flown groan 3 frown grown
 flown groin 3 frown grown
 flown growl 3 frown grown
-flown train 5 blown brown brawn brain
-fluke shack 6 flake slake shake share shark
-fluke shark 5 flake slake shake share
-fluke snake 3 flake slake
-fluke stave 4 flake slake stake
-flung paint 4 fling flint faint
-flung point 5 fling flint faint paint
-flung shock 6 slung stung stunk stuck shuck
-flung shuck 5 slung stung stunk stuck
-flung shunt 4 slung stung stunt
-flung slash 5 flunk flank flask flash
-flunk grave 6 flank clank crank crane crave
-flunk scare 6 slunk stunk stank stark stare
-flunk skill 5 slunk skunk skulk skull
-flunk stand 4 slunk stunk stank
-flunk start 5 slunk stunk stank stark
+flown train 5 frown drown drawn drain
+flung peace 6 flunk flank plank plane place
+flung plant 4 flunk flank plank
+flung plate 5 flunk flank plank plane
+flung prank 4 flunk flank plank
+flung print 5 fling flint faint paint
+flung stick 5 slung stung sting stink
+flung stink 4 slung stung sting
+flunk slush 5 flank flask flash slash
+flunk sting 4 flung slung stung
+flunk swing 4 flung slung swung
+flush gland 6 flash flask flank blank bland
 flush glass 4 flash clash class
-flush grasp 6 blush brush brash brass grass
-flush sloth 3 slush slosh
-flute shark 6 fluke flake slake shake share
-flute stall 6 fluke flake slake stake stale
+flush slump 6 flash clash clasp clamp clump
 focal royal 3 local loyal
-folly rally 3 dolly dally
-folly sally 3 dolly dally
-foray gorge 4 forty forte forge
-foray north 3 forty forth
-foray worth 3 forty forth
+force gouge 3 forge gorge
+force north 3 forte forth
 force worth 3 forte forth
-forge rough 4 gorge gouge rouge
-forgo rouge 4 forge gorge gouge
+forge gauge 3 gorge gouge
+forge worth 3 forte forth
+forte gauge 4 forge gorge gouge
 forte gouge 3 forge gorge
-forth gauge 5 forte forge gorge gouge
-frail grace 5 trail trait tract trace
-frail trace 4 trail trait tract
-frame glare 3 flame flare
-frame stare 5 flame flake slake stake
-franc grave 5 frank crank crane crave
-franc place 5 frank prank plank plane
-franc plane 4 frank prank plank
-frank grove 5 crank crane crave grave
-freak great 5 break bread tread treat
+forth gorge 3 forte forge
+forth gouge 4 forte forge gorge
+forty gorge 3 forte forge
+forty gouge 4 forte forge gorge
+found world 3 wound would
+frank fresh 5 flank flask flash flesh
+frank grade 5 crank crane crate grate
+frank grate 4 crank crane crate
+frank plush 5 flank flask flash flush
+frank slung 4 flank flunk flung
+frank slush 5 flank flask flash slash
+frank stung 5 flank flunk flung slung
 freak greed 4 break bread breed
-frisk thick 4 brisk brick trick
-frisk trait 6 brisk brick trick track tract
+freak tread 3 break bread
+freak treat 4 break bread tread
+freak trend 4 break bread tread
+fresh plush 3 flesh flush
+fresh prank 6 flesh flash flask flank plank
+frisk thing 6 brisk brick trick thick think
 frisk wring 4 brisk brink bring
-frock snide 6 flock flick slick slice slide
-frock wreak 4 crock croak creak
-froth sooty 4 broth booth booty
-frown prawn 3 brown brawn
+frisk wrong 5 brisk brink bring wring
+frisk wrung 5 brisk brink bring wring
+frown grain 3 grown groin
+frown prawn 3 drown drawn
 frown prowl 3 grown growl
+frown train 4 drown drawn drain
 fudge large 4 budge badge barge
-fully tally 3 dully dally
-gauge lousy 5 gouge rouge rouse louse
-gauge mousy 5 gouge rouge rouse mouse
-gauge touch 5 gouge rouge rough tough
-gaunt giant 3 grunt grant
-gaunt gland 4 grunt grant grand
-gaunt paint 3 taunt taint
-gaunt point 4 taunt taint paint
-gauze gorge 3 gauge gouge
-gavel haven 3 ravel raven
-gavel hovel 3 navel novel
-gavel level 3 ravel revel
-gavel repel 3 ravel revel
-genus sinus 3 menus minus
+fully hotly 3 folly holly
+furry mercy 3 ferry merry
 giant grind 3 grant grand
-given lower 4 liven liver lover
-given never 4 liven liver lever
-glade guild 4 glide guide guile
-glade irate 3 grade grate
-glade quiet 6 glide guide guile guilt quilt
-gland haunt 5 grand grant grunt gaunt
+gland shack 5 bland blank black slack
 gland shock 6 bland blank black slack shack
-gland stint 6 bland blind blink slink stink
-glare grave 3 glade grade
-glare gravy 4 glade grade grave
-glare guile 4 glade glide guide
-glare irate 4 glade grade grate
-glare prove 5 glade grade grave grove
+gland stack 5 bland blank black slack
+gland stuck 6 bland blank black slack stack
+gland trick 6 bland blind blink brink brick
+glare graph 4 glaze graze grape
+glare gravy 4 glaze graze grave
+glare grove 4 glaze graze grave
+glare irate 4 glaze graze grate
+glass slush 4 class clash slash
 glass smash 4 class clash slash
-glaze irate 3 graze grate
-glaze trail 6 graze grace trace tract trait
-glean pleat 3 clean cleat
-glean wheat 4 clean cleat cheat
-glean wreak 6 clean cleat bleat bleak break
-glide grace 3 glade grade
-glide grave 3 glade grade
+glaze phone 6 graze grave grove prove prone
+glaze prose 5 graze grave grove prove
+glaze prune 6 graze grave grove prove prone
+glaze trade 3 graze grade
+glaze truck 5 graze grace trace truce
+glide slimy 3 slide slime
+glide stink 5 slide slice slick stick
+glide stork 6 slide slice slick stick stock
+glint joint 5 flint faint paint point
+glint paint 3 flint faint
+glint point 4 flint faint paint
+glint print 4 flint faint paint
 glint saint 3 flint faint
 glint slang 4 flint fling sling
-glint stung 5 flint fling sling sting
-glint taint 3 flint faint
-globe grate 4 glove grove grave
-globe whole 6 glove clove close chose whose
+glint slung 4 flint fling sling
+glint sting 4 flint fling sling
+glint swing 4 flint fling sling
+glint swung 5 flint fling sling swing
+globe grace 4 glove grove grave
+globe grape 4 glove grove grave
+globe graph 5 glove grove grave grape
+globe truce 6 glove grove grave grace trace
 gloss grasp 3 gross grass
-glove grace 3 grove grave
+gloss slash 4 glass class clash
+gloss smash 5 glass class clash slash
 glove irate 4 grove grave grate
-glove prong 4 grove prove prone
-glove tract 5 grove grave grace trace
-gnarl score 4 snarl snare scare
-gnarl shake 4 snarl snare share
-gnarl shame 4 snarl snare share
-gnarl short 5 snarl snare share shore
-gnarl spore 4 snarl snare spare
-gnarl suite 6 snarl snare spare spire spite
-goody lorry 4 woody wordy worry
-goose noisy 3 noose noise
-goose poise 3 noose noise
+glove track 5 grove grave grace trace
+glove trade 4 grove grave grade
+glove trick 6 grove grave grace trace track
+goose house 3 moose mouse
+gorge north 4 forge forte forth
 gorge worth 4 forge forte forth
-gouge lousy 4 rouge rouse louse
-gouge tough 3 rouge rough
-grace trail 4 trace tract trait
-grade track 3 trade trace
-grade trail 5 trade trace tract trait
-grade train 5 trade trace tract trait
+grace trunk 4 trace truce truck
+grade shone 6 grave grove prove prone phone
+grade thick 5 trade trace track trick
 grain grand 4 brain braid brand
+grain prawn 3 drain drawn
 grain prowl 4 groin grown growl
-grand plank 4 brand bland blank
-grate phone 5 grave grove prove prone
-grate prank 4 crate crane crank
-grate trait 4 grace trace tract
-grate truck 4 grace trace truce
-grave prune 4 grove prove prone
-gravy prank 5 grave crave crane crank
-gravy prong 5 grave grove prove prone
-gravy shone 6 grave grove prove prone phone
-gravy slide 5 grave grade glade glide
+grand smack 6 brand bland blank black slack
+grand train 4 brand braid brain
+grape grimy 3 gripe grime
+grape prime 3 gripe grime
+graph probe 5 grape grave grove prove
+graph prove 4 grape grave grove
+grasp smash 6 grass glass class clash slash
+grass slash 4 glass class clash
+grass slosh 5 glass class clash slash
+grate shone 6 grave grove prove prone phone
+grate trick 4 grace trace track
+grave prank 4 crave crane crank
+grave shone 5 grove prove prone phone
+grave truck 4 grace trace truce
 gravy track 4 grave grace trace
-gravy tract 4 grave grace trace
-graze slink 6 craze crane crank clank clink
-graze track 3 grace trace
-graze truck 4 grace trace truce
+graze prank 4 craze crane crank
+graze prune 5 grave grove prove prone
+graze trunk 5 grace trace truce truck
 great trend 3 treat tread
-great wreak 5 treat tread bread break
+greed treat 3 greet great
+green treat 3 greet great
 greet tread 3 great treat
 grimy price 3 grime prime
 grimy pride 3 grime prime
-grimy prude 4 grime prime pride
-grimy tripe 3 grime gripe
-grimy white 6 grime gripe tripe trite write
-grimy write 5 grime gripe tripe trite
-gripe while 5 tripe trite write white
-gripe wrote 4 tripe trite write
-groan prawn 4 grown brown brawn
+grimy prize 3 grime prime
+grind plank 5 grand brand bland blank
+gripe irate 3 grape grate
+gripe trace 3 grape grace
+gripe trade 3 grape grade
+groan prawn 4 grown drown drawn
+groan prowl 3 grown growl
 groan trail 4 groin grain train
-groin prawn 4 grain brain brawn
-groin tract 4 grain train trait
-gross smash 6 cross crass class clash slash
-grove shiny 6 prove prone phone shone shine
-grove shone 4 prove prone phone
-grove truce 4 grave grace trace
-growl trail 5 grown groin grain train
-growl trawl 5 grown brown brawn brawl
+groan trait 4 groin grain train
+groin prawn 4 grain drain drawn
+groin trait 3 grain train
+gross slash 5 gloss glass class clash
+grove spine 6 prove prone phone shone shine
+grove those 5 glove clove close chose
+grove track 4 grave grace trace
+grove trick 5 grave grace trace track
+growl prawn 4 grown drown drawn
+growl train 4 grown groin grain
 grown trail 4 groin grain train
-grown trawl 4 brown brawn brawl
-grunt taint 3 gaunt taunt
-guide quilt 3 guile guilt
-guide shack 6 glide slide slice slick slack
-guide slick 4 glide slide slice
+grown train 3 groin grain
+grown trait 4 groin grain train
+guide slack 5 glide slide slice slick
 guide slime 3 glide slide
-guild slide 4 guile guide glide
-guile slick 5 guide glide slide slice
-guilt snide 5 guile guide glide slide
-guise quilt 3 guile guilt
-gulch lunch 3 mulch munch
-gulch peach 6 mulch munch bunch bench beach
-gulch pinch 4 mulch munch punch
-gulch punch 3 mulch munch
-gummy jumpy 3 dummy dumpy
-hairy handy 3 harry hardy
-hairy silly 5 dairy daily dally sally
-hairy tardy 3 harry tarry
-handy marry 3 hardy harry
-hardy mercy 4 harry marry merry
-harry mercy 3 marry merry
+guide slimy 4 glide slide slime
+guide smack 6 glide slide slice slick slack
+guide snack 6 glide slide slice slick slack
+guild quell 4 guilt quilt quill
+guild quiet 3 guilt quilt
+guild quill 3 guilt quilt
+guilt quell 3 quilt quill
+halve vague 3 valve value
 harsh hatch 4 marsh march match
-harsh hitch 5 marsh march match hatch
+harsh latch 4 marsh march match
 harsh match 3 marsh march
-harsh parch 3 marsh march
-harsh patch 4 marsh march parch
+harsh patch 4 marsh march match
 harsh watch 4 marsh march match
-haste party 3 paste pasty
-hasty nutty 3 nasty natty
-hasty petty 3 pasty patty
-hasty ratty 3 nasty natty
 hatch marsh 3 match march
-hatch punch 3 hutch hunch
-haven rebel 4 raven ravel revel
-heave leash 3 leave lease
-heave teach 5 leave lease leash leach
-hence leash 5 pence peace peach leach
+heady lease 4 heavy heave leave
+heady leave 3 heavy heave
+heave least 3 leave lease
+heave tease 3 leave lease
+heave tense 4 leave lease tease
+heave those 6 leave lease cease chase chose
+heave yeast 4 leave lease least
+heavy lease 3 heave leave
+heavy leash 4 heave leave lease
+heavy least 4 heave leave lease
+heavy tease 4 heave leave lease
+heavy tense 5 heave leave lease tease
+hilly jelly 3 holly jolly
 hilly madly 4 silly sally sadly
+hilly rally 3 silly sally
 hilly sadly 3 silly sally
-hitch lunch 3 hutch hunch
-hitch parch 3 pitch patch
+hilly salty 3 silly sally
+hinge sieve 3 singe siege
+hippo nappy 3 hippy nippy
+hitch march 3 hatch match
+hitch marsh 4 hatch match march
+hitch punch 3 pitch pinch
+holly sadly 4 hilly silly sally
+holly sally 3 hilly silly
+holly salty 4 hilly silly sally
 horde mouse 3 horse house
 horde worst 3 horse worse
-horse reuse 3 house rouse
-horse rough 4 house rouse rouge
-horse route 3 house rouse
-hotel naval 4 hovel novel navel
-hotel navel 3 hovel novel
-hotly madly 6 holly dolly dally sally sadly
-hotly rally 4 holly dolly dally
-house torch 6 rouse rouge rough tough touch
-hovel modal 4 hotel motel model
-hovel ravel 3 novel navel
-hunch latch 3 hutch hatch
-hunch wince 4 punch pinch winch
-hunch winch 3 punch pinch
-hutch lurch 3 hunch lunch
-hutch pinch 3 hitch pitch
-hutch teach 5 hunch bunch bench beach
-irate slice 6 grate grade glade glide slide
-irate tract 4 grate grace trace
+hotel yodel 3 motel model
+hotly jelly 3 holly jolly
+hotly sally 4 holly hilly silly
+hotly silly 3 holly hilly
+house worst 3 horse worse
+hover laser 3 lover loser
+hover power 3 lover lower
+hover seven 4 lover lever sever
+hover sever 3 lover lever
+hover sewer 4 lover lever sever
+hover towel 4 lover lower tower
+hover tower 3 lover lower
+hunch leech 4 bunch bench beech
+hunch pitch 3 punch pinch
+hunch reach 4 bunch bench beach
+hunch react 5 bunch bench beach reach
+irate thick 6 grate grace trace track trick
+irate track 4 grate grace trace
 irate truck 5 grate grace trace truce
 jetty party 3 petty patty
-jetty tasty 4 petty patty tatty
-jetty tatty 3 petty patty
+joint saint 3 point paint
+joint sling 6 point paint faint flint fling
 joker lower 3 poker power
-jolly rally 3 dolly dally
-jolly sally 3 dolly dally
-jolly silly 3 folly filly
-knack shell 6 snack stack stalk stall shall
-knack shunt 6 snack stack stuck stunk stunt
-knack sling 5 snack slack slick slink
-knack staid 5 snack stack stank stand
-knack style 5 snack stack stalk stale
-knock shave 6 knack snack shack shark share
-knock slink 5 knack snack slack slick
-knock stale 5 knack snack stack stalk
+jolly silly 3 holly hilly
+judge large 4 budge badge barge
+knack shake 5 snack shack shark share
+knack sharp 4 snack shack shark
+knack shine 6 snack shack shark share shire
+knack shone 6 snack shack shark share shore
+knack shoot 5 snack shack shock shook
+knack slice 4 snack slack slick
+knack stall 4 snack stack stalk
+knack start 4 snack stack stark
+knock shark 4 knack snack shack
+knock spook 6 knack snack shack shock shook
 knock stalk 4 knack snack stack
-knock storm 6 knack snack stack stock stork
-knock stunk 5 knack snack stack stuck
+knock stark 4 knack snack stack
+knock sting 6 knack snack stack stick stink
+lance ounce 3 dance dunce
+large nudge 4 barge badge budge
+laser mover 3 loser lover
+laser power 3 loser lower
+laser towel 4 loser lower tower
+laser tower 3 loser lower
+laser wafer 3 later water
 latch marsh 3 match march
-latch mince 5 watch witch winch wince
+latch pinch 3 patch pitch
+latex loser 3 later laser
 latex wafer 3 later water
-leach slant 6 peach peace place plane plant
-leach slate 5 peach peace place plate
-leach verse 5 leash lease tease terse
-lease leech 3 leash leach
-lease parch 5 leash leach peach perch
-lease retch 4 leash leach reach
-lease verve 4 tease terse verse
-leash poach 3 leach peach
-leash react 3 leach reach
-leash roach 3 leach reach
-leash verse 4 lease tease terse
-least perch 4 leash leach peach
-least porch 5 leash leach peach poach
-least reach 3 leash leach
-least retch 4 leash leach reach
-least verse 4 lease tease terse
-least verve 5 lease tease terse verse
-leave tense 3 lease tease
-leave whole 6 lease cease chase chose whose
+latex wager 3 later water
+layer wafer 3 later water
+lease whole 5 cease chase chose whose
+leash tense 3 lease tease
+leash whose 5 lease cease chase chose
+least tense 3 lease tease
+least weave 3 lease leave
 leave yeast 3 lease least
-leech munch 4 beech bench bunch
-leech peace 3 leach peach
-leech plant 6 leach peach peace place plane
-leech react 3 leach reach
-leech roach 3 leach reach
-levee lower 3 lever lover
-levee mover 3 lever lover
-levee raven 4 level revel ravel
-levee repel 3 level revel
-levee rivet 4 lever liver river
-level lower 3 lever lover
+leech mulch 5 beech bench bunch munch
+leech pinch 5 beech bench bunch punch
+leech punch 4 beech bench bunch
 level mover 3 lever lover
-level raven 3 revel ravel
+level power 4 lever lover lower
 level rider 4 lever liver river
-lever liken 3 liver liven
-lever rebel 3 level revel
-lever repel 3 level revel
-liken rider 4 liven liver river
-linen mover 4 liven liver lover
-liven rider 3 liver river
-liver rebel 4 lever level revel
-liver repel 4 lever level revel
-liver revel 3 lever level
+level river 3 lever liver
+level sewer 3 lever sever
+level tower 4 lever lover lower
+lever power 3 lover lower
+lever rider 3 liver river
+lever rivet 3 liver river
+lever towel 4 lover lower tower
+lever tower 3 lover lower
+liver power 3 lover lower
 liver seven 3 lever sever
+liver sewer 3 lever sever
 liver towel 4 lover lower tower
 liver tower 3 lover lower
-loose mousy 3 moose mouse
-loose route 3 louse rouse
-loose touch 6 louse rouse rouge rough tough
-louse messy 4 mouse mousy mossy
-louse rough 3 rouse rouge
-louse worse 3 house horse
-lover revel 3 lever level
+lorry woody 3 worry wordy
+loser rider 4 lover liver river
+loser rivet 4 lover liver river
+loser seven 4 lover lever sever
+loser sever 3 lover lever
+loser towel 3 lower tower
+loser wafer 4 laser later water
+loser water 3 laser later
+lover poker 3 lower power
 lover rider 3 liver river
-lurch pinch 3 lunch punch
-madly mango 3 manly mangy
-madly range 4 manly mangy mange
+lover rivet 3 liver river
+lover seven 3 lever sever
+lover sewer 3 lever sever
+lover towel 3 lower tower
+lower never 3 lover lever
+lower rider 4 lover liver river
+lower river 3 lover liver
+lower seven 4 lover lever sever
+lower sever 3 lover lever
+lunch pitch 3 punch pinch
+madly rally 3 sadly sally
 madly salty 3 sadly sally
 madly silly 3 sadly sally
+madly tally 3 sadly sally
+major miner 3 manor minor
+major mixer 4 manor minor miner
 manly sally 3 madly sadly
 manly silly 4 madly sadly sally
-manly tango 3 mangy mango
-march peace 4 parch perch peach
-march place 5 parch perch peach peace
-march teach 4 parch perch peach
+manor mixer 3 minor miner
+march pinch 4 match patch pitch
+march pitch 3 match patch
+march witch 3 match watch
+marsh patch 3 march match
+marsh pitch 4 march match patch
+marsh watch 3 march match
+marsh witch 4 march match watch
 match pinch 3 patch pitch
-match since 5 watch witch winch wince
-match wince 4 watch witch winch
-mercy tardy 4 merry marry tarry
-messy mouse 3 mossy mousy
-mince pitch 4 wince winch pinch
+mayor mixer 4 manor minor miner
 mince siege 3 since singe
-mince witch 3 wince winch
-model mural 3 modal moral
-model novel 4 motel hotel hovel
+mince sieve 4 since singe siege
+miner river 3 diner diver
+miner rivet 4 diner diver river
+minor rivet 5 miner diner diver river
+misty pushy 3 musty mushy
 moody sorry 4 woody wordy worry
 moody worry 3 woody wordy
-moose mossy 3 mouse mousy
-moose noisy 3 noose noise
-moose poise 3 noose noise
-moose rouge 3 mouse rouse
-moral petal 4 modal medal pedal
-motel penal 5 model modal medal pedal
+mound world 3 wound would
 mount world 4 mound wound would
-mouse rough 3 rouse rouge
-mousy noose 3 mouse moose
-mousy route 3 mouse rouse
+mount would 3 mound wound
 mover never 3 lover lever
-mulch pinch 3 munch punch
+mover seven 4 lover lever sever
+mover sever 3 lover lever
+mulch peach 5 munch bunch bench beach
+munch peach 4 bunch bench beach
 munch perch 5 bunch bench beach peach
-munch winch 3 punch pinch
-mural pedal 4 moral modal medal
+munch pitch 3 punch pinch
+munch reach 4 bunch bench beach
+munch teach 4 bunch bench beach
 nasal novel 3 naval navel
-nasty petty 3 pasty patty
 nasty waste 3 hasty haste
-natty waste 4 patty pasty paste
-naval repel 4 navel ravel revel
-naval revel 3 navel ravel
-nerve sense 5 verve verse terse tense
+never power 4 lever lover lower
+never rider 4 lever liver river
+never river 3 lever liver
+never rivet 4 lever liver river
+never tower 4 lever lover lower
+nurse pause 3 purse parse
 nurse surge 3 purse purge
-nurse value 6 curse curve carve calve valve
-nutty pasty 3 putty patty
-paint stung 4 saint stint stunt
-parch plant 6 perch peach peace place plane
-parch vouch 3 porch pouch
-parch winch 4 patch watch witch
-pasta petty 3 pasty patty
-pasta ratty 3 pasty patty
-paste ratty 3 pasty patty
-patch teach 4 parch perch peach
-patch wince 4 watch witch winch
-patch winch 3 watch witch
-pause pulse 3 parse purse
+nutty party 3 putty patty
+paint sling 4 faint flint fling
+parse surge 3 purse purge
+patch punch 3 pitch pinch
 pause puree 3 parse purse
-peace pouch 3 peach poach
-peace spite 5 place plate slate spate
+pause purge 3 parse purse
+pause surge 4 parse purse purge
+peace prank 4 place plane plank
+peace skate 4 place plate slate
 peace torch 4 peach poach porch
-peach rouge 6 poach coach couch cough rough
-peach scant 6 peace place plane plant slant
-peach slant 5 peace place plane plant
-peach vouch 3 poach pouch
-pence pouch 4 peace peach poach
-pence react 4 peace peach reach
-pence retch 4 peace peach reach
-perch rough 5 porch torch touch tough
-perch touch 3 porch torch
+peace touch 4 peach poach pouch
+peace tough 5 peach poach pouch touch
+peace vouch 4 peach poach pouch
+peach prank 5 peace place plane plank
+peach state 5 peace place plate slate
+peach tough 4 poach pouch touch
+perch prank 6 peach peace place plane plank
+perch react 3 peach reach
+perch roach 3 porch poach
+perch tough 4 porch torch touch
 perch vouch 3 porch pouch
-petty taste 4 patty tatty tasty
-petty tasty 3 patty tatty
-phase whole 4 chase chose whose
-phase whose 3 chase chose
-phone scary 5 shone shore score scare
-phone shack 5 shone shore share shark
-phone snack 6 shone shore share shark shack
-phone spade 5 shone shore spore spare
-phone spark 5 shone shore spore spare
-phone spout 5 shone shore spore sport
-phone while 4 shone shine whine
-pinch reach 5 punch bunch bench beach
-pinch since 3 winch wince
-pitch wince 3 witch winch
-place spade 4 plate slate spate
-place stake 4 plate slate state
-plain staid 3 slain stain
-plain stand 4 slain stain staid
-plane scant 3 plant slant
-plank porch 6 plane place peace peach poach
-plank scene 5 plant slant scant scent
-plank thick 5 clank clink click chick
-plant stung 4 slant slang slung
-plate poach 4 place peace peach
-plate reach 4 place peace peach
-plate scorn 6 slate spate spare scare score
-plate shore 5 slate spate spare share
-plate small 5 slate state stale stall
-plate smoke 5 slate state stake stoke
-plate stove 4 slate state stave
-plate swill 6 slate state stale stall still
-pleat tread 5 bleat bleak break bread
-pleat wrest 5 cleat cheat chest crest
-plumb stamp 4 plump slump stump
+phone scaly 6 shone stone stole stale scale
+phone scoop 6 shone shore short shoot scoot
+phone smack 6 shone shore share shark shack
+phone snail 6 shone shore snore snare snarl
+phone snout 5 shone shore snore snort
+phone stall 5 shone stone stole stale
+phone swoon 5 shone shore swore sworn
+phone swoop 6 shone shore swore sworn swoon
+pinch teach 5 punch bunch bench beach
+pinch watch 3 pitch witch
+place scald 6 plate slate state stale scale
+place scaly 6 plate slate state stale scale
+place store 5 plate slate state stare
+place story 6 plate slate state stare store
+plaid stain 3 plain slain
+plain stair 3 slain stain
+plane reach 4 place peace peach
+plane react 5 place peace peach reach
+plank pride 6 blank blink brink brine bride
+plank slosh 5 flank flask flash slash
+plank teach 5 plane place peace peach
+plant state 4 plane plate slate
+plant teach 5 plane place peace peach
+plate react 5 place peace peach reach
+plate roach 5 place peace peach reach
+plate scald 5 slate state stale scale
+plate scary 5 slate state stare scare
+plate sharp 5 slate state stare share
+plate smart 5 slate state stare start
+plate snail 6 slate state stare snare snarl
+plate touch 6 place peace peach poach pouch
+plume stamp 4 plump slump stump
+plume stomp 4 plump slump stump
 plume stump 3 plump slump
-plump slosh 6 clump clamp clasp clash slash
-plump swoon 6 slump stump stomp stoop swoop
-plush smash 3 slush slash
-plush wrest 6 blush brush crush crust crest
-poach react 3 roach reach
-point stack 6 paint saint stint stink stank
-point sting 4 paint saint stint
-point stunt 4 paint saint stint
-point swung 6 paint saint stint stunt stung
-pokey tower 3 poker power
+plump slush 6 clump clamp clasp clash slash
+plump stamp 3 slump stump
+plump stomp 3 slump stump
+plump swamp 4 slump stump stamp
+plush sloth 3 slush slosh
+plush trash 4 blush brush brash
+poach rough 4 coach couch cough
+poach skate 6 peach peace place plate slate
+poach slate 5 peach peace place plate
+poach tough 3 pouch touch
+poker towel 3 power tower
+porch react 4 perch peach reach
 porch teach 3 perch peach
 porch tough 3 torch touch
+pouch reach 3 poach roach
+pouch react 4 poach roach reach
 pouch rough 3 couch cough
+pouch slate 6 poach peach peace place plate
 pouch teach 3 poach peach
-prank scent 5 plank plant slant scant
-prank state 5 plank plane plate slate
-prawn train 3 brawn brain
-price slime 4 prime crime clime
-pride urine 3 bride brine
-pride wring 4 bride brine bring
-primp prude 3 prime pride
-print taunt 3 paint taint
-prize slick 6 prime crime clime slime slice
-probe snort 6 prone phone shone shore snore
-probe spike 6 prone phone shone shine spine
-probe stare 6 prone phone shone stone store
-probe sworn 6 prone phone shone shore swore
-probe wrung 4 prone prong wrong
-prone score 4 phone shone shore
-prone shame 5 phone shone shore share
-prone shoot 5 phone shone shore short
-prone store 4 phone shone stone
-prone swing 5 phone shone shine swine
-prone whine 4 phone shone shine
-prong stoke 5 prone phone shone stone
-prong stone 4 prone phone shone
+pound world 3 wound would
+prawn trail 4 drawn drain train
+prawn train 3 drawn drain
+prawn trait 4 drawn drain train
+price wring 5 pride bride brine bring
+prime wring 5 pride bride brine bring
+prime wrung 6 pride bride brine bring wring
+probe share 5 prone phone shone shore
+probe sharp 6 prone phone shone shore share
+probe shirt 6 prone phone shone shine shire
+probe shoot 6 prone phone shone shore short
+probe shout 6 prone phone shone shore short
+probe snore 5 prone phone shone shore
+probe spire 6 prone phone shone shine spine
+probe storm 6 prone phone shone stone store
+probe sword 6 prone phone shone shore swore
+prone scare 5 phone shone shore score
+prone scarf 6 phone shone shore score scare
+prone scary 6 phone shone shore score scare
+prone shout 5 phone shone shore short
+prone snarl 6 phone shone shore snore snare
+prone snout 6 phone shone shore snore snort
+prone spout 6 phone shone shore short sport
+prone storm 5 phone shone stone store
+prone stout 6 phone shone shore short shout
 prose score 5 prone phone shone shore
 prose shave 5 prone phone shone shove
-prose shiny 5 prone phone shone shine
-prose shove 4 prone phone shone
-prose stoke 5 prone phone shone stone
+prose shore 4 prone phone shone
+prose short 5 prone phone shone shore
+prose spire 6 prone phone shone shine spine
+prose stole 5 prone phone shone stone
+prose stony 5 prone phone shone stone
 prose storm 6 prone phone shone stone store
-prose swine 5 prone phone shone shine
-prose swipe 6 prone phone shone shine swine
-prove shiny 5 prone phone shone shine
+prove scare 6 prone phone shone shore score
+prove shake 6 prone phone shone shore share
 prove shoot 6 prone phone shone shore short
-prove style 6 prone phone shone stone stole
-prove wrung 4 prone prong wrong
-prowl train 5 growl grown groin grain
-prude shine 5 prune prone phone shone
-prude shone 4 prune prone phone
-prude swore 6 prune prone phone shone shore
-prune shore 4 prone phone shone
-prune smoke 6 prone phone shone stone stoke
-prune snore 5 prone phone shone shore
-prune spine 5 prone phone shone shine
-prune spoke 6 prone phone shone stone stoke
-pulse salve 6 purse curse curve carve calve
-punch wince 3 pinch winch
-purse salve 5 curse curve carve calve
-putty taste 4 patty tatty tasty
-putty tasty 3 patty tatty
-quite shade 5 suite spite spate spade
-quite shone 5 suite spite spine shine
-quite smote 3 suite smite
-quite space 4 suite spite spate
-quite spore 4 suite spite spire
-quite store 5 suite spite spire spore
-quite swore 5 suite spite spire spore
-quota slate 6 quote quite suite spite spate
-quota state 6 quote quite suite spite spate
-quote share 6 quite suite spite spate spare
-quote shirt 6 quite suite spite spire shire
-quote smote 4 quite suite smite
-quote spate 4 quite suite spite
-quote spine 4 quite suite spite
-quote stake 6 quite suite spite spate state
-range sadly 5 mange mangy manly madly
-ratty taste 3 tatty tasty
-reach rouge 6 roach coach couch cough rough
-reach slate 5 peach peace place plate
-reach tease 4 leach leash lease
-react vouch 5 reach peach poach pouch
-repel seven 5 revel level lever sever
-repel sever 4 revel level lever
-retch slate 6 reach peach peace place plate
-retch tense 6 reach leach leash lease tease
-reuse rough 3 rouse rouge
-reuse worse 4 rouse house horse
-revel sever 3 level lever
-roach rouge 5 coach couch cough rough
+prove short 5 prone phone shone shore
+prove store 5 prone phone shone stone
+prove stork 6 prone phone shone stone store
+prove storm 6 prone phone shone stone store
+prove swore 5 prone phone shone shore
+prove whine 5 prone phone shone shine
+prowl trait 6 growl grown groin grain train
+prune scare 6 prone phone shone shore score
+prune shade 6 prone phone shone shore share
+prune shame 6 prone phone shone shore share
+prune share 5 prone phone shone shore
+prune shirt 6 prone phone shone shine shire
+prune sport 6 prone phone shone shore short
+prune story 6 prone phone shone stone store
+prune style 6 prone phone shone stone stole
+pulse surge 3 purse purge
+punch teach 4 bunch bench beach
+punch watch 4 pinch pitch witch
+punch witch 3 pinch pitch
+quite scarf 6 suite spite spire spare scare
+quite scary 6 suite spite spire spare scare
+quite shark 6 suite spite spire shire share
+quite shiny 5 suite spite spine shine
+quite shore 5 suite spite spire shire
+quite short 6 suite spite spire shire shore
+quite snarl 6 suite spite spire spare snare
+quite start 6 suite spite spire spare stare
+quite stone 6 suite spite spine shine shone
+quota spare 6 quote quite suite spite spire
+quota spicy 6 quote quite suite spite spice
+quota spite 4 quote quite suite
+quote shire 5 quite suite spite spire
+quote slime 6 quite suite spite spice slice
+quote space 5 quite suite spite spice
+quote whine 6 quite suite spite spine shine
+reach rough 5 roach coach couch cough
+reach skate 6 peach peace place plate slate
+reach state 6 peach peace place plate slate
+reach torch 4 peach poach porch
+ready weave 4 heady heavy heave
+relax reply 3 relay repay
+rhyme there 3 thyme theme
+rhyme these 3 thyme theme
+rhyme where 4 thyme theme there
+roach torch 3 poach porch
 roach touch 3 coach couch
-rogue solve 6 vogue vague value valve salve
+roach vouch 3 coach couch
+rogue value 3 vogue vague
+roman token 4 woman women woken
+roman woken 3 woman women
 roman woven 3 woman women
-rouge vouch 4 rough cough couch
-rouge worse 4 rouse house horse
-rouge worst 5 rouse house horse worse
-rouse tough 3 rouge rough
-rouse worst 4 house horse worse
-route tough 3 rouge rough
-saint slick 4 stint stink slink
-saint spark 5 stint stink stank spank
-saint stack 4 stint stink stank
-saint stand 4 stint stink stank
-salve vogue 4 valve value vague
-sandy tarry 4 handy hardy tardy
-scald skate 4 scale stale state
-scald spore 4 scale scare spare
-scald stark 4 scale stale stare
-scald stone 4 scale stale stole
-scale sharp 3 scare share
-scale skill 4 stale stall still
-scale smack 4 stale stalk stack
-scale stork 4 stale stole store
-scalp shone 5 scale stale stole stone
-scalp shore 4 scale scare share
-scalp spark 4 scale scare spare
-scalp stave 3 scale stale
-scalp stone 4 scale stale stole
-scalp suave 4 scale stale stave
-scaly share 3 scary scare
-scaly shock 6 scary scare share shark shack
-scaly skate 4 scale stale state
-scaly slack 5 scale stale stalk stack
-scaly spire 4 scary scare spare
-scaly spore 4 scary scare spare
-scaly storm 5 scary scare stare store
-scant swung 4 slant slang slung
-scant upend 4 scent spent spend
-scare shock 4 share shark shack
-scare smirk 4 share shire shirk
-scare smith 5 spare spire spite smite
-scare stunk 4 stare stark stank
-scare those 5 share shore chore chose
-scarf scope 3 scare score
-scarf skunk 6 scare stare stark stank stunk
-scarf slope 4 scare score scope
-scarf snore 3 scare snare
-scarf still 5 scare stare stale stall
-scarf stole 4 scare stare store
-scarf style 4 scare stare stale
-scarf swoon 5 scare score swore sworn
-scary shone 4 scare share shore
-scary stage 3 scare stare
-scary stoke 4 scare stare store
-scary stone 4 scare stare store
-scene slant 3 scent scant
-scent upend 3 spent spend
+rough torch 3 tough touch
+rough vouch 3 cough couch
+round world 3 wound would
+royal vocal 3 loyal local
+sandy tardy 3 handy hardy
+scald slack 5 scale stale stalk stack
+scald smack 5 scale stale stalk stack
+scald stick 5 scale stale stalk stack
+scald stork 5 scale stale stole store
+scale shirt 4 scare share shire
+scale snort 4 scare snare snore
+scalp scorn 4 scale scare score
+scalp shine 5 scale scare share shire
+scalp shire 4 scale scare share
+scalp slack 5 scale stale stalk stack
+scalp spire 4 scale scare spare
+scalp stake 3 scale stale
+scalp stark 4 scale stale stare
+scalp stole 3 scale stale
+scalp stove 4 scale stale stole
+scaly snake 4 scary scare snare
+scaly snort 5 scary scare snare snore
+scaly stock 5 scale stale stalk stack
+scaly stony 5 scale stale stole stone
+scaly story 5 scary scare stare store
+scaly stuck 5 scale stale stalk stack
+scaly swoon 6 scary scare score swore sworn
+scant speed 4 scent spent spend
+scant spend 3 scent spent
+scare spicy 4 spare spire spice
+scare still 4 stare stale stall
+scare suite 4 spare spire spite
+scarf shock 5 scare share shark shack
+scarf spice 4 scare spare spire
+scarf spite 4 scare spare spire
+scarf stick 5 scare stare stark stack
+scarf stock 5 scare stare store stork
+scarf those 6 scare share shore chore chose
+scary slope 4 scare score scope
+scary stalk 4 scaly scale stale
+scary stock 5 scare stare store stork
+scary stork 4 scare stare store
+scary style 4 scaly scale stale
+scent speed 3 spent spend
+scoff stiff 3 scuff stuff
+scold shone 6 scald scale stale stole stone
+scold shore 5 scald scale scare share
+scold short 6 scald scale scare share shore
+scold slate 5 scald scale stale state
+scold smack 6 scald scale stale stalk stack
+scold snake 5 scald scale stale stake
 scold stack 5 scald scale stale stalk
-scold stalk 4 scald scale stale
 scold start 5 scald scale stale stare
-scold stone 5 scald scale stale stole
-scold story 6 scald scale stale stole store
-scoop short 3 scoot shoot
-scoop spool 3 stoop stool
-scoop strut 4 scoot scout stout
-scoop stump 3 stoop stomp
-scoot share 4 shoot short shore
-scoot snack 5 shoot shook shock shack
-scoot stomp 3 scoop stoop
-scoot stood 3 scoop stoop
-scoot stool 3 scoop stoop
-scoot stump 4 scoop stoop stomp
-scoot sworn 4 scoop swoop swoon
+scold storm 6 scald scale stale stole store
+scold swore 5 scald scale scare score
+scoop scorn 4 swoop swoon sworn
+scoop shave 6 scoot shoot short shore share
+scoop shine 6 scoot shoot short shirt shire
+scoop shire 5 scoot shoot short shirt
+scoop spoon 3 swoop swoon
+scoop swore 4 swoop swoon sworn
+scoop whack 6 scoot shoot shook shock shack
+scoot score 4 shoot short shore
+scoot shake 5 shoot short shore share
+scoot shave 5 shoot short shore share
+scoot stack 5 shoot shook shock stock
+scoot state 6 shoot short shore store stare
+scoot stick 5 shoot shook shock stock
+scoot stole 5 shoot short shore store
+scoot sword 5 shoot short shore swore
 scoot those 6 shoot short shore chore chose
-scope sharp 4 score shore share
+scoot whose 6 shoot short shore chore chose
+scope shark 4 score shore share
+scope skate 5 score store stare state
+scope skirt 5 score shore shire shirt
+scope slate 5 score store stare state
+scope snail 5 score snore snare snarl
+scope start 4 score store stare
+scope stick 5 score store stork stock
 scope stock 4 score store stork
-scope stork 3 score store
-scope whack 6 score shore share shark shack
-score scout 4 shore short shout
-score slack 5 shore share shark shack
-score suite 4 spore spire spite
-scorn shaky 5 score shore share shake
-scorn shiny 5 score shore shire shine
-scorn shirk 4 score shore shire
-scorn space 4 score spore spare
-scorn spurt 4 score spore sport
-scorn start 4 score store stare
-scorn suave 5 score shore share shave
-scour shack 6 scout shout shoot shook shock
-scour shade 6 scout shout short shore share
-scour spare 5 scout spout sport spore
-scour spurt 4 scout spout sport
-scour store 5 scout shout short shore
-scout serum 4 stout strut strum
-scout shift 4 shout short shirt
-scout shire 4 shout short shirt
+scope swoon 4 score swore sworn
+scope swoop 5 score swore sworn swoon
+score shaky 4 shore share shake
+score whole 5 shore chore chose whose
+score write 6 shore shire shine whine white
+scorn shake 4 score shore share
+scorn shame 4 score shore share
+scorn space 4 score scare spare
+scorn spook 4 sworn swoon spoon
+scorn stake 4 score store stare
+scorn stale 4 score store stare
+scorn stark 4 score store stare
+scorn whine 5 score shore shire shine
+scout shack 5 shout shoot shook shock
+scout shade 5 shout short shore share
+scout shave 5 shout short shore share
+scout smack 6 shout shoot shook shock shack
+scout snack 6 shout shoot shook shock shack
 scout snarl 5 snout snort snore snare
 scout stick 6 shout shoot shook shock stock
-scout store 4 shout short shore
-scout stuck 6 shout shoot shook shock stock
-screw throb 4 shrew threw throw
-serum shook 6 strum strut stout shout shoot
-serum snore 6 strum strut stout snout snort
-serve tease 4 verve verse terse
+scout stock 5 shout shoot shook shock
+scout storm 5 shout short shore store
+scout sword 5 shout short shore swore
+scram strip 3 scrap strap
 shack skill 5 stack stalk stall still
-shade smoke 4 shake stake stoke
-shade snout 5 share snare snore snort
-shade stork 4 share stare store
-shady short 4 shade share shore
-shady shout 5 shade share shore short
-shady smock 6 shade share shark shack smack
-shady stave 3 shade shave
-shady stove 4 shade shave stave
-shady stuck 6 shade share stare stark stack
-shady suave 3 shade shave
-shaft skirt 3 shift shirt
-shaft smirk 4 shift shirt shirk
-shaft smite 6 shift shirt shire spire spite
-shaft spite 5 shift shirt shire spire
-shake shoot 4 share shore short
-shake stick 5 stake stale stalk stack
-shake stony 4 stake stoke stone
-shake sword 4 share shore swore
-shake sworn 4 share shore swore
+shack spike 5 slack slick slice spice
+shack spite 5 slack slick slice spice
+shack still 4 stack stalk stall
+shack stout 5 shock shook shoot shout
+shack stove 5 stack stock stork store
+shade skirt 4 share shire shirt
+shade stock 5 share stare store stork
+shade stout 5 share shore short shout
+shade stuck 5 share stare stark stack
+shady shark 3 shade share
+shady shine 4 shade share shire
+shady skirt 5 shade share shire shirt
+shady snort 5 shade share snare snore
+shady spare 3 shade spade
+shady spire 4 shade spade spare
+shady spout 6 shade share shore short sport
+shady stark 4 shade share stare
+shady story 5 shade share stare store
+shake slick 5 share shark shack slack
+shake sport 4 share shore short
+shake still 4 stake stale stall
+shake stork 4 stake stare store
+shake swoop 6 share shore swore sworn swoon
 shaky shine 4 shake share shire
-shaky shirk 4 shake share shire
-shaky skate 4 shake slake slate
-shaky smoke 4 shake stake stoke
-shall sheaf 3 shell shelf
-shall spank 4 stall stalk stank
-shall stink 4 stall stalk stank
-shall stork 4 stall stalk stark
-shall stunk 4 stall stalk stank
-shall swing 6 stall stalk stank stink sting
-shame shout 4 share shore short
-shame smite 5 shade spade spate spite
-shame stink 5 share stare stark stank
-shame strut 6 share shore short shout stout
-shame swoon 5 share shore swore sworn
-shape shift 4 share shire shirt
-shape shirt 3 share shire
-shape snore 3 share snare
-shape spore 3 share spare
-shape stock 5 share stare store stork
-shape story 4 share stare store
-share stock 4 stare store stork
-share strut 5 shore short shout stout
-share swine 3 shire shine
-share twine 4 shire shine swine
-shark shook 3 shack shock
-shark smite 5 spark spare spire spite
-shark spore 3 spark spare
+shaky spark 4 shake share spare
+shaky spire 4 shake share spare
+shaky stack 5 shake stake stale stalk
+shaky store 4 shake stake stare
+shaky stork 5 shake stake stare store
+shaky storm 5 shake stake stare store
+shaky sworn 5 shake share shore swore
+shall stole 3 stall stale
+shall store 4 stall stale stole
+shall storm 5 stall stale stole store
+shall story 5 stall stale stole store
+shall stove 4 stall stale stole
+shall whack 5 stall stalk stack shack
+shame skirt 4 share shire shirt
+shame snout 5 share snare snore snort
+shame spine 4 share spare spire
+shame stuck 5 share stare stark stack
+shame swift 5 share shire shirt shift
+shame sworn 4 share shore swore
+shape snail 4 share snare snarl
+shape spice 4 shade spade space
+shape spicy 5 shade spade space spice
+shape spite 4 share spare spire
+shape sport 4 share shore short
+shape spout 5 share shore short sport
+share shook 4 shore short shoot
+share slice 4 spare spire spice
+share spout 4 shore short sport
+share still 4 stare stale stall
+share stout 4 shore short shout
+share swift 4 shire shirt shift
+shark small 4 stark stalk stall
+shark spine 4 spark spare spire
+shark spite 4 spark spare spire
+shark stole 4 stark stork store
 shark stove 4 stark stork store
-shark stung 4 stark stank stunk
-shark suite 5 spark spare spire spite
-sharp slice 5 shark shack slack slick
-sharp whose 5 share shore chore chose
-sharp write 6 share shire shine whine white
-shave smirk 4 share shire shirk
-shave snout 5 shove shore snore snort
-shave storm 4 stave stove store
-shawl slack 5 shall stall stalk stack
-shawl smack 5 shall stall stalk stack
-shawl smock 6 shall stall stalk stack smack
-shawl snack 5 shall stall stalk stack
-shawl spell 3 shall shell
+shark style 4 stark stalk stale
+sharp skate 4 share stare state
+sharp spine 4 share spare spire
+sharp stall 4 share stare stale
+sharp still 5 share stare stale stall
+sharp style 4 share stare stale
+sharp white 5 share shire shine whine
+shave shook 5 shove shore short shoot
+shave spicy 5 shade spade space spice
+shave sport 4 shove shore short
+shave stick 5 share stare stark stack
+shave swoop 6 shove shore swore sworn swoon
+shawl shelf 3 shall shell
+shawl smell 3 shall small
+shawl stake 4 shall stall stale
+shawl stale 3 shall stall
+shawl stock 5 shall stall stalk stack
+shawl stole 4 shall stall stale
 shawl storm 6 shall stall stale stole store
 shawl style 4 shall stall stale
 shawl swell 3 shall shell
-sheaf smelt 4 shelf shell smell
-sheaf speak 3 shear spear
-sheaf spell 3 shelf shell
-sheaf sweat 3 shear swear
+sheep slept 3 sleep sleet
+sheep steal 3 steep steel
 sheep sweat 3 sweep sweet
-sheep think 6 cheep cheek check chick thick
+sheep swept 3 sweep sweet
 sheep tweet 3 sweep sweet
-shelf smelt 3 shell smell
-shelf snack 6 shell shall stall stalk stack
-shelf spark 6 shell shall stall stalk stark
-shelf spear 3 sheaf shear
-shelf stand 6 shell shall stall stalk stank
-shelf stick 6 shell shall stall stalk stack
-shelf sweat 4 sheaf shear swear
-shell slack 5 shall stall stalk stack
-shell spank 5 shall stall stalk stank
+sheet swear 3 sweet sweat
+sheet tweed 3 sweet tweet
+shelf spill 3 shell spell
+shelf stale 4 shell shall stall
+shelf stalk 4 shell shall stall
+shell spark 5 shall stall stalk stark
 shell stale 3 shall stall
-shell stick 5 shall stall stalk stack
-shell swirl 3 swell swill
-shift snare 4 shirt shire share
-shift snore 4 shirt short snort
-shift spike 4 shirt shire spire
+shell stare 4 shall stall stale
+shell stark 4 shall stall stalk
+shell stork 5 shall stall stalk stark
+shift spade 5 shirt shire spire spare
+shift spine 4 shirt shire spire
 shift stare 4 shirt shire share
-shift suite 5 shirt shire spire spite
-shine slake 4 shire share shake
-shine slang 4 swine swing sling
-shine stage 4 shire share stare
-shine state 4 spine spite spate
-shine strut 6 shone shore short shout stout
-shine swift 4 shire shirt shift
-shiny slang 5 shine swine swing sling
-shiny snake 5 shine shire share snare
-shiny sting 4 shine swine swing
-shiny storm 5 shine shone stone store
-shire sling 4 shine swine swing
-shire spade 3 spire spare
-shire spank 4 spire spare spark
-shire stake 3 share stare
-shire stank 4 share stare stark
-shire whole 4 shine whine while
-shirk snake 4 shark share snare
-shirk snout 4 shirt short snort
-shirk stave 4 shark stark stare
-shirk suave 4 shark share shave
-shirk twine 4 shire shine swine
-shirk whose 5 shire shore chore chose
-shirt shook 3 short shoot
-shirt slake 4 shire share shake
-shirt space 4 shire spire spare
+shift state 5 shirt shire share stare
+shift stole 5 shirt short shore store
+shift stony 6 shirt short shore store stone
+shift story 5 shirt short shore store
+shift write 6 shirt shire shine whine white
+shine shoot 4 shone shore short
+shine snout 5 shone shore snore snort
+shine sport 4 shone shore short
+shine spout 5 shone shore short sport
+shiny snarl 5 shine shire share snare
+shiny snort 5 shine shone shore snore
+shiny stage 5 shine shire share stare
+shiny stark 5 shine shire share stare
+shiny start 5 shine shire share stare
+shiny swift 5 shine shire shirt shift
+shiny sword 5 shine shone shore swore
+shiny write 4 shine whine white
+shire stalk 4 share stare stale
+shire stall 4 share stare stale
+shire stout 4 shore short shout
+shire swoop 5 shore swore sworn swoon
+shirt spade 4 shire spire spare
+shirt stale 4 shire share stare
 shirt stole 4 short shore store
-shirt those 5 short shore chore chose
-shock slung 5 stock stuck stunk slunk
-shock sword 5 stock stork store swore
-shone snail 5 shore snore snare snarl
-shone wrung 5 phone prone prong wrong
-shook slice 5 shock stock stick slick
-shook snout 3 shoot shout
-shook stout 3 shoot shout
-shook strum 5 shoot shout stout strut
-shook strut 4 shoot shout stout
+shirt stone 4 short shore store
+shirt stove 4 short shore store
+shirt whole 5 shire shine whine while
+shirt wrote 6 shire shine whine white write
+shock slimy 6 stock stick slick slice slime
+shock snake 5 shack shark share snare
+shock space 5 shack shark spark spare
+shock spade 5 shack shark spark spare
+shock still 5 stock stack stalk stall
+shone snack 5 shore share shark shack
+shook slide 6 shock stock stick slick slice
+shook snake 6 shock shack shark share snare
+shook snore 4 shoot short snort
+shook stale 5 shock stock stack stalk
+shook swift 5 shoot short shirt shift
+shook those 6 shoot short shore chore chose
+shook whose 6 shoot short shore chore chose
+shoot slick 5 shook shock stock stick
+shoot spade 5 short shore share spare
+shoot stalk 5 shook shock stock stack
 shoot state 5 short shore store stare
-shoot stone 4 short shore store
-shoot storm 4 short shore store
-shore sling 5 shire shine swine swing
-shore smack 4 share shark shack
-shore strum 5 short shout stout strut
-shore white 4 shire shine whine
-short snake 4 snort snore snare
-short stage 4 shore store stare
-short swine 4 shirt shire shine
-shout smock 4 shoot shook shock
-shout snack 5 shoot shook shock shack
-shout stake 5 short shore store stare
-shout whine 5 short shirt shire shine
-shove smoky 4 stove stoke smoke
+shoot style 5 short shore store stole
+shore spicy 4 shire spire spice
+shore suite 4 shire spire spite
+shore wrote 6 shire shine whine white write
+short slice 5 shirt shire spire spice
+short snail 5 snort snore snare snarl
+short swoop 4 shoot scoot scoop
+short whole 5 shore chore chose whose
+short write 6 shirt shire shine whine white
+shout snarl 5 snout snort snore snare
+shout spike 5 short shirt shire spire
+shout spite 5 short shirt shire spire
+shout stack 5 shoot shook shock stock
+shout stick 5 shoot shook shock stock
+shout stuck 5 shoot shook shock stock
+shout while 6 short shirt shire shine whine
+shove slack 5 shave share shark shack
+shove snack 5 shave share shark shack
 shove space 4 shave shade spade
-shove stall 4 stove stave stale
-shove wrong 5 shone phone prone prong
-shred strap 4 shrew strew straw
-shred stray 4 shrew strew straw
-shrew strap 3 strew straw
-shrew stray 3 strew straw
-shuck sleep 6 chuck check cheek cheep sheep
-shuck slide 5 stuck stick slick slice
-shuck spate 5 shack shark spark spare
-shuck spout 5 shock shook shoot shout
-shuck stave 5 stuck stack stalk stale
-shuck stoke 5 stuck stock stork store
-shuck taint 6 stuck stick stink stint saint
-shunt stale 5 stunt stunk stank stalk
-shunt stall 5 stunt stunk stank stalk
-shunt stand 4 stunt stunk stank
-shunt stark 4 stunt stunk stank
+shove stack 5 stove stole stale stalk
+shove stall 4 stove stole stale
+shove start 4 stove store stare
+shove stuck 5 stove store stork stock
+shove swoop 5 shore swore sworn swoon
+shove while 4 shone shine whine
+shove wrote 6 shone shine whine white write
+siege wince 3 singe since
 sieve since 3 siege singe
-singe winch 3 since wince
-skate smock 6 state stale stalk stack smack
-skate smoky 5 state stake stoke smoke
-skate spout 5 spate spare spore sport
+sieve wince 4 siege singe since
+skate snail 5 state stare snare snarl
+skate stork 4 state stare store
+skate swore 4 state stare store
+skate sworn 5 state stare store swore
+skill snack 5 still stall stalk stack
+skill snake 5 still stall stale stake
 skill stake 4 still stall stale
-skill stark 4 still stall stalk
+skill stare 4 still stall stale
+skill state 4 still stall stale
 skill stuck 5 still stall stalk stack
-skill stunk 4 skull skulk skunk
+skirt snake 5 shirt shire share snare
+skirt snare 4 shirt shire share
 skirt stone 5 shirt short shore store
-skirt whine 4 shirt shire shine
-skulk sling 4 skunk slunk slink
-skulk spare 6 skunk stunk stank spank spark
-skulk spill 3 skull skill
-skulk stand 4 skunk stunk stank
-skulk sting 4 skunk stunk stink
-skull slung 4 skulk skunk slunk
-skull slunk 3 skulk skunk
-skunk slain 6 stunk stank stand staid stain
-skunk smack 4 stunk stank stack
-skunk still 4 skulk skull skill
-skunk trick 6 slunk slink blink brink brick
-slack smoke 6 stack stock stork store stoke
-slake smoky 4 stake stoke smoke
-slake smote 4 stake stoke smoke
-slake story 4 stake stoke store
-slake sword 5 shake share shore swore
-slake teach 6 slate plate place peace peach
-slang taint 5 sling fling flint faint
-slang twice 5 sling swing swine twine
-slant spent 3 scant scent
-slant taint 6 slang sling fling flint faint
-slant upend 5 scant scent spent spend
-slash slump 5 clash clasp clamp clump
-slash trash 3 clash crash
-slash trust 5 clash crash crush crust
-slate snarl 4 spate spare snare
-slate snort 5 spate spare snare snore
-slate swine 4 spate spite spine
+skirt store 4 shirt short shore
+skirt story 5 shirt short shore store
+slack spoil 6 shack shock shook spook spool
+slack spout 6 shack shock shook shoot shout
+slack suite 5 slick slice spice spite
+slack wring 6 black blank blink brink bring
+slang stink 3 sling sting
+slang stunt 3 slung stung
+slate small 4 state stale stall
+slate snort 5 state stare snare snore
+slate sworn 5 state stare store swore
+sleek sweat 3 sleet sweet
+sleek swept 3 sleet sweet
 sleek tweed 4 sleet sweet tweet
 sleek tweet 3 sleet sweet
+sleep steal 3 steep steel
+sleep sweat 3 sweep sweet
 sleep swept 3 sweep sweet
 sleep tweet 3 sweep sweet
+sleet smear 4 sweet sweat swear
+sleet steal 4 sleep steep steel
+sleet steel 3 sleep steep
+sleet swear 3 sweet sweat
+sleet tweed 3 sweet tweet
+slept spear 4 swept sweat swear
+slept steel 4 sleet sleep steep
+slept steep 3 sleet sleep
+slept swear 3 swept sweat
+slept sweep 3 swept sweet
 slept tweed 4 swept sweet tweet
-slice stunt 5 slick stick stuck stunk
-slick thong 6 click chick thick think thing
-slick wrong 6 slink blink brink bring wring
-slide smock 5 slice slick stick stock
-slide stint 5 slice slick stick stink
-slime smack 4 slice slick slack
-slimy thick 6 slime slice slick click chick
-slimy whack 6 slime slice slick slack shack
-sling snide 5 swing swine swipe snipe
-slink track 5 blink brink brick trick
+slept tweet 3 swept sweet
+slice snare 4 spice space spare
+slice stalk 4 slick stick stack
+slice stall 5 slick stick stack stalk
+slick small 5 stick stack stalk stall
+slick snore 5 stick stock stork store
+slick stage 5 stick stack stalk stale
+slick start 4 stick stack stark
+slick stole 5 stick stack stalk stale
+slick sword 6 stick stock stork store swore
+slide thick 5 slice slick click chick
+slide whack 5 slice slick slack shack
+slime spare 4 slice spice space
+slime spoke 4 slice spice spike
+slime thick 5 slice slick click chick
+slimy space 4 slime slice spice
+slimy spine 4 slime slice spice
+slimy spire 4 slime slice spice
+slimy spite 4 slime slice spice
+sling stunt 3 sting stung
+sling track 6 cling clang clank crank crack
 slope snare 4 scope score snore
+slope spare 4 scope score scare
+slope spark 5 scope score scare spare
+slope swoon 5 scope score swore sworn
+slope sword 4 scope score swore
 slosh trash 4 slash clash crash
-slump stoop 3 stump stomp
 slump swamp 3 stump stamp
-slung smite 6 swung swing swine spine spite
-slung spill 6 slunk skunk skulk skull skill
-slung spine 4 swung swing swine
-slung swipe 4 swung swing swine
+slung stink 3 stung sting
 slush trash 4 blush brush brash
-smack still 4 stack stalk stall
-smack stout 6 shack shock shook shoot shout
+smack spade 5 shack shark spark spare
+smack spike 5 slack slick slice spice
+smack spoil 6 shack shock shook spook spool
+small snake 4 stall stale stake
 small snare 4 stall stale stare
-small spank 4 stall stalk stank
-small stank 3 stall stalk
-small stink 4 stall stalk stank
-small swing 6 stall stalk stank stink sting
-smart snare 3 start stare
-smart stank 3 start stark
-smart stoke 4 start stare store
+small snore 5 stall stale stole store
+small swore 5 stall stale stole store
+smart snack 4 start stark stack
+smart stale 3 start stare
 smart stole 4 start stare store
-smart story 4 start stare store
+smart stone 4 start stare store
+smart stove 4 start stare store
+smart style 4 start stare stale
+smear sneak 3 spear speak
 smear speck 3 spear speak
 smear sweet 3 swear sweat
+smear swept 3 swear sweat
+smear tweet 4 swear sweat sweet
+smell snack 5 small stall stalk stack
 smell snare 5 small stall stale stare
-smelt stale 4 smell small stall
-smelt stalk 4 smell small stall
-smirk spate 5 shirk shark spark spare
-smirk spine 4 shirk shire spire
-smirk swine 4 shirk shire shine
-smirk swore 4 shirk shire shore
-smite smoky 3 smote smoke
-smite snarl 5 spite spate spare snare
-smith sport 5 smite spite spire spore
-smith stare 5 smite spite spate state
-smith stove 5 smite smote smoke stoke
-smock spare 5 shock shack shark spark
-smock spoil 5 shock shook spook spool
-smoke stick 5 stoke store stork stock
-smoke stuck 5 stoke store stork stock
-smoky spurn 6 smoke spoke spore sport spurt
-smoky stare 4 smoke stoke stake
-smote space 4 smite spite spate
-smote stage 4 smoke stoke stake
-smote stall 5 smoke stoke stake stale
-smote swing 5 smite spite spine swine
+smell stage 4 small stall stale
+smell stake 4 small stall stale
+smell stare 4 small stall stale
+smell stark 4 small stall stalk
+smoke spicy 4 spoke spike spice
+smoky spicy 5 smoke spoke spike spice
+smoky spire 4 smoke spoke spike
+smoky spite 4 smoke spoke spike
+snack spill 5 stack stalk stall still
+snack spoon 5 shack shock shook spook
 snail spade 4 snarl snare spare
-snail spire 4 snarl snare spare
-snail spoke 5 snarl snare spare spore
-snail start 4 snarl snare stare
-snail stone 5 snarl snare stare store
+snail spike 5 snarl snare spare spire
 snail stony 6 snarl snare stare store stone
-snake stole 3 stake stoke
-snake strut 6 snare snore snort snout stout
-snare stole 3 stare store
-snare stove 3 stare store
-snarl snout 4 snare snore snort
-snarl sport 4 snare spare spore
-snarl spout 5 snare spare spore sport
+snail stout 6 snarl snare snore snort snout
+snake sport 4 snare snore snort
+snake stick 5 stake stale stalk stack
+snake sworn 4 snare snore swore
+snare spicy 4 spare spire spice
+snare spout 4 snore snort sport
+snare still 4 stare stale stall
+snare suite 4 spare spire spite
+snarl spout 5 snare snore snort sport
+snarl stout 5 snare snore snort snout
+snarl whose 6 snare share shore chore chose
 sneak steel 3 steak steal
 sneak swear 3 speak spear
-snide stuck 5 slide slice slick stick
-snipe twine 3 swipe swine
-snipe while 5 swipe swine shine whine
-snore stalk 4 store stare stale
-snort space 4 sport spore spare
-snort suave 5 short shore share shave
-snort suite 5 sport spore spire spite
-snort those 5 short shore chore chose
-snort whose 5 short shore chore chose
-snout state 5 snort snore store stare
-solve value 3 salve valve
+snoop spoon 3 swoop swoon
+snore spoon 4 swore sworn swoon
+snore spurn 4 snort sport spurt
+snore whack 5 shore share shark shack
+snort stage 4 snore store stare
+snort state 4 snore store stare
+snout stage 5 snort snore store stare
+snout stake 5 snort snore store stare
+snout stale 5 snort snore store stare
+snout stalk 6 snort snore store stare stale
+snout whine 6 shout short shirt shire shine
+snout whose 6 shout short shore chore chose
 sonic toxin 3 tonic toxic
-space spout 4 spare spore sport
+sorry woody 3 worry wordy
+sound world 3 wound would
 space stove 4 spare stare store
-spade spout 4 spare spore sport
-spade stork 4 spare stare store
-spank staid 3 stank stand
-spank stair 4 stank stand staid
-spank stale 3 stank stalk
-spank still 4 stank stalk stall
-spare stink 4 stare stark stank
-spare stony 4 stare store stone
+spade whack 5 shade share shark shack
+spare still 4 stare stale stall
+spare style 3 stare stale
+spare swift 5 share shire shirt shift
 spare white 5 share shire shine whine
-spark swill 5 stark stalk stall still
-spate swift 6 spite spire shire shirt shift
-spate swing 4 spite spine swine
-spate twice 5 spite spine swine twine
-spate whack 5 spare share shark shack
+spark stone 4 stark stork store
+spark suite 4 spare spire spite
+spark those 6 shark share shore chore chose
+spark white 6 shark share shire shine whine
 speak steel 3 steak steal
+spear sweet 3 swear sweat
+spear swept 3 swear sweat
 spear tweet 4 swear sweat sweet
 speck steal 3 speak steak
-spell swirl 3 swell swill
-spike spout 4 spoke spore sport
-spike sting 4 spine swine swing
-spike stony 4 spoke stoke stone
-spike swoop 6 spoke spore swore sworn swoon
-spill stage 4 still stall stale
+speck steam 3 speak steak
+speck steel 4 speak steak steal
+speck swear 3 speak spear
+spice stony 5 spine shine shone stone
+spice swift 5 spire shire shirt shift
+spice write 5 spine shine whine white
+spice wrote 6 spine shine whine white write
+spicy white 5 spice spine shine whine
+spike whack 6 spice slice slick slack shack
+spike while 4 spine shine whine
+spike wrote 6 spine shine whine white write
 spill stake 4 still stall stale
-spill stave 4 still stall stale
-spill stock 5 still stall stalk stack
-spill twirl 3 swill swirl
-spine stony 4 shine shone stone
-spine those 6 shine whine while whole whose
-spine while 3 shine whine
-spine white 3 shine whine
+spill stalk 3 still stall
+spill stare 4 still stall stale
+spill stuck 5 still stall stalk stack
+spine start 4 spire spare stare
 spire stalk 4 spare stare stale
-spire swoop 5 spore swore sworn swoon
-spire swung 4 spine swine swing
-spire whack 5 shire share shark shack
-spire wrote 6 shire shine whine white write
-spite stalk 4 spate state stale
-spite stall 4 spate state stale
-spite sword 4 spire spore swore
-spite wrote 6 spine shine whine white write
-spoil stoop 3 spool stool
-spoke strut 5 spore sport spout stout
-spoke suave 4 stoke stake stave
-spoke swing 4 spike spine swine
-spoke twine 4 spike spine swine
-spoke whack 6 spore shore share shark shack
-spook swift 6 shook shoot short shirt shift
-spool stomp 3 stool stoop
-spool swamp 5 stool stoop stomp stamp
-spore spurn 3 sport spurt
-spore twine 4 spire spine swine
-sport suite 4 spore spire spite
-sport swine 4 spore spire spine
-spout swoop 4 scout scoot scoop
-spray strew 3 stray straw
-spurt stony 5 sport spore store stone
-spurt story 4 sport spore store
-spurt stout 3 sport spout
-stack stoke 4 stock stork store
-stage suite 4 state spate spite
-stage swill 4 stale stall still
-stage swoop 6 stare store swore sworn swoon
-staid stunt 4 stand stank stunk
-stake whine 5 shake share shire shine
-stale sword 4 stole store swore
-stalk twirl 5 stall still swill swirl
-stamp sworn 5 stomp stoop swoop swoon
-stand stork 3 stank stark
-stank swore 4 stark stork store
-stank swung 3 stunk stung
-stare taint 6 stark stank stink stint saint
-stark sworn 4 stork store swore
-start still 4 stare stale stall
-start swing 5 stark stank stink sting
-start those 6 stare share shore chore chose
+spire swift 4 shire shirt shift
+spite start 4 spire spare stare
+spoil stood 3 spool stool
+spoil swoop 4 spool spoon swoon
+spoil sworn 4 spool spoon swoon
+spoke write 6 spike spine shine whine white
+spoon stake 6 swoon sworn swore store stare
+spoon stood 3 spool stool
+spoon store 4 swoon sworn swore
+sport whine 5 short shirt shire shine
+spout spurn 3 sport spurt
+spout those 6 shout short shore chore chose
+spray strip 3 stray strap
+spurn stout 4 spurt sport spout
+stack sword 5 stock stork store swore
+stage sworn 4 stare store swore
+stage whack 5 stale stalk stack shack
+stalk sword 5 stark stork store swore
+stall swore 4 stale stole store
+stall sworn 5 stale stole store swore
+stare suite 4 spare spire spite
+stare swoop 5 store swore sworn swoon
+stare whose 5 share shore chore chose
+stark suite 5 spark spare spire spite
+stark whine 5 shark share shire shine
+stark whose 6 shark share shore chore chose
 state swoon 5 stare store swore sworn
-stave swift 6 shave share shire shirt shift
 steal sweep 3 steel steep
+steep sweat 3 sweep sweet
+steep swept 3 sweep sweet
 steep tweet 3 sweep sweet
-stick swill 5 stack stalk stall still
-still stunk 4 stall stalk stank
-sting taunt 4 stint saint taint
-sting whack 5 stink stank stack shack
-stony sworn 4 story store swore
-stony whole 6 stone shone shine whine while
-stood stump 3 stoop stomp
-stood swoon 3 stoop swoop
-store whose 4 shore chore chose
-story swoon 4 store swore sworn
-stout swift 5 shout short shirt shift
-stove while 5 shove shone shine whine
-straw threw 3 strew shrew
-stray three 5 straw strew shrew threw
-stray threw 4 straw strew shrew
-strew three 3 shrew threw
-strew throw 3 shrew threw
-stuck sworn 5 stock stork store swore
-stunk swill 5 skunk skulk skull skill
-stunk thick 5 stuck shuck chuck chick
-stunt swine 4 stint sting swing
-stunt swipe 5 stint sting swing swine
-style whack 5 stale stalk stack shack
+sting whack 5 stink stick stack shack
+stock whose 6 stork store shore chore chose
+stone suite 5 shone shine spine spite
+stone write 5 shone shine whine white
+stony suite 6 stone shone shine spine spite
+stony while 5 stone shone shine whine
+stony write 6 stone shone shine whine white
+stool sword 5 spool spoon swoon sworn
+store white 5 shore shire shine whine
+stork while 6 store shore shire shine whine
+stork whine 5 store shore shire shine
+story those 5 store shore chore chose
+stout whine 6 shout short shirt shire shine
+stove swoon 4 store swore sworn
+stunt swing 3 stung swung
+style whine 5 stole stone shone shine
 swear tweet 3 sweat sweet
 sweat tweed 3 sweet tweet
-swift swine 5 shift shirt shire shine
-swipe swung 3 swine swing
-swipe twice 3 swine twine
-swipe while 4 swine shine whine
-swipe white 4 swine shine whine
-sword whine 5 swore shore shire shine
-sworn whose 5 swore shore chore chose
-teach terse 5 leach leash lease tease
+swept tweed 3 sweet tweet
+swoon those 6 sworn swore shore chore chose
+swoon whine 6 sworn swore shore shire shine
+swore while 5 shore shire shine whine
+swore whole 5 shore chore chose whose
+sworn while 6 swore shore shire shine whine
+sworn whole 6 swore shore chore chose whose
+taken woman 4 token woken women
+taken women 3 token woken
+taken woven 3 token woken
 tease whole 5 cease chase chose whose
-tease whose 4 cease chase chose
-tense verge 3 terse verse
 tense weave 4 tease lease leave
 tense yeast 4 tease lease least
-thing trick 3 think thick
-think track 3 thick trick
-those yeast 6 chose chase cease lease least
-thumb tramp 3 thump trump
-thyme whose 4 theme these those
+theme while 5 these those whose whole
+theme whole 4 these those whose
+these whale 4 those whose whole
+these white 5 those whose whole while
+these write 6 those whose whole while white
+thick wring 5 trick brick brink bring
+thing track 4 think thick trick
+think truce 4 thick trick truck
+those wrote 6 whose whole while white write
+toast yeast 3 boast beast
 token woman 3 woken women
-tough worse 6 rough rouge rouse house horse
 toxin tunic 3 toxic tonic
-trace train 3 tract trait
 trace trunk 3 truce truck
-trade trick 3 trace track
-trade truck 3 trace truce
-trail truce 4 trait tract trace
-train truce 4 trait tract trace
-trait truce 3 tract trace
-tread wreak 3 bread break
-trite while 3 write white
+tribe wrung 5 bribe brine bring wring
+trick wring 4 brick brink bring
+trick wrong 5 brick brink bring wring
+truck wring 5 trick brick brink bring
 trust wheat 5 crust crest chest cheat
+valve vogue 3 value vague
 weave yeast 4 leave lease least
-wheat wrest 4 cheat chest crest
-whine wrong 6 shine shone phone prone prong
-whine wrote 3 white write
-whole write 3 while white
+whale write 3 while white
+whale wrote 4 while white write
+whole wrote 4 while white write

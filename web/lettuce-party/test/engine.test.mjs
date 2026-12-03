@@ -269,6 +269,62 @@ test('daily ladder: a real pair from the file, picked by the seed', () => {
   ok(seen.size > 30, 'ladders vary by day');
 });
 
+/* ---------- daily pools: shuffled from DAILY_POOLS_FROM, the first lists before it ---------- */
+const fnv = (s) => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+
+test('dailyPlace: every place once per pass, a new order each pass, fixed by the key', () => {
+  for (const n of [1, 7, 50, 807]) {
+    const seen = new Set();
+    for (let s = 0; s < n; s++) seen.add(E.dailyPlace(n, 'order-key', 'classic', s));
+    eq(seen.size, n, `n=${n}: a pass covers the whole pool`);
+    ok([...seen].every((p) => p >= 0 && p < n), 'in range');
+  }
+  const pass = (k, mode, p) => Array.from({ length: 50 }, (_, s) => E.dailyPlace(50, k, mode, p * 50 + s)).join();
+  eq(pass('k', 'classic', 0), pass('k', 'classic', 0), 'same key, same order');
+  ok(pass('k', 'classic', 0) !== pass('k', 'classic', 1), 'the next pass is shuffled again');
+  ok(pass('k', 'classic', 0) !== pass('other', 'classic', 0), 'another key, another order');
+  ok(pass('k', 'classic', 0) !== pass('k', 'counts', 0), 'each mode its own order');
+});
+
+test('dailyStep: -1 before DAILY_POOLS_FROM, then 0, 1, 2…', () => {
+  eq(E.dailyStep('2026-11-18'), -1);
+  eq(E.dailyStep('2026-12-03'), -1);
+  eq(E.dailyStep(E.DAILY_POOLS_FROM), 0);
+  const [y, m, d] = E.DAILY_POOLS_FROM.split('-').map(Number);
+  eq(E.dailyStep(new Date(Date.UTC(y, m - 1, d + 400)).toISOString().slice(0, 10)), 400);
+});
+
+test('answers: no retired or blocked word, every added word in, all valid guesses', async () => {
+  const { ADDED_ANSWERS, BLOCKED_ANSWERS, RETIRED_ANSWERS } = await import('../js/words.js');
+  const answers = new Set(text('answers.txt').split('\n').filter(Boolean));
+  for (const w of [...RETIRED_ANSWERS, ...BLOCKED_ANSWERS]) ok(!answers.has(w), `${w} is still an answer`);
+  for (const w of ADDED_ANSWERS) ok(answers.has(w), `${w} was not added`);
+  const valid = new Set(text('valid.txt').split('\n'));
+  for (const w of [...answers, ...RETIRED_ANSWERS]) ok(valid.has(w), `${w} can't be guessed`);
+  eq(answers.size, 1590);
+});
+
+test('answers before DAILY_POOLS_FROM: undoing the Dec 2026 changes gives back the exact old list (1,907 words)', async () => {
+  // The same rebuild as dailyPools() in server/src/games/lettuce.ts; days before the switch pick from it as they always did
+  const { ADDED_ANSWERS, BLOCKED_ANSWERS, RETIRED_ANSWERS } = await import('../js/words.js');
+  const blocked = new Set(BLOCKED_ANSWERS), added = new Set(ADDED_ANSWERS);
+  const now = text('answers.txt').split('\n').filter((w) => /^[a-z]{5}$/.test(w) && !blocked.has(w));
+  const before = [...now.filter((w) => !added.has(w)), ...RETIRED_ANSWERS.filter((w) => !blocked.has(w))].sort();
+  eq(before.length, 1907);
+  eq(fnv(before.join(' ')), 2495062134, 'checksum of the old answer list:');
+});
+
+test('ladders-before.txt: the old ladder list, unchanged, for days before DAILY_POOLS_FROM', () => {
+  eq(fnv(text('ladders-before.txt')), 1916854098);
+});
+
+test('ladders.txt: no retired answer anywhere, 2,300 pairs', async () => {
+  const { RETIRED_ANSWERS } = await import('../js/words.js');
+  const retired = new Set(RETIRED_ANSWERS);
+  for (const line of PAIRS) for (const w of line.split(' ')) ok(!retired.has(w), `${w} in ${line}`);
+  eq(PAIRS.length, 2300);
+});
+
 test('Hot & Cold daily score: words then time, a hint costs 5 words, giving up ranks by closest below every find', () => {
   eq(E.dailyParts(E.hotDailyScore(true, 12, 0, 5000)).n, 12);
   eq(E.dailyParts(E.hotDailyScore(true, 12, 2, 5000)).n, 12 + 2 * E.DAILY_HINT_COST);

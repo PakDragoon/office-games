@@ -1,6 +1,8 @@
 import { SELF, env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
 import * as E from '../../web/lettuce-party/js/engine.js';
+import { lettuceDaily } from '../src/daily/lettuce';
+import { dailyPools, HOT, HOT_TARGETS_BEFORE, LADDERS_BEFORE_TEXT, words } from '../src/games/lettuce';
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -197,5 +199,44 @@ describe('lettuce party dailies on the server', () => {
     const ib = top.findIndex((x: Json) => x.me), ia = top.findIndex((x: Json) => x.score === found.score);
     expect(ib).toBeGreaterThan(ia);
     expect(top[ib].detail).toBe(`closest #${g.best.toLocaleString('en-US')}`);
+  });
+
+  describe('which puzzle a day gets', () => {
+    const dayAfter = (day: string, n: number) => {
+      const [y, m, d] = day.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+    };
+    const pick = (mode: 'classic' | 'counts' | 'ladder' | 'hotcold', day: string, key = `key:${day}`) => {
+      const s = lettuceDaily(mode).start(day, key, 'order-secret');
+      return mode === 'ladder' ? `${s.ladder!.start} ${s.ladder!.target}` : s.word;
+    };
+
+    it('days before DAILY_POOLS_FROM keep the first lists and picks', () => {
+      for (const day of ['2026-11-18', '2026-12-03', dayAfter(E.DAILY_POOLS_FROM, -1)]) {
+        const key = `key:${day}`;
+        expect(pick('classic', day)).toBe(E.dailyWord(dailyPools.answersBefore, key, 'classic'));
+        expect(pick('counts', day)).toBe(E.dailyWord(dailyPools.answersBefore, key, 'counts'));
+        const lad = E.dailyLadder(LADDERS_BEFORE_TEXT, key)!;
+        expect(pick('ladder', day)).toBe(`${lad.start} ${lad.target}`);
+        const t = Math.floor(E.dailyRandom(key, 'hotcold')() * HOT_TARGETS_BEFORE);
+        expect(pick('hotcold', day)).toBe(HOT.wordAt(HOT.round(t).target.index));
+      }
+      expect(dailyPools.answersBefore).toHaveLength(1907);
+    });
+
+    it('from DAILY_POOLS_FROM, nothing repeats until the whole pool has been played', () => {
+      const pools = { classic: words().answers.length, counts: words().answers.length, ladder: dailyPools.ladders.length, hotcold: HOT.count() };
+      expect(pools).toEqual({ classic: 1584, counts: 1584, ladder: 2300, hotcold: 807 });
+      for (const mode of ['classic', 'ladder', 'hotcold'] as const) {
+        const days = Math.min(pools[mode], 900);
+        const seen = new Set<string>();
+        for (let i = 0; i < days; i++) seen.add(pick(mode, dayAfter(E.DAILY_POOLS_FROM, i)));
+        expect(seen.size).toBe(days);
+      }
+      // A day's puzzle depends on the date and the secret order, not on the day key
+      const day = dayAfter(E.DAILY_POOLS_FROM, 3);
+      expect(pick('classic', day, 'a')).toBe(pick('classic', day, 'b'));
+      expect(lettuceDaily('classic').start(day, 'a', 'other-secret').word).not.toBe(pick('classic', day));
+    });
   });
 });
