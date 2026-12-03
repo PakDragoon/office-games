@@ -214,6 +214,8 @@ export function chatGivesAway(text, word) {
   if (tokens.some((t) => plural(t, w))) return true;
   if (w.length >= 5 && tokens.join('').includes(w)) return true;
   const all = String(word).split(/[\s-]+/).map(clueKey).filter(Boolean);
+  // The whole of a short two-part word, written with a space or hyphen (yo-yo, yo yo)
+  if (all.length > 1 && tokens.some((_, i) => all.every((x, j) => tokens[i + j] === x))) return true;
   const parts = all.filter((x) => x.length >= 4);
   return all.length > 1 && tokens.some((t) => parts.some((x) => plural(t, x)));
 }
