@@ -39,3 +39,37 @@ test('the bot deck has at least 150 unique rules with accurate examples and thre
     }
   }
 });
+
+test('new rules are appended after the earlier 239, so saved room queues keep pointing at the same rules', () => {
+  assert.ok(DECK.length >= 290);
+  const labels = DECK.slice(0, 239).map(({ label }) => label).join('|');
+  let hash = 2166136261;
+  for (let i = 0; i < labels.length; i++) { hash ^= labels.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  assert.equal(hash >>> 0, 3508045744);
+  for (const rule of DECK) {
+    for (const word of [rule.inside, rule.outside]) assert.match(word, /^[a-z]{1,40}$/, rule.label + ': ' + word);
+  }
+});
+
+test('the added rules accept and reject what their labels say', () => {
+  for (const [label, inside, outside] of [
+    ['Is a rodent', ['mouse', 'mice', 'squirrels', 'guineapig'], ['rabbit', 'cat']],
+    ['Is a baby animal', ['puppy', 'puppies', 'calves', 'lambs'], ['dog', 'sheep']],
+    ['Is a unit for measuring length or distance', ['metre', 'feet', 'miles', 'kilometers'], ['litre', 'kilogram']],
+    ['Is a family member', ['sister', 'cousins', 'grandmother'], ['friend', 'neighbour']],
+    ['Is a sound an animal makes', ['moo', 'barks', 'quack'], ['sing', 'talk']],
+    ['Is something you would see at a cricket match', ['wicket', 'stumps', 'umpire'], ['goalpost', 'net']],
+    ['Has its letters in alphabetical order', ['almost', 'bee', 'chimp'], ['banana', 'zebra']],
+    ['Has the same letter three or more times', ['banana', 'bubble', 'eleven'], ['apple', 'coffee']],
+    ['Starts and ends with a consonant (Y counts as a consonant)', ['carrot', 'sky'], ['apple', 'mango']],
+    ['Ends with two consonants (Y counts as a consonant)', ['desk', 'party'], ['desktop', 'tea']],
+    ['Ends with a double letter', ['grass', 'coffee'], ['glasses', 'apple']],
+    ['Starts with a letter from A to M', ['apple', 'mango'], ['nut', 'zebra']],
+    ['Starts with a letter from N to Z', ['nut', 'zebra'], ['apple', 'mango']],
+  ]) {
+    const rule = DECK.find((entry) => entry.label === label);
+    assert.ok(rule, label);
+    for (const word of inside) assert.ok(rule.check(word), label + ': ' + word);
+    for (const word of outside) assert.ok(!rule.check(word), label + ': ' + word);
+  }
+});

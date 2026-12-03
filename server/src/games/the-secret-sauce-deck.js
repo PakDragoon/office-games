@@ -191,6 +191,74 @@ for (const [family, label, inside, outside, words] of topics) {
   add('topic:' + family, label, (word) => members.has(word), inside, outside);
 }
 
+// Dec 3: more rules, appended after everything above so saved room queues keep their indices.
+// Word rules
+for (const [part, inside] of [['oo', 'book'], ['ee', 'tree'], ['th', 'bath'], ['sh', 'shop'], ['ch', 'chair'], ['ow', 'snow']]) {
+  add('hidden', `Contains “${part}”`, (word) => word.includes(part), inside, 'tomato');
+}
+for (const [prefix, inside] of [['in', 'inside'], ['bed', 'bedroom'], ['fire', 'firework'], ['water', 'waterfall'], ['hand', 'handbag']]) {
+  add('prefix', `Starts with “${prefix}”`, (word) => word.startsWith(prefix), inside, 'tomato');
+}
+for (const [suffix, inside] of [['ist', 'artist'], ['ward', 'backward'], ['room', 'classroom'], ['land', 'island'], ['cake', 'pancake'], ['fly', 'butterfly'], ['house', 'lighthouse']]) {
+  add('suffix', `Ends with “${suffix}”`, (word) => word.endsWith(suffix), inside, 'tomato');
+}
+add('first', 'Starts with a letter from A to M', (w) => w[0] >= 'a' && w[0] <= 'm', 'mango', 'pear');
+add('first', 'Starts with a letter from N to Z', (w) => w[0] >= 'n' && w[0] <= 'z', 'zebra', 'apple');
+add('pattern', 'Has its letters in alphabetical order', (w) => [...w].every((c, i) => i === 0 || w[i - 1] <= c), 'almost', 'banana');
+add('pattern', 'Has the same letter three or more times', (w) => [...new Set(w)].some((c) => w.split(c).length > 3), 'banana', 'apple');
+add('pattern', 'Starts and ends with a consonant (Y counts as a consonant)', (w) => /^[^aeiou]/.test(w) && /[^aeiou]$/.test(w), 'carrot', 'apple');
+add('pattern', 'Starts with two consonants (Y counts as a consonant)', (w) => /^[^aeiou]{2}/.test(w), 'tree', 'tea');
+add('pattern', 'Ends with two consonants (Y counts as a consonant)', (w) => /[^aeiou]{2}$/.test(w), 'desk', 'desktop');
+add('pattern', 'Ends with a double letter', (w) => /(.)\1$/.test(w), 'grass', 'glasses');
+add('vowels', 'Starts and ends with a vowel (A, E, I, O, U)', (w) => /^[aeiou]/.test(w) && /[aeiou]$/.test(w), 'avocado', 'onion');
+
+// Topic rules (plurals count too)
+const moreTopics = [
+  ['food', 'Is a nut', 'almond', 'raisin', 'almond cashew walnut peanut pistachio hazelnut pecan chestnut macadamia'],
+  ['food', 'Is a grain or cereal crop', 'wheat', 'carrot', 'wheat rice oat oats barley corn maize millet rye sorghum quinoa'],
+  ['food', 'Is a leafy green vegetable', 'spinach', 'carrot', 'spinach lettuce cabbage kale chard arugula watercress'],
+  ['food', 'Is a meal of the day', 'breakfast', 'snack', 'breakfast brunch lunch dinner supper'],
+
+  ['home', 'Is a room in a house', 'kitchen', 'garden', 'kitchen bedroom bathroom lounge livingroom diningroom attic basement hallway garage pantry study cellar loft'],
+  ['home', 'Is clothing worn on the upper body', 'shirt', 'trousers', 'shirt tshirt blouse sweater jumper hoodie jacket coat kurta cardigan vest waistcoat blazer'],
+  ['home', 'Is clothing worn on the legs', 'jeans', 'jacket', 'jeans trousers shorts leggings pants skirt shalwar pajamas pyjamas tights'],
+
+  ['office', 'Is a piece of computer equipment', 'keyboard', 'pencil', 'keyboard mouse monitor screen printer laptop speaker webcam headset headphones router scanner microphone charger'],
+  ['office', 'Is usually found on an office desk', 'stapler', 'sofa', 'stapler monitor keyboard mouse notepad pen pencil mug calendar lamp phone diary paperclip folder'],
+  ['office', 'Is a job or profession', 'teacher', 'school', 'doctor teacher nurse chef cook pilot farmer driver baker dentist lawyer engineer plumber electrician tailor barber carpenter painter accountant waiter cashier librarian firefighter mechanic architect pharmacist journalist designer programmer scientist vet'],
+
+  ['people', 'Is a family member', 'sister', 'friend', 'mother father mum mom dad sister brother aunt uncle cousin grandmother grandfather grandma grandpa niece nephew son daughter wife husband parent'],
+  ['people', 'Is a part of the face', 'nose', 'elbow', 'eye nose mouth ear cheek chin forehead eyebrow eyelash lip jaw nostril'],
+  ['people', 'Is a part of the hand', 'thumb', 'knee', 'finger thumb palm knuckle fingernail nail wrist'],
+
+  ['animals', 'Is a baby animal', 'puppy', 'dog', 'puppy kitten calf lamb foal cub chick duckling piglet joey fawn tadpole gosling'],
+  ['animals', 'Is a rodent', 'squirrel', 'cat', 'mouse rat squirrel hamster gerbil beaver porcupine chipmunk guineapig capybara'],
+  ['animals', 'Is a kind of monkey or ape', 'gorilla', 'bear', 'monkey ape gorilla chimpanzee chimp orangutan baboon gibbon macaque'],
+  ['animals', 'Is an animal that moves by hopping', 'kangaroo', 'snake', 'kangaroo wallaby rabbit hare frog toad grasshopper flea'],
+  ['animals', 'Is a sound an animal makes', 'moo', 'sing', 'moo oink baa woof bark meow miaow purr quack neigh hiss roar growl chirp tweet buzz cluck howl squeak bleat honk'],
+
+  ['outdoors', 'Is a kind of weather', 'drizzle', 'river', 'rain snow hail sleet fog mist drizzle wind thunder lightning frost sunshine storm drought heatwave breeze'],
+  ['outdoors', 'Is a continent', 'asia', 'india', 'africa antarctica asia australia europe oceania northamerica southamerica'],
+
+  ['shapes', 'Is a shape', 'triangle', 'paper', 'circle square triangle rectangle oval diamond star hexagon pentagon octagon heart cube sphere cone cylinder pyramid crescent'],
+  ['shapes', 'Is a color', 'purple', 'paint', 'red orange yellow green blue purple pink brown black white grey gray violet indigo maroon navy beige turquoise gold silver'],
+  ['measures', 'Is a unit of time', 'minute', 'clock', 'second minute hour day week month year decade century fortnight millennium'],
+  ['measures', 'Is a unit for measuring length or distance', 'metre', 'litre', 'metre meter centimetre centimeter millimetre millimeter kilometre kilometer inch foot feet yard mile'],
+  ['measures', 'Is a unit for measuring weight', 'kilogram', 'kilometre', 'gram kilogram kilo pound ounce ton tonne milligram'],
+
+  ['transport', 'Is a part of a car', 'bumper', 'saddle', 'wheel tire tyre engine bumper headlight mirror seatbelt horn brake clutch dashboard windscreen windshield bonnet hood trunk boot exhaust wiper'],
+
+  ['play', 'Is a game played on a board', 'chess', 'cricket', 'chess ludo carrom checkers draughts backgammon'],
+  ['play', 'Is something you would see at a cricket match', 'wicket', 'goalpost', 'bat ball wicket stump bail umpire bowler batter batsman scoreboard pitch boundary pad helmet glove fielder'],
+  ['play', 'Is a craft done with thread or yarn', 'knitting', 'painting', 'knitting crochet embroidery sewing weaving quilting stitching'],
+  ['play', 'Is a style of dance', 'ballet', 'opera', 'ballet salsa tango waltz bhangra disco hiphop tapdance breakdance kathak foxtrot samba flamenco'],
+];
+Object.assign(irregular, { mouse: 'mice', calf: 'calves', foot: 'feet' });
+for (const [family, label, inside, outside, words] of moreTopics) {
+  const members = new Set(words.split(' ').flatMap((word) => [word, plural(word)]));
+  add('topic:' + family, label, (word) => members.has(word), inside, outside);
+}
+
 export const isTopic = (family) => family.startsWith('topic:');
 
 export const DECK = rules;
