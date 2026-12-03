@@ -90,6 +90,72 @@ export const PAKISTAN = [
   ['Chilas', 35.4206, 74.0964, 'h', 'city', 'GB'],
   ['Dir', 35.2050, 71.8760, 'h', 'city', 'KP'],
   ['Miranshah', 33.0000, 70.0667, 'h', 'city', 'KP'],
+  ['Wazirabad', 32.4436, 74.1200, 'm', 'city', 'PB', 'Famous for its cutlery.'],
+  ['Kharian', 32.8110, 73.8650, 'm', 'city', 'PB'],
+  ['Hafizabad', 32.0712, 73.6880, 'm', 'city', 'PB'],
+  ['Kamoke', 31.9750, 74.2230, 'm', 'city', 'PB'],
+  ['Daska', 32.3240, 74.3500, 'm', 'city', 'PB'],
+  ['Lalamusa', 32.7010, 73.9580, 'h', 'city', 'PB'],
+  ['Talagang', 32.9283, 72.4158, 'h', 'city', 'PB'],
+  ['Bhera', 32.4826, 72.9078, 'm', 'city', 'PB'],
+  ['Kalabagh', 32.9614, 71.5464, 'm', 'city', 'PB', 'The proposed Kalabagh Dam, named after it, has been debated for decades.'],
+  ['Jaranwala', 31.3330, 73.4190, 'h', 'city', 'PB'],
+  ['Gojra', 31.1490, 72.6860, 'h', 'city', 'PB'],
+  ['Kamalia', 30.7270, 72.6450, 'h', 'city', 'PB'],
+  ['Burewala', 30.1667, 72.6500, 'h', 'city', 'PB'],
+  ['Mian Channu', 30.4400, 72.3550, 'h', 'city', 'PB'],
+  ['Shujabad', 29.8800, 71.2950, 'h', 'city', 'PB', 'Famous for its mangoes.'],
+  ['Kot Addu', 30.4700, 70.9660, 'h', 'city', 'PB'],
+  ['Lodhran', 29.5339, 71.6324, 'h', 'city', 'PB'],
+  ['Ahmedpur East', 29.1430, 71.2580, 'h', 'city', 'PB'],
+  ['Sadiqabad', 28.3091, 70.1307, 'm', 'city', 'PB'],
+  ['Rajanpur', 29.1044, 70.3301, 'm', 'city', 'PB'],
+  ['Tank', 32.2167, 70.3833, 'h', 'city', 'KP'],
+  ['Lakki Marwat', 32.6077, 70.9113, 'h', 'city', 'KP'],
+  ['Karak', 33.1167, 71.0950, 'm', 'city', 'KP'],
+  ['Hangu', 33.5281, 71.0571, 'm', 'city', 'KP'],
+  ['Batkhela', 34.6175, 71.9706, 'm', 'city', 'KP'],
+  ['Timergara', 34.8286, 71.8417, 'm', 'city', 'KP'],
+  ['Besham', 34.9260, 72.8830, 'm', 'city', 'KP'],
+  ['Battagram', 34.6779, 73.0233, 'h', 'city', 'KP'],
+  ['Wana', 32.2983, 69.5792, 'm', 'city', 'KP'],
+  ['Bagh', 33.9806, 73.7762, 'm', 'city', 'AJK'],
+  ['Pallandari', 33.7140, 73.6860, 'h', 'city', 'AJK'],
+  ['Bhimber', 32.9750, 74.0790, 'h', 'city', 'AJK'],
+  ['Hattian Bala', 34.1690, 73.7430, 'h', 'city', 'AJK'],
+  ['Sost', 36.6950, 74.8250, 'h', 'city', 'GB'], // approx
+  ['Gupis', 36.2310, 73.4460, 'h', 'city', 'GB'], // approx
+  ['Loralai', 30.3705, 68.5980, 'm', 'city', 'BL'],
+  ['Pishin', 30.5800, 66.9960, 'm', 'city', 'BL'],
+  ['Mastung', 29.7997, 66.8455, 'm', 'city', 'BL'],
+  ['Nushki', 29.5522, 66.0225, 'h', 'city', 'BL'],
+  ['Kharan', 28.5833, 65.4167, 'h', 'city', 'BL'],
+  ['Dalbandin', 28.8880, 64.4060, 'h', 'city', 'BL'],
+  ['Taftan', 28.9650, 61.5950, 'm', 'city', 'BL', 'The main road crossing into Iran.'], // approx
+  ['Dera Murad Jamali', 28.5466, 68.2231, 'h', 'city', 'BL'],
+  ['Dera Bugti', 29.0361, 69.1585, 'h', 'city', 'BL'],
+  ['Uthal', 25.8075, 66.6218, 'h', 'city', 'BL'],
+  ['Jiwani', 25.0480, 61.7420, 'h', 'city', 'BL'],
+  ['Jamshoro', 25.4300, 68.2800, 'm', 'city', 'SD', 'Home of the University of Sindh.'],
+  ['Mithi', 24.7400, 69.8000, 'm', 'city', 'SD'],
+  ['Sanghar', 26.0465, 68.9481, 'm', 'city', 'SD'],
+  ['Ghotki', 28.0060, 69.3150, 'm', 'city', 'SD'],
+  ['Kashmore', 28.4330, 69.5830, 'h', 'city', 'SD'],
+  ['Kambar', 27.5870, 68.0010, 'h', 'city', 'SD'],
+  ['Naushahro Feroze', 26.8400, 68.1220, 'h', 'city', 'SD'],
+  ['Tando Adam', 25.7680, 68.6620, 'h', 'city', 'SD'],
+  ['Tando Allahyar', 25.4600, 68.7190, 'h', 'city', 'SD'],
+  ['Tando Muhammad Khan', 25.1230, 68.5350, 'h', 'city', 'SD'],
+  ['Matiari', 25.5970, 68.4460, 'h', 'city', 'SD'],
+  ['Sujawal', 24.6060, 68.0710, 'h', 'city', 'SD'],
+  ['Keti Bandar', 24.1440, 67.4500, 'h', 'city', 'SD'],
+  ['Pattoki', 31.0210, 73.8500, 'h', 'city', 'PB', 'Famous for its plant nurseries.'],
+  ['Arifwala', 30.2906, 73.0656, 'h', 'city', 'PB'],
+  ['Chishtian', 29.7960, 72.8580, 'h', 'city', 'PB'],
+  ['Shakargarh', 32.2630, 75.1600, 'h', 'city', 'PB'],
+  ['Kandhkot', 28.2440, 69.1820, 'h', 'city', 'SD'],
+  ['Shahdadkot', 27.8470, 67.9050, 'h', 'city', 'SD'],
+  ['Hala', 25.8150, 68.4250, 'h', 'city', 'SD'],
 
   // ---- Lahore ----
   ['Badshahi Mosque', 31.5882, 74.3098, 'e', 'holy', 'PB', 'Built by the Mughal emperor Aurangzeb in 1673.'],
@@ -101,6 +167,14 @@ export const PAKISTAN = [
   ['Wazir Khan Mosque', 31.5830, 74.3233, 'm', 'holy', 'PB', 'Famous for its tile work, built in the 1630s.'],
   ['Data Darbar', 31.5790, 74.3040, 'm', 'holy', 'PB', 'The shrine of Ali Hujwiri, known as Data Ganj Bakhsh.'],
   ['Jahangir’s Tomb', 31.6222, 74.3030, 'h', 'history', 'PB', 'The tomb of the Mughal emperor Jahangir.'],
+  ['Anarkali Bazaar', 31.5680, 74.3090, 'e', 'landmark', 'PB'],
+  ['Allama Iqbal International Airport', 31.5216, 74.4036, 'e', 'landmark', 'PB'],
+  ['Punjab University', 31.4985, 74.3016, 'e', 'landmark', 'PB', 'Founded in 1882, the oldest university in Pakistan.'],
+  ['Chauburji', 31.5512, 74.3051, 'm', 'history', 'PB', 'A Mughal gateway whose name means “four towers”.'],
+  ['Bagh-e-Jinnah', 31.5540, 74.3290, 'm', 'nature', 'PB'],
+  ['LUMS', 31.4707, 74.4111, 'm', 'landmark', 'PB'],
+  ['Raiwind', 31.2482, 74.2160, 'e', 'city', 'PB', 'It hosts the yearly Tablighi Jamaat gathering.'],
+  ['Liberty Market', 31.5106, 74.3437, 'e', 'landmark', 'PB'], // approx
 
   // ---- Islamabad and Rawalpindi ----
   ['Faisal Mosque', 33.7295, 73.0372, 'e', 'holy', 'IS', 'Named after King Faisal of Saudi Arabia, who helped pay for it.'],
@@ -110,6 +184,16 @@ export const PAKISTAN = [
   ['Rawal Lake', 33.7025, 73.1239, 'm', 'nature', 'IS'],
   ['Parliament House, Islamabad', 33.7300, 73.0980, 'm', 'landmark', 'IS'],
   ['Rawalpindi Cricket Stadium', 33.6505, 73.0766, 'm', 'sport', 'PB'],
+  ['Blue Area', 33.7110, 73.0600, 'e', 'landmark', 'IS'], // approx
+  ['F-9 Park', 33.7000, 73.0250, 'e', 'nature', 'IS'],
+  ['Liaquat Bagh', 33.6045, 73.0640, 'e', 'history', 'PB', 'Liaquat Ali Khan (1951) and Benazir Bhutto (2007) were both assassinated here.'], // approx
+  ['Islamabad International Airport', 33.5500, 72.8400, 'e', 'landmark', 'PB', 'Opened in 2018, it is in fact some 25 km from the city.'], // approx
+  ['Quaid-i-Azam University', 33.7470, 73.1380, 'm', 'landmark', 'IS'],
+  ['NUST', 33.6425, 72.9905, 'm', 'landmark', 'IS'],
+  ['Golra Sharif', 33.6930, 72.9770, 'm', 'holy', 'IS'], // approx
+  ['Simly Dam', 33.7190, 73.3400, 'm', 'nature', 'IS'],
+  ['Rawat Fort', 33.4950, 73.1980, 'h', 'history', 'PB'],
+  ['Kahuta', 33.5917, 73.3875, 'm', 'city', 'PB', 'Home of the Khan Research Laboratories.'],
 
   // ---- Karachi ----
   ['Mazar-e-Quaid', 24.8756, 67.0408, 'e', 'landmark', 'SD', 'The resting place of Quaid-e-Azam Muhammad Ali Jinnah.'],
@@ -121,6 +205,12 @@ export const PAKISTAN = [
   ['Jinnah International Airport', 24.9065, 67.1608, 'm', 'landmark', 'SD'],
   ['Hawke’s Bay', 24.8600, 66.8600, 'h', 'nature', 'SD', 'Green turtles come ashore here to lay their eggs.'], // approx
   ['Manora Island', 24.8000, 66.9800, 'h', 'nature', 'SD'], // approx
+  ['Teen Talwar', 24.8337, 67.0330, 'e', 'landmark', 'SD', 'Its three swords stand for Unity, Faith and Discipline.'],
+  ['Abdullah Shah Ghazi shrine', 24.8115, 67.0300, 'e', 'holy', 'SD'],
+  ['Burns Road', 24.8560, 67.0150, 'e', 'landmark', 'SD'],
+  ['University of Karachi', 24.9420, 67.1150, 'e', 'landmark', 'SD'],
+  ['Aga Khan University Hospital', 24.8920, 67.0740, 'e', 'landmark', 'SD'],
+  ['Chaukhandi Tombs', 24.8600, 67.2900, 'm', 'history', 'SD'], // approx
 
   // ---- Sindh ----
   ['Mohenjo-daro', 27.3294, 68.1389, 'e', 'history', 'SD', 'Built around 2500 BCE, one of the world’s earliest cities.'],
@@ -133,6 +223,9 @@ export const PAKISTAN = [
   ['Bhit Shah', 25.8030, 68.4920, 'h', 'holy', 'SD', 'Resting place of the Sufi poet Shah Abdul Latif Bhittai.'], // approx
   ['Manchar Lake', 26.4167, 67.6667, 'h', 'nature', 'SD', 'Pakistan’s largest freshwater lake.'],
   ['Nagarparkar', 24.3556, 70.7550, 'h', 'nature', 'SD'],
+  ['Haleji Lake', 24.8000, 67.7700, 'm', 'nature', 'SD'], // approx
+  ['Gorakh Hill', 26.8650, 67.1400, 'm', 'nature', 'SD'], // approx
+  ['Banbhore', 24.7507, 67.5226, 'h', 'history', 'SD', 'Many historians think it was Debal, where Muhammad bin Qasim landed in 712.'], // approx
 
   // ---- Punjab ----
   ['Harappa', 30.6314, 72.8639, 'm', 'history', 'PB', 'The Indus Valley Civilisation is also called the Harappan Civilisation after it.'],
@@ -153,6 +246,13 @@ export const PAKISTAN = [
   ['Hiran Minar', 31.7614, 73.9523, 'h', 'history', 'PB', 'Built by Emperor Jahangir in memory of his pet antelope.'], // approx
   ['Fort Munro', 29.9000, 69.9700, 'h', 'nature', 'PB'], // approx
   ['Pakpattan', 30.3436, 73.3866, 'h', 'holy', 'PB', 'Home of the shrine of Baba Farid.'],
+  ['Kallar Kahar', 32.7760, 72.6990, 'e', 'nature', 'PB'],
+  ['Attock Fort', 33.8930, 72.2420, 'm', 'history', 'PB', 'Built by Emperor Akbar in the 1580s, beside the Indus.'],
+  ['Changa Manga', 31.0830, 73.9670, 'm', 'nature', 'PB', 'A huge man-made forest, first planted in the 1860s.'], // approx
+  ['Sakhi Sarwar', 29.9910, 70.3000, 'm', 'holy', 'PB'],
+  ['Chashma Barrage', 32.4330, 71.3830, 'm', 'landmark', 'PB'], // approx
+  ['Taunsa Sharif', 30.7040, 70.6500, 'h', 'holy', 'PB'],
+  ['Namal Lake', 32.6680, 71.8030, 'h', 'nature', 'PB'], // approx
 
   // ---- Khyber Pakhtunkhwa ----
   ['Tarbela Dam', 34.0897, 72.6983, 'm', 'landmark', 'KP', 'One of the largest earth-filled dams in the world.'],
@@ -172,6 +272,15 @@ export const PAKISTAN = [
   ['Shogran', 34.6390, 73.4610, 'h', 'nature', 'KP'], // approx
   ['Lulusar Lake', 35.0790, 73.9420, 'h', 'nature', 'KP'], // approx
   ['Balakot', 34.5486, 73.3505, 'h', 'city', 'KP'],
+  ['Qissa Khwani Bazaar', 34.0080, 71.5730, 'e', 'history', 'KP', 'Its name means “Storytellers’ Market”.'], // approx
+  ['Islamia College, Peshawar', 34.0010, 71.4870, 'e', 'landmark', 'KP'],
+  ['Bab-e-Khyber', 33.9990, 71.3730, 'e', 'landmark', 'KP'],
+  ['Warsak Dam', 34.1630, 71.3580, 'm', 'landmark', 'KP'],
+  ['Khanpur Dam', 33.8030, 72.9350, 'm', 'nature', 'KP'],
+  ['Ghulam Ishaq Khan Institute', 34.0690, 72.6440, 'm', 'landmark', 'KP'],
+  ['Bahrain, Swat', 35.2060, 72.5450, 'm', 'nature', 'KP'],
+  ['Lowari Tunnel', 35.3500, 71.8000, 'm', 'landmark', 'KP', 'Opened in 2017, it keeps Chitral connected through the winter.'], // approx
+  ['Thandiani', 34.2330, 73.3500, 'h', 'nature', 'KP'], // approx
 
   // ---- Gilgit-Baltistan ----
   ['K2', 35.8825, 76.5133, 'e', 'nature', 'GB', 'The world’s second-highest mountain, at 8,611 m.'],
@@ -191,9 +300,17 @@ export const PAKISTAN = [
   ['Shigar Fort', 35.4239, 75.7408, 'h', 'history', 'GB'],
   ['Khaplu', 35.1592, 76.3331, 'h', 'history', 'GB'],
   ['Astore', 35.3667, 74.8500, 'h', 'nature', 'GB'], // approx
+  ['Junction of three mountain ranges', 35.7700, 74.6100, 'm', 'nature', 'GB', 'The Himalaya, Karakoram and Hindu Kush meet near here.'], // approx
+  ['Concordia', 35.7440, 76.5130, 'h', 'nature', 'GB', 'Where the Baltoro and Godwin-Austen glaciers meet, below K2.'],
+  ['Masherbrum', 35.6417, 76.3047, 'h', 'nature', 'GB', 'Also called K1, the first peak surveyed in the Karakoram.'],
 
   // ---- Azad Kashmir ----
   ['Neelum Valley', 34.7917, 74.1878, 'e', 'nature', 'AJK'], // approx: Sharda
+  ['Arang Kel', 34.8100, 74.3500, 'm', 'nature', 'AJK'], // approx
+  ['Keran', 34.6460, 73.9560, 'm', 'nature', 'AJK'],
+  ['Pir Chinasi', 34.3890, 73.5520, 'm', 'nature', 'AJK'], // approx
+  ['Banjosa Lake', 33.8000, 73.8100, 'm', 'nature', 'AJK'], // approx
+  ['Leepa Valley', 34.3000, 73.8900, 'h', 'nature', 'AJK'], // approx
 
   // ---- Balochistan ----
   ['Hingol National Park', 25.5000, 65.5000, 'm', 'nature', 'BL', 'Pakistan’s largest national park.'], // approx
@@ -205,4 +322,8 @@ export const PAKISTAN = [
   ['Hinglaj Mata', 25.5150, 65.5150, 'h', 'holy', 'BL'], // approx
   ['Mehrgarh', 29.3833, 67.6167, 'h', 'history', 'BL', 'One of the earliest farming villages in South Asia, about 9,000 years old.'],
   ['Sui', 28.6450, 69.1780, 'h', 'landmark', 'BL', 'The gas field found here in 1952 gave “Sui gas” its name.'], // approx
+  ['Bolan Pass', 29.8667, 67.3333, 'm', 'history', 'BL'], // approx: Mach
+  ['Gadani', 25.1200, 66.7300, 'm', 'landmark', 'BL', 'One of the largest ship-breaking yards in the world.'],
+  ['Khojak Tunnel', 30.8500, 66.5700, 'h', 'landmark', 'BL', 'A railway tunnel through the Khojak Pass, opened in 1891.'], // approx
+  ['Sonmiani', 25.4200, 66.5900, 'h', 'event', 'BL', 'Pakistan’s first rocket, Rehbar-I, was launched from here in 1962.'], // approx
 ];
