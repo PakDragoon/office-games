@@ -1,6 +1,6 @@
 // Builds Hot & Cold's word data. Run from web/lettuce-party: node tools/build-hotcold.mjs
 //
-//   server/src/data/hotcold-targets.txt  the secret words, hand-picked (input, edit by hand)
+//   server/src/data/hotcold-targets.txt  the secret words, hand-picked (input, edit by hand; append-only, see TARGET_LIST)
 //   server/src/data/hotcold-words.txt    the words you can guess (sorted, padded: see js/hotcold.js)
 //   server/src/data/hotcold.bin          one small vector per word, in the same order
 //   server/src/data/hotcold-targets.bin  per secret word: its closest words and a rank table
@@ -31,8 +31,12 @@ const DIMS = 64;
 const LEVELS = 7;
 if (COUNT > 65535) throw new Error('Closest-word lists are 16-bit');
 const OUT = '../../server/src/data';
-// The secret words (hand-picked, in the same folder) are always guessable, even when rare or not in the dictionary
-const TARGETS = new Set(readFileSync(`${OUT}/hotcold-targets.txt`, 'utf8').split('\n').map((w) => w.trim()).filter(Boolean));
+// The secret words (hand-picked, in the same folder) are always guessable, even when rare or not in the dictionary.
+// Their order in the file is their number in hotcold-targets.bin, which rooms and saved dailies keep: so the file is
+// append-only (new words go at the end; never reorder or delete a line, or saved games point at the wrong word).
+const TARGET_LIST = readFileSync(`${OUT}/hotcold-targets.txt`, 'utf8').split('\n').map((w) => w.trim()).filter(Boolean);
+const TARGETS = new Set(TARGET_LIST);
+if (TARGETS.size !== TARGET_LIST.length) throw new Error(`Secret word listed twice: ${TARGET_LIST.filter((w, i) => TARGET_LIST.indexOf(w) !== i).join(' ')}`);
 const SOURCES = {
   glove: 'https://github.com/RaRe-Technologies/gensim-data/releases/download/glove-wiki-gigaword-100/glove-wiki-gigaword-100.gz',
   en: 'https://cdn.jsdelivr.net/npm/an-array-of-english-words@2.0.0/index.json',
@@ -163,7 +167,7 @@ const text = sorted.map(([w]) => w.padEnd(H.WIDTH - 1, ' ')).join('\n') + '\n';
 
 // 4. Per secret word, with the same maths the server uses: its TOP closest words and a rank table
 const vec = H.readVectors(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length));
-const secret = [...TARGETS].sort();
+const secret = TARGET_LIST;
 const points = H.RANK_POINTS.length + 1;
 const size = 4 + H.TOP * 2 + points * 8;
 const tbuf = Buffer.alloc(12 + secret.length * size);

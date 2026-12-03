@@ -44,6 +44,17 @@ test('every secret word is guessable and has its own entry', () => {
   for (const w of SECRET) ok(target(w), `${w} has no entry`);
 });
 
+test('secret words: 807, the first 278 unchanged and in the same places (saved games keep their number)', () => {
+  eq(SECRET.length, 807);
+  eq(new Set(SECRET).size, SECRET.length, 'no word twice');
+  let x = 2166136261;
+  const first = SECRET.slice(0, 278).join(' ');
+  for (let i = 0; i < first.length; i++) { x ^= first.charCodeAt(i); x = Math.imul(x, 16777619); }
+  eq(x >>> 0, 955977325, 'checksum of the first 278:');
+  // The .bin keeps the file's order
+  for (const t of [0, 100, 277, 278, 500, 806]) eq(H.wordAt(WORDS, H.readTarget(TARGETS, t).index), SECRET[t], `target ${t}`);
+});
+
 test('no offensive word can be guessed', () => {
   for (const w of ['fuck', 'shit', 'cunt', 'nigger', 'porn']) eq(index(w), -1, w);
 });

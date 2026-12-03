@@ -18,8 +18,8 @@ import { BLOCKED_ANSWERS } from '../js/words.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(root, 'words', f), 'utf8').split('\n').map((w) => w.trim()).filter((w) => /^[a-z]{5}$/.test(w));
 
-const PER_PAR = { 3: 600, 4: 700, 5: 500, 6: 300 };   // pairs kept per shortest-path length
-const MAX_USES = 8;                                     // times one word may appear as an end, so starts and targets vary
+const PER_PAR = { 3: 600, 4: 800, 5: 550, 6: 350 };   // pairs kept per shortest-path length
+const MAX_USES = 10;                                    // times one word may appear as an end, so starts and targets vary
 
 const blocked = new Set(BLOCKED_ANSWERS);
 const answers = read('answers.txt').filter((w) => !blocked.has(w));

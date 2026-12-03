@@ -1,5 +1,5 @@
 import * as E from '../../../web/lettuce-party/js/engine.js';
-import { findHint, HOT, LADDERS_TEXT, ladderWord, words } from '../games/lettuce';
+import { dailyPools, findHint, HOT, HOT_TARGETS_BEFORE, LADDERS_BEFORE_TEXT, ladderWord, words } from '../games/lettuce';
 import type { DailyGame } from './index';
 
 type Mode = 'classic' | 'counts' | 'ladder' | 'hotcold';
@@ -45,17 +45,23 @@ export function lettuceDaily(mode: Mode): DailyGame<LettuceDaily> {
     order: 'asc',
     stats: { game: 'lettuce-party', key: `daily${mode[0].toUpperCase()}${mode.slice(1)}` },
     number: (day) => E.dayNumber(day),
-    start(_day, key) {
+    start(day, key, orderKey) {
+      // From DAILY_POOLS_FROM: a secret shuffle of the whole pool, no repeats. Before it: the first lists and picks.
+      const step = orderKey ? E.dailyStep(day) : -1;   // no orderKey (a test calling start directly): the first picks
       if (mode === 'hotcold') {
-        const target = Math.floor(E.dailyRandom(key, 'hotcold')() * HOT.count());
+        const target = step >= 0 ? E.dailyPlace(HOT.count(), orderKey, mode, step) : Math.floor(E.dailyRandom(key, 'hotcold')() * HOT_TARGETS_BEFORE);
         const word = HOT.wordAt(HOT.round(target).target.index);
         return { mode, word, target, hot: [], guesses: [], startedAt: 0, solved: false, done: false, ms: 0 };
       }
       if (mode === 'ladder') {
-        const ladder = (E.dailyLadder(LADDERS_TEXT, key) ?? E.parsePair('crane glaze 3 craze graze')) as Ladder;
+        const lines = dailyPools.ladders;
+        const ladder = (step >= 0 ? E.parsePair(lines[E.dailyPlace(lines.length, orderKey, mode, step)]) : E.dailyLadder(LADDERS_BEFORE_TEXT, key))
+          ?? E.parsePair('crane glaze 3 craze graze') as Ladder;
         return { mode, word: ladder.target, ladder, guesses: [], startedAt: 0, solved: false, done: false, ms: 0 };
       }
-      return { mode, word: E.dailyWord(words().answers, key, mode), guesses: [], startedAt: 0, solved: false, done: false, ms: 0 };
+      const word = step >= 0 ? words().answers[E.dailyPlace(words().answers.length, orderKey, mode, step)]
+        : E.dailyWord(dailyPools.answersBefore, key, mode);
+      return { mode, word, guesses: [], startedAt: 0, solved: false, done: false, ms: 0 };
     },
     view(s, now) {
       return {

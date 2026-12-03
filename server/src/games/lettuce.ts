@@ -1,9 +1,11 @@
 // Lettuce Party on the server: the host code from web/lettuce-party/js/app.js, moved here. The
 // server picks the word, checks every guess and sends everyone colour patterns only; each player
 // gets their own letters back, nobody else's.
-import { BLOCKED_ANSWERS } from '../../../web/lettuce-party/js/words.js';
+import { ADDED_ANSWERS, BLOCKED_ANSWERS, RETIRED_ANSWERS } from '../../../web/lettuce-party/js/words.js';
 import ANSWERS_TEXT from '../../../web/lettuce-party/words/answers.txt';
 import LADDERS_TEXT from '../../../web/lettuce-party/words/ladders.txt';
+// The ladder list the daily used until DAILY_POOLS_FROM, kept so those days keep their pair (delete once that day has passed)
+import LADDERS_BEFORE_TEXT from '../../../web/lettuce-party/words/ladders-before.txt';
 import VALID_TEXT from '../../../web/lettuce-party/words/valid.txt';
 import * as E from '../../../web/lettuce-party/js/engine.js';
 import * as H from '../../../web/lettuce-party/js/hotcold.js';
@@ -39,7 +41,30 @@ export function words() {
 
 /** A word a ladder step may use: any valid word except the blocked ones, which the pairs' par was worked out without. */
 export const ladderWord = (w: string) => words().valid.has(w) && !words().blocked.has(w);
-export { LADDERS_TEXT };
+export { LADDERS_BEFORE_TEXT, LADDERS_TEXT };
+
+/** How many Hot & Cold secret words the daily drew from before DAILY_POOLS_FROM (hotcold-targets.txt is append-only). */
+export const HOT_TARGETS_BEFORE = 278;
+
+let BEFORE: string[] | null = null;
+let LADDER_LINES: string[] | null = null;
+/**
+ * Pools for the dailies that take some building (each once per Worker, on first use):
+ * - answersBefore: the answer list as it was until DAILY_POOLS_FROM (the Dec 2026 changes undone), so those days keep their word;
+ * - ladders: the lines of ladders.txt, for the shuffled ladder daily (a line is parsed only when picked).
+ */
+export const dailyPools = {
+  get answersBefore(): string[] {
+    if (!BEFORE) {
+      const added = new Set(ADDED_ANSWERS);
+      BEFORE = [...words().answers.filter((w) => !added.has(w)), ...RETIRED_ANSWERS.filter((w) => !words().blocked.has(w))].sort();
+    }
+    return BEFORE;
+  },
+  get ladders(): string[] {
+    return (LADDER_LINES ??= LADDERS_TEXT.split('\n').filter(Boolean));
+  },
+};
 
 // Hot & Cold's vectors are read in place the first time a room needs them (no copying, no big Set)
 let HOT_VEC: ReturnType<typeof H.readVectors> | null = null;
