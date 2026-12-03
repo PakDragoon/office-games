@@ -163,6 +163,7 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 | Deploy by hand | `npx wrangler deploy` (normally CI does it on push to `main`) |
 | Remote database | `npx wrangler d1 migrations apply office-games --remote` (CI runs it before each deploy) |
 | New table / column | add `migrations/000N_name.sql` (CI applies it) |
+| Maintenance on / off | Dashboard → Workers & Pages → `play` → Settings → Variables: `MAINTENANCE` = `1` (closed) / `0` (open), takes effect in seconds, no deploy. Optional `MAINTENANCE_MESSAGE` (one line on the page) and secret `MAINTENANCE_KEY` (`/?bypass=<key>` lets your browser in; `?bypass=off` forgets it). `keep_vars` stops deploys resetting it. Rooms already running carry on; new rooms, joins and API calls get a 503 (`server/src/maintenance.ts`) |
 | Logs | Cloudflare dashboard → Workers → `play` → Logs (observability is on) |
 | CI status | `gh run list -R PakDragoon/office-games -L 3` |
 
