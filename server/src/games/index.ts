@@ -7,6 +7,7 @@ import { forehead } from './forehead';
 import { guesstimate } from './guesstimate';
 import { lettuce } from './lettuce';
 import { liar } from './liar';
+import { lowball } from './lowball';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
 import { peckingOrder } from './pecking-order';
@@ -30,4 +31,5 @@ export const GAMES: Record<string, GameModule> = {
   'the-secret-sauce': secretSauce,
   'pecking-order': peckingOrder,
   ludo,
+  lowball,
 };

@@ -163,6 +163,7 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 | Deploy by hand | `npx wrangler deploy` (normally CI does it on push to `main`) |
 | Remote database | `npx wrangler d1 migrations apply office-games --remote` (CI runs it before each deploy) |
 | New table / column | add `migrations/000N_name.sql` (CI applies it) |
+| Maintenance on / off | Dashboard → Workers & Pages → `play` → Settings → Variables: `MAINTENANCE` = `1` (closed) / `0` (open), takes effect in seconds, no deploy. Optional `MAINTENANCE_MESSAGE` (one line on the page) and secret `MAINTENANCE_KEY` (`/?bypass=<key>` lets your browser in; `?bypass=off` forgets it). `keep_vars` stops deploys resetting it. Rooms already running carry on; new rooms, joins and API calls get a 503 (`server/src/maintenance.ts`) |
 | Logs | Cloudflare dashboard → Workers → `play` → Logs (observability is on) |
 | CI status | `gh run list -R PakDragoon/office-games -L 3` |
 
@@ -692,7 +693,19 @@ The traditional board game (generic, public-domain name; our own board and look,
 
 **Gotchas found while testing**: SVG `fill` set by CSS (`.cell`) beats a `fill=` attribute, so gradient fills on lanes/start squares go in `style`; `setLegal` must ignore identical re-sends (every state update called it and wiped a touch player's first tap); Space after clicking a token must still roll (focus stays on the token). Tests: `web/ludo/test/engine.test.mjs` (19, incl. roll-all-first, incl. 1,200 random games under random rules checking invariants), `server/test/ludo.test.ts` (11: picking a waiting roll and a forged roll index, seating, host-only start, teams need 4, server dice and stale/forged rolls, legal moves and capture, no-move pass, single move auto-played, timeouts → autoplay → back, bot timer, full game to the end with wins counted, host seat swap).
 
-## 22. Pecking Order (Dec 3)
+## 22. Lowball (Dec 3)
+
+Lowest unique number as a card game. `/lowball/`, 2–8 players (room holds 8; late joiners watch until the next game). Server `server/src/games/lowball.ts`, rules `web/lowball/js/engine.js` (pure: `settle`, `places`, `funStats`, `hint`), page `web/lowball/js/app.js`. `?debug` → `window.__lowball` (`S`, `link`).
+
+**Rules.** Everyone holds cards 1–15, each played once. 15 prizes, one per round, shuffled per game: +1…+10 and −1…−5 (`PRIZES`). The prize shows first, then everyone secretly plays a card (15 s, `PICK_MS`; the round settles as soon as every connected, non-Away player has locked in). Plus pot: the lowest card nobody else played takes it. Minus pot: the highest unique card is stuck with it. Matching cards cancel. No unique card: the whole pot rolls over onto the next prize (`room.carry`; pot = carry + prize, so a minus prize can shrink a rollover). A pot of exactly 0 is a "free round" with no taker and no rollover. A rollover on the last prize is lost. Winner: most points, then most plus pots won (`prizes`), still level = shared win (`E.places`).
+
+**Server.** Holds every pick until the reveal (the view only says `locked`; `myPick` goes to its owner only). `play` is checked against the round number and the player's hand. Timers: `pick` (time's up → a random card from the hand, marked `auto`) and `next` (`REVEAL_MS` = 5 s of reveal + scores, then the next prize; no host click needed, so a host leaving mid-game stalls nothing). A player who dropped less than 10 s ago (`GRACE_MS`, a refresh) still gets a random card; one gone longer sits rounds out and keeps their cards. Fewer than 2 connected players at the start of a round ends the game. Stats: `games, plays, wins, points, prizes` (no best-of, so `BEST_STATS` is untouched).
+
+**Page.** Felt table with the prize card (gold plus, red minus), a "Rolled over" box and the pot when there's a carry, the one-line hint (`E.hint`) and a timer bar. Table slots fill with card backs as people lock in. Reveal (under 3 s, instant with reduced motion): cards flip lowest first, matching cards sit side by side and bump with a ✕ badge, the taker's card lights up, the pot value flies to their score (held back until it lands), a rollover marks the pot box "Rolls over". During the reveal the opponents' "cards left" strips keep each card until it flips (no spoilers). Hand: one fanned row on desktop (card size from the container width, `cqi`), two rows of 8 + 7 on phones; tap to raise, tap again or **Lock in**. Final screen: podium (top 3), up to 3 fun lines (`funStats`: biggest rollover pot, best grab, boldest win, ouch, collisions) and the rest of the standings. Homepage card: felt with a +7 prize and 2, 2, 4 (the 2s cancel, the 4 lights up), styles inline in the card.
+
+**Tests.** Engine 8 (`web/lowball/test/engine.test.mjs`), server 8 (`server/test/lowball.test.ts`: secret picks + lowest unique + cancelling, bad cards/rounds, negative prize, rollover stacking, timeout random card, leaving mid-round, host hand-over mid-game, end of game + shared win). Played end to end in 3 Playwright contexts (desktop, iPhone 13, dark + reduced motion).
+
+## 23. Pecking Order (Dec 3)
 
 Put five things in order. `/pecking-order/`, 1–12 players, server `server/src/games/pecking-order.ts`, rules `web/pecking-order/js/engine.js` (scoring, order checks, move/swap), page `web/pecking-order/js/app.js`. `?debug` → `window.__peckingorder` (`S`: state, order, picked, revealDone; `link`).
 

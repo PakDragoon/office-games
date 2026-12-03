@@ -21,6 +21,7 @@ const GAME_NAMES = {
   'the-secret-sauce': 'The Secret Sauce',
   'pecking-order': 'Pecking Order',
   ludo: 'Ludo',
+  lowball: 'Lowball',
 };
 const gameName = (id) => GAME_NAMES[id] || id;
 
