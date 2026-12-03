@@ -9,6 +9,7 @@ import { isReplayId, pruneReplays, replayStore } from './db/replays';
 import { automatedRequest } from './core/integrity';
 import { PRACTICE, practiceAllowed, recordPractice } from './practice';
 import { friendsApi, hubSocket } from './friends-api';
+import { maintenanceGate } from './maintenance';
 
 export { GameRoom } from './do/GameRoom';
 export { Lobby } from './do/Lobby';
@@ -157,6 +158,8 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, parts: str
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
+    const closed = maintenanceGate(request, env);
+    if (closed) return closed;
     const url = new URL(request.url);
     const parts = url.pathname.split('/').filter(Boolean);
     if (parts.length === 2 && parts[1] === 'ws' && GAMES[parts[0]]) return roomSocket(request, env, parts[0]);
