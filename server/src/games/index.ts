@@ -9,6 +9,7 @@ import { lettuce } from './lettuce';
 import { liar } from './liar';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
+import { pinDrop } from './pin-drop';
 import { rotten } from './rotten';
 import { secretSauce } from './the-secret-sauce';
 import { thulla } from './thulla';
@@ -27,5 +28,6 @@ export const GAMES: Record<string, GameModule> = {
   'a-to-zap': atozap,
   alzheimers,
   'the-secret-sauce': secretSauce,
+  'pin-drop': pinDrop,
   ludo,
 };

@@ -249,6 +249,60 @@
 
   <ul class="games">
     <li>
+      <a class="game" href="/pin-drop/">
+        <div class="art pd" aria-hidden="true">
+          <style>
+            .pd svg { width: 190px; height: 128px; overflow: visible; }
+            .pd .sea { fill: #3d7cc9; }
+            .pd .land { fill: #efe6cf; stroke: #9a8b6c; stroke-width: 0.8; }
+            .pd .rim { fill: none; stroke: var(--ink); stroke-width: 2; }
+            .pd .shine { fill: url(#pd-shine); }
+            .pd .arc { fill: none; stroke: #e2559a; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 3 5; }
+            .pd .guess path { fill: #e2559a; stroke: #fff; stroke-width: 1.4; }
+            .pd .goal path { fill: #1b1e3a; stroke: #fff; stroke-width: 1.6; }
+            .pd .goal circle, .pd .guess circle { fill: #fff; }
+            .pd .goal circle { fill: #f2a518; }
+            .pd .drop { transform-box: fill-box; transform-origin: 50% 100%; }
+            .pd .tag { fill: var(--surface); stroke: #f2a518; stroke-width: 1.6; }
+            .pd .tag-t { font: 800 9px var(--font); fill: var(--ink); }
+            @media (prefers-color-scheme: dark) { .pd .goal path { fill: #0e0f12; } }
+            @media (prefers-reduced-motion: no-preference) {
+              .pd .drop { animation: pd-drop 3.2s cubic-bezier(.3, 0, .4, 1) infinite; }
+              .pd .arc { animation: pd-arc 3.2s linear infinite; }
+            }
+            @keyframes pd-drop {
+              0%, 6% { transform: translateY(-34px); opacity: 0; }
+              16% { transform: none; opacity: 1; }
+              21% { transform: translateY(-6px) scale(.96, 1.05); }
+              26%, 90% { transform: none; opacity: 1; }
+              100% { transform: none; opacity: 0; }
+            }
+            @keyframes pd-arc { 0%, 22% { opacity: 0; stroke-dashoffset: 40; } 34% { opacity: 1; } 60%, 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; } }
+          </style>
+          <svg viewBox="0 0 190 128">
+            <defs><radialGradient id="pd-shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>
+            <circle class="sea" cx="95" cy="66" r="56"/>
+            <path class="land" d="M52 44c8-9 20-12 30-8 6 2 7 9 14 9 8 0 10-8 18-7 10 1 19 10 24 20 3 7-4 9-10 8-5 0-7 6-12 7-6 1-9-5-15-3-5 2-3 9-9 12-7 3-12-4-15-10-3-5-10-5-14-10-4-6-16-11-11-18z"/>
+            <path class="land" d="M70 92c5-4 12-3 15 2 2 5-2 12-8 13-6 0-11-9-7-15zM118 88c5-2 10 1 10 6s-6 9-10 6c-3-3-4-10 0-12z"/>
+            <circle class="shine" cx="95" cy="66" r="56"/>
+            <circle class="rim" cx="95" cy="66" r="56"/>
+            <path class="arc" d="M72 78Q88 54 112 52"/>
+            <g class="guess"><path d="M72 79s-7-7.6-7-12.6a7 7 0 0 1 14 0c0 5-7 12.6-7 12.6z"/><circle cx="72" cy="66.4" r="2.4"/></g>
+            <g class="drop goal">
+              <path d="M112 53s-10-10.8-10-18a10 10 0 0 1 20 0c0 7.2-10 18-10 18z"/><circle cx="112" cy="35" r="3.6"/>
+              <rect class="tag" x="126" y="20" width="52" height="17" rx="8.5"/><text class="tag-t" x="152" y="31.5" text-anchor="middle">312 km</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="title"><h2>Pin Drop</h2><span class="beta">BETA</span></div>
+          <p>A place pops up: Eiffel Tower, Karachi, K2. Spin the globe, drop your pin. Closest pin scores the most.</p>
+          <ul class="facts"><li>1 to 8 players</li><li>World or Pakistan map</li><li>About 5 minutes a game</li></ul>
+          <span class="play">Play Pin Drop</span>
+        </div>
+      </a>
+    </li>
+    <li>
       <a class="game" href="/the-secret-sauce/">
         <div class="art sauce" aria-hidden="true">
           <div class="sauce-board">
