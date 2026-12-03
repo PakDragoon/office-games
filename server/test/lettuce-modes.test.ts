@@ -346,17 +346,21 @@ describe('Lettuce Party Word ladder', () => {
   it('reaching the target wins the round; others\' words stay hidden until the results', async () => {
     const { code, clients: [ann, bob], logs: [annLog, bobLog] } = await startRound(['Ann', 'Bob'], { mode: 'ladder' });
     await ladder(code, 'crane', 'irate');
+    // Only what Bob gets from here on: the round's own random ladder (dealt before the test swaps in crane → irate)
+    // can have CRATE in it as its start or target, which says nothing about Ann's words.
+    const fromHere = bobLog.length;
+    const bobSince = () => bobLog.slice(fromHere).join('\n');
     guess(ann, 'crate');
     await ann.next((m) => m.t === 'result');
     const mid = await bob.state((x) => me(x, 'Ann').used === 1);
     expect(me(mid, 'Ann')).toMatchObject({ used: 1, match: 4, patterns: [], counts: [], rows: null, solved: false });
     expect((mid.ladder as { path: unknown }).path).toBeNull();
-    expect(bobLog.join('\n')).not.toContain('crate');
+    expect(bobSince()).not.toContain('crate');
     guess(ann, 'irate');
     await ann.next((m) => m.t === 'result' && m.word === 'irate');
     const s = await bob.state((x) => me(x, 'Ann').solved === true);
     expect(me(s, 'Ann')).toMatchObject({ used: 2, match: 5, done: true });
-    expect(bobLog.join('\n')).not.toContain('crate');      // still nothing about Ann's words while Bob plays
+    expect(bobSince()).not.toContain('crate');              // still nothing about Ann's words while Bob plays
     guess(bob, 'grane');                                    // Bob wanders off
     await bob.next((m) => m.t === 'invalid');               // (not a word)
     bob.send({ t: 'endRound' });                            // not host: ignored
@@ -472,7 +476,9 @@ describe('Lettuce Party stats by mode', () => {
     ann.send({ t: 'settings', patch: { mode: 'ladder' } });
     await ann.state((s) => s.mode === 'ladder');
     ann.send({ t: 'start' });
-    await ann.state((s) => s.status === 'playing');
+    // The Ladder round's own state: Ann still holds unread "playing" states from the Counts round, and planting the
+    // ladder before the server has started this round would let its random ladder replace it
+    await ann.state((s) => s.status === 'playing' && s.mode === 'ladder');
     await ladder(code, 'crane', 'irate');
     for (const w of ['crate', 'grate', 'irate']) { guess(ann, w); await ann.next((m) => m.t === 'result' && m.word === w); }
     ann.send({ t: 'endRound' });
