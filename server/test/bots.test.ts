@@ -105,6 +105,8 @@ describe('Flipchip bots', () => {
       const want = (s.moveSeq as number) + 1;
       if (seatId === botId) await fireBot('flipchip', h.code);
       else {
+        // Forced bot alarms skip the usual thinking time, so pace host moves at the socket's refill rate.
+        await sleep(Math.ceil(1000 / flipchip.rate.perSec));
         h.c.send({ t: 'move', i: FE.chooseMove(s.board as number[], s.size as number, s.turn as number, 'random'), seq: s.moveSeq });
       }
       s = await h.c.state((x) => x.moveSeq === want || x.status === 'over');
