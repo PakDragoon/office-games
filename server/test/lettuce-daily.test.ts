@@ -42,6 +42,13 @@ async function secret(id: string, mode: string): Promise<string> {
 const OTHER = ['crane', 'pious', 'lofty', 'nymph', 'skirt', 'gumbo', 'beach', 'ditch'];
 const wrongWords = (word: string) => OTHER.filter((w) => w !== word);
 
+// A secret word can also be a JSON property name, such as "ladder".
+function containsWordValue(value: unknown, word: string): boolean {
+  if (value === word) return true;
+  if (value === null || typeof value !== 'object') return false;
+  return Object.values(value).some((child) => containsWordValue(child, word));
+}
+
 describe('lettuce party dailies on the server', () => {
   it('has a daily per mode and refuses a mode it does not have', async () => {
     const { token } = await guest();
@@ -62,7 +69,7 @@ describe('lettuce party dailies on the server', () => {
     const d = await call(token, 'classic', 'guess', { word: first });
     expect(d.last).toEqual({ word: first, pattern: E.score(first, word) });
     expect(d.word).toBeNull();
-    expect(JSON.stringify(d)).not.toContain(`"${word}"`);
+    expect(containsWordValue(d, word)).toBe(false);
     const won = await call(token, 'classic', 'guess', { word });
     expect(won.done).toBe(true);
     expect(won.solved).toBe(true);
@@ -167,7 +174,7 @@ describe('lettuce party dailies on the server', () => {
     expect(d.best).toBe(d.last.rank);
     expect(d.word).toBeNull();
     expect(d.nearest).toBeNull();
-    expect(JSON.stringify(d)).not.toContain(`"${word}"`);
+    expect(containsWordValue(d, word)).toBe(false);
     expect((await call(token, 'hotcold', 'guess', { word: probe })).error).toBe('Already guessed');
     const won = await call(token, 'hotcold', 'guess', { word });
     expect(won.solved).toBe(true);
