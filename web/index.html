@@ -78,7 +78,7 @@
     .games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
     @media (max-width: 760px) { .games { grid-template-columns: minmax(0, 1fr); } main { padding-top: 2.5rem; } }
     .game {
-      position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%;
+      position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr); height: 100%;
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
       text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
     }
@@ -86,7 +86,7 @@
     /* A credit sits on top of a card (outside its link, since links can't nest) */
     .games li.has-credit { position: relative; }
     .card-credit {
-      position: absolute; right: 1.2rem; bottom: 1.9rem; z-index: 1;
+      position: absolute; left: 1.2rem; bottom: 1.25rem; z-index: 1;
       font-size: 0.8rem; font-weight: 600; color: var(--muted); text-decoration: none; transition: transform 0.15s ease;
     }
     .card-credit b { color: var(--ink); text-decoration: underline; text-decoration-color: #e8453c; text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -94,7 +94,6 @@
     .card-credit.ff-credit b { text-decoration-color: #e8590c; }
     .card-credit.ff-credit:hover b { color: #e8590c; }
     .games li:hover > .card-credit { transform: translateY(-2px); }
-    @media (max-width: 420px) { .games li.has-credit .body { padding-bottom: 2.7rem; } .card-credit { bottom: 1.05rem; } }
     .art {
       display: grid; place-items: center; height: 150px; border-bottom: 1px solid var(--line);
       background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 0) 0 0 / 18px 18px, var(--art);
@@ -105,7 +104,7 @@
     .sauce-board span { padding-inline: 0.35rem; font-weight: 700; }
     .sauce-in b { background: #dcefe2; color: #18513c; }
     .sauce-out b { background: #f8ddd5; color: #8b2e29; }
-    .body { display: grid; gap: 0.6rem; align-content: start; padding: 1.1rem 1.2rem 1.25rem; }
+    .body { display: grid; grid-template-rows: auto auto auto 1fr; gap: 0.6rem; padding: 1.1rem 1.2rem 1.25rem; }
     .title { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .title h2 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
     .new, .beta {
@@ -121,8 +120,12 @@
     .body p { margin: 0; color: var(--muted); }
     .facts { list-style: none; margin: 0.15rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .facts li { font-size: 0.82rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; }
+    .play-row { align-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.75rem; margin-top: 0.35rem; }
+    .play-count { margin-inline-start: auto; color: var(--muted); font-size: 0.82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .has-credit .play-row { display: block; }
+    .has-credit .play-count { display: block; text-align: right; min-height: 1.25rem; margin-top: 0.55rem; }
     .play {
-      justify-self: start; margin-top: 0.35rem; font-weight: 700; color: var(--bg); background: var(--ink);
+      display: inline-block; font-weight: 700; color: var(--bg); background: var(--ink);
       border-radius: 10px; padding: 0.6rem 1rem;
     }
 
@@ -340,7 +343,7 @@
           <div class="title"><h2>Pin Drop</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
           <p>A place pops up: Eiffel Tower, Karachi, K2. Spin the globe, drop your pin. Closest pin scores the most.</p>
           <ul class="facts"><li>1 to 8 players</li><li>World or Pakistan map</li><li>About 5 minutes a game</li></ul>
-          <span class="play">Play Pin Drop</span>
+          <div class="play-row"><span class="play">Play Pin Drop</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -356,7 +359,7 @@
           <div class="title"><h2>The Secret Sauce</h2><span class="new">NEW</span></div>
           <p>Coffee is in. Tea is out. Test a word and see if you can crack the secret rule before everyone else.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Word deduction</li><li>Human or bot judge</li></ul>
-          <span class="play">Play The Secret Sauce</span>
+          <div class="play-row"><span class="play">Play The Secret Sauce</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -406,7 +409,7 @@
           <div class="title"><h2>Pecking Order</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
           <p>Five things, one question: oldest to newest, smallest to biggest. Drag them into order before the clock runs out, then watch the answer slide in.</p>
           <ul class="facts"><li>1 to 12 players</li><li>Put things in order</li><li>About 5 minutes</li></ul>
-          <span class="play">Play Pecking Order</span>
+          <div class="play-row"><span class="play">Play Pecking Order</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -437,7 +440,7 @@
           <div class="title"><h2>Lowball</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
           <p>Everyone secretly plays a card for the prize. The lowest card nobody else played wins it, and matching cards cancel out.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Outguess your friends</li><li>About 5 minutes a game</li></ul>
-          <span class="play">Play Lowball</span>
+          <div class="play-row"><span class="play">Play Lowball</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -453,7 +456,7 @@
           <div class="title"><h2>The Liar</h2></div>
           <p>Everyone draws the same secret word, one line at a time. One of you doesn’t know it and is bluffing with every stroke. Find the liar.</p>
           <ul class="facts"><li>3 to 8 players</li><li>Drawing and bluffing</li><li>About 5 minutes a game</li></ul>
-          <span class="play">Play The Liar</span>
+          <div class="play-row"><span class="play">Play The Liar</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -475,7 +478,7 @@
           <div class="title"><h2>Ludo</h2><span class="beta">BETA</span></div>
           <p>The board game everyone grew up with. Roll a 6 to get out, race round the board, knock rivals back to their yard and bring every token home first. Your own house rules.</p>
           <ul class="facts"><li>2 to 4 players, or 2 vs 2</li><li>Board game</li><li>Bots to fill the board</li></ul>
-          <span class="play">Play Ludo</span>
+          <div class="play-row"><span class="play">Play Ludo</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -497,7 +500,7 @@
           <div class="title"><h2>Alzheimer’s</h2></div>
           <p>The player before you picks 12 things; each flashes for a moment and you doodle it in a box. Then a box lights up: what did you draw there?</p>
           <ul class="facts"><li>2 to 8 players</li><li>Drawing and memory</li><li>About 4 minutes a round</li></ul>
-          <span class="play">Play Alzheimer’s</span>
+          <div class="play-row"><span class="play">Play Alzheimer’s</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -518,7 +521,7 @@
           <div class="title"><h2>Forehead</h2></div>
           <p>Everyone has a secret card stuck on their forehead that everyone else can read. Ask yes-or-no questions and work out what yours says.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Questions and guessing</li><li>About 8 minutes a round</li></ul>
-          <span class="play">Play Forehead</span>
+          <div class="play-row"><span class="play">Play Forehead</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -543,7 +546,7 @@
           <div class="title"><h2>A to Zap</h2></div>
           <p>One player picks a letter and everyone races to fill in a name, a place, an animal and more that start with it. First to finish hits Zap!</p>
           <ul class="facts"><li>2 to 8 players</li><li>Words</li><li>About 15 minutes a game</li></ul>
-          <span class="play">Play A to Zap</span>
+          <div class="play-row"><span class="play">Play A to Zap</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -560,7 +563,7 @@
           <div class="title"><h2>Fast Fingers</h2></div>
           <p>Everyone types the same paragraph at the same moment. A wrong key doesn’t count, so type it first and type it right.</p>
           <ul class="facts"><li>1 to 8 players</li><li>Short, medium or long</li><li>Solo practice too</li></ul>
-          <span class="play">Play Fast Fingers</span>
+          <div class="play-row"><span class="play">Play Fast Fingers</span><span class="play-count"></span></div>
         </div>
       </a>
       <a class="card-credit ff-credit" href="https://www.linkedin.com/in/junaid-salman-9a6662208/" target="_blank" rel="noopener noreferrer">⌨️ Game Idea by <b>Junaid</b></a>
@@ -584,7 +587,7 @@
           <div class="title"><h2>Melon Burst</h2></div>
           <p>Guess the word letter by letter. Every wrong letter snaps another rubber band round your watermelon, and one too many makes it burst.</p>
           <ul class="facts"><li>1 to 8 players</li><li>Race, or pick words 1v1 / 2v2</li><li>Daily word and practice</li></ul>
-          <span class="play">Play Melon Burst</span>
+          <div class="play-row"><span class="play">Play Melon Burst</span><span class="play-count"></span></div>
         </div>
       </a>
       <a class="card-credit" href="https://www.linkedin.com/in/rijja-farhan-011381214/" target="_blank" rel="noopener noreferrer">🍉 Game Idea by <b>Rijja</b></a>
@@ -602,7 +605,7 @@
           <div class="title"><h2>Flipchip</h2></div>
           <p>Trap a line of your opponent’s chips between two of yours and they all flip to your colour. Most chips when the board fills up wins.</p>
           <ul class="facts"><li>2 players, others watch</li><li>Board game</li><li>Play the computer too</li></ul>
-          <span class="play">Play Flipchip</span>
+          <div class="play-row"><span class="play">Play Flipchip</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -619,7 +622,7 @@
           <div class="title"><h2>Rotten</h2></div>
           <p>Type a word with the letters to pass the banana on before it splats. Nobody knows when it will go off, so be quick. Last one standing wins.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Words, English or Roman Urdu</li><li>Daily puzzle and practice</li></ul>
-          <span class="play">Play Rotten</span>
+          <div class="play-row"><span class="play">Play Rotten</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -640,7 +643,7 @@
           <div class="title"><h2>Guesstimate</h2></div>
           <p>Count the dots, track the ball, eyeball the angle, split the line, time seconds in your head, cut a shape in half, balance the scale. Everyone gets the same puzzle; closest guess wins.</p>
           <ul class="facts"><li>1 to 8 players</li><li>Daily puzzle and practice</li><li>About 5 minutes</li></ul>
-          <span class="play">Play Guesstimate</span>
+          <div class="play-row"><span class="play">Play Guesstimate</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -655,7 +658,7 @@
           <div class="title"><h2>Thulla</h2></div>
           <p>The Pakistani card game. Get rid of your cards before your friends do. Can’t follow suit? Hit them with a thulla.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Cards</li><li>About 10 minutes a round</li></ul>
-          <span class="play">Play Thulla</span>
+          <div class="play-row"><span class="play">Play Thulla</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -670,7 +673,7 @@
           <div class="title"><h2>Lettuce Party</h2></div>
           <p>Race your friends to the same secret five-letter word. Watch their colours fill in live, never their letters.</p>
           <ul class="facts"><li>Up to 5 players</li><li>Words</li><li>A few minutes a round</li></ul>
-          <span class="play">Play Lettuce Party</span>
+          <div class="play-row"><span class="play">Play Lettuce Party</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
@@ -682,6 +685,24 @@
   </footer>
 </main>
 <script>
+  (async function () {
+    try {
+      const response = await fetch('/api/play-counts');
+      if (!response.ok) return;
+      const counts = await response.json();
+      const numbers = new Intl.NumberFormat('en');
+      for (const card of document.querySelectorAll('.games .game')) {
+        const game = new URL(card.href).pathname.split('/')[1];
+        const count = counts[game];
+        if (Number.isSafeInteger(count) && count >= 0) {
+          card.querySelector('.play-count').textContent = numbers.format(count) + (count === 1 ? ' play' : ' plays');
+        }
+      }
+    } catch {
+      // The cards still work when counts are unavailable.
+    }
+  })();
+
   // Dailies change at midnight UTC: say how long until the next ones, in the visitor's own time
   (function () {
     var el = document.getElementById('daily-reset');

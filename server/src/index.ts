@@ -2,7 +2,7 @@ import type { Env } from './env';
 import { GAMES } from './games';
 import { CODE_RE, randomCode } from './core/util';
 import { newGuest, verifyFirebase, verifyGuest } from './auth';
-import { crewTable, deletePlayer, mergePlayer, playerKey, playerStats } from './db/stats';
+import { crewTable, deletePlayer, gamePlayCounts, mergePlayer, playerKey, playerStats } from './db/stats';
 import { RATED_GAMES, ratingFor } from './db/ratings';
 import { handleDaily, rollDaily } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
@@ -74,6 +74,19 @@ async function requestIdentities(request: Request, env: Env) {
 
 async function api(request: Request, env: Env, ctx: ExecutionContext, parts: string[]): Promise<Response> {
   const [, area, a, b] = parts;   // ["api", area, ...]
+  if (area === 'play-counts' && !a && request.method === 'GET') {
+    const key = new URL('/api/play-counts', request.url).href;
+    const cached = await caches.default.match(key);
+    if (cached) return cached;
+    const counts = new Map(Object.keys(GAMES).map((game) => [game, 0]));
+    for (const { game, plays } of await gamePlayCounts(env.DB)) {
+      const previous = counts.get(game);
+      if (previous !== undefined) counts.set(game, previous + plays);
+    }
+    const response = Response.json(Object.fromEntries(counts), { headers: { 'Cache-Control': 'public, max-age=300' } });
+    ctx.waitUntil(caches.default.put(key, response.clone()).catch(() => undefined));
+    return response;
+  }
   if (area === 'guest' && request.method === 'POST') {
     // A signed guest id for someone who hasn't joined a room yet (daily puzzles, stats)
     const { token } = await newGuest(env.SERVER_SECRET || 'dev-only-secret-change-me');
