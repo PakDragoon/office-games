@@ -13,8 +13,8 @@ export const FREE_SECONDS = [5, 8, 12, 15, 20, 30];
 // Words game: seconds to type your word each turn
 export const WORD_SECONDS = [20, 30, 45, 60];
 export const CLUE = { maxChars: 24, maxWords: 2 };
-export const TIMES = { roleMs: 15000, handoffMs: 1400, voteMs: 45000, guessMs: 10000 };
-// Time game: seconds to talk it over once everyone has stopped the clock
+export const TIMES = { roleMs: 15000, handoffMs: 1400, answerMs: 30000, voteMs: 45000, guessMs: 10000 };
+// Time and Numbers: seconds to talk it over once everyone's answers are revealed
 export const DISCUSS_SECONDS = [60, 120, 180];
 // Time game: everyone stops their clock at once, or one at a time in a random order
 export const TIME_TURNS = ['all', 'turns'];
@@ -75,6 +75,22 @@ export function pickDecoy(category, word, rnd) {
   return pool.length ? pool[Math.floor(rnd() * pool.length)] : word;
 }
 
+// Numbers questions live on the server. Remember each pair by its index within the deck.
+export function pickNumberQuestion(count, used, rnd) {
+  const seen = new Set(used);
+  if (seen.size === count) seen.clear();
+  let remaining = Math.floor(rnd() * (count - seen.size));
+  for (let i = 0; i < count; i++) {
+    if (!seen.has(i) && remaining-- === 0) return { index: i, used: [...seen, i] };
+  }
+  throw new Error('Numbers deck has no available questions');
+}
+
+// Both cards share the same bounds, so validation cannot identify the decoy.
+export function cleanNumberAnswer(raw, { min, max }) {
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= min && raw <= max ? raw : null;
+}
+
 // ---------- Turns ----------
 
 // Pick the liar at random, but not the same person two games running (when there's a choice)
@@ -112,9 +128,9 @@ export function tally(votes) {
 // escaped: the liar wasn't the one accused (or the vote was split)
 // caught: the liar was accused and didn't guess the word
 // stolen: the liar was accused but guessed the word
-export function outcome({ liar, accused, guess, word }) {
+export function outcome({ liar, accused, guess, word, canSteal = true }) {
   if (accused !== liar) return 'escaped';
-  return guess === word ? 'stolen' : 'caught';
+  return canSteal && guess === word ? 'stolen' : 'caught';
 }
 
 export const POINTS = { catch: 2, correctVote: 1, escape: 3, steal: 2 };

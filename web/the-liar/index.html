@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Everyone draws the same secret word, gives a word about it, or stops a hidden clock at a secret time. One of you doesn't know it. Find the liar.">
+  <meta name="description" content="Draw a word, give a clue, stop a hidden clock or answer a question with a number. One player gets a different card. Find the liar.">
   <title>The Liar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b1e3a'/><path d='M7 21c4-9 8 3 12-6 2-4 5-2 6 0' fill='none' stroke='%23e0566e' stroke-width='3' stroke-linecap='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,11 +34,11 @@
         <span class="logo-row" id="logo-row" aria-hidden="true"></span>
         <span class="logo-sub" aria-hidden="true">draw it or say it, one of you is lying</span>
       </h1>
-      <p class="lede">Everyone gets the same secret word and takes turns to draw it, or to say one word about it, or the same secret time to stop a hidden clock at. One of you doesn’t know it and is bluffing. Find the liar.</p>
+      <p class="lede">Draw a word, give a clue, stop a hidden clock or answer a question with a number. One player gets a different card. Can you find the liar?</p>
       <label class="field">Your name
         <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
       </label>
-      <button class="news-note" type="button" data-open="rules"><span class="new-chip">NEW</span> <b>The liar doesn’t know:</b> a host setting where the liar gets a close word and has no idea they’re the liar.</button>
+      <button class="news-note" type="button" data-open="rules"><span class="new-chip">NEW</span> <b>Numbers:</b> everyone answers in secret. The liar gets a different question.</button>
       <p class="error" id="home-error" role="alert"></p>
       <button class="btn link" type="button" data-open="rules">How to play</button>
     </div>
@@ -59,10 +59,10 @@
       <section class="choice steps">
         <h2>How a game goes</h2>
         <ol class="step-list">
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M12 13h8M12 18h5"/></svg><b>Get your card</b><span>A secret word, or “you are the liar”.</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c5-10 9 2 14-7 2-4 4-3 6-1"/><circle cx="26" cy="16" r="1.6"/></svg><b>Draw or say a word</b><span>3 rounds, one turn each: a line on the drawing, or a word.</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 16l5 5 9-11"/><rect x="4" y="4" width="24" height="24" rx="5"/></svg><b>Vote</b><span>Point at the liar. Majority decides.</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="6"/><path d="M8 27c1.5-5 4.5-7 8-7s6.5 2 8 7"/><path d="M13 12.5h.01M19 12.5h.01"/></svg><b>Last chance</b><span>A caught liar can still steal it by naming the word.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M12 13h8M12 18h5"/></svg><b>Get your card</b><span>Hold to read your private card.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c5-10 9 2 14-7 2-4 4-3 6-1"/><circle cx="26" cy="16" r="1.6"/></svg><b>Play the round</b><span>Draw, give a clue, stop the clock or type a number.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 16l5 5 9-11"/><rect x="4" y="4" width="24" height="24" rx="5"/></svg><b>Vote</b><span>Vote for whoever you think has the different card.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="6"/><path d="M8 27c1.5-5 4.5-7 8-7s6.5 2 8 7"/><path d="M13 12.5h.01M19 12.5h.01"/></svg><b>Last chance</b><span>In Draw and Words, a caught liar can steal it by naming the word.</span></li>
         </ol>
       </section>
     </div>
@@ -86,10 +86,11 @@
       <div id="host-settings" class="host-settings" hidden>
         <div class="setting">
           <span class="setting-label">Game</span>
-          <div class="seg" id="set-play" role="group" aria-label="Game">
+          <div class="seg four" id="set-play" role="group" aria-label="Game">
             <button type="button" data-value="draw"><b>Draw</b><small>Add to one shared drawing</small></button>
             <button type="button" data-value="words"><b>Words</b><small>Type a word about it</small></button>
             <button type="button" data-value="time"><b>Time</b><small>Stop a hidden clock</small></button>
+            <button type="button" data-value="numbers"><b>Numbers <span class="new-chip">NEW</span></b><small>Answer a question</small></button>
           </div>
         </div>
         <div class="setting" id="mode-setting">
@@ -103,7 +104,7 @@
           <span class="setting-label">The liar</span>
           <div class="seg two" id="set-knows" role="group" aria-label="The liar">
             <button type="button" data-value="yes"><b>Knows</b><small>Sees “You are the liar”</small></button>
-            <button type="button" data-value="no"><b>Doesn’t know <span class="new-chip">NEW</span></b><small>Gets a close word, thinks it’s theirs</small></button>
+            <button type="button" data-value="no"><b>Doesn’t know</b><small>Gets a card that looks like yours</small></button>
           </div>
         </div>
         <div class="setting" id="turns-setting">
@@ -187,7 +188,7 @@
   <div class="arena">
     <section class="desk">
       <div class="desk-head">
-        <span class="muted">Category</span>
+        <span class="muted" id="category-label">Category</span>
         <b id="category"></b>
         <span class="spectator-note" id="spectator-note" hidden>You joined mid-game. You’ll play from the next game.</span>
       </div>
@@ -205,6 +206,20 @@
             <p class="time-status" id="time-status" aria-live="polite"></p>
             <ul class="time-roster" id="time-roster"></ul>
             <p class="small-note muted" id="time-roster-note"></p>
+          </div>
+          <div class="time-play" id="number-play" hidden>
+            <button class="peek" id="number-peek" type="button" aria-label="Hold to see your card">
+              <span class="peek-cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Hold to see your card</span>
+              <span class="peek-secret" id="number-secret"></span>
+            </button>
+            <form class="number-form" id="number-form" autocomplete="off" hidden>
+              <label class="sr-only" for="number-input">Your answer</label>
+              <input class="text-input" id="number-input" type="number" inputmode="decimal" step="any" enterkeyhint="send" placeholder="Your answer" aria-describedby="number-range" required>
+              <button class="btn primary" id="number-send" type="submit">Lock in</button>
+              <p class="small-note muted" id="number-range"></p>
+            </form>
+            <p class="time-status" id="number-status" aria-live="polite"></p>
+            <ul class="time-roster" id="number-roster"></ul>
           </div>
           <div class="time-results" id="time-results" hidden></div>
         </div>
@@ -269,7 +284,7 @@
           <h2 id="result-title"></h2>
           <p id="result-sub"></p>
         </div>
-        <div class="reveal-row">
+        <div class="reveal-row" id="result-reveal">
           <div><span class="muted" id="result-word-label">The word</span><b class="reveal-word" id="result-word"></b></div>
           <div><span class="muted">The liar</span><b class="reveal-liar" id="result-liar"></b></div>
           <div class="reveal-decoy" id="result-decoy-box" hidden><span class="muted" id="result-decoy-label">The liar’s word</span><b class="reveal-word" id="result-decoy"></b></div>
@@ -376,9 +391,9 @@
 
 <section class="sheet-panel wide" id="rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
   <header><h2 id="rules-title">How to play</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <p>3 to 8 players. Everyone gets the same secret word, except one player: <b>the liar</b>, who only sees the category.</p>
-  <p>The host picks the game: <b>Draw</b>, <b>Words</b> or <b>Time</b>.</p>
+  <p>3 to 8 players. One player is <b>the liar</b> and gets a different card. The host picks <b>Draw</b>, <b>Words</b>, <b>Time</b> or <b>Numbers</b>.</p>
   <h3>Draw</h3>
+  <p>Everyone gets the same secret word, except the liar, who sees its category.</p>
   <p>Players take turns adding to one shared drawing, in an order picked at random (the liar is never first). There are 3 rounds in the same order. Depending on the room, a turn is <b>one line</b> (pen down, draw, lift) or <b>free drawing</b> for a set time (press <b>Done drawing</b> to finish early). Every player draws in their own colour.</p>
   <p>Draw enough to prove you know the word, but not so much that the liar can work it out.</p>
   <h3>Words</h3>
@@ -388,14 +403,16 @@
   <p>Instead of a word, everyone gets a secret time, like <b>6.71 s</b>. The liar only gets a range it’s somewhere in, like <b>3 to 9 s</b>. Everyone presses <b>Start</b>, counts in their head (no clock is shown) and presses <b>Stop</b> at their time.</p>
   <p>The host picks <b>All at once</b> (everyone counts together) or <b>Turn by turn</b>: one player at a time in a random order while everyone watches, and each stop goes up on the timeline as soon as it’s made. The liar never goes first.</p>
   <p>When everyone has stopped, all the times go up and you get 60, 120 or 180 seconds (host setting) to talk it over. Press <b>Ready to vote</b> to cut it short (everyone but one is enough). The liar’s stop is a guess, so look for the odd one out, but people who know the time miss too. There’s no last chance in Time: a caught liar is caught.</p>
+  <h3>Numbers</h3>
+  <p>Everyone answers a question with a number. The liar always gets a different question. You have 30 seconds to lock in one answer. Then everyone sees the real question and all the answers. Ask how people chose their numbers, then vote for the liar.</p>
   <h3>Room chat</h3>
-  <p>Talk in the lobby, during the turns, in the discussion, during the vote and after the game. It’s closed while you read your card, while the clock runs in Time and during the liar’s last guess. You can’t type your own word in chat while a game is on.</p>
+  <p>Talk in the lobby, during Draw and Words turns, in the discussion, during the vote and after the game. You can’t type your own secret word in chat while a game is on.</p>
   <h3>The liar doesn’t know</h3>
-  <p>A host setting for every game. The liar doesn’t see “You are the liar”: they get a <b>close word</b> instead (<i>coffee</i> when everyone else has <i>tea</i>), or in Time a time 1.5 to 3 s away from everyone else’s, and play it as if it were theirs. Nobody knows who the liar is, not even the liar, so anyone may go first. If they’re caught, the guess is where they find out. Points are the same.</p>
+  <p>With this host setting, the liar sees a regular card with a similar word, a nearby time or a different question. Anyone may go first in modes with turns.</p>
   <h3>Voting</h3>
-  <p>After round 3, or earlier if everyone but one presses <b>Ready to vote</b>, everyone votes for who they think the liar is. Point at a name to see only their lines or words. The most votes is accused; a tie means nobody is.</p>
+  <p>When the turns or discussion end, everyone votes for who they think the liar is. Press <b>Ready to vote</b> to start sooner. The player with the most votes is accused. A tie means nobody is accused.</p>
   <h3>Last chance</h3>
-  <p>If the liar is caught, they get one try to pick the secret word from 12 options. Right, and they steal the win. (Not in Time.)</p>
+  <p>In Draw and Words, a caught liar gets one try to pick the secret word from 12 options. A correct guess steals the win.</p>
   <h3>Points</h3>
   <ul class="rule-points">
     <li><b>Liar caught:</b> everyone else gets 2.</li>

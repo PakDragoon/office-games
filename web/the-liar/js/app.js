@@ -12,8 +12,8 @@ import { wirePublic, paintPublic, publicLine } from '../../shared/public.js';
    Players take turns adding to one shared drawing, or (the Words game) saying one word
    about it (3 rounds, same order), then vote. In the Time game everyone stops a hidden
    clock at a secret time (the liar only knows a range), then the times are shown and
-   everyone talks it over before the vote.
-   The game runs on the server (server/src/games). It It picks the word and the liar,
+   everyone talks it over before the vote. In Numbers, everyone answers a private question.
+   The game runs on the server (server/src/games). It picks the prompt and the liar,
    sends each player only their own card, relays the ink live and counts the votes.
    This page draws the view it sends and passes on what you do.
    ========================================================= */
@@ -39,11 +39,12 @@ const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, 
 if (!E.FREE_SECONDS.includes(ROOM_PREFS.seconds)) ROOM_PREFS.seconds = 8;
 if (!E.WORD_SECONDS.includes(ROOM_PREFS.wordSeconds)) ROOM_PREFS.wordSeconds = 30;
 if (!E.DISCUSS_SECONDS.includes(ROOM_PREFS.discussSeconds)) ROOM_PREFS.discussSeconds = 60;
-if (!['draw', 'words', 'time'].includes(ROOM_PREFS.play)) ROOM_PREFS.play = 'draw';
+if (!['draw', 'words', 'time', 'numbers'].includes(ROOM_PREFS.play)) ROOM_PREFS.play = 'draw';
 if (!E.TIME_TURNS.includes(ROOM_PREFS.timeTurns)) ROOM_PREFS.timeTurns = 'all';
 ROOM_PREFS.liarKnows = ROOM_PREFS.liarKnows !== false;
 const wordsGame = (st) => st && st.play === 'words';
 const timeGame = (st) => st && st.play === 'time';
+const numbersGame = (st) => st && st.play === 'numbers';
 const timeTurns = (st) => timeGame(st) && st.timeTurns === 'turns';
 // "The liar doesn't know": rooms without the setting are "knows"
 const liarKnows = (st) => !st || st.liarKnows !== false;
@@ -254,6 +255,10 @@ function applyState(v) {
   S.view = v;
   const mine = me(v);
   if (!mine) return;
+  if (mine.isHost && !S.isHost && !S.creating) {
+    Object.assign(ROOM_PREFS, v.settings);
+    saveRoomPrefs();
+  }
   S.isHost = Boolean(mine.isHost);
   S.code = v.code;
   placeChat(v);
@@ -282,6 +287,7 @@ function applyState(v) {
     S.voteNowOn = false;
     S.timeStart = null;
     S.myStop = null;
+    $('number-form').reset();
     // Keep a drawing that just arrived for this game (joining mid-game); otherwise clean paper
     if (S.drawingGame !== v.game) sheet.clear();
     S.drawingGame = v.game;
@@ -336,7 +342,7 @@ function runClock(endsAt, totalMs) {
   clockTimer = setInterval(tick, 200);
 }
 
-const PHASE_LABEL = { role: 'Your card', draw: '', time: 'Stop the clock', discuss: 'Talk it over', vote: 'Vote', guess: 'Last chance', result: 'Result' };
+const PHASE_LABEL = { role: 'Your card', draw: '', time: 'Stop the clock', answer: 'Answer', discuss: 'Talk it over', vote: 'Vote', guess: 'Last chance', result: 'Result' };
 
 function renderGame(v) {
   const mine = me(v);
@@ -347,9 +353,13 @@ function renderGame(v) {
   $('spectator-note').hidden = !spectator;
   const words = wordsGame(v.settings);
   const timed = timeGame(v.settings);
-  // Progress: three rounds and the vote (Time: the clock, the talk and the vote)
-  const steps = timed ? 3 : 4;
-  const stage = v.status === 'role' ? -1 : v.status === 'draw' ? v.round : v.status === 'time' ? 0 : v.status === 'discuss' ? 1 : steps - 1;
+  const numbers = numbersGame(v.settings);
+  const simultaneous = timed || numbers;
+  $('category-label').textContent = numbers ? 'Game' : 'Category';
+  // Progress: three rounds and the vote, or one answer, discussion and vote
+  const steps = simultaneous ? 3 : 4;
+  const stage = v.status === 'role' ? -1 : v.status === 'draw' ? v.round
+    : ['time', 'answer'].includes(v.status) ? 0 : v.status === 'discuss' ? 1 : steps - 1;
   $('progress').innerHTML = Array.from({ length: steps }, (_, i) => `<i class="${i < stage ? 'done' : i === stage ? 'now' : ''}${i === steps - 1 ? ' vote' : ''}"></i>`).join('');
 
   // The clock follows whatever deadline the phase has
@@ -360,7 +370,7 @@ function renderGame(v) {
     if (v.endsIn > 0 && v.status !== 'time') {
       const total = v.status === 'draw'
         ? wordsGame(v.settings) ? v.settings.wordSeconds * 1000 : (v.settings.mode === 'stroke' ? (v.strokeLive ? E.STROKE.maxMs : E.STROKE.startMs) : v.settings.seconds * 1000)
-        : { role: E.TIMES.roleMs, vote: E.TIMES.voteMs, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
+        : { role: E.TIMES.roleMs, answer: E.TIMES.answerMs, vote: E.TIMES.voteMs, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
       runClock(performance.now() + v.endsIn, total);
     } else {
       stopClock();
@@ -368,28 +378,30 @@ function renderGame(v) {
   }
 
   $('role-overlay').hidden = v.status !== 'role';
-  $('draw-panel').hidden = !['draw', 'time', 'discuss'].includes(v.status);
+  $('draw-panel').hidden = !['draw', 'time', 'answer', 'discuss'].includes(v.status);
   $('vote-panel').hidden = v.status !== 'vote';
   $('guess-panel').hidden = v.status !== 'guess';
   $('result-panel').hidden = v.status !== 'result';
-  $('my-card').hidden = spectator || v.status === 'result' || v.status === 'role';
+  $('my-card').hidden = spectator || ['result', 'role', 'answer'].includes(v.status);
   $('sheet-host').classList.toggle('voting', v.status === 'vote');
-  $('sheet-host').hidden = words || timed;
+  $('sheet-host').hidden = words || simultaneous;
   $('clue-board').hidden = !words;
-  $('time-board').hidden = !timed;
-  $('result-tools').hidden = words || timed;
-  $('vote-tip').textContent = timed ? 'Point at a name to see only their time.' : words ? 'Point at a name to see only their words.' : 'Point at a name to see only their lines.';
+  $('time-board').hidden = !simultaneous;
+  $('result-tools').hidden = words || simultaneous;
+  $('vote-tip').textContent = numbers ? 'Point at a name to see only their answer.'
+    : timed ? 'Point at a name to see only their time.' : words ? 'Point at a name to see only their words.' : 'Point at a name to see only their lines.';
   if (words) renderClues(v);
   if (timed) renderTime(v);
+  if (numbers) renderNumbers(v);
   if (!(words && v.status === 'draw' && v.drawer === S.myId)) $('clue-form').hidden = true;
 
   if (v.status === 'role') renderRole(v);
   if (v.status === 'draw') renderDraw(v);
-  else if (v.status === 'time' || v.status === 'discuss') {
+  else if (['time', 'answer', 'discuss'].includes(v.status)) {
     stopPen();
     // Turn by turn keeps its own hand-off banner up for the turn's first moment
     if (v.status !== 'time' || !timeTurns(v.settings)) $('handoff').hidden = true;
-    renderTimePanel(v);
+    renderDiscussionPanel(v);
   }
   else { stopPen(); $('handoff').hidden = true; $('sheet-host').classList.remove('my-turn'); $('clue-board').classList.remove('my-turn'); }
   if (v.status === 'vote') renderVote(v);
@@ -406,8 +418,9 @@ function renderGame(v) {
 const chatPanel = $('room-chat');
 const CHAT = { entries: [], unread: 0, draft: null, timer: 0, placed: '' };
 const CHAT_CLOSED = {
-  role: 'Chat opens once everyone has seen their card.',
+  role: 'Chat is closed while everyone reads their card.',
   time: 'Chat is closed while the clock runs.',
+  answer: 'Chat opens after the answers are revealed.',
   guess: 'Chat is closed during the liar’s last guess.',
 };
 
@@ -492,6 +505,10 @@ $('chat-form').addEventListener('submit', (e) => {
 function cardHTML(secret) {
   if (!secret) return '';
   if (secret.spectator) return '<span class="card-k">Watching</span><b>You’ll play next game</b>';
+  if (secret.question) {
+    const heading = secret.liar ? '<b class="liar-word">You are the liar</b>' : '<span class="card-k">Your question</span>';
+    return `${heading}<b class="card-question">${esc(secret.question)}</b>${secret.unit ? `<span class="card-cat">Answer in ${esc(secret.unit)}</span>` : ''}`;
+  }
   if (secret.range) return `<span class="card-k">You are</span><b class="liar-word">the liar</b><span class="card-cat">The time is between ${secret.range[0]} and ${secret.range[1]} s</span>`;
   if (typeof secret.time === 'number') return `<span class="card-k">Your time</span><b>${esc(E.fmtSecs(secret.time))}</b><span class="card-cat">Stop the clock exactly then</span>`;
   if (secret.liar) return `<span class="card-k">You are</span><b class="liar-word">the liar</b><span class="card-cat">Category: ${esc(secret.category)}</span>`;
@@ -503,8 +520,15 @@ function renderCard() {
   $('card-secret').innerHTML = html;
   $('role-secret').innerHTML = html;
   $('time-secret').innerHTML = html;
+  $('number-secret').innerHTML = html;
   const liarTip = S.secret && S.secret.liar;
   const words = S.view && wordsGame(S.view.settings);
+  if (S.view && numbersGame(S.view.settings)) {
+    $('role-tip').textContent = liarTip
+      ? 'You have a different question. Give a believable answer and blend in when the numbers go up.'
+      : 'One player has a different question. Answer yours and see who can explain their number.';
+    return;
+  }
   if (S.view && !liarKnows(S.view.settings)) {
     // Everyone sees the same tip: nobody, the liar included, knows who it is
     $('role-tip').textContent = timeGame(S.view.settings)
@@ -535,6 +559,7 @@ function holdToPeek(btn) {
 holdToPeek($('card-peek'));
 holdToPeek($('role-peek'));
 holdToPeek($('time-peek'));
+holdToPeek($('number-peek'));
 
 /* ---------- Role card ---------- */
 function renderRole(v) {
@@ -742,6 +767,7 @@ function renderTime(v) {
   const mine = me(v);
   const playing = v.status === 'time';
   $('time-play').hidden = !playing;
+  $('number-play').hidden = true;
   $('time-results').hidden = playing;
   $('time-board').classList.toggle('results', !playing);
   if (playing && timeTurns(v.settings)) return renderTimeTurn(v);
@@ -829,6 +855,32 @@ function renderTimeRoster(v, seeDone) {
 const VERDICTS = [[0.2, 'Spot on'], [0.5, 'Close'], [1.5, 'A bit off'], [Infinity, 'Way off']];
 const verdict = (miss) => VERDICTS.find(([d]) => miss <= d)[1];
 
+function timelinePins(pinned, values, x, format, liarId, gapPx) {
+  // Stack pins into lanes so labels never overlap: a lane is free once its last pin is far enough left
+  const width = $('time-results').clientWidth || 600;
+  const gap = (100 * gapPx) / Math.max(1, width - 14);
+  const lanes = [];
+  const lane = new Map();
+  for (const p of pinned) {
+    const px = x(values[p.id]);
+    let i = lanes.findIndex((last) => px - last >= gap);
+    if (i < 0) { i = lanes.length; lanes.push(px); } else lanes[i] = px;
+    lane.set(p.id, i);
+  }
+  const LANE = 46;
+  const n = Math.max(1, lanes.length);
+  const pins = pinned.map((p) => {
+    const px = x(values[p.id]);
+    const top = (n - 1 - lane.get(p.id)) * LANE;
+    const liar = p.id === liarId;
+    return `<div class="tl-pin pc${p.color}${liar ? ' liar' : ''}" data-pid="${esc(p.id)}">
+        <i class="tl-stem" style="left:${px}%;top:${top + 38}px"></i>
+        <span class="tl-chip" style="left:${px}%;top:${top}px;transform:translateX(-${px}%)"><b>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${liar ? ' <em>liar</em>' : ''}</b><span>${esc(format(values[p.id]))}</span></span>
+        <i class="tl-dot" style="left:${px}%"></i></div>`;
+  }).join('');
+  return { pins, height: n * LANE };
+}
+
 // Everyone's stop as a pin on one timeline (a ruler of seconds). At the result the target and
 // the liar's range go on the same ruler, and a list ranks everyone by how close they got.
 function renderTimeResults(v, { soFar = false } = {}) {
@@ -842,28 +894,7 @@ function renderTimeResults(v, { soFar = false } = {}) {
   const step = top > 14 ? 2 : 1;
   const max = Math.ceil((top * 1.05) / step) * step;
   const x = (n) => Math.max(0, Math.min(100, (n / max) * 100));
-  // Stack pins into lanes so labels never overlap: a lane is free once its last pin is far enough left
-  const width = $('time-board').clientWidth || 600;
-  const gap = Math.min(48, (100 * 96) / width);
-  const lanes = [];
-  const lane = new Map();
-  for (const p of pinned) {
-    const px = x(stops[p.id]);
-    let i = lanes.findIndex((last) => px - last >= gap);
-    if (i < 0) { i = lanes.length; lanes.push(px); } else lanes[i] = px;
-    lane.set(p.id, i);
-  }
-  const LANE = 46;
-  const n = Math.max(1, lanes.length);
-  const pins = pinned.map((p) => {
-    const px = x(stops[p.id]);
-    const top = (n - 1 - lane.get(p.id)) * LANE;
-    const liar = t && p.id === v.liar;
-    return `<div class="tl-pin pc${p.color}${liar ? ' liar' : ''}" data-pid="${esc(p.id)}">
-        <i class="tl-stem" style="left:${px}%;top:${top + 38}px"></i>
-        <span class="tl-chip" style="left:${px}%;top:${top}px;transform:translateX(-${px}%)"><b>${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}${liar ? ' <em>liar</em>' : ''}</b><span>${esc(E.fmtSecs(stops[p.id]))}</span></span>
-        <i class="tl-dot" style="left:${px}%"></i></div>`;
-  }).join('');
+  const { pins, height } = timelinePins(pinned, stops, x, E.fmtSecs, t ? v.liar : null, 96);
   const ticks = [];
   const every = max / step > 12 ? 2 : 1;
   for (let i = 0; i * step <= max; i++) ticks.push(`<i class="tl-tick${i % every ? ' minor' : ''}" style="left:${x(i * step)}%">${i % every ? '' : `<span>${i * step}</span>`}</i>`);
@@ -873,7 +904,7 @@ function renderTimeResults(v, { soFar = false } = {}) {
       : `<i class="tl-range" style="left:${x(t.lo)}%;width:${x(t.hi) - x(t.lo)}%"><span>Liar’s range ${t.lo}–${t.hi} s</span></i>`}
       <i class="tl-target" style="left:${x(t.target)}%"><span style="transform:translateX(-${x(t.target)}%)">Target ${esc(E.fmtSecs(t.target))}</span></i>` : '';
   const timeline = `<div class="tl${t ? ' with-target' : ''}">
-      <div class="tl-lanes" style="height:${n * LANE}px">${marks}${pins}</div>
+      <div class="tl-lanes" style="height:${height}px">${marks}${pins}</div>
       <div class="tl-axis">${ticks.join('')}<span class="tl-unit">seconds</span></div></div>`;
   const noStop = missing.length && !soFar ? `<p class="tl-missing">No stop: ${missing.map((p) => `<span class="pc${p.color}">${esc(p.name)}</span>`).join(', ')}</p>` : '';
   let list = '';
@@ -896,7 +927,74 @@ function renderTimeResults(v, { soFar = false } = {}) {
   highlight(litId);
 }
 
-function renderTimePanel(v) {
+function renderNumbers(v) {
+  const answering = v.status === 'answer';
+  $('time-play').hidden = true;
+  $('number-play').hidden = !answering;
+  $('time-results').hidden = !v.numbers;
+  $('time-board').classList.toggle('results', Boolean(v.numbers));
+  if (v.numbers) return renderNumberResults(v);
+  if (!answering) return;
+
+  const mine = me(v);
+  const secret = S.secret;
+  const canAnswer = mine.inGame && !mine.answered && secret?.game === v.game && Boolean(secret.question);
+  $('number-peek').hidden = !mine.inGame;
+  $('number-form').hidden = !canAnswer;
+  $('number-send').disabled = !canAnswer;
+  if (canAnswer) {
+    $('number-input').min = secret.min;
+    $('number-input').max = secret.max;
+    $('number-range').textContent = `Enter ${secret.min}–${secret.max}${secret.unit ? ` ${secret.unit}` : ''}.`;
+  }
+  $('number-status').textContent = !mine.inGame ? 'The players are answering their questions.'
+    : mine.answered ? 'Answer locked in. Waiting for the others…' : '';
+  $('number-roster').innerHTML = v.players.filter((p) => p.inGame).map((p) => {
+    const [state, label] = !active(p) ? ['off', 'Away'] : p.answered ? ['done', 'Done ✓'] : ['wait', 'Answering…'];
+    return `<li class="pc${p.color} ${state}"><i class="pen-dot"></i><span class="nm">${esc(p.name)}${p.id === S.myId ? ' (you)' : ''}</span><span class="st">${label}</span></li>`;
+  }).join('');
+}
+
+$('number-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (S.view?.status !== 'answer' || $('number-form').hidden) return;
+  const value = E.cleanNumberAnswer($('number-input').valueAsNumber, S.secret);
+  if (value !== null) {
+    toHost({ t: 'answer', value });
+    $('number-send').disabled = true;
+  }
+});
+
+function renderNumberResults(v) {
+  const { answers, question, unit } = v.numbers;
+  const players = v.players.filter((p) => p.inGame);
+  const pinned = players.filter((p) => Object.hasOwn(answers, p.id)).sort((a, b) => answers[a.id] - answers[b.id]);
+  const missing = players.filter((p) => !Object.hasOwn(answers, p.id));
+  let timeline = '';
+  if (pinned.length) {
+    const first = answers[pinned[0].id];
+    const last = answers[pinned.at(-1).id];
+    const rough = Math.max(1e-9, (last - first) / 4 || 1);
+    const base = 10 ** Math.floor(Math.log10(rough));
+    const step = [1, 2, 5, 10].find((n) => n * base >= rough) * base;
+    const lo = Math.floor(first / step) * step;
+    const intervals = Math.max(1, Math.ceil((last - lo) / step));
+    const x = (n) => Math.max(0, Math.min(100, (n - lo) / (intervals * step) * 100));
+    const { pins, height } = timelinePins(pinned, answers, x, String, v.liar, 132);
+    const ticks = Array.from({ length: intervals + 1 }, (_, i) =>
+      `<i class="tl-tick" style="left:${i / intervals * 100}%"><span>${Number((lo + i * step).toPrecision(13))}</span></i>`).join('');
+    timeline = `<div class="tl number-line">
+        <div class="tl-lanes" style="height:${height}px">${pins}</div>
+        <div class="tl-axis">${ticks}${unit ? `<span class="tl-unit">${esc(unit)}</span>` : ''}</div>
+      </div>`;
+  }
+  const noAnswer = missing.length ? `<p class="tl-missing">No answer: ${missing.map((p) =>
+    `<span class="pc${p.color}" data-pid="${esc(p.id)}">${esc(p.name)}</span>`).join(', ')}</p>` : '';
+  $('time-results').innerHTML = `<p class="time-k">${esc(question)}</p>${timeline}${noAnswer}`;
+  highlight(litId);
+}
+
+function renderDiscussionPanel(v) {
   const mine = me(v);
   const talking = v.status === 'discuss';
   const box = $('turn-status');
@@ -908,6 +1006,10 @@ function renderTimePanel(v) {
       : mine.inGame ? 'Stop your clock' : 'Everyone is timing';
   $('turn-sub').textContent = talking ? 'Who stopped like they didn’t know the time? Then vote.'
     : turns ? 'One at a time. Each stop goes up as soon as it’s made' : 'The times go up when everyone has stopped';
+  if (numbersGame(v.settings)) {
+    $('turn-title').textContent = talking ? 'Talk it over' : 'Answer in secret';
+    $('turn-sub').textContent = talking ? 'Ask each other how you chose your numbers.' : 'Answers go up together.';
+  }
   $('turn-done').hidden = true;
   $('order-list').innerHTML = '';
   const vn = $('vote-now');
@@ -950,7 +1052,11 @@ $('time-results').addEventListener('pointerleave', () => highlight(null));
 let timeResize = 0;
 window.addEventListener('resize', () => {
   clearTimeout(timeResize);
-  timeResize = setTimeout(() => { if (S.view && timeGame(S.view.settings) && !$('time-results').hidden) renderTimeResults(S.view); }, 150);
+  timeResize = setTimeout(() => {
+    if (!S.view || $('time-results').hidden) return;
+    if (timeGame(S.view.settings)) renderTimeResults(S.view, { soFar: S.view.status === 'time' });
+    if (S.view.numbers) renderNumberResults(S.view);
+  }, 150);
 });
 
 /* ---------- Voting ---------- */
@@ -1011,8 +1117,9 @@ function renderResult(v) {
   const isLiar = v.liar === S.myId;
   const mine = me(v);
   const timed = timeGame(v.settings);
+  const numbers = v.numbers;
   const head = {
-    caught: ['Caught!', timed ? `${liarName} was the liar.` : `${liarName} was the liar and couldn’t name the word.`],
+    caught: ['Caught!', timed || numbers ? `${liarName} was the liar.` : `${liarName} was the liar and couldn’t name the word.`],
     stolen: ['Stolen!', `${liarName} was caught but named the word.`],
     escaped: ['The liar got away', v.accused ? `You voted out ${nameOf(v, v.accused)}. ${liarName} was the liar.` : `The vote was split. ${liarName} was the liar.`],
   }[v.result];
@@ -1020,13 +1127,14 @@ function renderResult(v) {
   $('result-head').className = `result-head ${mine.inGame ? (won ? 'won' : 'lost') : ''}`;
   $('result-title').textContent = head[0];
   $('result-sub').textContent = head[1];
-  $('result-word-label').textContent = timed ? 'The time' : 'The word';
-  $('result-word').textContent = timed ? (v.time ? E.fmtSecs(v.time.target) : '') : cap(v.word);
+  $('result-word-label').textContent = numbers ? 'The real question' : timed ? 'The time' : 'The word';
+  $('result-word').textContent = numbers ? numbers.question : timed ? (v.time ? E.fmtSecs(v.time.target) : '') : cap(v.word);
+  $('result-reveal').classList.toggle('questions', Boolean(numbers));
   $('result-liar').innerHTML = `<span class="pen-dot pc${colorOf(v, v.liar)}"></span>${esc(liarName)}${isLiar ? ' (you)' : ''}`;
-  // The liar didn't know: show what they were given instead
-  const decoy = timed ? (v.time && typeof v.time.decoy === 'number' ? E.fmtSecs(v.time.decoy) : '') : v.decoy ? cap(v.decoy) : '';
+  const decoy = numbers ? numbers.decoy
+    : timed ? (v.time && typeof v.time.decoy === 'number' ? E.fmtSecs(v.time.decoy) : '') : v.decoy ? cap(v.decoy) : '';
   $('result-decoy-box').hidden = !decoy;
-  $('result-decoy-label').textContent = timed ? 'The liar’s time' : 'The liar’s word';
+  $('result-decoy-label').textContent = numbers ? 'The liar’s question' : timed ? 'The liar’s time' : 'The liar’s word';
   $('result-decoy').textContent = decoy;
   const rows = v.players.filter((p) => p.inGame).map((p) => {
     const target = v.votes[p.id];
@@ -1079,7 +1187,7 @@ $('result-votes').addEventListener('pointerover', (e) => {
   if (p) highlight(p.id);
 });
 $('result-votes').addEventListener('pointerleave', () => highlight(null));
-$('next-game').addEventListener('click', () => { if (S.isHost) hostStartGame(); });
+$('next-game').addEventListener('click', () => { if (S.isHost) toHost({ t: 'begin' }); });
 $('to-lobby').addEventListener('click', () => { if (S.isHost) hostBackToLobby(); });
 
 function renderScores(v) {
@@ -1145,14 +1253,15 @@ function paintRoomSettings() {
   paintAllCats();
   const words = ROOM_PREFS.play === 'words';
   const timed = ROOM_PREFS.play === 'time';
-  $('mode-setting').hidden = words || timed;
+  const simultaneous = timed || numbersGame(ROOM_PREFS);
+  $('mode-setting').hidden = words || simultaneous;
   $('word-seconds-field').hidden = !words;
   $('set-word-seconds').value = String(ROOM_PREFS.wordSeconds);
-  $('discuss-field').hidden = !timed;
+  $('discuss-field').hidden = !simultaneous;
   $('turns-setting').hidden = !timed;
   $('set-discuss').value = String(ROOM_PREFS.discussSeconds);
-  $('cats-setting').hidden = timed;
-  $('seconds-field').hidden = words || timed || ROOM_PREFS.mode !== 'free';
+  $('cats-setting').hidden = simultaneous;
+  $('seconds-field').hidden = words || simultaneous || ROOM_PREFS.mode !== 'free';
   $('set-seconds').value = String(ROOM_PREFS.seconds);
   const picking = ROOM_PREFS.categories.length > 0;
   $('cat-picks').hidden = !picking;
@@ -1161,6 +1270,13 @@ function paintRoomSettings() {
 }
 
 function settingsLines(st) {
+  if (numbersGame(st)) {
+    return [
+      '<li><b>Numbers: answer a private question</b></li>',
+      `<li>${E.TIMES.answerMs / 1000} seconds to answer, ${st.discussSeconds} seconds to talk</li>`,
+      `<li>The liar gets a different question${liarKnows(st) ? '' : ' and doesn’t know'}</li>`,
+    ].join('');
+  }
   if (timeGame(st)) {
     return [
       '<li><b>Time: stop a hidden clock at your secret time</b></li>',
