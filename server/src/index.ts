@@ -2,9 +2,9 @@ import type { Env } from './env';
 import { GAMES } from './games';
 import { CODE_RE, randomCode } from './core/util';
 import { newGuest, verifyFirebase, verifyGuest } from './auth';
-import { crewTable, deletePlayer, gamePlayCounts, mergePlayer, playerKey, playerStats } from './db/stats';
+import { crewTable, dailyPlayed, deletePlayer, gamePlayCounts, mergePlayer, playerKey, playerStats } from './db/stats';
 import { RATED_GAMES, ratingFor } from './db/ratings';
-import { handleDaily, rollDaily } from './daily';
+import { DAILIES, handleDaily, rollDaily, utcDay } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
 import { automatedRequest } from './core/integrity';
 import { PRACTICE, practiceAllowed, recordPractice } from './practice';
@@ -86,6 +86,13 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, parts: str
     const response = Response.json(Object.fromEntries(counts), { headers: { 'Cache-Control': 'public, max-age=300' } });
     ctx.waitUntil(caches.default.put(key, response.clone()).catch(() => undefined));
     return response;
+  }
+  if (area === 'daily' && a === 'played' && !b && request.method === 'GET') {
+    const day = utcDay();
+    const { user, guest } = await requestIdentities(request, env);
+    const player = user ?? guest;
+    const played = player ? await dailyPlayed(env.DB, player, day, Object.keys(DAILIES)) : [];
+    return Response.json({ day, played }, { headers: { 'Cache-Control': 'private, no-store' } });
   }
   if (area === 'guest' && request.method === 'POST') {
     // A signed guest id for someone who hasn't joined a room yet (daily puzzles, stats)

@@ -2,7 +2,7 @@ import { SELF, env } from 'cloudflare:test';
 import { SignJWT, exportJWK, generateKeyPair } from 'jose';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { newGuest } from '../src/auth';
-import { DAILIES, dailyStats } from '../src/daily';
+import { DAILIES, dailyStats, utcDay } from '../src/daily';
 import { BEST_STATS, deletePlayer, mergePlayer } from '../src/db/stats';
 
 /*
@@ -79,6 +79,19 @@ describe('BEST_STATS', () => {
   it('lists only game:stat keys', () => {
     for (const k of Object.keys(BEST_STATS)) expect(k).toMatch(/^[a-z-]+:[A-Za-z]+$/);
   });
+});
+
+it('uses the signed-in account for today’s dailies when both identities are sent', async () => {
+  const { guest, gId, uId } = await fresh();
+  const day = utcDay();
+  await addResult(uId, 'rotten', day, 1);
+  await addResult(gId, 'guesstimate', day, 1);
+  const response = await call('GET', '/api/daily/played', {
+    Authorization: `Bearer ${await idToken(uidOf(uId))}`,
+    'X-Guest': guest.token,
+  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ day, played: ['rotten'] });
 });
 
 describe('POST /api/me/merge', () => {

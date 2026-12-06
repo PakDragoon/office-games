@@ -248,13 +248,23 @@
     .dailies-head span { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
     .daily-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem; }
     .daily-row a {
-      display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.7rem; height: 100%;
+      display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.7rem; height: 100%;
       padding: 0.75rem 0.85rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
       text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .daily-row a:hover { transform: translateY(-2px); border-color: var(--ink); }
-    .daily-row b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
-    .daily-row small { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+    .daily-copy { display: grid; grid-template-areas: "name" "subtitle"; gap: 0.15rem; }
+    .daily-copy b { grid-area: name; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .daily-copy small, .daily-status { grid-area: subtitle; font-size: 0.8rem; line-height: 1.3; }
+    .daily-copy small { color: var(--muted); }
+    /* Keep the subtitle's space even when the badge is shown over it. */
+    .daily-copy:has(.daily-status:not(:empty)) small { visibility: hidden; }
+    .daily-status {
+      justify-self: start; align-self: start; padding: 0 0.35rem;
+      border-radius: 999px; background: color-mix(in srgb, var(--hit) 16%, var(--surface)); color: var(--ink);
+      font-weight: 750; white-space: nowrap;
+    }
+    .daily-status:empty { display: none; }
     .dm { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 9px; font-weight: 800; font-size: 1.15rem; color: #fff; }
     .dm.rot { color: var(--rot); background: color-mix(in srgb, var(--rot) 12%, var(--surface)); border: 1.5px solid var(--rot); transform: skewX(-5deg); }
     .dm.gs { background: var(--blue); } .dm.gs svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
@@ -284,11 +294,11 @@
       <span id="daily-reset">The same puzzles for everyone, new every day</span>
     </div>
     <ul class="daily-row">
-      <li><a href="/rotten/#daily-card"><span class="dm rot" aria-hidden="true">R</span><span><b>Rotten</b><small>10 letter sets, against the clock</small></span></a></li>
-      <li><a href="/guesstimate/#daily-card"><span class="dm gs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5c2.3-2 4.7 2 7 0s4.7 2 7 0M5 15c2.3-2 4.7 2 7 0s4.7 2 7 0"/></svg></span><span><b>Guesstimate</b><small>Today’s puzzles, closest guess</small></span></a></li>
-      <li><a href="/melonburst/#daily-card"><span class="dm mb" aria-hidden="true"></span><span><b>Melon Burst</b><small>One word, one try</small></span></a></li>
-      <li><a href="/fast-fingers/#daily-card"><span class="dm ff" aria-hidden="true">F</span><span><b>Fast Fingers</b><small>One paragraph, one try</small></span></a></li>
-      <li><a href="/lettuce-party/#daily-card"><span class="dm lp" aria-hidden="true">L</span><span><b>Lettuce Party</b><small>Four word puzzles</small></span></a></li>
+      <li><a href="/rotten/#daily-card"><span class="dm rot" aria-hidden="true">R</span><span class="daily-copy"><b>Rotten</b><small>10 letter sets, against the clock</small><span class="daily-status"></span></span></a></li>
+      <li><a href="/guesstimate/#daily-card"><span class="dm gs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5c2.3-2 4.7 2 7 0s4.7 2 7 0M5 15c2.3-2 4.7 2 7 0s4.7 2 7 0"/></svg></span><span class="daily-copy"><b>Guesstimate</b><small>Today’s puzzles, closest guess</small><span class="daily-status"></span></span></a></li>
+      <li><a href="/melonburst/#daily-card"><span class="dm mb" aria-hidden="true"></span><span class="daily-copy"><b>Melon Burst</b><small>One word, one try</small><span class="daily-status"></span></span></a></li>
+      <li><a href="/fast-fingers/#daily-card"><span class="dm ff" aria-hidden="true">F</span><span class="daily-copy"><b>Fast Fingers</b><small>One paragraph, one try</small><span class="daily-status"></span></span></a></li>
+      <li><a href="/lettuce-party/#daily-card"><span class="dm lp" aria-hidden="true">L</span><span class="daily-copy"><b>Lettuce Party</b><small>Four word puzzles</small><span class="daily-status"></span></span></a></li>
     </ul>
   </section>
 
@@ -703,12 +713,62 @@
     }
   })();
 
-  // Dailies change at midnight UTC: say how long until the next ones, in the visitor's own time
   (function () {
+    const tiles = document.querySelectorAll('.daily-row a');
+    const lettuce = ['classic', 'counts', 'ladder', 'hotcold'].map(mode => 'lettuce-party:' + mode);
+    let cloud;
+    let latest = 0;
+
+    function paint(played) {
+      for (const tile of tiles) {
+        const game = new URL(tile.href).pathname.split('/')[1];
+        const count = game === 'lettuce-party' ? lettuce.filter(key => played.has(key)).length : null;
+        const done = count === null ? played.has(game) : count === lettuce.length;
+        const badge = tile.querySelector('.daily-status');
+        badge.textContent = done ? '✓ Played today' : count ? count + '/' + lettuce.length + ' played today' : '';
+      }
+    }
+
+    async function refresh() {
+      const request = ++latest;
+      try {
+        // Only browsers with a remembered Google session need to restore Firebase Auth.
+        if (!cloud && localStorage.getItem('og.signedIn') === '1') {
+          const auth = await import('/shared/cloud.js');
+          if (request !== latest) return;
+          cloud = auth;
+          cloud.onUser(refresh);
+          cloud.restore();
+          return;
+        }
+        const token = await cloud?.getIdToken();
+        const guest = localStorage.getItem('og.guest');
+        const headers = token ? { Authorization: 'Bearer ' + token } : guest ? { 'X-Guest': guest } : null;
+        let played = [];
+        if (headers) {
+          const response = await fetch('/api/daily/played', { headers });
+          if (!response.ok) return;
+          ({ played } = await response.json());
+        }
+        if (request === latest) paint(new Set(played));
+      } catch {
+        // The tiles still work when completion status is unavailable.
+      }
+    }
+
+    // Recheck when Back restores this page after a game and when the UTC countdown rolls over.
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
     var el = document.getElementById('daily-reset');
+    let resetAt;
     function tick() {
       var now = new Date();
       var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      if (resetAt && next !== resetAt) {
+        paint(new Set());
+        refresh();
+      }
+      resetAt = next;
       var mins = Math.max(1, Math.ceil((next - now) / 60000));
       var h = Math.floor(mins / 60), m = mins % 60;
       el.textContent = 'New puzzles in ' + (h ? h + 'h ' : '') + m + 'm';
