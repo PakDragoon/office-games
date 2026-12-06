@@ -156,6 +156,15 @@ export async function recordGame(db: D1Database, whole: GameReport): Promise<str
   return `Saved to ${r.crew}. ${plural(row?.games ?? 1, 'game')} played as this crew.`;
 }
 
+/** Look up each registered daily by the (game, day, player_id) primary key. */
+export async function dailyPlayed(db: D1Database, player: string, day: string, games: string[]): Promise<string[]> {
+  const slots = games.map(() => '?').join(', ');
+  const { results } = await db.prepare(
+    `SELECT game FROM daily_results WHERE day = ? AND player_id = ? AND game IN (${slots})`,
+  ).bind(day, player, ...games).all<{ game: string }>();
+  return results.map(({ game }) => game);
+}
+
 /** A finished room is one play. Each saved daily result is one play under its parent game. */
 export async function gamePlayCounts(db: D1Database): Promise<{ game: string; plays: number }[]> {
   const { results } = await db.prepare(
