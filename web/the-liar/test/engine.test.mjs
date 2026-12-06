@@ -1,7 +1,39 @@
 import * as E from '../js/engine.js';
 import { CATEGORIES, CATEGORY_NAMES } from '../js/words.js';
 import { DECOY_GROUPS, closeWords } from '../js/pairs.js';
+import { QUESTIONS } from '../../../server/src/data/liar-numbers.js';
 import assert from 'node:assert/strict';
+
+// Numbers uses a shared accepted interval for each real question and its decoy.
+assert.ok(QUESTIONS.length >= 400 && QUESTIONS.length <= 600);
+const prompts = new Set();
+let usedQuestions = [];
+const numbersRnd = E.mulberry32(91);
+for (const { q, decoy, min, max } of QUESTIONS) {
+  assert.ok(Number.isFinite(min) && Number.isFinite(max) && min < max);
+  for (const question of [q, decoy]) {
+    assert.ok(question.trim().endsWith('?'));
+    const key = question.trim().toLowerCase();
+    assert.ok(!prompts.has(key), `Duplicate Numbers question: ${question}`);
+    prompts.add(key);
+  }
+  const sharedAnswer = (min + max) / 2;
+  assert.equal(E.cleanNumberAnswer(sharedAnswer, { min, max }), sharedAnswer);
+  assert.equal(E.cleanNumberAnswer(min, { min, max }), min);
+  assert.equal(E.cleanNumberAnswer(max, { min, max }), max);
+  for (const bad of [min - 0.01, max + 0.01, String(sharedAnswer), null, NaN, Infinity, {}]) {
+    assert.equal(E.cleanNumberAnswer(bad, { min, max }), null);
+  }
+  const pick = E.pickNumberQuestion(QUESTIONS.length, usedQuestions, numbersRnd);
+  assert.ok(pick.index >= 0 && pick.index < QUESTIONS.length && !usedQuestions.includes(pick.index));
+  usedQuestions = pick.used;
+}
+const newDeck = E.pickNumberQuestion(QUESTIONS.length, usedQuestions, numbersRnd);
+assert.deepEqual(newDeck.used, [newDeck.index]);
+assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');
+assert.equal(E.outcome({ liar: 'a', accused: null, guess: null, word: '', canSteal: false }), 'escaped');
+assert.deepEqual(E.points({ result: 'caught', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 0, b: 3, c: 2 });
+assert.deepEqual(E.points({ result: 'escaped', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 3, b: 1, c: 0 });
 
 // 1. The word list: big, no duplicates, every category big enough for the liar's options
 const all = new Map();

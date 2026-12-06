@@ -108,6 +108,10 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; background: var(--surface); }
 .seg.two { grid-template-columns: 1fr 1fr; }
+.seg.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 650px) {
+  .seg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .seg button {
   display: grid; gap: 0.1rem; justify-items: center;
   font: 600 0.95rem var(--font); color: var(--muted); background: transparent;
@@ -375,6 +379,17 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .tl-target.tl-decoy span { top: auto; bottom: 0.15rem; font-size: 0.7rem; background: var(--paper); color: var(--liar); padding: 0 0.3rem; border-radius: 4px; z-index: 4; }
 .tl-missing { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .tl-missing span { color: var(--pc); font-weight: 800; }
+.tl-missing span.dim { opacity: 0.3; }
+
+/* Numbers shares the timeline and player chips with Time. */
+.number-form { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.45rem; }
+.number-form input { min-width: 0; }
+.number-form p { grid-column: 1 / -1; margin: 0; }
+#number-status:empty { display: none; }
+.number-line .tl-chip { width: 120px; }
+.number-line .tl-chip > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.number-line .tl-tick:first-child span { transform: none; }
+.number-line .tl-tick:last-of-type span { transform: translateX(-100%); }
 
 /* The result: closest first */
 .tl-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
@@ -436,6 +451,8 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .card-cat { font-size: 0.85rem; color: var(--muted); }
 .peek.big { min-height: 150px; }
 .peek.big .peek-secret b { font-size: 2.4rem; }
+.peek .peek-secret b.card-question { font-size: clamp(1rem, 2.5vw, 1.45rem); text-transform: none; }
+.peek.big:has(.card-question) .liar-word { font-size: 1.1rem; }
 
 .role-overlay {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem;
@@ -514,6 +531,8 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .reveal-row .muted { font-size: 0.8rem; }
 .reveal-word { font-size: 1.3rem; font-weight: 800; }
 .reveal-row > .reveal-decoy { grid-column: 1 / -1; }
+.reveal-row.questions { grid-template-columns: minmax(0, 1fr); }
+.reveal-row.questions .reveal-word { font-size: 1.05rem; }
 .reveal-decoy .reveal-word { color: var(--liar); }
 .reveal-liar { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--liar); }
 .vote-results li { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 0.55rem; padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--line); }
