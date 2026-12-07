@@ -29,22 +29,32 @@ for (const [band, { min, max }] of Object.entries(BANDS)) {
 }
 let usedQuestions = [];
 const numbersRnd = E.mulberry32(91);
-const realSeen = new Set();
-for (let i = 0; i < QUESTIONS.length; i++) {
+const shown = new Set();   // every question on any card since the deck last started over
+let games = 0;
+for (;;) {
   const { index, used, pair } = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
-  assert.ok(!usedQuestions.includes(index), 'A room never repeats a question until the deck runs out');
-  realSeen.add(index);
+  const decoyIndex = QUESTIONS.findIndex((x) => x.q === pair.decoy);
+  if (used.length < usedQuestions.length) {
+    // The deck started over: only now may questions come back
+    assert.ok(shown.size >= QUESTIONS.length - 4, `Deck restarted after only ${shown.size} questions`);
+    assert.deepEqual(used, [index, decoyIndex]);
+    break;
+  }
+  assert.ok(!usedQuestions.includes(index), 'The real question is new to the room');
   const real = QUESTIONS[index];
-  const decoy = QUESTIONS.find((x) => x.q === pair.decoy);
+  const decoy = QUESTIONS[decoyIndex];
   assert.equal(pair.q, real.q);
   assert.equal(decoy.band, real.band, 'Same answer scale');
   assert.notEqual(decoy.topic, real.topic, 'Different topic');
   assert.deepEqual([pair.min, pair.max], [BANDS[real.band].min, BANDS[real.band].max]);
+  if (QUESTIONS.filter((x, i) => x.band === real.band && x.topic !== real.topic && !usedQuestions.includes(i)).length) {
+    assert.ok(!shown.has(pair.decoy), 'The liar’s question is new to the room while fresh ones are left');
+  }
+  shown.add(pair.q).add(pair.decoy);
   usedQuestions = used;
+  games++;
 }
-assert.equal(realSeen.size, QUESTIONS.length);
-const newDeck = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
-assert.deepEqual(newDeck.used, [newDeck.index]);
+assert.ok(games >= 100, `Only ${games} games before the deck restarts`);
 // History from an older, bigger deck (indexes past the end) is ignored, never an endless search
 assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [QUESTIONS.length + 5, -1, 'x'], numbersRnd).pair.q);
 assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');

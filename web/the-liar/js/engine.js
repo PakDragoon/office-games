@@ -13,9 +13,12 @@ export const FREE_SECONDS = [5, 8, 12, 15, 20, 30];
 // Words game: seconds to type your word each turn
 export const WORD_SECONDS = [20, 30, 45, 60];
 export const CLUE = { maxChars: 24, maxWords: 2 };
-export const TIMES = { roleMs: 15000, handoffMs: 1400, answerMs: 30000, voteMs: 45000, guessMs: 10000 };
+export const TIMES = { roleMs: 15000, handoffMs: 1400, voteMs: 45000, guessMs: 10000 };
 // Time and Numbers: seconds to talk it over once everyone's answers are revealed
 export const DISCUSS_SECONDS = [60, 120, 180];
+// Numbers: seconds to lock in an answer (host setting; rooms from before it get the default)
+export const ANSWER_SECONDS = [30, 60, 90];
+export const DEFAULT_ANSWER_SECONDS = 60;
 // Time game: everyone stops their clock at once, or one at a time in a random order
 export const TIME_TURNS = ['all', 'turns'];
 export const OPTION_COUNT = 12;
@@ -88,11 +91,18 @@ export function pickNumberPair(deck, bands, used, rnd) {
   for (let i = 0; i < count && index < 0; i++) if (!seen.has(i) && remaining-- === 0) index = i;
   if (index < 0) throw new Error('Numbers deck has no available questions');
   const real = deck[index];
-  const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
+  // The liar's question also avoids anything the room has had (as either card) when it can, and is
+  // remembered too, so no question comes back soon in either role
+  const others = deck.map((x, i) => i).filter((i) => i !== index && deck[i].band === real.band && deck[i].topic !== real.topic);
   if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
-  const decoy = others[Math.floor(rnd() * others.length)];
+  const fresh = others.filter((i) => !seen.has(i));
+  const pool = fresh.length ? fresh : others;
+  const decoyIndex = pool[Math.floor(rnd() * pool.length)];
   const { min, max } = bands[real.band];
-  return { index, used: [...seen, index], pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic } };
+  return {
+    index, used: [...seen, index, decoyIndex].filter((i, k, a) => a.indexOf(i) === k),
+    pair: { q: real.q, decoy: deck[decoyIndex].q, unit: '', min, max, tag: real.topic },
+  };
 }
 
 // Both cards share the same bounds, so validation cannot identify the decoy.
