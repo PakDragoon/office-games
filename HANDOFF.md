@@ -409,7 +409,7 @@ A bluffing game with four modes. Everyone gets the same card except the liar, wh
 | **Draw** | Takes turns adding to one shared drawing (3 rounds) | The category |
 | **Words** (Nov 11) | Takes turns typing one or two words about the secret word (3 rounds, words on a board) | The category |
 | **Time** (Nov 12) | Stops a hidden clock at a secret time, all at once, then a timed discussion | A 6-second range around the time |
-| **Numbers** (Dec 7) | Answers one question with a number, then compares the answers | A different question with the same units and bounds |
+| **Numbers** (Dec 7) | Answers one question with a number, then compares the answers | A different question on the same answer scale, about another topic |
 
 **Flow (the server's state machine):** Draw and Words: `lobby → role → draw → vote → (guess) → result`. Time: `lobby → role → time → discuss → vote → result`. Numbers: `lobby → role → answer → discuss → vote → result`.
 
@@ -431,7 +431,8 @@ A bluffing game with four modes. Everyone gets the same card except the liar, wh
 
 ### Numbers (Dec 7)
 
-- The server picks one pair from **465 pairs** in `server/src/data/liar-numbers.js`. Prompts ask for opinions, habits or estimates. The two prompts share units and inclusive bounds, and their likely answers overlap. Each room remembers the pair indexes until it has used the entire deck. Append new pairs so older rooms keep the same history.
+- **The deck (rewritten Dec 7, after the first real game):** the first version had 465 template pairs ("servings of chai" / "servings of coffee"), so the two questions were nearly the same and the liar never stood out. Now `server/src/data/liar-numbers.js` is a pool of **316 standalone questions** about you and your opinions, where answers differ a lot from person to person (one says 2, another 40). Each has a **band** (answer scale: `scale` 1–10, `percent`, `age`, `ones`, `tens`, `hundreds`, `thousands`; accepted bounds in `BANDS`, generous so no honest answer is refused) and a **topic**. `E.pickNumberPair(deck, bands, used, rnd)` picks a real question the room hasn't had (by index, until the deck runs out; old indexes past the end are ignored) and a liar's question from the **same band but another topic** (e.g. "hours spent playing your favourite game?" vs "rupees a cinema ticket should cost?"): the liar's number fits on the board, their reasons don't. Thousands of possible pairings. Engine test: every band has ≥ 4 topics, no duplicate questions, every question ends with "?", pairs always same band / different topic. Add new questions at the end of the file.
+- **Board:** answers far apart (largest ≥ 20× the smallest, and ≥ 20) use a log number line (1, 10, 100, 1,000…), so 2 and 500 don't squash the small ones to the left; everyone answering the same number puts the pin in the middle. **Chat sits under the board** in Numbers (laptop: left column under the desk, the side column spans both rows via `.arena.chat-below`; phone: at the end), so the side panel holds only the card, Ready to vote and the scores.
 - The role card gives each player their own question. The liar always gets the decoy. With **Knows**, only the liar sees “You are the liar”. With **Doesn’t know**, every card has the same fields and `liar: false`. Mid-game joiners watch without a question until the next game.
 - **Answer (30 s):** each player can lock in one finite number within the card’s bounds. The server keeps the numbers private and sends only completion status. Chat is closed during role and answer. When all active players have answered or time runs out, the real question and the answers appear on the shared number line. Away players don’t hold up the phase. Missing entries show **No answer**.
 - **Discuss and vote:** use the shared **Time to talk** setting and **Ready to vote**. The decoy and the liar’s identity stay private until the result. A caught liar is caught immediately. The result shows both questions, all votes and points. Time and Numbers save no replay. Numbers counts toward the same games, plays, wins and points as the other modes.
@@ -455,7 +456,7 @@ A bluffing game with four modes. Everyone gets the same card except the liar, wh
 | `style.css` | All styling |
 | `js/words.js` | Word list |
 | `js/pairs.js` | Decoy groups for "The liar doesn't know" (close words per category), `closeWords()` |
-| `js/engine.js` | Rules: pickWord, liarOptions, turnOrder, pickLiar, voteNeeded, tally, outcome, points, cleanInk; Words: cleanClue, clueProblem; Time: pickTime, timeLimitMs, cleanStop, fmtSecs; Numbers: pickNumberQuestion, cleanNumberAnswer. No DOM or network |
+| `js/engine.js` | Rules: pickWord, liarOptions, turnOrder, pickLiar, voteNeeded, tally, outcome, points, cleanInk; Words: cleanClue, clueProblem; Time: pickTime, timeLimitMs, cleanStop, fmtSecs; Numbers: pickNumberPair, cleanNumberAnswer. No DOM or network |
 | `js/sketch.js` | The drawing: 800 × 600 SVG sheet, smoothed paths, the local pen (one-line or free), live strokes, highlight, replay, PNG export |
 | `js/app.js` | The room link, phases, screens, the Words board, the Time board (`renderTime`, `renderTimeRoster`, `renderTimeResults`). Host start message is `begin` (`start` is the Time-mode stopwatch) |
 | `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) and loads my stats from `/api/me/stats` |

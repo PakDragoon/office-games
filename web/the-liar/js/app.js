@@ -465,9 +465,12 @@ function addChat(entry) {
 }
 
 function placeChat(v) {
-  const where = v.status === 'lobby' ? 'lobby' : 'game';
+  // Numbers: under the board, so the side column keeps just the card, the vote and the scores
+  const where = v.status === 'lobby' ? 'lobby' : numbersGame(v.settings) ? 'below' : 'game';
+  document.querySelector('#game .arena').classList.toggle('chat-below', where === 'below');
   if (CHAT.placed !== where) {
     if (where === 'lobby') $('lobby-players').after(chatPanel);
+    else if (where === 'below') document.querySelector('#game .arena').append(chatPanel);
     else document.querySelector('#game .side').append(chatPanel);
     // Open on a laptop and in the lobby; folded on a phone during a game (tap to open)
     if (chatPanel.hidden) chatPanel.open = where === 'lobby' || matchMedia('(min-width: 901px)').matches;
@@ -971,14 +974,30 @@ function renderNumberResults(v) {
   const pinned = players.filter((p) => Object.hasOwn(answers, p.id)).sort((a, b) => answers[a.id] - answers[b.id]);
   const missing = players.filter((p) => !Object.hasOwn(answers, p.id));
   let timeline = '';
-  if (pinned.length) {
-    const first = answers[pinned[0].id];
-    const last = answers[pinned.at(-1).id];
+  const first = pinned.length ? answers[pinned[0].id] : 0;
+  const last = pinned.length ? answers[pinned.at(-1).id] : 0;
+  // Answers far apart (2 and 500): a log line, so the small answers don't all pile up at the left
+  if (pinned.length && first >= 0 && last >= 20 && last / Math.max(first, 1) >= 20) {
+    const top = 10 ** Math.ceil(Math.log10(last + 1));
+    const bottom = first < 1 ? 0 : 10 ** Math.floor(Math.log10(first));
+    const span = Math.log10(top + 1) - Math.log10(bottom + 1);
+    const x = (n) => Math.max(0, Math.min(100, (Math.log10(n + 1) - Math.log10(bottom + 1)) / span * 100));
+    const marks = [bottom];
+    for (let m = Math.max(1, bottom * 10); m <= top; m *= 10) marks.push(m);
+    const { pins, height } = timelinePins(pinned, answers, x, String, v.liar, 132);
+    const ticks = marks.map((m) => `<i class="tl-tick" style="left:${x(m)}%"><span>${m.toLocaleString('en')}</span></i>`).join('');
+    timeline = `<div class="tl number-line">
+        <div class="tl-lanes" style="height:${height}px">${pins}</div>
+        <div class="tl-axis">${ticks}${unit ? `<span class="tl-unit">${esc(unit)}</span>` : ''}</div>
+      </div>`;
+  } else if (pinned.length) {
     const rough = Math.max(1e-9, (last - first) / 4 || 1);
     const base = 10 ** Math.floor(Math.log10(rough));
     const step = [1, 2, 5, 10].find((n) => n * base >= rough) * base;
-    const lo = Math.floor(first / step) * step;
-    const intervals = Math.max(1, Math.ceil((last - lo) / step));
+    // Everyone said the same number: put it in the middle of the line, not on its left end
+    const same = first === last;
+    const lo = same ? Math.max(first >= 0 ? 0 : -Infinity, first - step) : Math.floor(first / step) * step;
+    const intervals = same ? Math.round((first + step - lo) / step) : Math.max(1, Math.ceil((last - lo) / step));
     const x = (n) => Math.max(0, Math.min(100, (n - lo) / (intervals * step) * 100));
     const { pins, height } = timelinePins(pinned, answers, x, String, v.liar, 132);
     const ticks = Array.from({ length: intervals + 1 }, (_, i) =>

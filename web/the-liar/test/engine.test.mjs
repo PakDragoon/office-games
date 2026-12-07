@@ -1,35 +1,52 @@
 import * as E from '../js/engine.js';
 import { CATEGORIES, CATEGORY_NAMES } from '../js/words.js';
 import { DECOY_GROUPS, closeWords } from '../js/pairs.js';
-import { QUESTIONS } from '../../../server/src/data/liar-numbers.js';
+import { BANDS, QUESTIONS } from '../../../server/src/data/liar-numbers.js';
 import assert from 'node:assert/strict';
 
-// Numbers uses a shared accepted interval for each real question and its decoy.
-assert.ok(QUESTIONS.length >= 400 && QUESTIONS.length <= 600);
+// Numbers: a pool of personal questions; each band (answer scale) needs several topics so the liar's
+// question is always about something else
+assert.ok(QUESTIONS.length >= 300, `Numbers deck has ${QUESTIONS.length} questions`);
 const prompts = new Set();
-let usedQuestions = [];
-const numbersRnd = E.mulberry32(91);
-for (const { q, decoy, min, max } of QUESTIONS) {
+const topicsByBand = {};
+for (const { band, topic, q } of QUESTIONS) {
+  assert.ok(BANDS[band], `Unknown band ${band}`);
+  assert.ok(typeof topic === 'string' && topic, `Missing topic: ${q}`);
+  assert.ok(q.trim().endsWith('?') && q === q.trim(), `Question must end with ?: ${q}`);
+  const key = q.toLowerCase();
+  assert.ok(!prompts.has(key), `Duplicate Numbers question: ${q}`);
+  prompts.add(key);
+  (topicsByBand[band] ??= new Set()).add(topic);
+}
+for (const [band, { min, max }] of Object.entries(BANDS)) {
   assert.ok(Number.isFinite(min) && Number.isFinite(max) && min < max);
-  for (const question of [q, decoy]) {
-    assert.ok(question.trim().endsWith('?'));
-    const key = question.trim().toLowerCase();
-    assert.ok(!prompts.has(key), `Duplicate Numbers question: ${question}`);
-    prompts.add(key);
-  }
-  const sharedAnswer = (min + max) / 2;
-  assert.equal(E.cleanNumberAnswer(sharedAnswer, { min, max }), sharedAnswer);
-  assert.equal(E.cleanNumberAnswer(min, { min, max }), min);
-  assert.equal(E.cleanNumberAnswer(max, { min, max }), max);
-  for (const bad of [min - 0.01, max + 0.01, String(sharedAnswer), null, NaN, Infinity, {}]) {
+  assert.ok((topicsByBand[band]?.size ?? 0) >= 4, `Band ${band} needs at least 4 topics`);
+  const middle = (min + max) / 2;
+  for (const ok of [min, middle, max]) assert.equal(E.cleanNumberAnswer(ok, { min, max }), ok);
+  for (const bad of [min - 0.01, max + 0.01, String(middle), null, NaN, Infinity, {}]) {
     assert.equal(E.cleanNumberAnswer(bad, { min, max }), null);
   }
-  const pick = E.pickNumberQuestion(QUESTIONS.length, usedQuestions, numbersRnd);
-  assert.ok(pick.index >= 0 && pick.index < QUESTIONS.length && !usedQuestions.includes(pick.index));
-  usedQuestions = pick.used;
 }
-const newDeck = E.pickNumberQuestion(QUESTIONS.length, usedQuestions, numbersRnd);
+let usedQuestions = [];
+const numbersRnd = E.mulberry32(91);
+const realSeen = new Set();
+for (let i = 0; i < QUESTIONS.length; i++) {
+  const { index, used, pair } = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
+  assert.ok(!usedQuestions.includes(index), 'A room never repeats a question until the deck runs out');
+  realSeen.add(index);
+  const real = QUESTIONS[index];
+  const decoy = QUESTIONS.find((x) => x.q === pair.decoy);
+  assert.equal(pair.q, real.q);
+  assert.equal(decoy.band, real.band, 'Same answer scale');
+  assert.notEqual(decoy.topic, real.topic, 'Different topic');
+  assert.deepEqual([pair.min, pair.max], [BANDS[real.band].min, BANDS[real.band].max]);
+  usedQuestions = used;
+}
+assert.equal(realSeen.size, QUESTIONS.length);
+const newDeck = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
 assert.deepEqual(newDeck.used, [newDeck.index]);
+// History from an older, bigger deck (indexes past the end) is ignored, never an endless search
+assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [QUESTIONS.length + 5, -1, 'x'], numbersRnd).pair.q);
 assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');
 assert.equal(E.outcome({ liar: 'a', accused: null, guess: null, word: '', canSteal: false }), 'escaped');
 assert.deepEqual(E.points({ result: 'caught', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 0, b: 3, c: 2 });

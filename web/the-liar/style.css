@@ -660,3 +660,12 @@ a.btn { display: inline-block; text-align: center; text-decoration: none; }
 @media (max-width: 900px) {
   .side .chat-messages { height: clamp(10rem, 40dvh, 20rem); }
 }
+/* Numbers: chat under the board (laptop: left column, row 2, the side column spans both rows;
+   phone: after everything else) */
+.arena > .room-chat .chat-messages { height: clamp(10rem, 30dvh, 18rem); }
+@media (min-width: 901px) {
+  .arena.chat-below { grid-template-rows: auto 1fr; }
+  .arena.chat-below > .desk { grid-column: 1; grid-row: 1; }
+  .arena.chat-below > .side { grid-column: 2; grid-row: 1 / span 2; }
+  .arena.chat-below > .room-chat { grid-column: 1; grid-row: 2; align-self: start; }
+}
