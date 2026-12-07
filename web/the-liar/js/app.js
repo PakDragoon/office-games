@@ -35,10 +35,11 @@ const store = {
   },
 };
 const PREFS = { sound: true, analytics: true, ...store.get('prefs', {}) };
-const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, timeTurns: 'all', liarKnows: true, categories: [], ...store.get('room', {}) };
+const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, answerSeconds: E.DEFAULT_ANSWER_SECONDS, timeTurns: 'all', liarKnows: true, categories: [], ...store.get('room', {}) };
 if (!E.FREE_SECONDS.includes(ROOM_PREFS.seconds)) ROOM_PREFS.seconds = 8;
 if (!E.WORD_SECONDS.includes(ROOM_PREFS.wordSeconds)) ROOM_PREFS.wordSeconds = 30;
 if (!E.DISCUSS_SECONDS.includes(ROOM_PREFS.discussSeconds)) ROOM_PREFS.discussSeconds = 60;
+if (!E.ANSWER_SECONDS.includes(ROOM_PREFS.answerSeconds)) ROOM_PREFS.answerSeconds = E.DEFAULT_ANSWER_SECONDS;
 if (!['draw', 'words', 'time', 'numbers'].includes(ROOM_PREFS.play)) ROOM_PREFS.play = 'draw';
 if (!E.TIME_TURNS.includes(ROOM_PREFS.timeTurns)) ROOM_PREFS.timeTurns = 'all';
 ROOM_PREFS.liarKnows = ROOM_PREFS.liarKnows !== false;
@@ -370,7 +371,7 @@ function renderGame(v) {
     if (v.endsIn > 0 && v.status !== 'time') {
       const total = v.status === 'draw'
         ? wordsGame(v.settings) ? v.settings.wordSeconds * 1000 : (v.settings.mode === 'stroke' ? (v.strokeLive ? E.STROKE.maxMs : E.STROKE.startMs) : v.settings.seconds * 1000)
-        : { role: E.TIMES.roleMs, answer: E.TIMES.answerMs, vote: E.TIMES.voteMs, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
+        : { role: E.TIMES.roleMs, answer: (v.settings.answerSeconds || E.DEFAULT_ANSWER_SECONDS) * 1000, vote: E.TIMES.voteMs, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
       runClock(performance.now() + v.endsIn, total);
     } else {
       stopClock();
@@ -1241,6 +1242,7 @@ const paintKnows = segment($('set-knows'), () => (ROOM_PREFS.liarKnows ? 'yes' :
 $('set-word-seconds').addEventListener('change', (e) => { ROOM_PREFS.wordSeconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-seconds').addEventListener('change', (e) => { ROOM_PREFS.seconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-discuss').addEventListener('change', (e) => { ROOM_PREFS.discussSeconds = Number(e.target.value); roomSettingsChanged(); });
+$('set-answer').addEventListener('change', (e) => { ROOM_PREFS.answerSeconds = Number(e.target.value); roomSettingsChanged(); });
 const paintAllCats = segment($('set-cats-all'), () => (ROOM_PREFS.categories.length ? 'pick' : 'all'), (v) => {
   ROOM_PREFS.categories = v === 'all' ? [] : (ROOM_PREFS.categories.length ? ROOM_PREFS.categories : [...CATEGORY_NAMES]);
   roomSettingsChanged();
@@ -1279,6 +1281,8 @@ function paintRoomSettings() {
   $('discuss-field').hidden = !simultaneous;
   $('turns-setting').hidden = !timed;
   $('set-discuss').value = String(ROOM_PREFS.discussSeconds);
+  $('answer-field').hidden = !numbersGame(ROOM_PREFS);
+  $('set-answer').value = String(ROOM_PREFS.answerSeconds);
   $('cats-setting').hidden = simultaneous;
   $('seconds-field').hidden = words || simultaneous || ROOM_PREFS.mode !== 'free';
   $('set-seconds').value = String(ROOM_PREFS.seconds);
@@ -1292,7 +1296,7 @@ function settingsLines(st) {
   if (numbersGame(st)) {
     return [
       '<li><b>Numbers: answer a private question</b></li>',
-      `<li>${E.TIMES.answerMs / 1000} seconds to answer, ${st.discussSeconds} seconds to talk</li>`,
+      `<li>${st.answerSeconds || E.DEFAULT_ANSWER_SECONDS} seconds to answer, ${st.discussSeconds} seconds to talk</li>`,
       `<li>The liar gets a different question${liarKnows(st) ? '' : ' and doesn’t know'}</li>`,
     ].join('');
   }

@@ -65,8 +65,8 @@ describe('The Liar: Numbers', () => {
     await clients[0].next((m) => m.t === 'chat-error');
     for (const state of await openAnswers(clients)) {
       expectSealed(state, pair);
-      expect(state.endsIn).toBeGreaterThan(29000);
-      expect(state.endsIn).toBeLessThanOrEqual(30000);
+      expect(state.endsIn).toBeGreaterThan(59000);   // default answer time: 60 s
+      expect(state.endsIn).toBeLessThanOrEqual(60000);
     }
     const answer = pair.min + 0.1234567;
     clients[0].send({ t: 'answer', value: answer });
@@ -172,5 +172,16 @@ describe('The Liar: Numbers', () => {
     expect(next.settings).toMatchObject(numbersSettings(false));
     const card = await clients[1].next((m) => m.t === 'secret' && m.game === 2);
     expect([pair.q, pair.decoy]).not.toContain(card.question);
+  });
+  it.each([[30, 30], [60, 60], [90, 90], [45, 60], [undefined, 60]])('gives %s s to answer (gets %s s)', async (asked, seconds) => {
+    const game = await room('the-liar', ['Anum', 'Bilal', 'Cora']);
+    game.clients[0].send({ t: 'begin', settings: { play: 'numbers', answerSeconds: asked } });
+    const role = await game.clients[0].state(isPhase('role'));
+    expect(role.settings).toMatchObject({ answerSeconds: seconds });
+    const before = Date.now();
+    await openAnswers(game.clients);
+    const deadline = await inside(game.code, (r) => r.game.room.deadline);
+    expect(deadline - before).toBeGreaterThan(seconds * 1000 - 2000);
+    expect(deadline - before).toBeLessThanOrEqual(seconds * 1000 + 2000);
   });
 });

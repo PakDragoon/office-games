@@ -14,6 +14,7 @@ interface Settings {
   seconds: number;
   wordSeconds: number;
   discussSeconds: number;
+  answerSeconds: number;
   timeTurns: 'all' | 'turns';
   // false: the liar gets a normal-looking card with their decoy
   liarKnows: boolean;
@@ -71,6 +72,7 @@ function cleanSettings(raw: unknown): Settings {
     seconds: pick(r.seconds, E.FREE_SECONDS, 8),
     wordSeconds: pick(r.wordSeconds, E.WORD_SECONDS, 30),
     discussSeconds: pick(r.discussSeconds, E.DISCUSS_SECONDS, 60),
+    answerSeconds: pick(r.answerSeconds, E.ANSWER_SECONDS, E.DEFAULT_ANSWER_SECONDS),
     timeTurns: pick(r.timeTurns, E.TIME_TURNS as readonly ('all' | 'turns')[], 'all'),
     // Rooms saved before the setting existed: the liar knows
     liarKnows: r.liarKnows !== false,
@@ -310,7 +312,7 @@ class LiarRoom extends SeatRoom<Player, Room> {
     if (room.status !== 'role') return;
     this.clearTimers();
     if (room.numbers) {
-      Object.assign(room, { status: 'answer', deadline: this.ctx.now() + E.TIMES.answerMs });
+      Object.assign(room, { status: 'answer', deadline: this.ctx.now() + room.settings.answerSeconds * 1000 });
       this.ctx.setTimer('phase', room.deadline);
       this.broadcast();
       return;
