@@ -13,12 +13,15 @@ export const FREE_SECONDS = [5, 8, 12, 15, 20, 30];
 // Words game: seconds to type your word each turn
 export const WORD_SECONDS = [20, 30, 45, 60];
 export const CLUE = { maxChars: 24, maxWords: 2 };
-export const TIMES = { roleMs: 15000, handoffMs: 1400, voteMs: 45000, guessMs: 10000 };
+export const TIMES = { roleMs: 15000, handoffMs: 1400, guessMs: 10000 };
 // Time and Numbers: seconds to talk it over once everyone's answers are revealed
 export const DISCUSS_SECONDS = [60, 120, 180];
 // Numbers: seconds to lock in an answer (host setting; rooms from before it get the default)
 export const ANSWER_SECONDS = [30, 60, 90];
 export const DEFAULT_ANSWER_SECONDS = 60;
+// Every mode: seconds to vote (host setting; rooms from before it get the default)
+export const VOTE_SECONDS = [60, 90, 120, 180];
+export const DEFAULT_VOTE_SECONDS = 60;
 // Time game: everyone stops their clock at once, or one at a time in a random order
 export const TIME_TURNS = ['all', 'turns'];
 export const OPTION_COUNT = 12;

@@ -15,6 +15,7 @@ interface Settings {
   wordSeconds: number;
   discussSeconds: number;
   answerSeconds: number;
+  voteSeconds: number;
   timeTurns: 'all' | 'turns';
   // false: the liar gets a normal-looking card with their decoy
   liarKnows: boolean;
@@ -73,6 +74,7 @@ function cleanSettings(raw: unknown): Settings {
     wordSeconds: pick(r.wordSeconds, E.WORD_SECONDS, 30),
     discussSeconds: pick(r.discussSeconds, E.DISCUSS_SECONDS, 60),
     answerSeconds: pick(r.answerSeconds, E.ANSWER_SECONDS, E.DEFAULT_ANSWER_SECONDS),
+    voteSeconds: pick(r.voteSeconds, E.VOTE_SECONDS, E.DEFAULT_VOTE_SECONDS),
     timeTurns: pick(r.timeTurns, E.TIME_TURNS as readonly ('all' | 'turns')[], 'all'),
     // Rooms saved before the setting existed: the liar knows
     liarKnows: r.liarKnows !== false,
@@ -583,8 +585,9 @@ class LiarRoom extends SeatRoom<Player, Room> {
   private startVote(): void {
     const room = this.room;
     this.clearTimers();
-    Object.assign(room, { status: 'vote', votes: {}, strokeSid: null, deadline: this.ctx.now() + E.TIMES.voteMs });
-    this.phaseIn(E.TIMES.voteMs);
+    const voteMs = room.settings.voteSeconds * 1000;
+    Object.assign(room, { status: 'vote', votes: {}, strokeSid: null, deadline: this.ctx.now() + voteMs });
+    this.phaseIn(voteMs);
     this.broadcast();
   }
 

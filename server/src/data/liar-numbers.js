@@ -413,3 +413,272 @@ add('thousands', 'travel',
   'How many kilometres would you travel for the perfect holiday?',
   'How many kilometres have you flown in your life?',
   'How many metres high is the highest place you have stood?');
+
+/* ---------- Dec 7, second batch (after the first ~30 real games) ---------- */
+add('scale', 'food',
+  'On a scale of 1 to 10, how much do you enjoy street food?',
+  'On a scale of 1 to 10, how round are the rotis you make?',
+  'On a scale of 1 to 10, how much do you like pineapple on pizza?',
+  'On a scale of 1 to 10, how sweet is your tooth?',
+  'On a scale of 1 to 10, how adventurous are you with new food?');
+add('scale', 'chai',
+  'On a scale of 1 to 10, how good is the chai you make?',
+  'On a scale of 1 to 10, how much do you need chai after lunch?');
+add('scale', 'weather',
+  'On a scale of 1 to 10, how much do you love foggy winter mornings?',
+  'On a scale of 1 to 10, how much do you enjoy a windy day?');
+add('scale', 'personality',
+  'On a scale of 1 to 10, how good are you at waiting?',
+  'On a scale of 1 to 10, how loud is your laugh?',
+  'On a scale of 1 to 10, how much do you enjoy being the centre of attention?',
+  'On a scale of 1 to 10, how calm are you in an emergency?',
+  'On a scale of 1 to 10, how forgetful are you?',
+  'On a scale of 1 to 10, how good are you at giving advice?');
+add('scale', 'home',
+  'On a scale of 1 to 10, how good are you at fixing things at home?',
+  'On a scale of 1 to 10, how much do you enjoy cleaning?',
+  'On a scale of 1 to 10, how comfortable is your bed?');
+add('scale', 'work',
+  'On a scale of 1 to 10, how much do you like Mondays?',
+  'On a scale of 1 to 10, how good are you at looking busy?',
+  'On a scale of 1 to 10, how messy is your laptop’s desktop?',
+  'On a scale of 1 to 10, how much do you enjoy office parties?');
+add('scale', 'skills',
+  'On a scale of 1 to 10, how good are you at maths in your head?',
+  'On a scale of 1 to 10, how good are you at drawing?',
+  'On a scale of 1 to 10, how good are you at parking?',
+  'On a scale of 1 to 10, how good are you at packing a suitcase?');
+add('scale', 'sport',
+  'On a scale of 1 to 10, how much do you enjoy watching football?',
+  'On a scale of 1 to 10, how good are you at badminton?',
+  'On a scale of 1 to 10, how nervous do you get watching a close match?');
+add('scale', 'social',
+  'On a scale of 1 to 10, how good are you at remembering birthdays?',
+  'On a scale of 1 to 10, how much do you enjoy big family gatherings?',
+  'On a scale of 1 to 10, how good are you at telling jokes?',
+  'On a scale of 1 to 10, how fast do you reply to messages?');
+add('scale', 'tech',
+  'On a scale of 1 to 10, how good are you with technology?',
+  'On a scale of 1 to 10, how much do you trust online reviews?',
+  'On a scale of 1 to 10, how addicted to your phone are you?',
+  'On a scale of 1 to 10, how good are you at fixing slow Wi-Fi?');
+add('scale', 'travel',
+  'On a scale of 1 to 10, how much do you enjoy long road trips?',
+  'On a scale of 1 to 10, how nervous are you about flying?',
+  'On a scale of 1 to 10, how much would you enjoy a night of camping?');
+
+add('percent', 'phone',
+  'What percentage of the photos you take do you ever look at again?',
+  'What percentage of the apps on your phone could you delete without missing them?');
+add('percent', 'work',
+  'What percentage of your work could you do from a beach?',
+  'What percentage of your to-do list do you finish in a week?');
+add('percent', 'home',
+  'What percentage of your fridge would you call healthy?',
+  'What percentage of your wardrobe is black, white or grey?');
+add('percent', 'social',
+  'What percentage of your friends have you seen in the last month?',
+  'What percentage of jokes in the group chat do you actually laugh at?');
+add('percent', 'money',
+  'What percentage of your shopping is a spur-of-the-moment buy?',
+  'What percentage of a surprise bonus would you spend straight away?');
+add('percent', 'health',
+  'What percentage of your meals include vegetables?',
+  'What percentage of gym memberships do you think actually get used?');
+add('percent', 'food',
+  'What percentage of a good paratha is butter?',
+  'What percentage of the time do you finish everything on your plate?');
+add('percent', 'confidence',
+  'How sure are you, in percent, that you could cook biryani for twenty people?',
+  'How sure are you, in percent, that you could find your way home without your phone?',
+  'How sure are you, in percent, that you could beat a stranger at chess?',
+  'How sure are you, in percent, that you could name the whole national cricket team?');
+add('percent', 'fun',
+  'What percentage of films do you guess the ending of?',
+  'What percentage of the songs on the radio do you know the words to?',
+  'What percentage of the shows you start do you finish?');
+
+add('age', 'life',
+  'At what age should someone buy their first car?',
+  'At what age do people stop making new friends?',
+  'At what age did you start paying your own bills, or will you?');
+add('age', 'childhood',
+  'At what age did you get your first bicycle?',
+  'At what age did you first stay up all night?',
+  'At what age did you first travel without your family?');
+add('age', 'work',
+  'At what age should someone start their own business?',
+  'At what age is someone too young to be a boss?');
+add('age', 'fun',
+  'At what age is someone too old for balloons at their birthday?',
+  'At what age is someone too old for the swings?',
+  'At what age should someone stop asking for pocket money?');
+add('age', 'health',
+  'At what age should people start worrying about their health?',
+  'At what age do people start complaining about back pain?',
+  'At what age do most people start needing glasses?');
+
+add('ones', 'food',
+  'How many times a week do you eat rice?',
+  'How many dishes can you cook without a recipe?',
+  'How many times a week do you have dessert?',
+  'How many kinds of chutney should be on the table?');
+add('ones', 'chai',
+  'How many cups of chai would you have at a wedding?',
+  'How many times a day do you make chai for someone else?');
+add('ones', 'sleep',
+  'How many hours did you sleep on your worst night this month?',
+  'How many times a week do you sleep through your alarm?');
+add('ones', 'phone',
+  'How many times a day do you charge your phone?',
+  'How many apps do you check before getting out of bed?',
+  'How many video calls do you make in a week?');
+add('ones', 'family',
+  'How many nieces and nephews do you have?',
+  'How many times a month do you visit relatives?',
+  'How many family members could you call at 3 a.m.?');
+add('ones', 'home',
+  'How many bedsheets do you own?',
+  'How many bottles of shampoo are in your bathroom?',
+  'How many lights are on in your home right now?',
+  'How many mirrors are in your home?');
+add('ones', 'work',
+  'How many times a day do you get up from your desk?',
+  'How many days of leave would you take in a row if you could?',
+  'How many managers have you had?',
+  'How many times a week do you eat lunch at your desk?');
+add('ones', 'travel',
+  'How many airports have you been to?',
+  'How many times have you missed a bus, train or flight?',
+  'How many days before a trip do you start packing?');
+add('ones', 'sport',
+  'How many cricket matches do you watch in a week?',
+  'How many times have you been hit by a cricket ball?',
+  'How many sports did you play at school?');
+add('ones', 'money',
+  'How many piggy banks did you have as a child?',
+  'How many times a week do you pay in cash?',
+  'How many subscriptions are you paying for right now?');
+add('ones', 'social',
+  'How many people do you message first in a week?',
+  'How many invitations do you turn down in a month?',
+  'How many people have you lent money to this year?');
+add('ones', 'fun',
+  'How many hobbies have you started and given up?',
+  'How many times have you been to the cinema this year?',
+  'How many musical instruments can you play?',
+  'How many times a week do you sing in the shower?');
+add('ones', 'school',
+  'How many prizes did you win at school?',
+  'How many school subjects did you actually enjoy?',
+  'How many best friends did you have at school?');
+add('ones', 'health',
+  'How many times a week do you take the stairs instead of the lift?',
+  'How many hours a day do you spend outside?',
+  'How many times were you ill last year?');
+add('ones', 'pets',
+  'How many pets have you had in your life?',
+  'How many cats live on your street?',
+  'How many birds can you see from your window right now?',
+  'How many pets would you keep if there were no limits?');
+
+add('tens', 'morning',
+  'How many minutes before you leave home do you wake up?',
+  'How many minutes does your morning chai take to make?');
+add('tens', 'waiting',
+  'How many minutes would you wait at a restaurant before complaining?',
+  'How many minutes is a normal wait at the doctor?',
+  'How many seconds would you wait for a lift before taking the stairs?');
+add('tens', 'body',
+  'How many jumping jacks can you do without stopping?',
+  'How many minutes can you walk before needing a rest?',
+  'How many minutes does it take you to fall asleep?');
+add('tens', 'phone',
+  'How many notifications do you get in an hour?',
+  'How many photos do you take in a week?',
+  'How many unread WhatsApp chats do you have?');
+add('tens', 'work',
+  'How many minutes do you actually take for lunch at work?',
+  'How many messages do you send at work in a day?',
+  'How many hours a week do you spend on email?');
+add('tens', 'home',
+  'How many spices are in your kitchen?',
+  'How many minutes does it take to tidy your room?',
+  'How many things are stuck on your fridge door?');
+add('tens', 'family',
+  'How many people came to your last family dinner?',
+  'How many relatives live in your city?');
+add('tens', 'travel',
+  'How many minutes is too long in a rickshaw?',
+  'How many places are on your travel wish list?',
+  'How many kilometres do you travel on a normal day?');
+add('tens', 'life',
+  'How many times do you check the time in a day?',
+  'How many times do you open the fridge in a day?',
+  'How many decisions do you make before lunch?');
+add('tens', 'money',
+  'How many rupees is a fair price for a gola ganda?',
+  'How many rupees is a fair price for one jalebi?',
+  'How many rupees is a fair rickshaw fare for one kilometre?');
+add('tens', 'fun',
+  'How many films are on your watch list?',
+  'How many songs can you sing all the way through?',
+  'How many minutes do you give a film before deciding it’s bad?');
+add('tens', 'sport',
+  'How many runs would you score against a professional bowler?',
+  'How many minutes of exercise do you do a day?',
+  'How many lengths of a pool could you swim?',
+  'How many balls would you last against a professional fast bowler?');
+
+add('hundreds', 'phone',
+  'How many apps have you ever downloaded?',
+  'How many screenshots are on your phone?',
+  'How many voice notes do you get in a month?');
+add('hundreds', 'social',
+  'How many people would you invite to your walima?',
+  'How many people in your contacts have you never met?',
+  'How many birthday wishes do you get?');
+add('hundreds', 'travel',
+  'How many kilometres is the longest train journey you have taken?',
+  'How many photos do you take at a wedding?');
+add('hundreds', 'money',
+  'How many rupees is a fair price for a burger?',
+  'How many rupees would you pay for popcorn and a drink at the cinema?',
+  'How many rupees is a fair price for a kilo of mangoes?');
+add('hundreds', 'fun',
+  'How many hours of music do you listen to in a month?',
+  'How many video games have you played in your life?',
+  'How many pages make a book too long?');
+add('hundreds', 'work',
+  'How many hours did you work last month?',
+  'How many files are on your laptop’s desktop?',
+  'How many people have you worked with in your career?');
+add('hundreds', 'food',
+  'How many cups of chai do you drink in a month?',
+  'How many samosas do you eat in a year?',
+  'How many eggs do you eat in a year?');
+add('hundreds', 'home',
+  'How many clothes hangers are in your home?',
+  'How many books have you read in your life?');
+
+add('thousands', 'phone',
+  'How many emails have you received in your life?',
+  'How many hours have you spent on your phone this year?');
+add('thousands', 'health',
+  'How many glasses of water do you drink in a year?',
+  'How many hours have you slept this year?');
+add('thousands', 'money',
+  'How many rupees is a fair monthly budget for eating out?',
+  'How many rupees would you spend on the perfect wedding outfit?',
+  'How many rupees would you pay for a really good mattress?',
+  'How many rupees is a fair price for a cricket bat?');
+add('thousands', 'social',
+  'How many people would you invite if the wedding hall were free?',
+  'How many messages did your family WhatsApp group get this year?');
+add('thousands', 'travel',
+  'How many kilometres do you drive or ride in a year?',
+  'How many kilometres away is the furthest place you have been?');
+add('thousands', 'fun',
+  'How many songs do you know the tune of?',
+  'How many films have you watched in your life?',
+  'How many episodes of TV have you watched in your life?');

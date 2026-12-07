@@ -35,11 +35,12 @@ const store = {
   },
 };
 const PREFS = { sound: true, analytics: true, ...store.get('prefs', {}) };
-const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, answerSeconds: E.DEFAULT_ANSWER_SECONDS, timeTurns: 'all', liarKnows: true, categories: [], ...store.get('room', {}) };
+const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, answerSeconds: E.DEFAULT_ANSWER_SECONDS, voteSeconds: E.DEFAULT_VOTE_SECONDS, timeTurns: 'all', liarKnows: true, categories: [], ...store.get('room', {}) };
 if (!E.FREE_SECONDS.includes(ROOM_PREFS.seconds)) ROOM_PREFS.seconds = 8;
 if (!E.WORD_SECONDS.includes(ROOM_PREFS.wordSeconds)) ROOM_PREFS.wordSeconds = 30;
 if (!E.DISCUSS_SECONDS.includes(ROOM_PREFS.discussSeconds)) ROOM_PREFS.discussSeconds = 60;
 if (!E.ANSWER_SECONDS.includes(ROOM_PREFS.answerSeconds)) ROOM_PREFS.answerSeconds = E.DEFAULT_ANSWER_SECONDS;
+if (!E.VOTE_SECONDS.includes(ROOM_PREFS.voteSeconds)) ROOM_PREFS.voteSeconds = E.DEFAULT_VOTE_SECONDS;
 if (!['draw', 'words', 'time', 'numbers'].includes(ROOM_PREFS.play)) ROOM_PREFS.play = 'draw';
 if (!E.TIME_TURNS.includes(ROOM_PREFS.timeTurns)) ROOM_PREFS.timeTurns = 'all';
 ROOM_PREFS.liarKnows = ROOM_PREFS.liarKnows !== false;
@@ -371,7 +372,7 @@ function renderGame(v) {
     if (v.endsIn > 0 && v.status !== 'time') {
       const total = v.status === 'draw'
         ? wordsGame(v.settings) ? v.settings.wordSeconds * 1000 : (v.settings.mode === 'stroke' ? (v.strokeLive ? E.STROKE.maxMs : E.STROKE.startMs) : v.settings.seconds * 1000)
-        : { role: E.TIMES.roleMs, answer: (v.settings.answerSeconds || E.DEFAULT_ANSWER_SECONDS) * 1000, vote: E.TIMES.voteMs, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
+        : { role: E.TIMES.roleMs, answer: (v.settings.answerSeconds || E.DEFAULT_ANSWER_SECONDS) * 1000, vote: (v.settings.voteSeconds || E.DEFAULT_VOTE_SECONDS) * 1000, guess: E.TIMES.guessMs, discuss: v.settings.discussSeconds * 1000 }[v.status];
       runClock(performance.now() + v.endsIn, total);
     } else {
       stopClock();
@@ -1243,6 +1244,7 @@ $('set-word-seconds').addEventListener('change', (e) => { ROOM_PREFS.wordSeconds
 $('set-seconds').addEventListener('change', (e) => { ROOM_PREFS.seconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-discuss').addEventListener('change', (e) => { ROOM_PREFS.discussSeconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-answer').addEventListener('change', (e) => { ROOM_PREFS.answerSeconds = Number(e.target.value); roomSettingsChanged(); });
+$('set-vote').addEventListener('change', (e) => { ROOM_PREFS.voteSeconds = Number(e.target.value); roomSettingsChanged(); });
 const paintAllCats = segment($('set-cats-all'), () => (ROOM_PREFS.categories.length ? 'pick' : 'all'), (v) => {
   ROOM_PREFS.categories = v === 'all' ? [] : (ROOM_PREFS.categories.length ? ROOM_PREFS.categories : [...CATEGORY_NAMES]);
   roomSettingsChanged();
@@ -1283,6 +1285,7 @@ function paintRoomSettings() {
   $('set-discuss').value = String(ROOM_PREFS.discussSeconds);
   $('answer-field').hidden = !numbersGame(ROOM_PREFS);
   $('set-answer').value = String(ROOM_PREFS.answerSeconds);
+  $('set-vote').value = String(ROOM_PREFS.voteSeconds);
   $('cats-setting').hidden = simultaneous;
   $('seconds-field').hidden = words || simultaneous || ROOM_PREFS.mode !== 'free';
   $('set-seconds').value = String(ROOM_PREFS.seconds);
@@ -1292,11 +1295,13 @@ function paintRoomSettings() {
   $('cat-picks').querySelectorAll('.cat').forEach((b) => b.setAttribute('aria-pressed', String(on.has(b.dataset.cat))));
 }
 
+const voteSecs = (st) => st.voteSeconds || E.DEFAULT_VOTE_SECONDS;
+
 function settingsLines(st) {
   if (numbersGame(st)) {
     return [
       '<li><b>Numbers: answer a private question</b></li>',
-      `<li>${st.answerSeconds || E.DEFAULT_ANSWER_SECONDS} seconds to answer, ${st.discussSeconds} seconds to talk</li>`,
+      `<li>${st.answerSeconds || E.DEFAULT_ANSWER_SECONDS} seconds to answer, ${st.discussSeconds} seconds to talk, ${voteSecs(st)} seconds to vote</li>`,
       `<li>The liar gets a different question${liarKnows(st) ? '' : ' and doesn’t know'}</li>`,
     ].join('');
   }
@@ -1304,7 +1309,7 @@ function settingsLines(st) {
     return [
       '<li><b>Time: stop a hidden clock at your secret time</b></li>',
       `<li>${timeTurns(st) ? 'Turn by turn, in a random order' : 'Everyone at once'}</li>`,
-      `<li>${st.discussSeconds} seconds to talk, then the vote</li>`,
+      `<li>${st.discussSeconds} seconds to talk, then ${voteSecs(st)} seconds to vote</li>`,
       liarKnows(st) ? '' : '<li>The liar doesn’t know: they get a different time</li>',
     ].join('');
   }
@@ -1312,7 +1317,7 @@ function settingsLines(st) {
   return [
     `<li><b>${wordsGame(st) ? `Words: say a word each turn, ${st.wordSeconds} seconds` : st.mode === 'stroke' ? 'Draw: one line per turn' : `Draw: free draw, ${st.seconds} seconds a turn`}</b></li>`,
     `<li>${esc(cats)}</li>`,
-    `<li>${E.ROUNDS} rounds, then the vote</li>`,
+    `<li>${E.ROUNDS} rounds, then ${voteSecs(st)} seconds to vote</li>`,
     liarKnows(st) ? '' : '<li>The liar doesn’t know: they get a close word</li>',
   ].join('');
 }
