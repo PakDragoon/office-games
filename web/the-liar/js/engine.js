@@ -91,11 +91,18 @@ export function pickNumberPair(deck, bands, used, rnd) {
   for (let i = 0; i < count && index < 0; i++) if (!seen.has(i) && remaining-- === 0) index = i;
   if (index < 0) throw new Error('Numbers deck has no available questions');
   const real = deck[index];
-  const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
+  // The liar's question also avoids anything the room has had (as either card) when it can, and is
+  // remembered too, so no question comes back soon in either role
+  const others = deck.map((x, i) => i).filter((i) => i !== index && deck[i].band === real.band && deck[i].topic !== real.topic);
   if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
-  const decoy = others[Math.floor(rnd() * others.length)];
+  const fresh = others.filter((i) => !seen.has(i));
+  const pool = fresh.length ? fresh : others;
+  const decoyIndex = pool[Math.floor(rnd() * pool.length)];
   const { min, max } = bands[real.band];
-  return { index, used: [...seen, index], pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic } };
+  return {
+    index, used: [...seen, index, decoyIndex].filter((i, k, a) => a.indexOf(i) === k),
+    pair: { q: real.q, decoy: deck[decoyIndex].q, unit: '', min, max, tag: real.topic },
+  };
 }
 
 // Both cards share the same bounds, so validation cannot identify the decoy.
