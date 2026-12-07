@@ -304,6 +304,103 @@
 
   <ul class="games">
     <li>
+      <a class="game" href="/the-liar/">
+        <div class="art liar" aria-hidden="true">
+          <div class="tiles">
+            <span class="t small">T</span><span class="t small">H</span><span class="t small">E</span><span class="gap"></span>
+            <span class="t">L</span><span class="t odd">I</span><span class="t">A</span><span class="t">R</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title"><h2>The Liar</h2><span class="new">NEW MODE</span></div>
+          <p>Draw, give a clue, stop a clock or answer with a number. One player gets a different card. Find the liar.</p>
+          <ul class="facts"><li>3 to 8 players</li><li>Four ways to play</li><li>About 5 minutes a game</li></ul>
+          <div class="play-row"><span class="play">Play The Liar</span><span class="play-count"></span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/lowball/">
+        <div class="art lb" aria-hidden="true">
+          <style>
+            .lb .felt { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #22604c; border: 3px solid #1a4c3c; border-radius: 14px; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25); }
+            @media (prefers-color-scheme: dark) { .lb .felt { background: #16453a; border-color: #10362c; } }
+            .lb .k { position: relative; display: grid; place-items: center; width: 34px; height: 48px; border-radius: 6px; background: #fffaf0; color: #1f2433; font-weight: 800; font-size: 1.25rem; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.6); }
+            .lb .prize { width: 44px; height: 62px; font-size: 1.35rem; background: #f4b63f; color: #3a2600; transform: rotate(-4deg); }
+            .lb .row { display: flex; gap: 6px; }
+            .lb .x { animation: lb-x 4s ease-in-out infinite; }
+            .lb .x::after { content: "\00d7"; position: absolute; top: -7px; right: -7px; width: 15px; height: 15px; border-radius: 50%; background: #d94a5a; color: #fff; font-size: 0.7rem; line-height: 15px; text-align: center; animation: lb-badge 4s infinite; }
+            .lb .x.l { --dx: 3px; } .lb .x.r { --dx: -3px; }
+            .lb .w { animation: lb-w 4s ease-in-out infinite; }
+            @keyframes lb-x { 0%, 30% { transform: none; opacity: 1; } 38% { transform: translateX(var(--dx)); } 48%, 90% { transform: translateY(3px) scale(0.92); opacity: 0.5; } 100% { opacity: 1; } }
+            @keyframes lb-badge { 0%, 40% { opacity: 0; } 46%, 90% { opacity: 1; } 100% { opacity: 0; } }
+            @keyframes lb-w { 0%, 50% { background: #fffaf0; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.6); transform: none; } 58% { transform: translateY(-5px) scale(1.1); } 64%, 90% { background: #f4b63f; box-shadow: 0 0 0 3px rgba(244, 182, 63, 0.4), 0 0 18px 4px rgba(244, 182, 63, 0.55); transform: none; } 100% { background: #fffaf0; } }
+            @media (prefers-reduced-motion: reduce) { .lb .x { opacity: 0.5; } .lb .x::after { opacity: 1; } .lb .w { background: #f4b63f; } }
+          </style>
+          <div class="felt">
+            <span class="k prize">+7</span>
+            <span class="row"><span class="k x l">2</span><span class="k x r">2</span><span class="k w">4</span></span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title"><h2>Lowball</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
+          <p>Everyone secretly plays a card for the prize. The lowest card nobody else played wins it, and matching cards cancel out.</p>
+          <ul class="facts"><li>2 to 8 players</li><li>Outguess your friends</li><li>About 5 minutes a game</li></ul>
+          <div class="play-row"><span class="play">Play Lowball</span><span class="play-count"></span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/pecking-order/">
+        <div class="art po" aria-hidden="true">
+          <style>
+            .po-art { display: flex; align-items: flex-end; gap: 0.4rem; }
+            .po-hen { width: 74px; height: auto; overflow: visible; margin-bottom: 4px; }
+            .po-hen .b { fill: var(--surface); stroke: var(--ink); stroke-width: 3.4; stroke-linejoin: round; }
+            .po-hen .c { fill: #e0503a; } .po-hen .k { fill: #f4b63f; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+            .po-hen .e { fill: var(--ink); } .po-hen .l { fill: none; stroke: #e08a1e; stroke-width: 4; stroke-linecap: round; }
+            .po-hen .w { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+            .po-hen .h { transform-box: view-box; transform-origin: 74px 44px; animation: po-peck 3.2s ease-in-out infinite; }
+            .po-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; width: 152px; }
+            .po-stack li { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 5px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.8rem; font-weight: 700; color: var(--ink); box-shadow: 0 4px 10px -8px rgba(0,0,0,.5); }
+            .po-stack b { display: grid; place-items: center; height: 18px; border-radius: 5px; background: var(--art); color: var(--muted); font-size: 0.7rem; }
+            .po-stack i { font-style: normal; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+            .po-stack .ok { border-color: var(--hit); background: color-mix(in srgb, var(--hit) 14%, var(--surface)); }
+            .po-stack .lift { position: relative; z-index: 1; border-color: var(--ink); box-shadow: 0 12px 18px -10px rgba(0,0,0,.55); animation: po-lift 3.2s ease-in-out infinite; }
+            @keyframes po-peck { 0%, 62%, 100% { transform: rotate(0); } 68%, 77% { transform: rotate(28deg) translate(3px, 3px); } 72% { transform: rotate(4deg); } 83% { transform: rotate(0); } }
+            @keyframes po-lift { 0%, 100% { transform: translate(6px, -3px) rotate(-3deg); } 50% { transform: translate(2px, -1px) rotate(-1deg); } }
+            @media (prefers-reduced-motion: reduce) { .po-hen .h, .po-stack .lift { animation: none; } .po-stack .lift { transform: translate(5px, -2px) rotate(-2deg); } }
+          </style>
+          <div class="po-art">
+            <svg class="po-hen" viewBox="0 0 120 112">
+              <path class="l" d="M54 88v16m-6 0h12M70 88v16m-6 0h12"/>
+              <path class="b" d="M24 46c-8-10-6-24 2-30 6 8 10 15 12 22 6-7 14-10 24-10 18 0 28 10 30 20 2 10 0 26-14 34-10 6-26 7-38 2C26 78 20 64 24 46Z"/>
+              <path class="w" d="M46 62c8 10 20 12 30 4"/>
+              <g class="h">
+                <path class="c" d="M74 14c1-6 7-8 9-3 2-5 9-4 9 2 5-1 7 5 3 8H76c-4-1-5-5-2-7Z"/>
+                <circle class="b" cx="86" cy="30" r="15"/>
+                <path class="k" d="M99 26l13 5-13 5Z"/>
+                <path class="c" d="M96 38c4 0 5 6 1 9-4 1-6-4-4-8Z"/>
+                <circle class="e" cx="90" cy="27" r="2.8"/>
+              </g>
+            </svg>
+            <ol class="po-stack">
+              <li class="ok"><b>1</b>Telephone<i>1876</i></li>
+              <li class="lift"><b>2</b>Email<i>?</i></li>
+              <li><b>3</b>Microwave<i>?</i></li>
+              <li><b>4</b>Sticky notes<i>?</i></li>
+            </ol>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title"><h2>Pecking Order</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
+          <p>Five things, one question: oldest to newest, smallest to biggest. Drag them into order before the clock runs out, then watch the answer slide in.</p>
+          <ul class="facts"><li>1 to 12 players</li><li>Put things in order</li><li>About 5 minutes</li></ul>
+          <div class="play-row"><span class="play">Play Pecking Order</span><span class="play-count"></span></div>
+        </div>
+      </a>
+    </li>
+    <li>
       <a class="game" href="/pin-drop/">
         <div class="art pd" aria-hidden="true">
           <style>
@@ -366,107 +463,10 @@
           </div>
         </div>
         <div class="body">
-          <div class="title"><h2>The Secret Sauce</h2><span class="new">NEW</span></div>
+          <div class="title"><h2>The Secret Sauce</h2></div>
           <p>Coffee is in. Tea is out. Test a word and see if you can crack the secret rule before everyone else.</p>
           <ul class="facts"><li>2 to 8 players</li><li>Word deduction</li><li>Human or bot judge</li></ul>
           <div class="play-row"><span class="play">Play The Secret Sauce</span><span class="play-count"></span></div>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="game" href="/pecking-order/">
-        <div class="art po" aria-hidden="true">
-          <style>
-            .po-art { display: flex; align-items: flex-end; gap: 0.4rem; }
-            .po-hen { width: 74px; height: auto; overflow: visible; margin-bottom: 4px; }
-            .po-hen .b { fill: var(--surface); stroke: var(--ink); stroke-width: 3.4; stroke-linejoin: round; }
-            .po-hen .c { fill: #e0503a; } .po-hen .k { fill: #f4b63f; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
-            .po-hen .e { fill: var(--ink); } .po-hen .l { fill: none; stroke: #e08a1e; stroke-width: 4; stroke-linecap: round; }
-            .po-hen .w { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
-            .po-hen .h { transform-box: view-box; transform-origin: 74px 44px; animation: po-peck 3.2s ease-in-out infinite; }
-            .po-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; width: 152px; }
-            .po-stack li { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 5px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.8rem; font-weight: 700; color: var(--ink); box-shadow: 0 4px 10px -8px rgba(0,0,0,.5); }
-            .po-stack b { display: grid; place-items: center; height: 18px; border-radius: 5px; background: var(--art); color: var(--muted); font-size: 0.7rem; }
-            .po-stack i { font-style: normal; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-            .po-stack .ok { border-color: var(--hit); background: color-mix(in srgb, var(--hit) 14%, var(--surface)); }
-            .po-stack .lift { position: relative; z-index: 1; border-color: var(--ink); box-shadow: 0 12px 18px -10px rgba(0,0,0,.55); animation: po-lift 3.2s ease-in-out infinite; }
-            @keyframes po-peck { 0%, 62%, 100% { transform: rotate(0); } 68%, 77% { transform: rotate(28deg) translate(3px, 3px); } 72% { transform: rotate(4deg); } 83% { transform: rotate(0); } }
-            @keyframes po-lift { 0%, 100% { transform: translate(6px, -3px) rotate(-3deg); } 50% { transform: translate(2px, -1px) rotate(-1deg); } }
-            @media (prefers-reduced-motion: reduce) { .po-hen .h, .po-stack .lift { animation: none; } .po-stack .lift { transform: translate(5px, -2px) rotate(-2deg); } }
-          </style>
-          <div class="po-art">
-            <svg class="po-hen" viewBox="0 0 120 112">
-              <path class="l" d="M54 88v16m-6 0h12M70 88v16m-6 0h12"/>
-              <path class="b" d="M24 46c-8-10-6-24 2-30 6 8 10 15 12 22 6-7 14-10 24-10 18 0 28 10 30 20 2 10 0 26-14 34-10 6-26 7-38 2C26 78 20 64 24 46Z"/>
-              <path class="w" d="M46 62c8 10 20 12 30 4"/>
-              <g class="h">
-                <path class="c" d="M74 14c1-6 7-8 9-3 2-5 9-4 9 2 5-1 7 5 3 8H76c-4-1-5-5-2-7Z"/>
-                <circle class="b" cx="86" cy="30" r="15"/>
-                <path class="k" d="M99 26l13 5-13 5Z"/>
-                <path class="c" d="M96 38c4 0 5 6 1 9-4 1-6-4-4-8Z"/>
-                <circle class="e" cx="90" cy="27" r="2.8"/>
-              </g>
-            </svg>
-            <ol class="po-stack">
-              <li class="ok"><b>1</b>Telephone<i>1876</i></li>
-              <li class="lift"><b>2</b>Email<i>?</i></li>
-              <li><b>3</b>Microwave<i>?</i></li>
-              <li><b>4</b>Sticky notes<i>?</i></li>
-            </ol>
-          </div>
-        </div>
-        <div class="body">
-          <div class="title"><h2>Pecking Order</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
-          <p>Five things, one question: oldest to newest, smallest to biggest. Drag them into order before the clock runs out, then watch the answer slide in.</p>
-          <ul class="facts"><li>1 to 12 players</li><li>Put things in order</li><li>About 5 minutes</li></ul>
-          <div class="play-row"><span class="play">Play Pecking Order</span><span class="play-count"></span></div>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="game" href="/lowball/">
-        <div class="art lb" aria-hidden="true">
-          <style>
-            .lb .felt { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #22604c; border: 3px solid #1a4c3c; border-radius: 14px; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25); }
-            @media (prefers-color-scheme: dark) { .lb .felt { background: #16453a; border-color: #10362c; } }
-            .lb .k { position: relative; display: grid; place-items: center; width: 34px; height: 48px; border-radius: 6px; background: #fffaf0; color: #1f2433; font-weight: 800; font-size: 1.25rem; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.6); }
-            .lb .prize { width: 44px; height: 62px; font-size: 1.35rem; background: #f4b63f; color: #3a2600; transform: rotate(-4deg); }
-            .lb .row { display: flex; gap: 6px; }
-            .lb .x { animation: lb-x 4s ease-in-out infinite; }
-            .lb .x::after { content: "\00d7"; position: absolute; top: -7px; right: -7px; width: 15px; height: 15px; border-radius: 50%; background: #d94a5a; color: #fff; font-size: 0.7rem; line-height: 15px; text-align: center; animation: lb-badge 4s infinite; }
-            .lb .x.l { --dx: 3px; } .lb .x.r { --dx: -3px; }
-            .lb .w { animation: lb-w 4s ease-in-out infinite; }
-            @keyframes lb-x { 0%, 30% { transform: none; opacity: 1; } 38% { transform: translateX(var(--dx)); } 48%, 90% { transform: translateY(3px) scale(0.92); opacity: 0.5; } 100% { opacity: 1; } }
-            @keyframes lb-badge { 0%, 40% { opacity: 0; } 46%, 90% { opacity: 1; } 100% { opacity: 0; } }
-            @keyframes lb-w { 0%, 50% { background: #fffaf0; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.6); transform: none; } 58% { transform: translateY(-5px) scale(1.1); } 64%, 90% { background: #f4b63f; box-shadow: 0 0 0 3px rgba(244, 182, 63, 0.4), 0 0 18px 4px rgba(244, 182, 63, 0.55); transform: none; } 100% { background: #fffaf0; } }
-            @media (prefers-reduced-motion: reduce) { .lb .x { opacity: 0.5; } .lb .x::after { opacity: 1; } .lb .w { background: #f4b63f; } }
-          </style>
-          <div class="felt">
-            <span class="k prize">+7</span>
-            <span class="row"><span class="k x l">2</span><span class="k x r">2</span><span class="k w">4</span></span>
-          </div>
-        </div>
-        <div class="body">
-          <div class="title"><h2>Lowball</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
-          <p>Everyone secretly plays a card for the prize. The lowest card nobody else played wins it, and matching cards cancel out.</p>
-          <ul class="facts"><li>2 to 8 players</li><li>Outguess your friends</li><li>About 5 minutes a game</li></ul>
-          <div class="play-row"><span class="play">Play Lowball</span><span class="play-count"></span></div>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="game" href="/the-liar/">
-        <div class="art liar" aria-hidden="true">
-          <div class="tiles">
-            <span class="t small">T</span><span class="t small">H</span><span class="t small">E</span><span class="gap"></span>
-            <span class="t">L</span><span class="t odd">I</span><span class="t">A</span><span class="t">R</span>
-          </div>
-        </div>
-        <div class="body">
-          <div class="title"><h2>The Liar</h2><span class="new">NEW MODE</span></div>
-          <p>Draw, give a clue, stop a clock or answer with a number. One player gets a different card. Find the liar.</p>
-          <ul class="facts"><li>3 to 8 players</li><li>Four ways to play</li><li>About 5 minutes a game</li></ul>
-          <div class="play-row"><span class="play">Play The Liar</span><span class="play-count"></span></div>
         </div>
       </a>
     </li>
