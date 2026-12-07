@@ -3,7 +3,7 @@
 import * as E from '../../../web/the-liar/js/engine.js';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { QUESTIONS } from '../data/liar-numbers.js';
+import { BANDS, QUESTIONS } from '../data/liar-numbers.js';
 
 const GAME = 'the-liar';
 const MAX_STROKES_PER_TURN = 200;
@@ -48,7 +48,7 @@ interface Room extends BaseRoom<Player> {
   strokes: Stroke[];
   clues: Clue[];
   time: { target: number; lo: number; hi: number; decoy?: number } | null;
-  numbers: { pair: typeof QUESTIONS[number]; answers: Record<string, number> } | null;
+  numbers: { pair: NumberPair; answers: Record<string, number> } | null;
   // "The liar doesn't know": the word the liar was given instead ('' otherwise, and in Time)
   decoy: string;
   stops: Record<string, number>;
@@ -80,6 +80,7 @@ function cleanSettings(raw: unknown): Settings {
 
 const wordsGame = (st: Settings) => st.play === 'words';
 const timeGame = (st: Settings) => st.play === 'time';
+type NumberPair = { q: string; decoy: string; unit: string; min: number; max: number; tag: string };
 const numbersGame = (st: Settings) => st.play === 'numbers';
 // Rooms saved before the setting existed have no timeTurns: they are 'all'
 const timeTurns = (st: Settings) => st.play === 'time' && st.timeTurns === 'turns';
@@ -264,9 +265,9 @@ class LiarRoom extends SeatRoom<Player, Room> {
     room.lastLiar = room.liar;
     room.numbers = null;
     if (numbersGame(room.settings)) {
-      const { index, used } = E.pickNumberQuestion(QUESTIONS.length, room.usedQuestions, this.rnd);
+      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd);
       room.usedQuestions = used;
-      room.numbers = { pair: QUESTIONS[index], answers: {} };
+      room.numbers = { pair, answers: {} };
       Object.assign(room, { word: '', decoy: '', category: 'Numbers', time: null });
     } else if (timeGame(room.settings)) {
       const time: NonNullable<Room['time']> = E.pickTime(this.rnd);

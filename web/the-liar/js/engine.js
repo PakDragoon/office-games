@@ -75,15 +75,24 @@ export function pickDecoy(category, word, rnd) {
   return pool.length ? pool[Math.floor(rnd() * pool.length)] : word;
 }
 
-// Numbers questions live on the server. Remember each pair by its index within the deck.
-export function pickNumberQuestion(count, used, rnd) {
-  const seen = new Set(used);
-  if (seen.size === count) seen.clear();
+// Numbers questions live on the server (`deck`: { band, topic, q }, `bands`: { [band]: { min, max } }).
+// The real question is one the room hasn't had yet (remembered by index); the liar's question is a
+// random one on the same scale (band) about another topic, so their number fits on the board but
+// their reasons don't. Both cards share the band's bounds, so validation can't tell them apart.
+export function pickNumberPair(deck, bands, used, rnd) {
+  const count = deck.length;
+  const seen = new Set((used || []).filter((i) => Number.isInteger(i) && i >= 0 && i < count));
+  if (seen.size >= count) seen.clear();
   let remaining = Math.floor(rnd() * (count - seen.size));
-  for (let i = 0; i < count; i++) {
-    if (!seen.has(i) && remaining-- === 0) return { index: i, used: [...seen, i] };
-  }
-  throw new Error('Numbers deck has no available questions');
+  let index = -1;
+  for (let i = 0; i < count && index < 0; i++) if (!seen.has(i) && remaining-- === 0) index = i;
+  if (index < 0) throw new Error('Numbers deck has no available questions');
+  const real = deck[index];
+  const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
+  if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
+  const decoy = others[Math.floor(rnd() * others.length)];
+  const { min, max } = bands[real.band];
+  return { index, used: [...seen, index], pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic } };
 }
 
 // Both cards share the same bounds, so validation cannot identify the decoy.
