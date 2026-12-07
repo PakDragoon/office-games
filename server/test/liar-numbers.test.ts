@@ -184,4 +184,16 @@ describe('The Liar: Numbers', () => {
     expect(deadline - before).toBeGreaterThan(seconds * 1000 - 2000);
     expect(deadline - before).toBeLessThanOrEqual(seconds * 1000 + 2000);
   });
+  it.each([[60, 60], [90, 90], [120, 120], [180, 180], [45, 60], [undefined, 60]])('gives %s s to vote (gets %s s)', async (asked, seconds) => {
+    const game = await room('the-liar', ['Anum', 'Bilal', 'Cora']);
+    game.clients[0].send({ t: 'begin', settings: { play: 'numbers', voteSeconds: asked } });
+    expect((await game.clients[0].state(isPhase('role'))).settings).toMatchObject({ voteSeconds: seconds });
+    await openAnswers(game.clients);
+    await finishPhase(game.code);
+    await game.clients[0].state(isPhase('discuss'));
+    await finishPhase(game.code);
+    const vote = await game.clients[0].state(isPhase('vote'));
+    expect(vote.endsIn).toBeGreaterThan(seconds * 1000 - 2000);
+    expect(vote.endsIn).toBeLessThanOrEqual(seconds * 1000);
+  });
 });
