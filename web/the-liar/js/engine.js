@@ -81,30 +81,29 @@ export function pickDecoy(category, word, rnd) {
   return pool.length ? pool[Math.floor(rnd() * pool.length)] : word;
 }
 
-// Numbers questions live on the server (`deck`: { band, topic, q }, `bands`: { [band]: { min, max } }).
-// The real question is one the room hasn't had yet (remembered by index); the liar's question is a
-// random one on the same scale (band) about another topic, so their number fits on the board but
-// their reasons don't. Both cards share the band's bounds, so validation can't tell them apart.
-export function pickNumberPair(deck, bands, used, rnd) {
-  const count = deck.length;
-  const seen = new Set((used || []).filter((i) => Number.isInteger(i) && i >= 0 && i < count));
-  if (seen.size >= count) seen.clear();
-  let remaining = Math.floor(rnd() * (count - seen.size));
-  let index = -1;
-  for (let i = 0; i < count && index < 0; i++) if (!seen.has(i) && remaining-- === 0) index = i;
-  if (index < 0) throw new Error('Numbers deck has no available questions');
-  const real = deck[index];
-  // The liar's question also avoids anything the room has had (as either card) when it can, and is
-  // remembered too, so no question comes back soon in either role
-  const others = deck.map((x, i) => i).filter((i) => i !== index && deck[i].band === real.band && deck[i].topic !== real.topic);
+// Numbers questions live on the server (`deck`: { id, band, topic, q }, `bands`: { [band]: { min, max } }).
+// The real question is one the room hasn't had (`used`, ids) and, when it can be, one nobody seated has
+// seen in another room lately (`avoid`, ids). The liar's question is on the same scale (band) but about
+// another topic, so their number fits on the board but their reasons don't; it avoids the same ids
+// when it can. Both are added to `used`; when the room has had the whole deck, it starts over.
+export function pickNumberPair(deck, bands, used, rnd, avoid = []) {
+  const ids = new Set(deck.map((x) => x.id));
+  let seen = new Set((used || []).filter((id) => ids.has(id)));   // old rooms remembered indexes: ignored
+  if (seen.size >= deck.length - 1) seen = new Set();
+  const avoided = new Set(avoid);
+  const open = deck.filter((x) => !seen.has(x.id));
+  const fresh = open.filter((x) => !avoided.has(x.id));
+  const pool = fresh.length ? fresh : open;
+  const real = pool[Math.floor(rnd() * pool.length)];
+  const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
   if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
-  const fresh = others.filter((i) => !seen.has(i));
-  const pool = fresh.length ? fresh : others;
-  const decoyIndex = pool[Math.floor(rnd() * pool.length)];
+  const tiers = [others.filter((x) => !seen.has(x.id) && !avoided.has(x.id)), others.filter((x) => !seen.has(x.id)), others];
+  const decoys = tiers.find((t) => t.length);
+  const decoy = decoys[Math.floor(rnd() * decoys.length)];
   const { min, max } = bands[real.band];
   return {
-    index, used: [...seen, index, decoyIndex].filter((i, k, a) => a.indexOf(i) === k),
-    pair: { q: real.q, decoy: deck[decoyIndex].q, unit: '', min, max, tag: real.topic },
+    used: [...seen, real.id, decoy.id].filter((id, k, a) => a.indexOf(id) === k),
+    pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic, ids: [real.id, decoy.id] },
   };
 }
 

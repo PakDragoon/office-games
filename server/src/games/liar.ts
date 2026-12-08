@@ -35,7 +35,10 @@ interface Clue { pid: string; color: number; round: number; turn: number; text: 
 interface Room extends BaseRoom<Player> {
   settings: Settings;
   used: string[];
-  usedQuestions: number[];
+  // Numbers: question ids this room has had (older rooms kept indexes: ignored by the picker)
+  usedQuestions: Array<string | number>;
+  // Numbers: question ids each seated person had lately in other rooms, by player id ("u:…" / "g:…")
+  seen: Record<string, string[]>;
   liar: string | null;
   lastLiar: string | null;
   word: string;
@@ -50,7 +53,7 @@ interface Room extends BaseRoom<Player> {
   strokes: Stroke[];
   clues: Clue[];
   time: { target: number; lo: number; hi: number; decoy?: number } | null;
-  numbers: { pair: NumberPair; answers: Record<string, number> } | null;
+  numbers: { pair: NumberPair; answers: Record<string, number>; votes?: Record<string, number> } | null;
   // "The liar doesn't know": the word the liar was given instead ('' otherwise, and in Time)
   decoy: string;
   stops: Record<string, number>;
@@ -84,7 +87,10 @@ function cleanSettings(raw: unknown): Settings {
 
 const wordsGame = (st: Settings) => st.play === 'words';
 const timeGame = (st: Settings) => st.play === 'time';
-type NumberPair = { q: string; decoy: string; unit: string; min: number; max: number; tag: string };
+type NumberPair = { q: string; decoy: string; unit: string; min: number; max: number; tag: string; ids?: string[] };
+// Where players' Numbers history and 👍/👎 live (db/items.ts)
+const NUMBERS_ITEMS = 'the-liar:numbers';
+const personKey = (p: { uid: string | null; guest: string | null }) => (p.uid ? `u:${p.uid}` : p.guest ? `g:${p.guest}` : '');
 const numbersGame = (st: Settings) => st.play === 'numbers';
 // Rooms saved before the setting existed have no timeTurns: they are 'all'
 const timeTurns = (st: Settings) => st.play === 'time' && st.timeTurns === 'turns';
@@ -126,6 +132,8 @@ class LiarRoom extends SeatRoom<Player, Room> {
       room.numbers.answers[newId] = room.numbers.answers[oldId];
       delete room.numbers.answers[oldId];
     }
+    const votes = room.numbers?.votes;
+    if (votes && Object.hasOwn(votes, oldId)) { votes[newId] = votes[oldId]; delete votes[oldId]; }
     if (room.votes[oldId]) { room.votes[newId] = room.votes[oldId]; delete room.votes[oldId]; }
     for (const [v, t] of Object.entries(room.votes)) if (t === oldId) room.votes[v] = newId;
     if (room.accused === oldId) room.accused = newId;
@@ -136,6 +144,9 @@ class LiarRoom extends SeatRoom<Player, Room> {
   protected seated(p: Player): void {
     // The room's recent chat (live messages come one by one as 'chat')
     this.tell(p.id, { t: 'chat-history', entries: this.room.chat ?? [] });
+    this.loadSeen(p);
+    const myVote = this.room.status === 'result' ? this.room.numbers?.votes?.[p.id] : undefined;
+    if (myVote) this.tell(p.id, { t: 'rated', vote: myVote });
     if (this.room.status === 'lobby') return;
     this.tell(p.id, this.secretFor(p));
     this.sendDrawing(p.id);
@@ -172,6 +183,7 @@ class LiarRoom extends SeatRoom<Player, Room> {
       case 'guess': return this.guess(p.id, msg.word);
       case 'sync': return this.sendDrawing(p.id);
       case 'chat': return this.chat(p, msg.text);
+      case 'rate': return this.rateQuestion(p, msg.vote);
       default:
     }
   }
@@ -269,9 +281,16 @@ class LiarRoom extends SeatRoom<Player, Room> {
     room.lastLiar = room.liar;
     room.numbers = null;
     if (numbersGame(room.settings)) {
-      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd);
+      // Avoid what anyone here had lately in other rooms, then remember this game's two questions for them
+      const keys = room.players.map(personKey).filter(Boolean);
+      for (const k of Object.keys(room.seen)) if (!keys.includes(k)) delete room.seen[k];
+      const avoid = keys.flatMap((k) => room.seen[k] ?? []);
+      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, avoid);
       room.usedQuestions = used;
-      room.numbers = { pair, answers: {} };
+      room.numbers = { pair, answers: {}, votes: {} };
+      const dealt = pair.ids ?? [];
+      for (const k of keys) room.seen[k] = [...dealt, ...(room.seen[k] ?? [])].slice(0, 400);
+      if (keys.length && dealt.length) this.ctx.later(() => this.ctx.markSeen(NUMBERS_ITEMS, keys, dealt));
       Object.assign(room, { word: '', decoy: '', category: 'Numbers', time: null });
     } else if (timeGame(room.settings)) {
       const time: NonNullable<Room['time']> = E.pickTime(this.rnd);
@@ -495,6 +514,36 @@ class LiarRoom extends SeatRoom<Player, Room> {
   }
 
   /* ---------- Numbers game ---------- */
+
+  // A person's Numbers history from other rooms, loaded once when they sit down (signed in or guest)
+  private loadSeen(p: Player): void {
+    const key = personKey(p);
+    if (!key || Object.hasOwn(this.room.seen, key)) return;
+    this.room.seen[key] = [];
+    this.ctx.later(async () => {
+      const found = (await this.ctx.seenItems(NUMBERS_ITEMS, [key]))[key] ?? [];
+      const here = this.room.seen[key] ?? [];
+      if (Object.hasOwn(this.room.seen, key)) this.room.seen[key] = [...new Set([...here, ...found])].slice(0, 400);
+      this.ctx.dirty();
+    });
+  }
+
+  // 👍 / 👎 on the real question, on the result screen; one vote per person, can be changed or taken back
+  private rateQuestion(p: Player, raw: unknown): void {
+    const room = this.room;
+    const numbers = room.numbers;
+    const vote = raw === 1 || raw === -1 || raw === 0 ? raw : null;
+    const key = personKey(p);
+    const item = numbers?.pair.ids?.[0];
+    if (room.status !== 'result' || !numbers || !p.inGame || vote === null || !key || !item) return;
+    numbers.votes ??= {};
+    if ((numbers.votes[p.id] ?? 0) === vote) return;
+    if (vote) numbers.votes[p.id] = vote;
+    else delete numbers.votes[p.id];
+    this.ctx.dirty();
+    this.tell(p.id, { t: 'rated', vote });
+    this.ctx.later(() => this.ctx.voteItem(NUMBERS_ITEMS, key, item, vote));
+  }
 
   private answer(p: Player, raw: unknown): void {
     const room = this.room;
@@ -749,7 +798,7 @@ export const liar: GameModule = {
   create(ctx: RoomCtx, opts) {
     return new LiarRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      settings: cleanSettings({}), used: [], usedQuestions: [], liar: null, lastLiar: null, word: '', decoy: '', category: '', order: [], round: 0, turn: 0,
+      settings: cleanSettings({}), used: [], usedQuestions: [], seen: {}, liar: null, lastLiar: null, word: '', decoy: '', category: '', order: [], round: 0, turn: 0,
       turnStart: 0, deadline: 0, strokeSid: null, turnStrokes: 0, strokes: [], clues: [], time: null, stops: {}, started: {}, numbers: null,
       votes: {}, options: [], accused: null, guess: null, result: null, delta: {}, replayId: null, chat: [],
     });
@@ -759,6 +808,7 @@ export const liar: GameModule = {
     restoreSeats(ctx, room);
     room.chat ??= [];
     room.usedQuestions ??= [];
+    room.seen ??= {};
     room.numbers ??= null;
     return new LiarRoom(ctx, room);
   },

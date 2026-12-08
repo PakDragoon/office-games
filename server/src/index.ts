@@ -6,6 +6,7 @@ import { crewTable, dailyPlayed, deletePlayer, gamePlayCounts, mergePlayer, play
 import { RATED_GAMES, ratingFor } from './db/ratings';
 import { DAILIES, handleDaily, rollDaily, utcDay } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
+import { pruneSeen } from './db/items';
 import { automatedRequest } from './core/integrity';
 import { PRACTICE, practiceAllowed, recordPractice } from './practice';
 import { friendsApi, hubSocket } from './friends-api';
@@ -199,6 +200,7 @@ export default {
       await rollDaily(env);
     } finally {
       await pruneReplays(env.DB);
+      await pruneSeen(env.DB);
     }
   },
 } satisfies ExportedHandler<Env>;

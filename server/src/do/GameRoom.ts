@@ -5,6 +5,7 @@ import { Bucket, randomId, Rng } from '../core/util';
 import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
 import { crewInfo, recordGame } from '../db/stats';
+import { markSeen, seenItems, voteItem } from '../db/items';
 import { replayStore } from '../db/replays';
 import { rateGame, ratingsFor } from '../db/ratings';
 
@@ -285,6 +286,9 @@ export class GameRoom extends DurableObject<Env> {
       crewInfo: (game, name) => crewInfo(self.env.DB, game, name),
       ratings: (game, who) => ratingsFor(self.env.DB, game, who),
       rate: (game, entries) => rateGame(self.env.DB, game, entries),
+      seenItems: (game, players) => seenItems(self.env.DB, game, players),
+      markSeen: (game, players, items) => markSeen(self.env.DB, game, players, items),
+      voteItem: (game, player, item, vote) => voteItem(self.env.DB, game, player, item, vote),
       track(event, data = {}) {
         try {
           self.env.EVENTS?.writeDataPoint({
