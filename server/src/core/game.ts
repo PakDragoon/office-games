@@ -104,6 +104,12 @@ export interface RoomCtx {
   rate(game: string, entries: RatedEntry[]): Promise<Array<RatingChange | null>>;
   /** Tell the game's lobby (Quick Play / public list) how this room looks now. */
   listing(l: Listing | null): void;
+  /** Items these players had lately in `game` (e.g. 'the-liar:numbers'), newest first, keyed by player id ("u:…" / "g:…"). */
+  seenItems(game: string, players: string[]): Promise<Record<string, string[]>>;
+  /** Remember that these players have had these items. */
+  markSeen(game: string, players: string[], items: string[]): Promise<void>;
+  /** One player's vote on an item: 1 good, -1 bad, 0 takes it back. */
+  voteItem(game: string, player: string, item: string, vote: number): Promise<void>;
 }
 
 export interface Listing {

@@ -304,6 +304,12 @@
           <div><span class="muted">The liar</span><b class="reveal-liar" id="result-liar"></b></div>
           <div class="reveal-decoy" id="result-decoy-box" hidden><span class="muted" id="result-decoy-label">The liar’s word</span><b class="reveal-word" id="result-decoy"></b></div>
         </div>
+        <div class="rate-q" id="rate-q" role="group" aria-label="Rate this question" hidden>
+          <span>Was it a good question?</span>
+          <button class="rate-btn" type="button" data-vote="1" aria-pressed="false" aria-label="Good question">👍</button>
+          <button class="rate-btn" type="button" data-vote="-1" aria-pressed="false" aria-label="Not a good question">👎</button>
+          <small class="muted" id="rate-thanks" aria-live="polite"></small>
+        </div>
         <ul class="vote-results" id="result-votes"></ul>
         <div class="result-tools" id="result-tools">
           <button class="btn ghost" id="replay-btn" type="button">Replay drawing</button>

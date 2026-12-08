@@ -1,7 +1,7 @@
 import * as E from '../js/engine.js';
 import { CATEGORIES, CATEGORY_NAMES } from '../js/words.js';
 import { DECOY_GROUPS, closeWords } from '../js/pairs.js';
-import { BANDS, QUESTIONS } from '../../../server/src/data/liar-numbers.js';
+import { BANDS, QUESTIONS, questionId } from '../../../server/src/data/liar-numbers.js';
 import assert from 'node:assert/strict';
 
 // Numbers: a pool of personal questions; each band (answer scale) needs several topics so the liar's
@@ -27,27 +27,33 @@ for (const [band, { min, max }] of Object.entries(BANDS)) {
     assert.equal(E.cleanNumberAnswer(bad, { min, max }), null);
   }
 }
+// Ids come from the wording: unique, and stable whatever order the file is in
+assert.equal(new Set(QUESTIONS.map((x) => x.id)).size, QUESTIONS.length, 'Two questions share an id');
+for (const x of QUESTIONS) assert.equal(x.id, questionId(x.q));
+assert.equal(questionId('How many cups of chai do you drink a day?'), questionId('How many cups of chai do you drink a day?'));
+
 let usedQuestions = [];
 const numbersRnd = E.mulberry32(91);
 const shown = new Set();   // every question on any card since the deck last started over
 let games = 0;
 for (;;) {
-  const { index, used, pair } = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
-  const decoyIndex = QUESTIONS.findIndex((x) => x.q === pair.decoy);
+  const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, usedQuestions, numbersRnd);
+  const [realId, decoyId] = pair.ids;
   if (used.length < usedQuestions.length) {
     // The deck started over: only now may questions come back
     assert.ok(shown.size >= QUESTIONS.length - 4, `Deck restarted after only ${shown.size} questions`);
-    assert.deepEqual(used, [index, decoyIndex]);
+    assert.deepEqual(used, [realId, decoyId]);
     break;
   }
-  assert.ok(!usedQuestions.includes(index), 'The real question is new to the room');
-  const real = QUESTIONS[index];
-  const decoy = QUESTIONS[decoyIndex];
+  assert.ok(!usedQuestions.includes(realId), 'The real question is new to the room');
+  const real = QUESTIONS.find((x) => x.id === realId);
+  const decoy = QUESTIONS.find((x) => x.id === decoyId);
   assert.equal(pair.q, real.q);
+  assert.equal(pair.decoy, decoy.q);
   assert.equal(decoy.band, real.band, 'Same answer scale');
   assert.notEqual(decoy.topic, real.topic, 'Different topic');
   assert.deepEqual([pair.min, pair.max], [BANDS[real.band].min, BANDS[real.band].max]);
-  if (QUESTIONS.filter((x, i) => x.band === real.band && x.topic !== real.topic && !usedQuestions.includes(i)).length) {
+  if (QUESTIONS.some((x) => x.band === real.band && x.topic !== real.topic && !usedQuestions.includes(x.id))) {
     assert.ok(!shown.has(pair.decoy), 'The liar’s question is new to the room while fresh ones are left');
   }
   shown.add(pair.q).add(pair.decoy);
@@ -55,8 +61,16 @@ for (;;) {
   games++;
 }
 assert.ok(games >= 100, `Only ${games} games before the deck restarts`);
-// History from an older, bigger deck (indexes past the end) is ignored, never an endless search
-assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [QUESTIONS.length + 5, -1, 'x'], numbersRnd).pair.q);
+// Old rooms remembered indexes (numbers): ignored, never an endless search
+assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [3, 7, -1, 'nope'], numbersRnd).pair.q);
+// Questions players had in other rooms are avoided (both cards) while others are left…
+const avoid = QUESTIONS.slice(0, Math.floor(QUESTIONS.length * 0.8)).map((x) => x.id);
+for (let i = 0; i < 200; i++) {
+  const { pair } = E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, avoid);
+  assert.ok(!avoid.includes(pair.ids[0]), 'Real question avoided');
+}
+// …and when everything has been seen somewhere, the room still gets a question
+assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, QUESTIONS.map((x) => x.id)).pair.q);
 assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');
 assert.equal(E.outcome({ liar: 'a', accused: null, guess: null, word: '', canSteal: false }), 'escaped');
 assert.deepEqual(E.points({ result: 'caught', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 0, b: 3, c: 2 });

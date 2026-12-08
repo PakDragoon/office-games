@@ -339,6 +339,16 @@ export async function mergePlayer(db: D1Database, fromId: string, toId: string):
          SELECT ?2, game, rating, rd, volatility, games, updated_at FROM ratings WHERE player_id = ?1`,
       )
       .bind(fromId, toId),
+    // questions the guest has had and rated now count for the account too (the account's own vote wins)
+    db
+      .prepare(
+        `INSERT INTO seen_items (player_id, game, item, at) SELECT ?2, game, item, at FROM seen_items WHERE player_id = ?1
+         ON CONFLICT (player_id, game, item) DO UPDATE SET at = MAX(at, excluded.at)`,
+      )
+      .bind(fromId, toId),
+    db
+      .prepare('INSERT OR IGNORE INTO item_votes (game, item, player_id, vote, at) SELECT game, item, ?2, vote, at FROM item_votes WHERE player_id = ?1')
+      .bind(fromId, toId),
     // replays the guest played in now belong to the account too
     db
       .prepare('INSERT OR IGNORE INTO replay_players (replay_id, player_id) SELECT replay_id, ?2 FROM replay_players WHERE player_id = ?1')
@@ -388,6 +398,9 @@ const PLAYER_TABLES: ReadonlyArray<readonly [table: string, column: string]> = [
   ['presence', 'player_id'],
   ['recent_players', 'owner'],
   ['recent_players', 'other'],
+  // Numbers questions a player has had, and their 👍/👎 (db/items.ts)
+  ['seen_items', 'player_id'],
+  ['item_votes', 'player_id'],
   ['players', 'id'],
 ];
 

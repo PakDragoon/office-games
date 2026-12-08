@@ -232,6 +232,10 @@ function onMessage(msg) {
     case 'toast':
       toast(String(msg.text || ''));
       break;
+    case 'rated':
+      S.rated = { game: S.view?.game, vote: [1, -1].includes(msg.vote) ? msg.vote : 0 };
+      paintRating();
+      break;
     case 'chat-history':
       CHAT.entries = Array.isArray(msg.entries) ? msg.entries.slice(-E.CHAT_HISTORY) : [];
       paintChat(true);
@@ -1133,6 +1137,22 @@ $('guess-list').addEventListener('click', (e) => {
 });
 
 /* ---------- Result ---------- */
+// Numbers: 👍 / 👎 on the real question (the server keeps one vote per person; tap again to take it back)
+function myRating() {
+  return S.rated && S.view && S.rated.game === S.view.game ? S.rated.vote : 0;
+}
+function paintRating() {
+  const vote = myRating();
+  document.querySelectorAll('#rate-q .rate-btn').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.vote) === vote)));
+  $('rate-thanks').textContent = vote ? 'Thanks! It helps us pick better questions.' : '';
+}
+$('rate-q').addEventListener('click', (e) => {
+  const b = e.target.closest('.rate-btn');
+  if (!b || S.view?.status !== 'result') return;
+  const value = Number(b.dataset.vote);
+  toHost({ t: 'rate', vote: myRating() === value ? 0 : value });
+});
+
 function renderResult(v) {
   const liarName = nameOf(v, v.liar);
   const isLiar = v.liar === S.myId;
@@ -1157,6 +1177,8 @@ function renderResult(v) {
   $('result-decoy-box').hidden = !decoy;
   $('result-decoy-label').textContent = numbers ? 'The liar’s question' : timed ? 'The liar’s time' : 'The liar’s word';
   $('result-decoy').textContent = decoy;
+  $('rate-q').hidden = !numbers || !mine.inGame;
+  paintRating();
   const rows = v.players.filter((p) => p.inGame).map((p) => {
     const target = v.votes[p.id];
     const right = target && target === v.liar;
