@@ -63,14 +63,28 @@ for (;;) {
 assert.ok(games >= 100, `Only ${games} games before the deck restarts`);
 // Old rooms remembered indexes (numbers): ignored, never an endless search
 assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [3, 7, -1, 'nope'], numbersRnd).pair.q);
-// Questions players had in other rooms are avoided (both cards) while others are left…
-const avoid = QUESTIONS.slice(0, Math.floor(QUESTIONS.length * 0.8)).map((x) => x.id);
-for (let i = 0; i < 200; i++) {
-  const { pair } = E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, avoid);
-  assert.ok(!avoid.includes(pair.ids[0]), 'Real question avoided');
+// Questions seen in other rooms come back in about REPEAT_CHANCE of games while unseen ones are left…
+const seenIds = QUESTIONS.slice(0, Math.floor(QUESTIONS.length * 0.8)).map((x) => x.id);   // most recent first
+const oldest = new Set(seenIds.slice(-10));
+let repeats = 0;
+for (let i = 0; i < 2000; i++) {
+  const { pair } = E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, seenIds);
+  if (seenIds.includes(pair.ids[0])) {
+    repeats++;
+    assert.ok(oldest.has(pair.ids[0]), 'A repeat is one of the least recently seen');
+  } else assert.ok(!seenIds.includes(pair.ids[1]), 'Liar question unseen while unseen ones are left');
 }
-// …and when everything has been seen somewhere, the room still gets a question
-assert.ok(E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, QUESTIONS.map((x) => x.id)).pair.q);
+assert.ok(repeats > 2000 * (E.REPEAT_CHANCE - 0.05) && repeats < 2000 * (E.REPEAT_CHANCE + 0.05), `${repeats} repeats in 2000`);
+// …never with no repeat chance…
+for (let i = 0; i < 200; i++) assert.ok(!seenIds.includes(E.pickNumberPair(QUESTIONS, BANDS, [], numbersRnd, seenIds, 0).pair.ids[0]));
+// …and when everything has been seen, the least recently seen come back first, never one from the room
+const allSeen = QUESTIONS.map((x) => x.id);
+const roomHad = allSeen.slice(-5);
+for (let i = 0; i < 200; i++) {
+  const { pair } = E.pickNumberPair(QUESTIONS, BANDS, roomHad, numbersRnd, allSeen);
+  assert.ok(allSeen.indexOf(pair.ids[0]) >= allSeen.length - 15, 'Oldest seen first');
+  assert.ok(!roomHad.includes(pair.ids[0]), 'Not one this room had');
+}
 assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');
 assert.equal(E.outcome({ liar: 'a', accused: null, guess: null, word: '', canSteal: false }), 'escaped');
 assert.deepEqual(E.points({ result: 'caught', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 0, b: 3, c: 2 });

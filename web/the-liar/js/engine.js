@@ -82,27 +82,35 @@ export function pickDecoy(category, word, rnd) {
 }
 
 // Numbers questions live on the server (`deck`: { id, band, topic, q }, `bands`: { [band]: { min, max } }).
-// The real question is one the room hasn't had (`used`, ids) and, when it can be, one nobody seated has
-// seen in another room lately (`avoid`, ids). The liar's question is on the same scale (band) but about
-// another topic, so their number fits on the board but their reasons don't; it avoids the same ids
-// when it can. Both are added to `used`; when the room has had the whole deck, it starts over.
-export function pickNumberPair(deck, bands, used, rnd, avoid = []) {
+// The real question is one the room hasn't had (`used`, ids). `seen` lists what the people seated (and
+// their crew) had in other rooms, most recent first. While unseen questions are left, REPEAT_CHANCE of
+// games still bring back a seen one, picked from the least recently seen; once none are left, every
+// game does. The liar's question is on the same scale (band) but about another topic, so their number
+// fits on the board but their reasons don't; it is unseen when it can be. Both are added to `used`;
+// when the room has had the whole deck, it starts over.
+export const REPEAT_CHANCE = 0.2;
+const OLDEST_FEW = 10;
+
+export function pickNumberPair(deck, bands, used, rnd, seen = [], repeatChance = REPEAT_CHANCE) {
   const ids = new Set(deck.map((x) => x.id));
-  let seen = new Set((used || []).filter((id) => ids.has(id)));   // old rooms remembered indexes: ignored
-  if (seen.size >= deck.length - 1) seen = new Set();
-  const avoided = new Set(avoid);
-  const open = deck.filter((x) => !seen.has(x.id));
-  const fresh = open.filter((x) => !avoided.has(x.id));
-  const pool = fresh.length ? fresh : open;
+  let had = new Set((used || []).filter((id) => ids.has(id)));   // old rooms remembered indexes: ignored
+  if (had.size >= deck.length - 1) had = new Set();
+  const age = new Map();                                         // id -> how recently seen (0 = latest)
+  for (const id of seen) if (!age.has(id)) age.set(id, age.size);
+  const open = deck.filter((x) => !had.has(x.id));
+  const fresh = open.filter((x) => !age.has(x.id));
+  const stale = open.filter((x) => age.has(x.id)).sort((x, y) => age.get(y.id) - age.get(x.id));
+  const repeat = stale.length && (!fresh.length || rnd() < repeatChance);
+  const pool = repeat ? stale.slice(0, OLDEST_FEW) : fresh;
   const real = pool[Math.floor(rnd() * pool.length)];
   const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
   if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
-  const tiers = [others.filter((x) => !seen.has(x.id) && !avoided.has(x.id)), others.filter((x) => !seen.has(x.id)), others];
+  const tiers = [others.filter((x) => !had.has(x.id) && !age.has(x.id)), others.filter((x) => !had.has(x.id)), others];
   const decoys = tiers.find((t) => t.length);
   const decoy = decoys[Math.floor(rnd() * decoys.length)];
   const { min, max } = bands[real.band];
   return {
-    used: [...seen, real.id, decoy.id].filter((id, k, a) => a.indexOf(id) === k),
+    used: [...had, real.id, decoy.id].filter((id, k, a) => a.indexOf(id) === k),
     pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic, ids: [real.id, decoy.id] },
   };
 }

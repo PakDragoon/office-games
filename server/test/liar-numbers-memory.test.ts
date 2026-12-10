@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { TestClient, type Msg } from './helpers';
 import { QUESTIONS } from '../src/data/liar-numbers.js';
 import { deletePlayer, mergePlayer } from '../src/db/stats';
+import { pruneSeen } from '../src/db/items';
 
-// The Liar's Numbers: questions remembered per player across rooms, and 👍/👎 on the result screen
+// The Liar's Numbers: questions remembered per player and per crew across rooms (mostly new ones,
+// sometimes one of the least recently seen), and 👍/👎 on the result screen
 const BASE = 'https://play.test';
 const GAME = 'the-liar:numbers';
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(`the-liar:${code}`));
@@ -58,9 +60,9 @@ async function playThrough(code: string, clients: TestClient[]) {
 const dealt = (code: string) => inside(code, (_i, r) => r.numbers.pair.ids as string[]);
 
 describe('The Liar: Numbers questions across rooms', () => {
-  it('remembers what each person had, and a new room avoids it', async () => {
+  it('remembers what each person had, and a new room deals new ones or the least recently seen', async () => {
     const guests = [await newGuest(), await newGuest(), await newGuest()];
-    // Anum already had 400 questions in other rooms (the most a room loads per person)
+    // Anum already had 400 questions in other rooms; before[0] is the one she had longest ago
     const before = QUESTIONS.slice(0, 400).map((x) => x.id);
     await env.DB.batch(before.map((id, i) => env.DB.prepare('INSERT INTO seen_items (player_id, game, item, at) VALUES (?1, ?2, ?3, ?4)')
       .bind(guests[0].key, GAME, id, 1000 + i)));
@@ -69,13 +71,14 @@ describe('The Liar: Numbers questions across rooms', () => {
     expect(await inside(code, (_i, r) => r.seen[guests[1].key])).toEqual([]);
 
     const had = new Set(before);
+    const oldest = new Set(before.slice(0, 10));
     const games: string[][] = [];
     for (let g = 0; g < 5; g++) {
       for (const c of clients) c.drain();
       clients[0].send(g === 0 ? { t: 'begin', settings: { play: 'numbers' } } : { t: 'begin' });
       await clients[0].state((s) => s.status === 'role' && s.game === g + 1);
       const ids = await dealt(code);
-      expect(had.has(ids[0]), 'real question already seen in another room').toBe(false);
+      expect(!had.has(ids[0]) || oldest.has(ids[0]), 'real question new, or one of the least recently seen').toBe(true);
       expect(had.has(ids[1]), 'liar’s question already seen in another room').toBe(false);
       games.push(ids);
       await playThrough(code, clients);
@@ -85,18 +88,49 @@ describe('The Liar: Numbers questions across rooms', () => {
     for (const g of guests) {
       const got = await until(() => rows('SELECT item FROM seen_items WHERE player_id = ?1 AND game = ?2', g.key, GAME),
         (r) => all.every((id) => r.some((x) => x.item === id)), 'questions to be remembered');
-      expect(got.length).toBe(g === guests[0] ? 400 + all.length : all.length);
+      expect(got.length).toBe(g === guests[0] ? new Set([...before, ...all]).size : all.length);
     }
     for (const c of clients) c.close();
 
-    // A brand-new room with Bilal: none of the five games' questions come back
+    // A brand-new room with Bilal: his history is loaded, and the liar's question is new to him
     const again = await liarRoom([guests[1], await newGuest(), await newGuest()]);
     await until(() => inside(again.code, (_i, r) => r.seen[guests[1].key] as string[]), (s) => s?.length === all.length, 'Bilal’s history');
     again.clients[0].send({ t: 'begin', settings: { play: 'numbers' } });
     await again.clients[0].state(isPhase('role'));
     const fresh = await dealt(again.code);
-    expect(all).not.toContain(fresh[0]);
     expect(all).not.toContain(fresh[1]);
+    for (const c of again.clients) c.close();
+  });
+
+  it('remembers what a crew had, so the crew in a new room with new people gets new questions too', async () => {
+    const { code, clients } = await liarRoom([await newGuest(), await newGuest(), await newGuest()]);
+    clients[0].send({ t: 'crew', name: 'Office Gang' });
+    await until(() => inside(code, (_i, r) => r.seen['c:officegang'] as string[]), (s) => Array.isArray(s), 'crew history');
+    clients[0].send({ t: 'begin', settings: { play: 'numbers' } });
+    await clients[0].state(isPhase('role'));
+    const first = await dealt(code);
+    await until(() => rows('SELECT item FROM seen_items WHERE player_id = ?1 AND game = ?2', 'c:officegang', GAME),
+      (r) => r.length === 2 && first.every((id) => r.some((x) => x.item === id)), 'crew rows');
+    for (const c of clients) c.close();
+
+    // Different people, same crew typed differently: the crew's questions are known, the liar's is new
+    const again = await liarRoom([await newGuest(), await newGuest(), await newGuest()]);
+    again.clients[0].send({ t: 'crew', name: 'office  gang!' });
+    await until(() => inside(again.code, (_i, r) => r.seen['c:officegang'] as string[]), (s) => s?.length === 2, 'crew history in the new room');
+    again.clients[0].send({ t: 'begin', settings: { play: 'numbers' } });
+    await again.clients[0].state(isPhase('role'));
+    expect(first).not.toContain((await dealt(again.code))[1]);
+    for (const c of again.clients) c.close();
+  });
+
+  it('forgets a player’s questions after 120 days and a crew’s after a year', async () => {
+    const day = 86400000;
+    const now = Date.now();
+    const put = (who: string, ago: number) => env.DB.prepare('INSERT INTO seen_items (player_id, game, item, at) VALUES (?1, ?2, ?3, ?4)').bind(who, GAME, `x${ago}`, now - ago * day);
+    await env.DB.batch([put('g:prune', 100), put('g:prune', 200), put('c:prunecrew', 200), put('c:prunecrew', 400)]);
+    await pruneSeen(env.DB, now);
+    const left = (await rows("SELECT player_id, item FROM seen_items WHERE player_id IN ('g:prune', 'c:prunecrew')")).map((r) => `${r.player_id} ${r.item}`).sort();
+    expect(left).toEqual(['c:prunecrew x200', 'g:prune x100']);
   });
 
   it('takes one 👍 or 👎 per person on the real question at the end, which can be changed or taken back', async () => {
