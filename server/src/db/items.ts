@@ -1,14 +1,17 @@
 // Per-player memory of things already served (seen_items) and votes on them (item_votes).
 // Used by The Liar's Numbers questions; game keys look like 'the-liar:numbers'.
 
-/** How many of each player's most recent items a room asks for (enough for a long evening of games). */
-export const SEEN_LIMIT = 400;
-/** Older sightings are forgotten (nightly). */
+// Rows are keyed by player ("u:…" / "g:…") or by crew ("c:<crew key>").
+
+/** How many of a player's or crew's most recent items a room asks for (the whole Numbers deck). */
+export const SEEN_LIMIT = 1000;
+/** Older sightings are forgotten (nightly): players after 120 days, crews after a year. */
 export const SEEN_DAYS = 120;
+export const CREW_SEEN_DAYS = 365;
 
 export async function seenItems(db: D1Database, game: string, players: string[]): Promise<Record<string, string[]>> {
   const out: Record<string, string[]> = {};
-  const ids = [...new Set(players)].filter(Boolean).slice(0, 12);
+  const ids = [...new Set(players)].filter(Boolean).slice(0, 13);
   if (!ids.length) return out;
   const results = await db.batch(ids.map((id) =>
     db.prepare('SELECT item FROM seen_items WHERE player_id = ?1 AND game = ?2 ORDER BY at DESC LIMIT ?3').bind(id, game, SEEN_LIMIT)));
@@ -17,7 +20,7 @@ export async function seenItems(db: D1Database, game: string, players: string[])
 }
 
 export async function markSeen(db: D1Database, game: string, players: string[], items: string[], at = Date.now()): Promise<void> {
-  const ids = [...new Set(players)].filter(Boolean).slice(0, 12);
+  const ids = [...new Set(players)].filter(Boolean).slice(0, 13);
   const things = [...new Set(items)].filter(Boolean).slice(0, 10);
   if (!ids.length || !things.length) return;
   await db.batch(ids.flatMap((id) => things.map((item) =>
@@ -38,5 +41,8 @@ export async function voteItem(db: D1Database, game: string, player: string, ite
 }
 
 export async function pruneSeen(db: D1Database, now = Date.now()): Promise<void> {
-  await db.prepare('DELETE FROM seen_items WHERE at < ?1').bind(now - SEEN_DAYS * 86400000).run();
+  await db.batch([
+    db.prepare("DELETE FROM seen_items WHERE at < ?1 AND player_id NOT LIKE 'c:%'").bind(now - SEEN_DAYS * 86400000),
+    db.prepare("DELETE FROM seen_items WHERE at < ?1 AND player_id LIKE 'c:%'").bind(now - CREW_SEEN_DAYS * 86400000),
+  ]);
 }

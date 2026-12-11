@@ -4,6 +4,8 @@ import * as E from '../../../web/the-liar/js/engine.js';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 import { BANDS, QUESTIONS } from '../data/liar-numbers.js';
+import { crewKey } from '../db/stats';
+import { SEEN_LIMIT } from '../db/items';
 
 const GAME = 'the-liar';
 const MAX_STROKES_PER_TURN = 200;
@@ -91,6 +93,18 @@ type NumberPair = { q: string; decoy: string; unit: string; min: number; max: nu
 // Where players' Numbers history and 👍/👎 live (db/items.ts)
 const NUMBERS_ITEMS = 'the-liar:numbers';
 const personKey = (p: { uid: string | null; guest: string | null }) => (p.uid ? `u:${p.uid}` : p.guest ? `g:${p.guest}` : '');
+/** Several histories (each most recent first) as one: interleaved by recency, each id once. */
+function latestFirst(lists: string[][]): string[] {
+  const out = new Set<string>();
+  const longest = Math.max(0, ...lists.map((l) => l.length));
+  for (let i = 0; i < longest; i++) for (const l of lists) if (i < l.length) out.add(l[i]);
+  return [...out];
+}
+/** A crew's Numbers history is kept like a person's, under "c:<crew key>" (same key as its scoreboard). */
+const crewSeenKey = (crew: { name: string } | null) => {
+  const k = crew ? crewKey(crew.name) : '';
+  return k.length >= 3 ? `c:${k}` : '';
+};
 const numbersGame = (st: Settings) => st.play === 'numbers';
 // Rooms saved before the setting existed have no timeTurns: they are 'all'
 const timeTurns = (st: Settings) => st.play === 'time' && st.timeTurns === 'turns';
@@ -281,15 +295,14 @@ class LiarRoom extends SeatRoom<Player, Room> {
     room.lastLiar = room.liar;
     room.numbers = null;
     if (numbersGame(room.settings)) {
-      // Avoid what anyone here had lately in other rooms, then remember this game's two questions for them
-      const keys = room.players.map(personKey).filter(Boolean);
+      // Mostly questions nobody here (or in the crew) had in other rooms; then remember this game's two for them
+      const keys = [...room.players.map(personKey), crewSeenKey(room.crew)].filter(Boolean);
       for (const k of Object.keys(room.seen)) if (!keys.includes(k)) delete room.seen[k];
-      const avoid = keys.flatMap((k) => room.seen[k] ?? []);
-      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, avoid);
+      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, latestFirst(keys.map((k) => room.seen[k] ?? [])));
       room.usedQuestions = used;
       room.numbers = { pair, answers: {}, votes: {} };
       const dealt = pair.ids ?? [];
-      for (const k of keys) room.seen[k] = [...dealt, ...(room.seen[k] ?? [])].slice(0, 400);
+      for (const k of keys) room.seen[k] = [...dealt, ...(room.seen[k] ?? []).filter((id) => !dealt.includes(id))].slice(0, SEEN_LIMIT);
       if (keys.length && dealt.length) this.ctx.later(() => this.ctx.markSeen(NUMBERS_ITEMS, keys, dealt));
       Object.assign(room, { word: '', decoy: '', category: 'Numbers', time: null });
     } else if (timeGame(room.settings)) {
@@ -517,13 +530,22 @@ class LiarRoom extends SeatRoom<Player, Room> {
 
   // A person's Numbers history from other rooms, loaded once when they sit down (signed in or guest)
   private loadSeen(p: Player): void {
-    const key = personKey(p);
+    this.loadHistory(personKey(p));
+  }
+
+  // The crew's, when the host sets one
+  protected setCrew(rawName: unknown): void {
+    super.setCrew(rawName);
+    this.loadHistory(crewSeenKey(this.room.crew));
+  }
+
+  private loadHistory(key: string): void {
     if (!key || Object.hasOwn(this.room.seen, key)) return;
     this.room.seen[key] = [];
     this.ctx.later(async () => {
       const found = (await this.ctx.seenItems(NUMBERS_ITEMS, [key]))[key] ?? [];
       const here = this.room.seen[key] ?? [];
-      if (Object.hasOwn(this.room.seen, key)) this.room.seen[key] = [...new Set([...here, ...found])].slice(0, 400);
+      if (Object.hasOwn(this.room.seen, key)) this.room.seen[key] = [...new Set([...here, ...found])].slice(0, SEEN_LIMIT);
       this.ctx.dirty();
     });
   }
