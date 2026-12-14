@@ -20,7 +20,7 @@ test('guesses must use the two ends and reach the minimum length', () => {
 
 test('3–6 letter minimums have broad pair coverage with three valid examples each', () => {
   const dictionary = new Set(readFileSync(new URL('../../rotten/words/en.txt', import.meta.url), 'utf8').trim().split('\n'));
-  const data = JSON.parse(readFileSync(new URL('../../../server/src/data/word-sandwich-pairs.txt', import.meta.url), 'utf8'));
+  const data = JSON.parse(readFileSync(new URL('../../../server/src/data/wordwich-pairs.txt', import.meta.url), 'utf8'));
   for (const minLength of LENGTHS) {
     const entries = Object.entries(data[minLength]);
     assert.ok(entries.length >= 300);

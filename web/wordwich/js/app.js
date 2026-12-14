@@ -4,7 +4,7 @@ import { createRoomLink, quickPlay } from '../../shared/net.js';
 import { markInvite } from '../../shared/invite.js';
 import { paintPublic, publicLine, wirePublic } from '../../shared/public.js';
 
-const GAME = 'word-sandwich';
+const GAME = 'wordwich';
 const $ = (id) => document.getElementById(id);
 const show = (id, visible) => { $(id).hidden = !visible; };
 const write = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };

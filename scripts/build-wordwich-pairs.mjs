@@ -1,6 +1,6 @@
 // Run from the repository root. Pass a local copy of Google's 20k list for an offline rebuild.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { LENGTHS } from '../web/word-sandwich/js/engine.js';
+import { LENGTHS } from '../web/wordwich/js/engine.js';
 import { BLOCKED_SET } from '../web/rotten/js/engine.js';
 
 const source = 'https://raw.githubusercontent.com/first20hours/google-10000-english/master/20k.txt';
@@ -30,4 +30,4 @@ for (const length of LENGTHS) {
   data[length] = Object.fromEntries([...pairs].filter(([, words]) => words.length === 3).sort());
   console.log(`${length}+ letters: ${Object.keys(data[length]).length} pairs with at least three familiar answers`);
 }
-writeFileSync('server/src/data/word-sandwich-pairs.txt', JSON.stringify(data) + '\n');
+writeFileSync('server/src/data/wordwich-pairs.txt', JSON.stringify(data) + '\n');

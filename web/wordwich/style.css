@@ -56,8 +56,16 @@ label { display: block; font-weight: 700; }
 .intro p { font-size: 1.12rem; }
 .intro input { max-width: 22rem; }
 .wordmark { font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 800; letter-spacing: -.055em; }
+.hero-art {
+  display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.1rem); width: 100%;
+  padding-block: .15rem .65rem;
+}
+.hero-art img {
+  display: block; width: min(46%, 12.5rem); height: auto;
+  filter: drop-shadow(0 7px 0 #75452c25);
+}
 .sample {
-  display: inline-flex; align-items: center; margin-block: .25rem .65rem; font-size: clamp(1.55rem, 6vw, 2.8rem);
+  display: inline-flex; align-items: center; font-size: clamp(1.25rem, 5vw, 2.35rem);
   font-weight: 800; color: #382218; isolation: isolate;
 }
 .sample span, .sample b { padding: .25em .38em; border: 2px solid #75452c; }

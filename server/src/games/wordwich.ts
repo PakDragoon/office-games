@@ -1,12 +1,12 @@
-import * as E from '../../../web/word-sandwich/js/engine.js';
+import * as E from '../../../web/wordwich/js/engine.js';
 import { BLOCKED_SET } from '../../../web/rotten/js/engine.js';
 import EN_TEXT from '../../../web/rotten/words/en.txt';
-import PAIR_TEXT from '../data/word-sandwich-pairs.txt';
+import PAIR_TEXT from '../data/wordwich-pairs.txt';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 import { SortedWords } from '../core/words';
 
-const GAME = 'word-sandwich';
+const GAME = 'wordwich';
 const PICK_MS = 15_000;
 const REVEAL_MS = 4_000;
 const REJOIN_MS = 15_000;
@@ -266,7 +266,7 @@ class WordSandwichRoom extends SeatRoom<Player, Room> {
   }
 }
 
-export const wordSandwich: GameModule = {
+export const wordwich: GameModule = {
   id: GAME,
   maxMsgBytes: 512,
   rate: { perSec: 5, burst: 12 },

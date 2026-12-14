@@ -2,7 +2,7 @@ import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest';
 import { playersOf, room, TestClient, type Msg } from './helpers';
 
-const GAME = 'word-sandwich';
+const GAME = 'wordwich';
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(`${GAME}:${code}`));
 
 async function fire(code: string, timer: string) {
@@ -27,7 +27,7 @@ function pick(client: TestClient, state: Msg, letter: string) {
   send(client, state, { t: 'letter', attempt: state.attempt, letter });
 }
 
-describe('Word Sandwich', () => {
+describe('Wordwich', () => {
   it('keeps picks private, skips stale guesses, and scores a rare dictionary word once', async () => {
     const { code, clients: [host, guest], ids } = await room(GAME, ['Ann', 'Bob']);
     await settings(host, { minLength: 5 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Two letters. One word. Race your friends to fill the middle.">
-  <title>Word Sandwich</title>
+  <title>Wordwich</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -24,12 +24,14 @@
     </header>
     <div class="home-grid">
       <section class="intro">
-        <h1 class="wordmark" aria-label="Word Sandwich">
-          <span aria-hidden="true">Word Sandwich</span>
-
-        </h1>
+        <h1 class="wordmark">Wordwich</h1>
         <p>Two letters. One word. Race your friends to fill the middle.</p>
-        <div class="sample" aria-label="Example: S and E make SNAKE"><span>S</span><b aria-hidden="true">NAK</b><span>E</span></div>
+        <div class="hero-art">
+          <img src="mascot.webp" alt="" width="560" height="515">
+          <div class="sample" role="img" aria-label="Example word: SNAKE starts with S and ends with E">
+            <span aria-hidden="true">S</span><b aria-hidden="true">NAK</b><span aria-hidden="true">E</span>
+          </div>
+        </div>
         <label for="name-input">Your name</label>
         <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
         <button class="btn link" type="button" data-rules>How to play</button>
