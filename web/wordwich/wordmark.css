@@ -1,0 +1,37 @@
+.wordwich-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: .06em;
+  color: inherit;
+  font: 800 clamp(1.85rem, 5vw, 3.45rem)/1 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wordwich-end {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.12em;
+  height: 1.12em;
+  padding-right: .045em;
+  border: .04em solid #5f3a2c;
+  border-radius: .19em;
+  background: #ffd286;
+  color: #392319;
+  box-shadow: 0 .08em 0 #5f3a2c;
+}
+
+.wordwich-end:first-child { rotate: -8deg; }
+.wordwich-end:last-child { rotate: 8deg; }
+
+.art.wordwich-cover {
+  background: radial-gradient(circle at 1px 1px, #ffedcc20 1px, transparent 0) 0 0 / 15px 15px, #402a39;
+  color: #fff0d9;
+}
+
+.wordwich-hero {
+  margin: .15em 0 .22em .04em;
+  font-size: clamp(2.3rem, 6vw, 4.5rem);
+}

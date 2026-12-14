@@ -55,24 +55,6 @@ label { display: block; font-weight: 700; }
 .intro { min-width: 0; display: grid; justify-items: start; gap: .8rem; }
 .intro p { font-size: 1.12rem; }
 .intro input { max-width: 22rem; }
-.wordmark { font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 800; letter-spacing: -.055em; }
-.hero-art {
-  display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.1rem); width: 100%;
-  padding-block: .15rem .65rem;
-}
-.hero-art img {
-  display: block; width: min(46%, 12.5rem); height: auto;
-  filter: drop-shadow(0 7px 0 #75452c25);
-}
-.sample {
-  display: inline-flex; align-items: center; font-size: clamp(1.25rem, 5vw, 2.35rem);
-  font-weight: 800; color: #382218; isolation: isolate;
-}
-.sample span, .sample b { padding: .25em .38em; border: 2px solid #75452c; }
-.sample span { background: var(--bread); z-index: 1; }
-.sample span:first-child { border-radius: 45% 12% 12% 45%; }
-.sample span:last-child { border-radius: 12% 45% 45% 12%; }
-.sample b { background: var(--filling); letter-spacing: .08em; margin-inline: -2px; }
 #code-input { text-transform: uppercase; }
 #code-input::placeholder { text-transform: none; }
 

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/wordwich/wordmark.css">
   <style>
     :root {
       --bg: #e9ecf7;
@@ -305,27 +306,8 @@
   <ul class="games">
     <li>
       <a class="game" href="/wordwich/">
-        <div class="art wordwich" aria-hidden="true">
-          <style>
-            .art.wordwich { background: radial-gradient(ellipse at center, #ffe4a8 6%, #e9a660 100%); }
-            .wordwich .cover { display: flex; align-items: center; gap: .52rem; }
-            .wordwich .cover img { display: block; width: 8.8rem; height: auto; filter: drop-shadow(0 5px 0 #783c2230); }
-            .wordwich .cover span {
-              display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 2px solid #75452c;
-              border-radius: .5rem; background: #fff6df; color: #432c21; font-weight: 800; font-size: 1.25rem;
-              box-shadow: 0 3px 0 #75452c;
-            }
-            .wordwich .cover span:first-child { rotate: -9deg; }
-            .wordwich .cover span:last-child { rotate: 9deg; }
-            @media (prefers-color-scheme: dark) {
-              .art.wordwich { background: radial-gradient(ellipse at center, #774420 6%, #432b1d 100%); }
-            }
-          </style>
-          <div class="cover">
-            <span>S</span>
-            <img src="/wordwich/mascot.webp" alt="" width="560" height="515">
-            <span>E</span>
-          </div>
+        <div class="art wordwich-cover" aria-hidden="true">
+          <span class="wordwich-mark"><span class="wordwich-end">W</span><span>ordwic</span><span class="wordwich-end">h</span></span>
         </div>
         <div class="body">
           <div class="title"><h2>Wordwich</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
