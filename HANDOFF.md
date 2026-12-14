@@ -1,6 +1,8 @@
 # Handoff: Office Games
 
-Updated Dec 7, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 14, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 14** · **Wordwich** (§25) is first in the games grid and marked NEW + BETA. Its game page and card share a wordmark that highlights the first and last letters. Wordwich’s home navigation uses the same corner layout as the other games and its Friends button follows the light and dark themes. Pecking Order and Pin Drop lost their NEW and BETA badges. See [#44](https://github.com/PakDragoon/office-games/pull/44), [#45](https://github.com/PakDragoon/office-games/pull/45) and [#46](https://github.com/PakDragoon/office-games/pull/46).
 
 **Dec 10** · Numbers remembers questions per **crew** too; 80 % new questions, 20 % the least recently seen; when all are seen, oldest first. §11.
 
@@ -23,7 +25,7 @@ In a consented local Practice test, Claude typed in the control and cited the ru
 
 Type checks and engine tests passed. The full server suite passed 386 tests and timed out on one Thulla bot test, which passed on rerun. The beta branch can be merged independently. Merging into `main` triggers production deployment.
 
-Twelve free, real-time multiplayer browser games plus one page that links them all. **Since Nov 13 they all run on a server**: one Cloudflare Worker serves the pages, and every room is a Durable Object that holds the game, checks every move and writes the stats to Cloudflare D1. Everything is in **one monorepo**, `PakDragoon/office-games`, and every push to `main` is tested and deployed automatically. Firebase is only used for Google sign-in now.
+Free, real-time multiplayer browser games plus one page that links them all. **Since Nov 13 they all run on a server**: one Cloudflare Worker serves the pages, and every room is a Durable Object that holds the game, checks every move and writes the stats to Cloudflare D1. Everything is in **one monorepo**, `PakDragoon/office-games`, and every push to `main` is tested and deployed automatically. Firebase is only used for Google sign-in now.
 
 **play.orcavalley.com is the only address.** The old GitHub Pages sites (pakdragoon.github.io/…) were retired on Nov 30: the 8 old game repos are being deleted, the `pages` branch is gone and the settings import from them (`carry.js`) was removed (§3).
 
@@ -40,6 +42,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Wordwich** (BETA, Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
 | **Ludo** (BETA, live Nov 19) | [/ludo/](https://play.orcavalley.com/ludo/) | 2–4 (or 2 vs 2, + watchers) |
 | **Alzheimer’s** (BETA, Nov 17) | [/alzheimers/](https://play.orcavalley.com/alzheimers/) | 2–8 |
 | **Forehead** | [/forehead/](https://play.orcavalley.com/forehead/) | 2–8 |
@@ -75,6 +78,7 @@ What each game runs where:
 | Fast Fingers | rooms, Quick Play, **global daily** (Nov 18) | practice |
 | Lettuce Party | rooms, Quick Play, **4 global dailies** (Nov 18) | – |
 | Ludo | rooms, Quick Play, bots | – |
+| Wordwich | rooms, Quick Play | – |
 
 Shared across all games: Bricolage Grotesque font, the same colour tokens, light and dark themes following the device, the same home layout (logo, name field, **Play now** card with **Quick Play** and **Host a private room**, Join card, an **All games** link back to the games page), 4-letter room codes and invite links, optional Google sign-in, crew scores.
 
@@ -747,7 +751,7 @@ Flow `lobby → sort → reveal → … → final`: **sort** (30 s, `SORT_MS`): 
 
 Scoring: 2 per card in the exact spot, 1 if one place off, +3 for a perfect order (max 13). Stats `games, wins, plays, points, perfect, exact`; ties for first all count as wins. Drag uses pointer events (`touch-action: none` on cards, pointer capture, the others slide by one slot, the dropped card glides in); tap one card then another swaps them; arrow keys move the focused card. A new screen scrolls to the top. Card art on the games page has its own scoped `<style>` (like Ludo's). Tests: engine 6 (scoring, order checks, data), server 6 (`server/test/pecking-order.test.ts`: nothing leaks before the reveal, timeouts keep orders, a leaver isn't waited for, unlock, host hand-over to the final and Play again, host-only settings). Played end to end with 3 Playwright browsers (desktop mouse drag, phone touch drag through CDP `Input.dispatchTouchEvent`, tap-to-swap, one player timing out).
 
-## 24. Pin Drop (Dec 3, BETA)
+## 24. Pin Drop (Dec 3)
 
 A place pops up ("Eiffel Tower", "Karachi", "K2"); everyone spins a 3D globe, taps to drop a pin and locks in before the 20 s run out; closest scores most. `/pin-drop/`, game id `pin-drop`, 1–8 players. Server `server/src/games/pin-drop.ts`, rules `web/pin-drop/js/engine.js` (haversine, scoring, place picking, shared with the tests), page `web/pin-drop/js/app.js`. `?debug` → `window.__pindrop` (`S`, `link`, `place({lat, lng})`, `G.globe`).
 
@@ -761,4 +765,16 @@ A place pops up ("Eiffel Tower", "Karachi", "K2"); everyone spins a 3D globe, ta
 
 **Reveal:** the camera flies to the answer (nudged towards the pins, high enough to frame them), the answer pin drops, a line draws from each pin with "Name: 312 km", then the score sheet slides up (beside the globe on wide screens, under it on phones, where the globe shrinks to fit above it) and the points count up; next place after 9 s or when the host taps Next. Final screen: podium, awards (closest pin, worst miss, most bullseyes, quickest lock-in) and standings. `prefers-reduced-motion`: no fly-to, bounce, line drawing or count-up.
 
-Tests: `web/pin-drop/test/engine.test.mjs` (7: haversine against known city pairs, scoring curves for both maps, pin cleaning, place picking, data checks: ≥ 550 / ≥ 300 rows, valid lat/lng, Pakistan rows inside Pakistan's box, no duplicate names), `server/test/pin-drop.test.ts` (5: full Pakistan game to the podium, no coordinates in any view before the reveal, others' pins hidden, timeout with no pin / unlocked pin, a player leaving and host hand-over, host-only settings, latecomers watch). Browser rounds: 3 Playwright browsers (laptop light, Pixel 7 dark with real taps, laptop dark), full games in both modes and one with reduced motion. Still open: a real-people round on real phones (then drop BETA).
+Tests: `web/pin-drop/test/engine.test.mjs` (7: haversine against known city pairs, scoring curves for both maps, pin cleaning, place picking, data checks: ≥ 550 / ≥ 300 rows, valid lat/lng, Pakistan rows inside Pakistan's box, no duplicate names), `server/test/pin-drop.test.ts` (5: full Pakistan game to the podium, no coordinates in any view before the reveal, others' pins hidden, timeout with no pin / unlocked pin, a player leaving and host hand-over, host-only settings, latecomers watch). Browser rounds: 3 Playwright browsers (laptop light, Pixel 7 dark with real taps, laptop dark), full games in both modes and one with reduced motion. Still open: a real-people round on real phones. The BETA badge was removed Dec 14.
+
+## 25. Wordwich (Dec 14, BETA)
+
+A 2–8 player word race at `/wordwich/`. The first valid word the server receives that matches both end letters and the minimum length scores a point. Hosts can set the round timer to Off, 15, 30 or 60 seconds, the minimum word length to 3–6 letters, and the win target to 3, 5 or 7 points. Defaults are 15 seconds, 3 letters and first to 5. If everyone active passes or time runs out, the game shows example answers and awards no point.
+
+**Letter picks.** The computer picks by default and for all games with more than two players. In the optional two-player duel, both players lock a letter privately, reveal together and swap first/last roles each round. An unsuitable pair gets a retry, then a computer pick if needed. The computer also picks if the letter-selection timer expires.
+
+**Dictionary.** The server checks guesses against Rotten’s English list (`web/rotten/words/en.txt`, 274,813 entries) using `SortedWords` and honours Rotten’s blocked-word list. Computer prompts and example answers use the separate familiar-word pool in `server/src/data/wordwich-pairs.txt`. Rebuild it with `node scripts/build-wordwich-pairs.mjs`. Each included pair has at least three familiar answers for its configured minimum length. The generated pools cover 396 pairs at 3+, 370 at 4+, 334 at 5+ and 303 at 6+.
+
+**Code and UI.** The room lives in `server/src/games/wordwich.ts`, shared rules in `web/wordwich/js/engine.js`, and the client in `web/wordwich/js/app.js`. The card in `web/index.html` and the game home share `web/wordwich/wordmark.css`, with the W and H styled as letter tiles. The game’s home navigation places All games and Friends at the left and Sign in at the right. The shared Friends controls use Wordwich’s themed `--surface` and `--ink` colours.
+
+**Verification.** Engine tests live in `web/wordwich/test/engine.test.mjs`, room tests in `server/test/wordwich.test.ts`. The release passed 447 server tests and a two-player browser round. Follow-up browser checks covered the card, wordmark, navigation alignment and Friends contrast at desktop and mobile widths.
