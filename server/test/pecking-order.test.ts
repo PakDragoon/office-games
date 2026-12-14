@@ -76,15 +76,21 @@ describe('Pecking Order', () => {
   it('keeps the order of players who never lock in (or never touch a card) when time runs out', async () => {
     const { code, clients, ids } = await start(['Ann', 'Bob', 'Cat']);
     const [ann, bob] = clients;
-    const answer = await answerOf(code);
-    ann.send({ t: 'lock', round: 1, order: answer });
-    const moved = [answer[4], answer[3], answer[2], answer[0], answer[1]];
-    bob.send({ t: 'order', round: 1, order: moved });
-    bob.send({ t: 'order', round: 1, order: [0, 0, 1, 2, 3] });   // not a real order: ignored
-    await ann.state((s) => playersOf(s).find((p) => p.id === ids[0])!.locked === true);
+    bob.send({ t: 'lock', round: 1, order: await answerOf(code) });
+    await ann.state((s) => s.status === 'sort' && playersOf(s).some((p) => p.id === ids[1] && p.locked === true));
+    ann.drain();
+
+    const moved = [4, 1, 3, 0, 2];
+    ann.send({ t: 'order', round: 1, order: moved });
+    ann.send({ t: 'order', round: 1, order: [0, 0, 1, 2, 3] });   // not a real order: ignored
+    // Order edits are silent. Request a fresh view on the same socket to flush both edits before forcing the timeout.
+    ann.send({ t: 'crew', name: '' });
+    const updated = await ann.state((s) => s.status === 'sort');
+    expect(updated).toMatchObject({ order: moved, locked: false });
+
     await fire(code, 'round');
     const reveal = await ann.state((s) => s.status === 'reveal');
-    expect(result(reveal, ids[1])).toMatchObject({ order: moved, locked: false });
+    expect(result(reveal, ids[0])).toMatchObject({ order: moved, locked: false });
     expect(result(reveal, ids[2])).toMatchObject({ order: [0, 1, 2, 3, 4], locked: false });
   });
 
