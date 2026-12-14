@@ -23,6 +23,7 @@ const GAME_NAMES = {
   'pin-drop': 'Pin Drop',
   ludo: 'Ludo',
   lowball: 'Lowball',
+  'word-sandwich': 'Word Sandwich',
 };
 const gameName = (id) => GAME_NAMES[id] || id;
 

@@ -15,6 +15,7 @@ import { pinDrop } from './pin-drop';
 import { rotten } from './rotten';
 import { secretSauce } from './the-secret-sauce';
 import { thulla } from './thulla';
+import { wordSandwich } from './word-sandwich';
 
 /** Games that run on the server, by URL path. */
 export const GAMES: Record<string, GameModule> = {
@@ -34,4 +35,5 @@ export const GAMES: Record<string, GameModule> = {
   'pin-drop': pinDrop,
   ludo,
   lowball,
+  'word-sandwich': wordSandwich,
 };
