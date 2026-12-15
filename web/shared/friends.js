@@ -24,6 +24,7 @@ const GAME_NAMES = {
   ludo: 'Ludo',
   lowball: 'Lowball',
   'wordwich': 'Wordwich',
+  'back-to-school': 'Back to School',
 };
 const gameName = (id) => GAME_NAMES[id] || id;
 

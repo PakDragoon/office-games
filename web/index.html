@@ -305,6 +305,37 @@
 
   <ul class="games">
     <li>
+      <a class="game" href="/back-to-school/">
+        <div class="art bts" aria-hidden="true">
+          <style>
+            .bts .paper { position: relative; display: grid; gap: 6px; width: min(15.5rem, 86%); padding: 10px 12px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
+            .bts .chip { justify-self: start; padding: 1px 8px; border-radius: 99px; background: #f2c230; color: #3a2c00; font-size: 0.72rem; font-weight: 800; }
+            .bts .q { font-size: 0.86rem; font-weight: 700; line-height: 1.2; }
+            .bts .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+            .bts .opts span { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+            .bts .opts .ok { background: #dcf1e3; border-color: #1f7a47; color: #14512f; animation: bts-ok 4.5s ease-in-out infinite; }
+            @media (prefers-color-scheme: dark) { .bts .opts .ok { background: #173323; border-color: #79d79c; color: #c9f2d8; } }
+            .bts .grade { position: absolute; right: -14px; bottom: -16px; display: grid; place-items: center; width: 46px; height: 46px; border: 2.5px solid #c8372d; border-radius: 50%; color: #c8372d; background: var(--surface); font-weight: 800; font-size: 1.05rem; transform: rotate(-10deg); animation: bts-stamp 4.5s ease-in-out infinite; }
+            @keyframes bts-ok { 0%, 35% { background: transparent; border-color: var(--line); color: inherit; } 45%, 100% { } }
+            @keyframes bts-stamp { 0%, 50% { opacity: 0; transform: rotate(-10deg) scale(1.6); } 60%, 92% { opacity: 1; transform: rotate(-10deg) scale(1); } 100% { opacity: 0; } }
+            @media (prefers-reduced-motion: reduce) { .bts .opts .ok, .bts .grade { animation: none; } }
+          </style>
+          <div class="paper">
+            <span class="chip">Grade 4 · Science</span>
+            <span class="q">Which gas do plants take in to make food?</span>
+            <div class="opts"><span>Oxygen</span><span class="ok">Carbon dioxide</span><span>Helium</span><span>Nitrogen</span></div>
+            <span class="grade">A+</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title"><h2>Back to School</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
+          <p>School questions from Grade 1 to 6 that grown-ups should know. Pick a grade, bet its points, and see your report card.</p>
+          <ul class="facts"><li>1 to 8 players</li><li>2,000+ questions</li><li>Report cards</li></ul>
+          <div class="play-row"><span class="play">Play Back to School</span><span class="play-count"></span></div>
+        </div>
+      </a>
+    </li>
+    <li>
       <a class="game" href="/wordwich/">
         <div class="art wordwich-cover" aria-hidden="true">
           <span class="wordwich-mark"><span class="wordwich-end">W</span><span>ordwic</span><span class="wordwich-end">h</span></span>

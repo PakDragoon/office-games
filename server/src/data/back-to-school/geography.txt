@@ -1,0 +1,431 @@
+# Back to School: Geography. One question per line:
+# grade | question | right answer | wrong 1 | wrong 2 | wrong 3 | short explanation (optional)
+# Avoid anything that dates quickly (populations, rankings that shift, recent renamings).
+
+# ---------- Grade 1 ----------
+1 | What is the capital of Pakistan? | Islamabad | Karachi | Lahore | Peshawar
+1 | Which country do we call the Land of the Pure? | Pakistan | India | Iran | Nepal | "Pakistan" means "land of the pure".
+1 | How many continents are there? | 7 | 5 | 6 | 8
+1 | How many oceans are there on Earth (by the usual count)? | 5 | 3 | 4 | 7
+1 | Which is the largest ocean? | Pacific Ocean | Atlantic Ocean | Indian Ocean | Arctic Ocean
+1 | Which continent do we live in if we live in Pakistan? | Asia | Africa | Europe | Australia
+1 | Which continent is the coldest? | Antarctica | Europe | Asia | South America
+1 | What do we call a large area of land with lots of sand and very little rain? | Desert | Forest | Island | Valley
+1 | What do we call land with water all around it? | Island | Mountain | Desert | Valley
+1 | What is a very high piece of land called? | Mountain | Valley | Plain | Lake
+1 | What is a large body of fresh water surrounded by land called? | Lake | Ocean | Sea | Bay
+1 | Which direction does the Sun rise in? | East | West | North | South
+1 | Which direction does the Sun set in? | West | East | North | South
+1 | On a map, which direction is usually at the top? | North | South | East | West
+1 | What is a map of the whole world shaped like a ball called? | Globe | Atlas | Compass | Chart
+1 | What tool shows which way is north? | Compass | Ruler | Clock | Thermometer
+1 | What is the biggest city in Pakistan? | Karachi | Lahore | Islamabad | Quetta
+1 | Which country is home to the Eiffel Tower? | France | Italy | Spain | Germany
+1 | Which country is home to the pyramids of Giza? | Egypt | Mexico | Iraq | India
+1 | Which animal is the national animal of Pakistan? | Markhor | Lion | Tiger | Camel
+1 | What is the national flower of Pakistan? | Jasmine | Rose | Tulip | Lotus
+1 | What is the national bird of Pakistan? | Chukar partridge | Peacock | Eagle | Parrot
+1 | What colours are on Pakistan's flag? | Green and white | Red and white | Green and red | Blue and white
+1 | What shapes are on Pakistan's flag? | A crescent and a star | A sun and a moon | Two stars | A circle
+1 | Which is the longest river in Pakistan? | Indus | Ravi | Jhelum | Chenab
+1 | Which sea is on Pakistan's southern coast? | Arabian Sea | Red Sea | Caspian Sea | Black Sea
+1 | Which city in Pakistan is a big port by the sea? | Karachi | Lahore | Faisalabad | Multan
+1 | Which big country is next to Pakistan on the east? | India | China | Iran | Afghanistan
+1 | What is the capital of England and the United Kingdom? | London | Manchester | Paris | Dublin
+1 | What is the capital of the USA? | Washington, D.C. | New York | Los Angeles | Chicago
+1 | What is the capital of China? | Beijing | Shanghai | Hong Kong | Tokyo
+1 | What is the capital of Saudi Arabia? | Riyadh | Jeddah | Makkah | Dubai
+1 | What is the capital of Japan? | Tokyo | Kyoto | Osaka | Seoul
+1 | Which country is shaped like a boot? | Italy | Spain | Chile | Greece
+1 | Which continent is home to kangaroos in the wild? | Australia | Africa | Asia | South America
+1 | Which continent is home to wild lions and giraffes? | Africa | Europe | Australia | Antarctica
+1 | Where do penguins mostly live? | The southern half of the world | The Arctic | The Sahara | The Himalayas
+1 | What is the frozen land at the very south of the world? | Antarctica | Greenland | Siberia | Alaska
+1 | What do we call the imaginary line around the middle of the Earth? | Equator | Border | Horizon | Axis
+1 | What covers most of the Earth's surface? | Water | Sand | Forests | Ice
+1 | What do we call a big wave caused by an earthquake under the sea? | Tsunami | Tornado | Monsoon | Avalanche
+1 | What is the rainy season in South Asia called? | Monsoon | Winter | Spring | Drought
+1 | Which is the tallest mountain in the world? | Mount Everest | K2 | Kilimanjaro | Mont Blanc
+1 | What is a mountain that can erupt with lava called? | Volcano | Hill | Glacier | Canyon
+1 | What do we call a river of slow-moving ice? | Glacier | Waterfall | Lake | Delta
+1 | Which city is known as the City of Gardens in Pakistan? | Lahore | Karachi | Quetta | Sukkur
+1 | Which famous mosque is in Islamabad? | Faisal Mosque | Badshahi Mosque | Blue Mosque | Masjid an-Nabawi
+1 | In which city is the Badshahi Mosque? | Lahore | Islamabad | Multan | Peshawar
+1 | In which city is the Quaid's tomb, Mazar-e-Quaid? | Karachi | Lahore | Islamabad | Hyderabad
+1 | In which country is the Taj Mahal? | India | Pakistan | Bangladesh | Iran
+1 | What is the capital of France? | Paris | Lyon | Rome | Madrid
+1 | What is the capital of Turkey? | Ankara | Istanbul | Izmir | Baku
+1 | What is the capital of the United Arab Emirates? | Abu Dhabi | Dubai | Sharjah | Doha
+1 | What is a place where many trees grow close together? | Forest | Desert | Beach | Field
+1 | Where does a river usually end? | In a sea, ocean or lake | On a mountain top | In a cloud | In a desert sand dune
+1 | What do we call the place where land meets the sea? | Coast | Valley | Peak | Plateau
+1 | Which country has the Great Wall? | China | Japan | India | Russia
+1 | Which country has Big Ben? | United Kingdom | France | USA | Canada
+1 | In which country is the Statue of Liberty? | USA | France | UK | Canada
+1 | What do we call snow sliding quickly down a mountain? | Avalanche | Flood | Drought | Breeze
+1 | Which weather has no rain for a very long time? | Drought | Flood | Storm | Fog
+1 | What do we call a very strong spinning wind shaped like a funnel? | Tornado | Breeze | Fog | Hail
+1 | Which is bigger: a city or a village? | City | Village | They are always the same | It depends on the weather
+1 | What do we call a book full of maps? | Atlas | Dictionary | Diary | Novel
+1 | Which of these is a continent? | Africa | Pakistan | Pacific | Everest
+1 | Which of these is an ocean? | Indian | Asia | Sahara | Nile
+1 | What is the capital of Afghanistan? | Kabul | Kandahar | Herat | Tehran
+1 | What is the capital of India? | New Delhi | Mumbai | Kolkata | Dhaka
+1 | What is the capital of Bangladesh? | Dhaka | Chittagong | Kolkata | Kathmandu
+
+# ---------- Grade 2 ----------
+2 | How many provinces does Pakistan have? | 4 | 3 | 5 | 6 | Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan.
+2 | Which is the largest province of Pakistan by area? | Balochistan | Punjab | Sindh | Khyber Pakhtunkhwa
+2 | What is the capital of Punjab province? | Lahore | Multan | Rawalpindi | Faisalabad
+2 | What is the capital of Sindh province? | Karachi | Hyderabad | Sukkur | Larkana
+2 | What is the capital of Khyber Pakhtunkhwa? | Peshawar | Abbottabad | Swat | Mardan
+2 | What is the capital of Balochistan? | Quetta | Gwadar | Turbat | Sibi
+2 | What is the capital of Gilgit-Baltistan? | Gilgit | Skardu | Hunza | Chitral
+2 | Which is the second highest mountain in the world? | K2 | Nanga Parbat | Kangchenjunga | Everest
+2 | In which mountain range is K2? | Karakoram | Alps | Andes | Rockies
+2 | Which mountain in Pakistan is nicknamed the Killer Mountain? | Nanga Parbat | K2 | Tirich Mir | Rakaposhi
+2 | Which famous road links Pakistan with China? | Karakoram Highway | Grand Trunk Road | Silk Motorway | M-2 Motorway
+2 | Which country is to the north-east of Pakistan? | China | Iran | Oman | India
+2 | Which country is to the west of Pakistan in the south, bordering Balochistan? | Iran | China | Turkey | Oman
+2 | How many countries share a land border with Pakistan? | 4 | 3 | 5 | 6 | India, China, Afghanistan and Iran.
+2 | Which is the longest river in the world, by most measures? | Nile | Amazon | Indus | Yangtze
+2 | Which river carries the most water in the world? | Amazon | Nile | Indus | Mississippi
+2 | Which is the largest hot desert in the world? | Sahara | Thar | Gobi | Arabian
+2 | Which desert lies in Sindh and stretches into India? | Thar | Sahara | Gobi | Kalahari
+2 | Which is the largest country in the world by area? | Russia | China | Canada | USA
+2 | Which is the smallest country in the world? | Vatican City | Monaco | Maldives | Malta
+2 | Which is the largest continent? | Asia | Africa | North America | Europe
+2 | Which is the smallest continent? | Australia | Europe | Antarctica | South America
+2 | What is the capital of Australia? | Canberra | Sydney | Melbourne | Perth
+2 | What is the capital of Canada? | Ottawa | Toronto | Vancouver | Montreal
+2 | What is the capital of Germany? | Berlin | Munich | Frankfurt | Vienna
+2 | What is the capital of Italy? | Rome | Milan | Venice | Naples
+2 | What is the capital of Spain? | Madrid | Barcelona | Lisbon | Seville
+2 | What is the capital of Russia? | Moscow | St Petersburg | Kyiv | Minsk
+2 | What is the capital of Egypt? | Cairo | Alexandria | Giza | Luxor
+2 | What is the capital of Iran? | Tehran | Isfahan | Mashhad | Baghdad
+2 | What is the capital of Malaysia? | Kuala Lumpur | Singapore | Jakarta | Bangkok
+2 | Which ocean is between Africa and Australia? | Indian Ocean | Atlantic Ocean | Pacific Ocean | Arctic Ocean
+2 | Which ocean is between Europe and North America? | Atlantic Ocean | Pacific Ocean | Indian Ocean | Southern Ocean
+2 | Which ocean is around the North Pole? | Arctic Ocean | Southern Ocean | Pacific Ocean | Indian Ocean
+2 | What are lines on a map that join places of the same height called? | Contour lines | Grid lines | Borders | Rivers
+2 | What does a map key (legend) tell you? | What the symbols mean | Who drew the map | How old the map is | The weather
+2 | What does a scale on a map show? | How distances on the map match real distances | The weight of the land | The temperature | The time
+2 | What is the name of the line at 0 degrees longitude? | Prime Meridian | Equator | Tropic of Cancer | Date Line
+2 | Which city does the Prime Meridian pass through? | Greenwich, London | Paris | Cairo | New York
+2 | Which famous canal links the Mediterranean and the Red Sea? | Suez Canal | Panama Canal | Kiel Canal | Grand Canal
+2 | Which canal links the Atlantic and Pacific oceans? | Panama Canal | Suez Canal | Erie Canal | Corinth Canal
+2 | What is a narrow strip of land joining two larger areas of land called? | Isthmus | Strait | Peninsula | Bay
+2 | What is land almost surrounded by water but joined to the mainland called? | Peninsula | Island | Delta | Lagoon
+2 | What is the area of land where a river splits before reaching the sea called? | Delta | Source | Gorge | Oasis
+2 | What is a fertile spot with water in a desert called? | Oasis | Mirage | Dune | Canyon
+2 | What is a hill of sand made by the wind called? | Dune | Mesa | Ridge | Cliff
+2 | What is a low area between hills or mountains called? | Valley | Plateau | Peak | Ridge
+2 | What is a high, flat area of land called? | Plateau | Valley | Basin | Gorge
+2 | Which Pakistani city is called the City of Saints? | Multan | Lahore | Peshawar | Thatta
+2 | Which Pakistani city is known for its huge textile industry and was once called Lyallpur? | Faisalabad | Sialkot | Gujranwala | Hyderabad
+2 | Which Pakistani city is world famous for making footballs and sports goods? | Sialkot | Kasur | Jhelum | Sargodha
+2 | Which Pakistani city is next door to Islamabad, its twin city? | Rawalpindi | Murree | Taxila | Attock
+2 | Which famous hill station is near Islamabad? | Murree | Swat | Ziarat | Naran
+2 | Which province of Pakistan is Swat Valley in? | Khyber Pakhtunkhwa | Punjab | Balochistan | Sindh
+2 | Which deep-sea port is on Balochistan's coast? | Gwadar | Karachi | Port Qasim | Keti Bandar
+2 | What is the capital of Nepal? | Kathmandu | Pokhara | Thimphu | Lhasa
+2 | What is the capital of Qatar? | Doha | Manama | Muscat | Kuwait City
+2 | What is the capital of Oman? | Muscat | Salalah | Doha | Sana'a
+2 | What is the capital of Iraq? | Baghdad | Basra | Damascus | Amman
+2 | What is the capital of Brazil? | Brasília | Rio de Janeiro | São Paulo | Buenos Aires
+2 | What is the capital of Argentina? | Buenos Aires | Santiago | Lima | Montevideo
+2 | What is the capital of Kenya? | Nairobi | Mombasa | Kampala | Addis Ababa
+2 | What is the capital of South Korea? | Seoul | Busan | Pyongyang | Tokyo
+2 | Which is the largest island in the world? | Greenland | Australia | Borneo | Madagascar | Australia is counted as a continent, not an island.
+2 | What is the coldest place on Earth's surface, generally? | Antarctica | Siberia | Greenland | The Himalayas
+2 | Which country is both in Europe and Asia, with Istanbul on both sides? | Turkey | Greece | Iran | Egypt
+
+2 | What is the capital of Kuwait? | Kuwait City | Doha | Manama | Riyadh
+2 | What is the capital of Bahrain? | Manama | Doha | Muscat | Kuwait City
+2 | What is the capital of Libya? | Tripoli | Benghazi | Tunis | Cairo
+
+# ---------- Grade 3 ----------
+3 | What is the height of Mount Everest, to the nearest hundred metres? | About 8,800 m | About 7,800 m | About 9,800 m | About 6,800 m | Officially 8,848.86 m (2020 survey).
+3 | What is the height of K2, approximately? | About 8,600 m | About 7,600 m | About 8,900 m | About 6,600 m | 8,611 m.
+3 | How many peaks above 8,000 metres are in Pakistan? | 5 | 3 | 8 | 14 | K2, Nanga Parbat, Gasherbrum I, Broad Peak and Gasherbrum II.
+3 | Which mountain range has Mount Everest? | Himalayas | Karakoram | Hindu Kush | Alps
+3 | Which mountain range is in the north-west of Pakistan and Afghanistan, with Tirich Mir as its highest peak? | Hindu Kush | Karakoram | Himalayas | Sulaiman
+3 | Which is the highest peak of the Hindu Kush? | Tirich Mir | K2 | Nanga Parbat | Rakaposhi
+3 | Which famous pass connects Pakistan and Afghanistan near Peshawar? | Khyber Pass | Khunjerab Pass | Bolan Pass | Lowari Pass
+3 | Which high pass on the Karakoram Highway is on the Pakistan–China border? | Khunjerab Pass | Khyber Pass | Bolan Pass | Babusar Pass
+3 | Which pass connects Quetta with the plains of Sindh and Punjab? | Bolan Pass | Khyber Pass | Kohat Pass | Malakand Pass
+3 | Which is the largest dam in Pakistan by volume? | Tarbela Dam | Mangla Dam | Warsak Dam | Khanpur Dam
+3 | On which river is Tarbela Dam? | Indus | Jhelum | Chenab | Kabul
+3 | On which river is Mangla Dam? | Jhelum | Indus | Ravi | Sutlej
+3 | Which river flows through Lahore? | Ravi | Chenab | Jhelum | Sutlej
+3 | Which five rivers give Punjab its name ("five waters")? | Jhelum, Chenab, Ravi, Sutlej and Beas | Indus, Kabul, Swat, Ravi and Jhelum | Ganges, Indus, Ravi, Chenab and Jhelum | Indus, Jhelum, Kunhar, Neelum and Ravi
+3 | Which river joins the Indus near Attock? | Kabul River | Ravi | Sutlej | Chenab
+3 | Which is the largest freshwater lake in Pakistan? | Manchar Lake | Keenjhar Lake | Saiful Muluk | Hanna Lake
+3 | Which famous lake in the Kaghan Valley is linked to a fairy legend? | Lake Saiful Muluk | Attabad Lake | Satpara Lake | Rawal Lake
+3 | Which turquoise lake in Hunza formed after a landslide in 2010? | Attabad Lake | Saiful Muluk | Lulusar | Karambar
+3 | Which plateau in Gilgit-Baltistan is one of the highest in the world, home to brown bears? | Deosai | Pothohar | Balochistan | Tibet
+3 | Which plateau in northern Punjab is known for its salt range and oil fields? | Pothohar Plateau | Deosai Plateau | Deccan Plateau | Iranian Plateau
+3 | Where is the Khewra salt mine? | Punjab, Pakistan | Sindh, Pakistan | Balochistan, Pakistan | Gilgit-Baltistan
+3 | What is the main language of Brazil? | Portuguese | Spanish | Brazilian | English
+3 | What is the main language of Argentina and Mexico? | Spanish | Portuguese | English | French
+3 | What is the currency of Pakistan? | Rupee | Taka | Riyal | Dinar
+3 | What is the currency of Bangladesh? | Taka | Rupee | Ringgit | Kyat
+3 | What is the currency of Saudi Arabia? | Riyal | Dirham | Dinar | Rupee
+3 | What is the currency of the United Arab Emirates? | Dirham | Riyal | Dinar | Lira
+3 | What is the currency of Japan? | Yen | Yuan | Won | Ringgit
+3 | What is the currency of China? | Yuan (renminbi) | Yen | Won | Baht
+3 | What is the currency used by most of the European Union? | Euro | Pound | Franc | Mark
+3 | What is the currency of the United Kingdom? | Pound sterling | Euro | Dollar | Franc
+3 | Which line of latitude is at 23.5 degrees north? | Tropic of Cancer | Tropic of Capricorn | Arctic Circle | Equator
+3 | Which line of latitude is at 23.5 degrees south? | Tropic of Capricorn | Tropic of Cancer | Antarctic Circle | Equator
+3 | Lines that run from the North Pole to the South Pole on a map are lines of... | Longitude | Latitude | Altitude | Contour
+3 | How many time zones does China officially use? | 1 | 3 | 5 | 4
+3 | What is the time difference between Pakistan Standard Time and GMT? | 5 hours ahead | 5 hours behind | 3 hours ahead | 6 hours ahead
+3 | Which is the longest river in Europe? | Volga | Danube | Rhine | Thames
+3 | Which river flows through Cairo? | Nile | Tigris | Euphrates | Congo
+3 | Which river flows through London? | Thames | Seine | Danube | Severn
+3 | Which river flows through Paris? | Seine | Rhine | Loire | Thames
+3 | Which two rivers flow through Iraq? | Tigris and Euphrates | Nile and Jordan | Indus and Ganges | Volga and Don
+3 | Which is the longest river in Asia? | Yangtze | Indus | Ganges | Mekong
+3 | Which is the largest lake in Africa? | Lake Victoria | Lake Tanganyika | Lake Chad | Lake Malawi
+3 | Which is the deepest lake in the world? | Lake Baikal | Lake Superior | Caspian Sea | Lake Victoria
+3 | Which is the largest inland body of water in the world? | Caspian Sea | Lake Superior | Lake Baikal | Aral Sea
+3 | Which is the saltiest large body of water that people float in easily, between Jordan and Israel? | Dead Sea | Red Sea | Caspian Sea | Mediterranean
+3 | Which is the highest mountain in Africa? | Kilimanjaro | Mount Kenya | Atlas Mountains | Table Mountain
+3 | Which is the longest mountain range in the world on land? | Andes | Himalayas | Rockies | Alps
+3 | In which continent are the Andes? | South America | North America | Asia | Africa
+3 | In which country is Mount Fuji? | Japan | China | South Korea | Nepal
+3 | Which country has the most natural lakes? | Canada | Russia | USA | Finland
+3 | Which is the largest rainforest in the world? | Amazon | Congo | Borneo | Daintree
+3 | The Sahara Desert is in which continent? | Africa | Asia | Australia | South America
+3 | Which is the largest country in South America? | Brazil | Argentina | Peru | Colombia
+3 | Which is the largest country in Africa by area? | Algeria | Nigeria | Egypt | Sudan
+3 | Which country has the city of Istanbul? | Turkey | Greece | Egypt | Iran
+3 | Which country has the most pyramids? | Sudan | Egypt | Mexico | Peru | Sudan has more ancient pyramids than Egypt, built by the Kingdom of Kush.
+3 | What is the name of the sea between Saudi Arabia and Africa? | Red Sea | Dead Sea | Arabian Sea | Black Sea
+3 | Which strait separates Europe from Africa at Spain? | Strait of Gibraltar | Bosphorus | Strait of Hormuz | Strait of Malacca
+3 | Which strait links the Persian Gulf with the Gulf of Oman? | Strait of Hormuz | Strait of Gibraltar | Bab-el-Mandeb | Bosphorus
+3 | Which city is the capital of Azad Jammu and Kashmir? | Muzaffarabad | Mirpur | Rawalakot | Kotli
+3 | Which Pakistani city is known as the Fruit Garden of Pakistan? | Quetta | Multan | Swat | Mardan
+3 | Which old city in Sindh is famous for its Makli necropolis? | Thatta | Sukkur | Larkana | Hyderabad
+3 | Which mountain range runs along the boundary of Balochistan and Punjab and Khyber Pakhtunkhwa? | Sulaiman Range | Karakoram | Hindu Kush | Kirthar
+3 | Which mountain range forms the border between Sindh and Balochistan? | Kirthar Range | Sulaiman Range | Salt Range | Margalla Hills
+3 | Which hills lie just north of Islamabad? | Margalla Hills | Kirthar Hills | Salt Range | Chagai Hills
+3 | Which barrage on the Indus is at Sukkur? | Sukkur Barrage (Lloyd Barrage) | Kotri Barrage | Guddu Barrage | Taunsa Barrage
+3 | What do we call the warm, dry wind on Pakistan's plains in summer? | Loo | Monsoon | Chinook | Mistral
+
+# ---------- Grade 4 ----------
+4 | Which is the second largest country in the world by area? | Canada | China | USA | Brazil
+4 | Which country has the longest coastline in the world? | Canada | Australia | Russia | Indonesia
+4 | Which is the most populous continent? | Asia | Africa | Europe | North America
+4 | Which country is made of more than 17,000 islands? | Indonesia | Philippines | Japan | Maldives
+4 | What is the capital of the Netherlands? | Amsterdam | The Hague | Rotterdam | Brussels | The government sits in The Hague, but Amsterdam is the capital.
+4 | What is the capital of Switzerland? | Bern | Zurich | Geneva | Basel
+4 | What is the capital of New Zealand? | Wellington | Auckland | Christchurch | Sydney
+4 | What is the capital of South Africa's government (executive)? | Pretoria | Cape Town | Johannesburg | Durban | South Africa has three capitals: Pretoria, Cape Town and Bloemfontein.
+4 | What is the capital of Nigeria? | Abuja | Lagos | Kano | Accra
+4 | What is the capital of Turkey's neighbour Greece? | Athens | Thessaloniki | Sofia | Nicosia
+4 | What is the capital of Portugal? | Lisbon | Porto | Madrid | Seville
+4 | What is the capital of Norway? | Oslo | Stockholm | Copenhagen | Helsinki
+4 | What is the capital of Sweden? | Stockholm | Oslo | Gothenburg | Helsinki
+4 | What is the capital of Poland? | Warsaw | Krakow | Prague | Budapest
+4 | What is the capital of Thailand? | Bangkok | Phuket | Hanoi | Yangon
+4 | What is the capital of Vietnam? | Hanoi | Ho Chi Minh City | Bangkok | Phnom Penh
+4 | What is the capital of the Philippines? | Manila | Cebu | Jakarta | Davao
+4 | What is the capital of Uzbekistan? | Tashkent | Samarkand | Bukhara | Bishkek
+4 | What is the capital of Tajikistan? | Dushanbe | Tashkent | Ashgabat | Kabul
+4 | What is the capital of Syria? | Damascus | Aleppo | Beirut | Amman
+4 | What is the capital of Jordan? | Amman | Damascus | Beirut | Riyadh
+4 | What is the capital of Morocco? | Rabat | Casablanca | Marrakesh | Tunis
+4 | What is the capital of Mexico? | Mexico City | Cancún | Guadalajara | Lima
+4 | What is the capital of Peru? | Lima | Cusco | Quito | Bogotá
+4 | What is the capital of Chile? | Santiago | Valparaíso | Buenos Aires | Lima
+4 | What is the capital of Ireland? | Dublin | Belfast | Cork | Edinburgh
+4 | What is the capital of Scotland? | Edinburgh | Glasgow | Aberdeen | Cardiff
+4 | Which country has the highest waterfall in the world, Angel Falls? | Venezuela | Brazil | Canada | Zimbabwe
+4 | Which waterfall lies on the border of Zambia and Zimbabwe? | Victoria Falls | Niagara Falls | Angel Falls | Iguazu Falls
+4 | Niagara Falls is on the border of which two countries? | USA and Canada | USA and Mexico | Brazil and Argentina | Canada and Greenland
+4 | Which is the largest coral reef system in the world? | Great Barrier Reef | Red Sea reefs | Maldives reefs | Belize Barrier Reef
+4 | Off the coast of which country is the Great Barrier Reef? | Australia | Indonesia | Philippines | New Zealand
+4 | Which is the deepest point in the world's oceans? | Mariana Trench | Puerto Rico Trench | Java Trench | Arabian Basin
+4 | In which ocean is the Mariana Trench? | Pacific | Atlantic | Indian | Arctic
+4 | Which is the driest non-polar desert in the world? | Atacama | Sahara | Thar | Gobi
+4 | In which country is the Atacama Desert mostly found? | Chile | Peru | Mexico | Australia
+4 | Which desert covers parts of Mongolia and China? | Gobi | Kalahari | Karakum | Taklamakan only
+4 | What is a ring of volcanoes and earthquakes around the Pacific Ocean called? | Ring of Fire | Rim of Heat | Pacific Belt | Lava Line
+4 | Which country has the most active volcanoes on land? | Indonesia | Italy | Iceland | Japan
+4 | What do we call the study of maps and map-making? | Cartography | Geology | Astronomy | Meteorology
+4 | What do we call the study of weather? | Meteorology | Geology | Ecology | Seismology
+4 | What is the name of the Indus River's mouth area in Sindh? | Indus Delta | Indus Gorge | Indus Oasis | Indus Plateau
+4 | Which mangrove forests line the coast near Karachi? | Indus Delta mangroves | Sundarbans | Daintree | Everglades
+4 | Which is the largest mangrove forest in the world, shared by Bangladesh and India? | Sundarbans | Indus Delta | Amazon | Mekong Delta
+4 | Which glacier in the Karakoram is one of the longest outside the polar regions? | Siachen | Baltoro | Biafo | Batura | Siachen is about 76 km long.
+4 | Which glacier leads trekkers to K2 base camp? | Baltoro | Siachen | Passu | Batura
+4 | Which ancient city in Sindh was part of the Indus Valley Civilisation? | Mohenjo-daro | Taxila | Thatta | Bhambore
+4 | Which ancient Indus Valley city is in Punjab near Sahiwal? | Harappa | Mohenjo-daro | Mehrgarh | Kot Diji
+4 | Which ancient Gandhara city near Islamabad is a UNESCO World Heritage Site? | Taxila | Harappa | Banbhore | Uch
+4 | Which fort in Lahore is a UNESCO World Heritage Site along with Shalimar Gardens? | Lahore Fort | Rohtas Fort | Derawar Fort | Ranikot Fort
+4 | Which huge fort in Sindh is called the Great Wall of Sindh? | Ranikot Fort | Rohtas Fort | Derawar Fort | Lahore Fort
+4 | Which fort near Jhelum was built by Sher Shah Suri? | Rohtas Fort | Ranikot Fort | Attock Fort | Baltit Fort
+4 | Which desert in southern Punjab is famous for the Derawar Fort? | Cholistan | Thar | Thal | Kharan
+4 | Which desert lies between the Indus and Jhelum rivers in Punjab? | Thal | Cholistan | Thar | Kharan
+4 | Which language has the most native speakers in Pakistan? | Punjabi | Urdu | Sindhi | Pashto | Urdu is the national language and lingua franca, but more people speak Punjabi at home.
+4 | What is the national language of Pakistan? | Urdu | Punjabi | English | Persian
+4 | Which neighbouring country's capital is Beijing? | China | Afghanistan | Iran | India
+4 | What do we call a country with no coastline? | Landlocked | Islanded | Peninsular | Continental
+4 | Which of these countries is landlocked? | Afghanistan | Iran | Pakistan | India
+4 | Which country is completely surrounded by South Africa? | Lesotho | Eswatini | Botswana | Namibia
+4 | Which country is completely surrounded by Italy (apart from Vatican City)? | San Marino | Monaco | Malta | Andorra
+4 | What is the main river of Bangladesh's delta, called the Padma there? | Ganges | Indus | Mekong | Irrawaddy
+4 | The Indus River starts in which region? | Tibet | Kashmir Valley | Hunza | Punjab plains
+4 | Into which sea does the Indus River flow? | Arabian Sea | Red Sea | Bay of Bengal | Caspian Sea
+4 | Which is the highest motorable international border crossing in the world (about 4,700 m)? | Khunjerab Pass | Khyber Pass | Khardung La | Nathu La
+4 | Which hill station in Balochistan is famous for juniper forests and the Quaid's residency? | Ziarat | Murree | Nathia Gali | Kalam
+4 | What is the name of the hot desert wind that blows across the Sahara towards Europe? | Sirocco | Loo | Monsoon | Chinook
+
+# ---------- Grade 5 ----------
+5 | Which country is home to Petra, the ancient city carved in rock? | Jordan | Egypt | Turkey | Lebanon
+5 | In which country is Machu Picchu? | Peru | Mexico | Chile | Bolivia
+5 | In which country is Angkor Wat? | Cambodia | Thailand | Vietnam | Laos
+5 | In which city is the Hagia Sophia? | Istanbul | Athens | Cairo | Jerusalem
+5 | In which country are the ancient Moai statues of Easter Island? | Chile | Peru | New Zealand | Fiji
+5 | Which country has the city of Samarkand, a famous Silk Road city? | Uzbekistan | Iran | Turkmenistan | Kazakhstan
+5 | Which country has Lake Titicaca on its border with Peru? | Bolivia | Chile | Ecuador | Argentina
+5 | Which European country has the most volcanoes and geysers in a small area, including the original "Geysir"? | Iceland | Italy | Norway | Greece
+5 | What is the line at 180 degrees longitude, roughly, where the date changes? | International Date Line | Prime Meridian | Equator | Tropic of Cancer
+5 | When it is 12 noon in London (GMT), what time is it in Pakistan? | 5 pm | 7 am | 3 pm | 12 midnight
+5 | How many degrees of longitude make one hour of time difference? | 15 | 10 | 24 | 30 | 360 degrees divided by 24 hours.
+5 | Which line of latitude passes through the Arctic? | Arctic Circle | Tropic of Cancer | Equator | Prime Meridian
+5 | Which countries does the equator pass through? | Ecuador, Kenya and Indonesia | Egypt, India and Mexico | Pakistan, Iran and Iraq | Spain, Italy and Greece
+5 | What causes monsoon rains in South Asia? | Seasonal winds bringing moist air from the ocean | The Moon's gravity | Melting glaciers only | Volcanoes
+5 | What do we call rain that falls when moist air rises over mountains? | Relief (orographic) rain | Convection rain | Frontal rain | Acid rain
+5 | What is the side of a mountain that gets little rain called? | Rain shadow | Rain belt | Wet side | Watershed
+5 | Which type of plate boundary forms mountains like the Himalayas? | Collision (convergent) | Divergent | Transform | Hotspot
+5 | The Himalayas were formed by which two plates colliding? | Indian and Eurasian | African and Arabian | Pacific and Eurasian | Indian and Australian
+5 | Which ocean ridge is a divergent boundary where new sea floor forms? | Mid-Atlantic Ridge | Mariana Trench | Himalayan Front | San Andreas Fault
+5 | Which famous fault in California is a transform boundary? | San Andreas Fault | Great Rift Valley | Mid-Atlantic Ridge | Alpine Fault
+5 | What is the Great Rift Valley? | A long trench where Africa's crust is pulling apart | A river in Asia | A canyon in the USA | A mountain range in Europe
+5 | Which is the largest canyon in the USA, carved by the Colorado River? | Grand Canyon | Bryce Canyon | Copper Canyon | Fish River Canyon
+5 | What do we call layers of rock that hold groundwater? | Aquifers | Deltas | Moraines | Estuaries
+5 | What is the place where a river begins called? | Source | Mouth | Delta | Meander
+5 | What is a bend in a river called? | Meander | Delta | Estuary | Tributary
+5 | What is a smaller river that joins a bigger one called? | Tributary | Distributary | Estuary | Delta
+5 | What is the wide mouth of a river where fresh and sea water mix? | Estuary | Source | Spring | Oxbow
+5 | What is a lake formed from a cut-off river bend called? | Oxbow lake | Glacial lake | Crater lake | Reservoir
+5 | What are the two main grasslands of Africa and South America called? | Savanna and pampas | Tundra and taiga | Steppe and desert | Rainforest and reef
+5 | What is the treeless, cold, Arctic landscape called? | Tundra | Taiga | Savanna | Steppe
+5 | What is the huge cold forest across Russia and Canada called? | Taiga | Tundra | Savanna | Prairie
+5 | Which country has the world's largest population of tigers in the wild? | India | China | Russia | Bangladesh
+5 | Which country has the most time zones, including its overseas territories? | France | Russia | USA | UK
+5 | Which river is the main river of Iraq's capital Baghdad? | Tigris | Euphrates | Jordan | Nile
+5 | Which country is the Kalahari Desert mostly in? | Botswana | Egypt | Morocco | Kenya
+5 | Which African mountain range runs across Morocco, Algeria and Tunisia? | Atlas | Drakensberg | Ethiopian Highlands | Rwenzori
+5 | Which European mountain range has Mont Blanc? | Alps | Pyrenees | Carpathians | Urals
+5 | Which mountain range is often said to separate Europe and Asia in Russia? | Urals | Caucasus | Alps | Carpathians
+5 | Which country has the highest capital city in the world (La Paz, the seat of government)? | Bolivia | Peru | Ecuador | Nepal
+5 | What is the capital of Ethiopia? | Addis Ababa | Nairobi | Khartoum | Asmara
+5 | What is the capital of Ghana? | Accra | Lagos | Abuja | Dakar
+5 | What is the capital of Hungary? | Budapest | Bucharest | Vienna | Prague
+5 | What is the capital of the Czech Republic? | Prague | Bratislava | Vienna | Warsaw
+5 | What is the capital of Finland? | Helsinki | Oslo | Tallinn | Stockholm
+5 | What is the capital of Denmark? | Copenhagen | Oslo | Amsterdam | Stockholm
+5 | What is the capital of Austria? | Vienna | Salzburg | Zurich | Budapest
+5 | What is the capital of Belgium? | Brussels | Antwerp | Amsterdam | Luxembourg
+5 | What is the capital of Ukraine? | Kyiv | Lviv | Odesa | Minsk
+5 | What is the capital of Myanmar? | Naypyidaw | Yangon | Mandalay | Bangkok
+5 | What is the capital of Mongolia? | Ulaanbaatar | Astana | Bishkek | Hohhot
+5 | What is the capital of Turkmenistan? | Ashgabat | Dushanbe | Tashkent | Baku
+5 | What is the capital of Azerbaijan? | Baku | Yerevan | Tbilisi | Ashgabat
+5 | What is the capital of Kyrgyzstan? | Bishkek | Almaty | Dushanbe | Tashkent
+5 | What is the capital of Bhutan? | Thimphu | Kathmandu | Paro | Lhasa
+5 | What is the capital of the Maldives? | Malé | Colombo | Addu | Port Louis
+5 | Which Pakistani province has the most people? | Punjab | Sindh | Khyber Pakhtunkhwa | Balochistan
+5 | Which river forms part of the boundary between Pakistan and India in Punjab near Kasur? | Sutlej | Indus | Jhelum | Chenab
+5 | Which treaty of 1960 shares the waters of the Indus rivers between Pakistan and India? | Indus Waters Treaty | Simla Agreement | Tashkent Declaration | Lahore Resolution
+5 | Under the Indus Waters Treaty, which three "western rivers" were mainly given to Pakistan? | Indus, Jhelum and Chenab | Ravi, Beas and Sutlej | Indus, Ravi and Sutlej | Kabul, Swat and Indus
+5 | Which peak in Gilgit-Baltistan rises straight above the Karakoram Highway near Hunza and is about 7,788 m high? | Rakaposhi | Nanga Parbat | Tirich Mir | Ultar Sar
+5 | What is the cold desert near Skardu with sand dunes called? | Katpana Desert | Thar | Cholistan | Kharan
+
+5 | What is the capital of Lebanon? | Beirut | Damascus | Amman | Nicosia
+5 | What is the capital of Cuba? | Havana | Kingston | Santo Domingo | San Juan
+5 | What is the capital of Colombia? | Bogotá | Medellín | Quito | Caracas
+5 | What is the capital of Venezuela? | Caracas | Bogotá | Maracaibo | Lima
+5 | What is the capital of Algeria? | Algiers | Tunis | Rabat | Oran
+5 | What is the capital of Tunisia? | Tunis | Tripoli | Algiers | Cairo
+5 | What is the capital of Romania? | Bucharest | Budapest | Sofia | Belgrade
+5 | What is the capital of Bulgaria? | Sofia | Bucharest | Skopje | Belgrade
+5 | What is the capital of Croatia? | Zagreb | Belgrade | Ljubljana | Sarajevo
+
+# ---------- Grade 6 ----------
+6 | What percentage of Earth's water is fresh water, roughly? | About 3% | About 30% | About 50% | About 10%
+6 | Where is most of Earth's fresh water stored? | Ice caps and glaciers | Rivers | Lakes | Clouds
+6 | What percentage of Earth's surface is covered by water, roughly? | About 71% | About 50% | About 90% | About 60%
+6 | Which is the largest country entirely in Europe? | Ukraine | France | Spain | Germany | Russia is bigger but lies in both Europe and Asia.
+6 | Which is the only continent with no permanent human population? | Antarctica | Australia | Africa | Europe
+6 | Which country owns Greenland? | Denmark | Canada | Norway | Iceland | Greenland is a self-governing part of the Kingdom of Denmark.
+6 | Which mountain is the highest above Earth's centre because of Earth's bulge at the equator? | Chimborazo | Everest | Kilimanjaro | Denali
+6 | Which mountain is the tallest measured from base to peak, mostly underwater? | Mauna Kea | Everest | K2 | Aconcagua
+6 | Which is the highest mountain in South America? | Aconcagua | Chimborazo | Huascarán | Illimani
+6 | Which is the highest mountain in North America? | Denali | Mount Whitney | Mount Logan | Pico de Orizaba
+6 | Which is the highest mountain in Europe (including the Caucasus)? | Mount Elbrus | Mont Blanc | Matterhorn | Olympus
+6 | Which is the highest mountain in Pakistan's Hindu Kush and Chitral? | Tirich Mir | Nanga Parbat | Gasherbrum | Broad Peak
+6 | Nanga Parbat is the western anchor of which mountain range? | Himalayas | Karakoram | Hindu Kush | Pamirs
+6 | Which point in Gilgit is famous for being where three great mountain ranges meet? | Junction point near Jaglot | Khunjerab | Babusar Top | Deosai
+6 | What is the approximate length of the Indus River? | About 3,180 km | About 1,180 km | About 6,650 km | About 800 km
+6 | What is the approximate length of the Nile? | About 6,650 km | About 3,000 km | About 10,000 km | About 4,500 km
+6 | Which is the largest ocean trench by depth, nearly 11,000 m deep? | Challenger Deep, Mariana Trench | Tonga Trench | Java Trench | Kuril Trench
+6 | What is the lowest point on land on Earth? | Shore of the Dead Sea | Death Valley | Caspian depression | Qattara Depression
+6 | What is the name of the scale used to describe wind strength from 0 to 12? | Beaufort scale | Richter scale | Saffir scale | Fujita scale
+6 | Hurricanes, cyclones and typhoons are... | The same kind of storm in different oceans | Three types of earthquake | Different kinds of tornado | Winter storms
+6 | In the north Indian Ocean and Arabian Sea, tropical storms are called... | Cyclones | Typhoons | Hurricanes | Tornadoes
+6 | What is the warming of the eastern Pacific that changes weather worldwide called? | El Niño | La Niña | Monsoon | Gulf Stream
+6 | Which warm ocean current keeps north-west Europe milder than other places at the same latitude? | Gulf Stream | Humboldt Current | Kuroshio | Benguela Current
+6 | What is the movement of material by wind, water or ice called? | Erosion | Deposition | Weathering | Compaction
+6 | What is the breaking down of rock in one place without moving it called? | Weathering | Erosion | Deposition | Subduction
+6 | What is it called when one tectonic plate sinks under another? | Subduction | Divergence | Folding | Faulting
+6 | What is the point on the surface directly above an earthquake's focus called? | Epicentre | Hypocentre | Fault | Crater
+6 | Which major earthquake struck northern Pakistan and Kashmir on 8 October 2005? | Kashmir earthquake (magnitude 7.6) | Quetta earthquake | Awaran earthquake | Makran earthquake
+6 | Which city in Pakistan was destroyed by a great earthquake in 1935? | Quetta | Peshawar | Karachi | Muzaffarabad
+6 | Where do the five rivers of Punjab join before meeting the Indus? | Panjnad | Taunsa | Attock | Kalabagh
+6 | Which country is the source of the Kabul River? | Afghanistan | Pakistan | Iran | Tajikistan
+6 | What is the narrow strip of Afghanistan that separates Pakistan from Tajikistan called? | Wakhan Corridor | Khyber Pass | Pamir Knot | Chitral Valley
+6 | Which line is the boundary between Pakistan and Afghanistan? | Durand Line | Radcliffe Line | Line of Control | McMahon Line
+6 | Which line, drawn in 1947, divided Punjab and Bengal between Pakistan and India? | Radcliffe Line | Durand Line | McMahon Line | Curzon Line
+6 | Which line separates China and India in the east, drawn in 1914? | McMahon Line | Durand Line | Radcliffe Line | Maginot Line
+6 | Which is the largest city in Balochistan by population? | Quetta | Gwadar | Turbat | Khuzdar
+6 | What is Pakistan's highest peak? | K2 | Nanga Parbat | Broad Peak | Gasherbrum I
+6 | What is the climate of most of Pakistan's plains? | Hot and dry, with monsoon rain in summer | Cold all year | Wet all year | Mild and rainy all year
+6 | Which is the wettest place in the world by average yearly rainfall, in north-east India? | Mawsynram | Cherrapunji | Darjeeling | Shillong
+6 | Which ocean is the saltiest on average? | Atlantic | Pacific | Indian | Arctic
+6 | What is the name of the imaginary line marking the edge of the tropics in the northern hemisphere? | Tropic of Cancer | Tropic of Capricorn | Arctic Circle | Equator
+6 | Does the Tropic of Cancer pass through Pakistan? | No, it passes south of Pakistan | Yes, through Karachi | Yes, through Lahore | Yes, through Quetta
+6 | At the equinoxes, where is the Sun directly overhead at noon? | The equator | The Tropic of Cancer | The North Pole | The Tropic of Capricorn
+6 | In which month is the June (summer) solstice in the northern hemisphere? | June | December | March | September
+6 | What is the longest day of the year in Pakistan close to? | 21 June | 21 December | 21 March | 23 September
+6 | Which country is the most populous in Africa? | Nigeria | Ethiopia | Egypt | South Africa
+6 | What do demographers call the number of people per square kilometre? | Population density | Birth rate | Census | Urbanisation
+6 | What do we call the movement of people from villages to cities? | Urbanisation | Emigration | Deforestation | Gentrification only
+6 | Which crop is Pakistan's largest food crop, grown mainly in winter (rabi season)? | Wheat | Rice | Cotton | Sugarcane
+6 | Which crops grow in Pakistan's kharif (summer) season? | Rice, cotton and sugarcane | Wheat and gram | Barley only | Mustard and wheat
+6 | Which Pakistani province grows the most rice and is known for Basmati? | Punjab | Balochistan | Khyber Pakhtunkhwa | Gilgit-Baltistan
+6 | What is the irrigation system with thousands of canals fed by the Indus and its tributaries called? | Indus Basin Irrigation System | Karez system | Qanat network | Persian wheel
+6 | What is the traditional underground water channel used in Balochistan called? | Karez | Canal | Tube well | Barrage
+6 | Which large coal field is in the Thar Desert of Sindh? | Thar coalfield | Lakhra | Salt Range | Makarwal
+6 | Which mine in Balochistan is famous for copper and gold? | Reko Diq | Khewra | Thar | Sui
+6 | Which town in Balochistan gave its name to Pakistan's natural gas? | Sui | Gwadar | Sibi | Kalat
+6 | What does CPEC stand for? | China–Pakistan Economic Corridor | Central Pakistan Electric Company | China–Pakistan Energy Council | Coastal Port Expansion Corridor
+6 | Which motorway was Pakistan's first, opened in 1997 between Lahore and Islamabad? | M-2 | M-1 | M-9 | N-5
+6 | Which is the longest national highway in Pakistan, from Karachi to Torkham? | N-5 | N-25 | N-55 | M-2
+6 | What is the GT Road, built in its early form by Sher Shah Suri, short for? | Grand Trunk Road | Great Territory Road | Government Transit Road | Grand Trade Route
+6 | Which city sits at the junction of the Indus and Kabul rivers, with a famous Mughal fort? | Attock | Nowshera | Dera Ismail Khan | Mianwali
+6 | Which region of Pakistan has the town of Skardu as its biggest town? | Baltistan | Hunza | Chitral | Swat
+6 | Which valley in Chitral is home to the Kalash people? | Bumburet (Kalash valleys) | Hunza | Neelum | Kaghan
+6 | Which valley in Azad Kashmir is named after its blue-green river? | Neelum Valley | Leepa Valley | Swat Valley | Kaghan Valley
+6 | Lines on a weather map joining places of equal rainfall are called... | Isohyets | Isobars | Isotherms | Contours
+6 | Lines on a weather map joining places of equal air pressure are called... | Isobars | Isotherms | Isohyets | Contours
+6 | Which inland sea between Kazakhstan and Uzbekistan has shrunk hugely since the 1960s because of irrigation? | Aral Sea | Caspian Sea | Black Sea | Dead Sea
+6 | What causes the Coriolis effect that turns winds and ocean currents? | Earth's rotation | The Moon's gravity | Salt in the oceans | Mountain ranges
+6 | In which country does the Mekong River begin? | China | Thailand | Vietnam | Laos
+6 | Which city was Pakistan's first capital, from 1947? | Karachi | Lahore | Rawalpindi | Islamabad
+6 | Which town is the main starting point for climbers heading to K2? | Skardu | Gilgit | Chitral | Abbottabad

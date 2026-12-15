@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="School questions every adult should know. Pick your grade, answer, and get your report card.">
+  <title>Back to School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
+    <div class="home-grid">
+      <section class="intro">
+        <h1 class="bts-mark" aria-label="Back to School"><small aria-hidden="true">Back to</small><span aria-hidden="true">School</span></h1>
+        <p>The things you learnt in Grades 1 to 6 and forgot. Pick a grade for every question: the higher the grade, the more you win, or lose.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <button class="btn link" type="button" data-rules>How to play</button>
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <p class="muted">Find an open classroom, or host a private one for your team.</p>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+          <button class="btn link" id="solo-btn" type="button">Practise on your own</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="room-bar">
+      <b id="bar-code"></b>
+      <span id="bar-phase" class="muted"></span>
+      <time id="clock" aria-label="Seconds left" hidden></time>
+      <button class="btn icon-btn" type="button" data-rules aria-label="How to play">?</button>
+      <button class="btn icon-btn" type="button" id="leave" aria-label="Leave room">×</button>
+    </header>
+
+    <section id="lobby" class="room-grid" hidden>
+      <div class="card stack">
+        <span class="muted">Room code</span>
+        <strong id="room-code" class="room-code"></strong>
+        <button class="btn" type="button" id="invite">Copy invite link</button>
+        <ul id="lobby-players" class="players" aria-label="Players"></ul>
+      </div>
+      <div class="card stack">
+        <h2>Timetable</h2>
+        <div class="settings">
+          <label>Subjects<select id="periods"><option value="3">3 subjects</option><option value="4">4 subjects</option><option value="5">5 subjects</option></select></label>
+          <label>Questions per subject<select id="per-period"><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label>Time to answer<select id="seconds"><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></label>
+        </div>
+        <fieldset class="subject-picks" id="subject-picks">
+          <legend>Only these subjects <span class="muted">(none ticked: any)</span></legend>
+        </fieldset>
+        <div id="host-settings" class="stack">
+          <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+          <p class="muted" id="public-note"></p>
+          <form id="crew-form" class="stack">
+            <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+            <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+            <p class="muted" id="crew-status"></p>
+          </form>
+          <button class="btn primary" type="button" id="start">Ring the bell</button>
+          <p id="start-note" class="muted"></p>
+        </div>
+        <p id="wait-host" class="muted">Waiting for the host to ring the bell.</p>
+        <p id="public-line" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="play" class="room-grid play-grid" hidden>
+      <div class="stage card stack" id="stage">
+        <div id="loading" class="center stack" hidden>
+          <p class="big-note">Handing out the question papers…</p>
+        </div>
+
+        <div id="bell" class="center stack" hidden>
+          <span class="subject-icon" id="bell-icon" aria-hidden="true"></span>
+          <p class="muted" id="bell-period"></p>
+          <h2 class="subject-name" id="bell-subject"></h2>
+          <p id="bell-detention" class="detention-note" hidden></p>
+        </div>
+
+        <div id="pick" class="stack" hidden>
+          <p class="eyebrow" id="pick-subject"></p>
+          <h2>Which grade’s question will you take?</h2>
+          <p class="muted">Right: win the points. Wrong or no answer: lose them.</p>
+          <div class="grades" id="grades" role="group" aria-label="Grades"></div>
+          <p id="pick-status" class="muted" role="status"></p>
+        </div>
+
+        <div id="answer" class="stack" hidden>
+          <p class="eyebrow"><span id="q-grade" class="grade-chip"></span> <span id="q-subject"></span></p>
+          <h2 class="question" id="q-text"></h2>
+          <div class="options" id="options" role="group" aria-label="Answers"></div>
+          <p id="answer-status" class="muted" role="status"></p>
+          <div id="cheat" class="cheat stack" hidden>
+            <button class="btn" type="button" id="cheat-btn">Use your cheat sheet</button>
+            <p class="muted small">Once a game: hand in a classmate’s answer instead of yours. You get their result and their points, right or wrong.</p>
+            <div id="cheat-list" class="cheat-list" hidden></div>
+          </div>
+        </div>
+
+        <div id="watching" class="center stack" hidden>
+          <p class="big-note" id="watching-title"></p>
+          <p class="muted" id="watching-note"></p>
+        </div>
+
+        <div id="reveal" class="stack" hidden>
+          <p class="eyebrow"><span id="r-grade" class="grade-chip"></span> <span id="r-from"></span></p>
+          <h2 class="question" id="r-text"></h2>
+          <div class="options" id="r-options"></div>
+          <p id="r-explain" class="explain"></p>
+          <p id="r-delta" class="delta"></p>
+          <div class="rate" id="rate" hidden>
+            <span class="muted">Good question?</span>
+            <button class="btn icon-btn" type="button" id="up" aria-label="Good question" aria-pressed="false">👍</button>
+            <button class="btn icon-btn" type="button" id="down" aria-label="Bad question" aria-pressed="false">👎</button>
+          </div>
+          <button class="btn" type="button" id="next" hidden>Next question</button>
+        </div>
+      </div>
+      <aside class="card stack">
+        <h2>Class</h2>
+        <p id="progress" class="muted"></p>
+        <ul id="players" class="players" aria-label="Scores"></ul>
+      </aside>
+    </section>
+
+    <section id="report" class="stack" hidden>
+      <div class="report-head">
+        <h1 id="report-title">Report cards</h1>
+        <div id="report-actions" class="actions">
+          <button class="btn" type="button" id="share">Share my report card</button>
+          <button class="btn primary" type="button" id="again">Play again</button>
+          <button class="btn" type="button" id="back">Back to lobby</button>
+        </div>
+      </div>
+      <p id="report-wait" class="muted">Waiting for the host.</p>
+      <p id="report-crew" class="muted"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <p>The game is a few subjects. Each question, everyone secretly picks a grade from 1 to 6, then answers that grade’s question. Grade 1 is worth 10 points, Grade 6 is worth 60.</p>
+      <p>A right answer wins the points. A wrong answer, or no answer before the bell, loses them.</p>
+      <p><b>Cheat sheet:</b> once a game, instead of answering, hand in a classmate’s answer. You get exactly their result: their points if they’re right, their loss if they’re wrong.</p>
+      <p><b>Detention:</b> after each subject, the one student with the lowest score sits out the next question. A tie at the bottom means nobody goes.</p>
+      <p>At the end everyone gets a report card with a grade for each subject.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

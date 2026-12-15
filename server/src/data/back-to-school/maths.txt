@@ -1,0 +1,439 @@
+# Back to School: Maths. One question per line:
+# grade | question | right answer | wrong 1 | wrong 2 | wrong 3 | short explanation (optional)
+# Build with: node scripts/build-back-to-school.mjs
+
+# ---------- Grade 1 ----------
+1 | What is 4 + 3? | 7 | 6 | 8 | 5
+1 | What is 9 - 4? | 5 | 4 | 6 | 3
+1 | What is 6 + 6? | 12 | 11 | 13 | 10
+1 | What is 10 - 7? | 3 | 2 | 4 | 7
+1 | What is 8 + 5? | 13 | 12 | 14 | 3
+1 | What is 15 - 5? | 10 | 5 | 11 | 9
+1 | What is 7 + 2? | 9 | 8 | 10 | 5
+1 | What is 12 - 3? | 9 | 8 | 10 | 15
+1 | What is 5 + 5 + 5? | 15 | 10 | 20 | 25
+1 | What is 0 + 8? | 8 | 0 | 9 | 80
+1 | Which number comes just after 19? | 20 | 18 | 21 | 10
+1 | Which number comes just before 30? | 29 | 31 | 20 | 28
+1 | How many sides does a triangle have? | 3 | 4 | 5 | 2
+1 | How many sides does a square have? | 4 | 3 | 5 | 6
+1 | How many corners does a rectangle have? | 4 | 3 | 5 | 6
+1 | Which shape has no corners? | Circle | Square | Triangle | Rectangle
+1 | How many days are there in a week? | 7 | 5 | 6 | 10
+1 | How many months are there in a year? | 12 | 10 | 11 | 13
+1 | Which is the biggest number? | 31 | 13 | 30 | 21
+1 | Which is the smallest number? | 14 | 41 | 40 | 24
+1 | What is double 4? | 8 | 6 | 16 | 44 | Double means two lots: 4 + 4 = 8.
+1 | What is double 7? | 14 | 12 | 77 | 9
+1 | What is half of 10? | 5 | 2 | 20 | 8
+1 | What is half of 8? | 4 | 2 | 6 | 16
+1 | How many tens are in 40? | 4 | 40 | 10 | 14
+1 | What is 10 + 10 + 10? | 30 | 20 | 40 | 100
+1 | Counting in twos from 2, what comes after 8? | 10 | 9 | 12 | 16
+1 | Counting in fives from 5, what comes after 20? | 25 | 21 | 30 | 22
+1 | Counting in tens from 10, what comes after 50? | 60 | 51 | 55 | 70
+1 | If you have 3 apples and get 4 more, how many apples do you have? | 7 | 6 | 1 | 12
+1 | There are 10 birds on a wall and 3 fly away. How many are left? | 7 | 13 | 6 | 8
+1 | What is the number fourteen written in digits? | 14 | 40 | 41 | 104
+1 | What is 16 written in words? | Sixteen | Sixty | Six | Sixty-one
+1 | Which day comes after Tuesday? | Wednesday | Monday | Thursday | Friday
+1 | Which day comes before Saturday? | Friday | Sunday | Thursday | Monday
+1 | Which month comes after March? | April | February | May | June
+1 | What is 1 more than 99? | 100 | 98 | 101 | 109
+1 | What is 1 less than 50? | 49 | 51 | 40 | 48
+1 | What is 10 more than 23? | 33 | 24 | 13 | 32
+1 | What is 10 less than 47? | 37 | 46 | 57 | 36
+1 | A clock's long hand points to 12 and short hand to 3. What time is it? | 3 o'clock | 12 o'clock | Half past 3 | Quarter past 12
+1 | How many wheels do 2 bicycles have altogether? | 4 | 2 | 3 | 6
+1 | How many legs do 2 chickens have altogether? | 4 | 2 | 6 | 8
+1 | What is 2 + 3 + 4? | 9 | 8 | 10 | 24
+1 | What is 20 - 10? | 10 | 0 | 30 | 2
+1 | What is 11 + 4? | 15 | 14 | 16 | 7
+1 | What is 18 - 9? | 9 | 8 | 11 | 27
+1 | Which number is even? | 8 | 3 | 7 | 11 | Even numbers can be split into two equal groups.
+1 | Which number is odd? | 5 | 4 | 10 | 12
+1 | What shape is a football (soccer ball)? | Sphere | Cube | Cone | Cylinder
+1 | What shape is a dice usually? | Cube | Sphere | Cone | Pyramid
+1 | Which 3D shape looks like an ice cream cone? | Cone | Cube | Cylinder | Sphere
+1 | How many fingers are on two hands? | 10 | 8 | 5 | 12
+1 | What is 3 + 3? | 6 | 5 | 9 | 33
+1 | What is 12 + 6? | 18 | 17 | 16 | 19
+1 | What is 9 + 9? | 18 | 17 | 19 | 99
+1 | How many ones make one ten? | 10 | 1 | 100 | 5
+1 | In the number 36, what is the 3 worth? | 30 | 3 | 300 | 6
+1 | Which number is between 7 and 9? | 8 | 6 | 10 | 5
+1 | What is 14 + 0? | 14 | 0 | 140 | 15
+1 | If today is Sunday, what day will it be tomorrow? | Monday | Saturday | Tuesday | Friday
+1 | How many sides does a hexagon have? | 6 | 5 | 8 | 7
+1 | Which shape has 5 sides? | Pentagon | Hexagon | Octagon | Square
+1 | What is 7 - 7? | 0 | 1 | 7 | 14
+1 | Sara has 5 pencils. Ali has 2 more than Sara. How many does Ali have? | 7 | 3 | 10 | 6
+1 | How many hours are in a day? | 24 | 12 | 60 | 7
+1 | What is 13 + 5? | 18 | 17 | 8 | 19
+1 | What is 17 - 6? | 11 | 10 | 12 | 23
+1 | Half of a pizza and another half make how much? | One whole pizza | Two pizzas | A quarter | Half a pizza
+1 | What is 6 + 4? | 10 | 9 | 11 | 2
+1 | Which number is the same as five tens? | 50 | 5 | 15 | 500
+
+# ---------- Grade 2 ----------
+2 | What is 25 + 13? | 38 | 37 | 48 | 28
+2 | What is 47 - 15? | 32 | 22 | 33 | 62
+2 | What is 36 + 27? | 63 | 53 | 64 | 73
+2 | What is 82 - 38? | 44 | 54 | 46 | 56
+2 | What is 50 + 50? | 100 | 1000 | 90 | 55
+2 | What is 100 - 35? | 65 | 75 | 35 | 70
+2 | What is 2 x 6? | 12 | 8 | 10 | 14
+2 | What is 5 x 4? | 20 | 9 | 25 | 15
+2 | What is 10 x 7? | 70 | 17 | 77 | 700
+2 | What is 3 x 5? | 15 | 8 | 12 | 35
+2 | What is 2 x 9? | 18 | 11 | 16 | 29
+2 | What is 5 x 8? | 40 | 13 | 35 | 45
+2 | What is 20 divided by 2? | 10 | 18 | 22 | 40
+2 | What is 30 divided by 5? | 6 | 5 | 25 | 150
+2 | Share 12 sweets equally between 3 children. How many does each get? | 4 | 3 | 9 | 36
+2 | What is half of 30? | 15 | 10 | 60 | 13
+2 | What is a quarter of 20? | 5 | 4 | 10 | 80
+2 | How many minutes are in an hour? | 60 | 100 | 30 | 24
+2 | How many centimetres are in a metre? | 100 | 10 | 1000 | 60
+2 | How many days are in a leap year? | 366 | 365 | 364 | 360
+2 | Which month has the fewest days? | February | April | June | November
+2 | What is 3 tens and 7 ones? | 37 | 73 | 307 | 10
+2 | What is the value of the 6 in 64? | 60 | 6 | 600 | 64
+2 | Which number is greater than 58 but less than 61? | 60 | 58 | 61 | 62
+2 | What is 45 rounded to the nearest ten? | 50 | 40 | 45 | 100 | Numbers ending in 5 round up.
+2 | What is 23 rounded to the nearest ten? | 20 | 30 | 25 | 10
+2 | Which of these is an odd number? | 27 | 32 | 48 | 50
+2 | Which of these is an even number? | 54 | 33 | 71 | 99
+2 | Counting in threes from 0: 3, 6, 9, ... what comes next? | 12 | 10 | 11 | 15
+2 | What time is half past 4? | 4:30 | 4:15 | 5:30 | 3:30
+2 | What time is quarter past 7? | 7:15 | 7:45 | 6:45 | 7:25
+2 | What time is quarter to 9? | 8:45 | 9:15 | 9:45 | 8:15
+2 | How many sides do 3 triangles have altogether? | 9 | 6 | 12 | 3
+2 | How many faces does a cube have? | 6 | 4 | 8 | 12
+2 | How many edges does a cube have? | 12 | 6 | 8 | 10
+2 | How many vertices (corners) does a cube have? | 8 | 6 | 12 | 4
+2 | A pencil costs 8 rupees. How much do 5 pencils cost? | 40 rupees | 13 rupees | 35 rupees | 45 rupees
+2 | You have 50 rupees and spend 18. How much is left? | 32 rupees | 42 rupees | 38 rupees | 68 rupees
+2 | What is 19 + 19? | 38 | 39 | 28 | 37
+2 | What is 99 - 9? | 90 | 89 | 80 | 91
+2 | What is 12 + 12 + 12? | 36 | 24 | 34 | 48
+2 | Which is the same as 4 + 4 + 4? | 3 x 4 | 4 x 4 | 4 + 3 | 12 x 4
+2 | What is 7 + 8? | 15 | 14 | 16 | 13
+2 | What is 14 - 8? | 6 | 7 | 5 | 22
+2 | Which shape has 8 sides? | Octagon | Hexagon | Pentagon | Heptagon
+2 | How many lines of symmetry does a square have? | 4 | 2 | 1 | 8
+2 | How many seconds are in a minute? | 60 | 100 | 30 | 10
+2 | Which unit would you use to measure the length of a pencil? | Centimetres | Kilometres | Kilograms | Litres
+2 | Which unit is used to measure how much water is in a bottle? | Litres | Metres | Grams | Degrees
+2 | Which unit is used to measure how heavy a bag of rice is? | Kilograms | Litres | Metres | Seconds
+2 | What is 1 hour and 30 minutes in minutes? | 90 | 130 | 60 | 80
+2 | Which number is 100 more than 245? | 345 | 255 | 346 | 145
+2 | Which is the largest: 199, 211, 201 or 210? | 211 | 210 | 201 | 199
+2 | What is 6 + 7 + 4? | 17 | 16 | 18 | 15
+2 | Ahmed read 12 pages on Monday and 15 on Tuesday. How many pages in total? | 27 | 25 | 28 | 3
+2 | There are 4 bags with 5 oranges each. How many oranges? | 20 | 9 | 25 | 45
+2 | What fraction of a pizza is one slice if it is cut into 4 equal slices? | One quarter | One half | One third | One eighth
+2 | What is 1/2 of 16? | 8 | 4 | 6 | 32
+2 | What is 10 x 10? | 100 | 20 | 1000 | 110
+2 | Which number is missing: 10, 20, __, 40? | 30 | 25 | 35 | 50
+2 | Which number is missing: 35, 30, 25, __? | 20 | 15 | 22 | 30
+2 | A week has 7 days. How many days are in 2 weeks? | 14 | 9 | 12 | 21
+2 | How many hours are in half a day? | 12 | 6 | 24 | 30
+2 | What is 72 + 8? | 80 | 70 | 79 | 81
+2 | What is 61 - 2? | 59 | 58 | 63 | 49
+2 | Which of these is a right angle? | A quarter turn | A half turn | A full turn | Three quarter turn
+2 | What is 9 + 6? | 15 | 14 | 16 | 13
+2 | How many 10-rupee notes make 100 rupees? | 10 | 5 | 100 | 20
+2 | What is 2 x 2 x 2? | 8 | 6 | 4 | 222
+2 | What is 40 + 35? | 75 | 65 | 85 | 70
+2 | How many 5-rupee coins make 25 rupees? | 5 | 4 | 20 | 6
+
+# ---------- Grade 3 ----------
+3 | What is 7 x 8? | 56 | 54 | 48 | 64
+3 | What is 6 x 9? | 54 | 56 | 45 | 63
+3 | What is 4 x 7? | 28 | 24 | 32 | 21
+3 | What is 9 x 9? | 81 | 72 | 99 | 18
+3 | What is 8 x 6? | 48 | 42 | 54 | 46
+3 | What is 3 x 12? | 36 | 32 | 15 | 33
+3 | What is 7 x 7? | 49 | 42 | 56 | 14
+3 | What is 56 divided by 7? | 8 | 7 | 9 | 6
+3 | What is 81 divided by 9? | 9 | 8 | 7 | 11
+3 | What is 72 divided by 8? | 9 | 8 | 7 | 6
+3 | What is 45 divided by 5? | 9 | 8 | 7 | 40
+3 | What is 100 divided by 4? | 25 | 20 | 40 | 24
+3 | What is 350 + 470? | 820 | 720 | 810 | 920
+3 | What is 600 - 245? | 355 | 365 | 455 | 345
+3 | What is 125 + 125? | 250 | 225 | 260 | 150
+3 | What is 1,000 - 1? | 999 | 900 | 909 | 1,001
+3 | What is 15 x 2? | 30 | 25 | 17 | 32
+3 | What is the value of the 4 in 4,312? | 4,000 | 400 | 40 | 4
+3 | What is 367 rounded to the nearest hundred? | 400 | 300 | 370 | 360
+3 | What is 1,250 rounded to the nearest thousand? | 1,000 | 2,000 | 1,300 | 1,200
+3 | Which fraction is bigger: 1/2 or 1/3? | 1/2 | 1/3 | They are equal | It depends
+3 | Which fraction is the smallest? | 1/8 | 1/2 | 1/4 | 1/3 | Sharing among more people gives smaller pieces.
+3 | What is 1/3 of 18? | 6 | 3 | 9 | 54
+3 | What is 3/4 of 12? | 9 | 3 | 8 | 16
+3 | What is 2/5 of 20? | 8 | 4 | 10 | 5
+3 | Which fraction is equal to one half? | 2/4 | 2/3 | 1/4 | 3/4
+3 | What is the perimeter of a square with sides of 5 cm? | 20 cm | 25 cm | 10 cm | 15 cm | Perimeter is the distance around: 4 x 5.
+3 | What is the perimeter of a rectangle 6 cm long and 3 cm wide? | 18 cm | 9 cm | 18 square cm | 12 cm
+3 | How many grams are in a kilogram? | 1,000 | 100 | 10 | 10,000
+3 | How many millilitres are in a litre? | 1,000 | 100 | 10 | 500
+3 | How many metres are in a kilometre? | 1,000 | 100 | 10,000 | 10
+3 | How many sides does a heptagon have? | 7 | 6 | 8 | 9
+3 | What is the name for an angle smaller than a right angle? | Acute | Obtuse | Reflex | Straight
+3 | What is the name for an angle bigger than a right angle but less than a straight line? | Obtuse | Acute | Reflex | Right
+3 | How many degrees are in a right angle? | 90 | 180 | 45 | 360
+3 | What is 25 x 4? | 100 | 75 | 125 | 29
+3 | What is 11 x 11? | 121 | 111 | 112 | 122
+3 | What is 12 x 12? | 144 | 124 | 142 | 132
+3 | A book costs 120 rupees. How much do 3 books cost? | 360 rupees | 320 rupees | 123 rupees | 380 rupees
+3 | 24 children sit in rows of 6. How many rows are there? | 4 | 3 | 6 | 18
+3 | What is the remainder when 17 is divided by 5? | 2 | 3 | 1 | 7
+3 | What is the remainder when 29 is divided by 4? | 1 | 2 | 3 | 5
+3 | Which number is a multiple of 3? | 27 | 28 | 31 | 22
+3 | Which number is a multiple of 4? | 32 | 30 | 34 | 26
+3 | How many minutes are in 3 hours? | 180 | 300 | 120 | 360
+3 | A film starts at 2:45 and lasts 1 hour 30 minutes. When does it end? | 4:15 | 3:75 | 4:45 | 3:15
+3 | What is 5 x 5 x 4? | 100 | 25 | 45 | 80
+3 | What is 400 + 40 + 4? | 444 | 4,404 | 4,440 | 48
+3 | Which number has 3 hundreds, 0 tens and 8 ones? | 308 | 38 | 380 | 3,008
+3 | Which number is the largest? | 1,010 | 1,001 | 1,000 | 999
+3 | How many quarters are in 2 wholes? | 8 | 4 | 6 | 2
+3 | What is 3/8 + 2/8? | 5/8 | 5/16 | 1/8 | 6/8
+3 | What is 7/10 - 3/10? | 4/10 | 4/0 | 10/10 | 3/10
+3 | How many days are in 4 weeks? | 28 | 24 | 30 | 21
+3 | What is the time 20 minutes after 3:50? | 4:10 | 3:70 | 4:20 | 4:00
+3 | Which shape has exactly one pair of parallel sides? | Trapezium | Square | Rectangle | Circle
+3 | How many lines of symmetry does an equilateral triangle have? | 3 | 1 | 2 | 0
+3 | A bag holds 8 marbles. How many marbles are in 9 bags? | 72 | 64 | 17 | 81
+3 | Ayesha has 63 stickers and shares them among 7 friends. How many does each get? | 9 | 8 | 7 | 56
+3 | What is 99 + 99? | 198 | 188 | 199 | 189
+3 | What is 500 - 125? | 375 | 385 | 425 | 325
+3 | How many 5s make 100? | 20 | 25 | 5 | 50
+3 | What comes next: 3, 6, 12, 24, ...? | 48 | 36 | 30 | 27 | Each number doubles.
+3 | What comes next: 2, 5, 8, 11, ...? | 14 | 13 | 15 | 12
+3 | Which is the same as 3 kilograms? | 3,000 grams | 300 grams | 30 grams | 30,000 grams
+3 | Which is longer: 2 metres or 150 centimetres? | 2 metres | 150 centimetres | They are equal | You can't compare them
+3 | What is 6 x 0? | 0 | 6 | 1 | 60
+3 | What is 1 x 999? | 999 | 1 | 1,000 | 998
+3 | Which unit would you use for the distance from Lahore to Islamabad? | Kilometres | Centimetres | Millimetres | Metres per second
+3 | What is 8 x 125? | 1,000 | 800 | 1,250 | 900
+
+# ---------- Grade 4 ----------
+4 | What is 23 x 4? | 92 | 82 | 96 | 86
+4 | What is 46 x 3? | 138 | 128 | 148 | 136
+4 | What is 125 x 6? | 750 | 650 | 725 | 760
+4 | What is 32 x 11? | 352 | 342 | 332 | 362
+4 | What is 15 x 15? | 225 | 215 | 250 | 205
+4 | What is 144 divided by 12? | 12 | 11 | 14 | 13
+4 | What is 96 divided by 4? | 24 | 23 | 26 | 22
+4 | What is 135 divided by 5? | 27 | 25 | 26 | 31
+4 | What is 1,000 divided by 8? | 125 | 120 | 150 | 80
+4 | What is 4,326 + 2,789? | 7,115 | 7,015 | 6,115 | 7,105
+4 | What is 8,000 - 2,345? | 5,655 | 5,755 | 6,655 | 5,665
+4 | What is 0.5 written as a fraction? | 1/2 | 1/5 | 5/1 | 1/50
+4 | What is 0.25 as a fraction? | 1/4 | 1/25 | 2/5 | 1/2
+4 | What is 3/10 as a decimal? | 0.3 | 3.10 | 0.03 | 3.0
+4 | What is 7/100 as a decimal? | 0.07 | 0.7 | 7.1 | 0.007
+4 | Which fraction is equivalent to 3/4? | 6/8 | 4/6 | 3/8 | 9/16
+4 | Which fraction is equivalent to 2/3? | 8/12 | 4/9 | 3/2 | 6/12
+4 | Which decimal is the largest? | 0.6 | 0.56 | 0.506 | 0.059
+4 | What is 2.5 + 1.75? | 4.25 | 3.25 | 4.75 | 3.75
+4 | What is 5 - 0.4? | 4.6 | 4.4 | 1 | 5.4
+4 | What is the area of a rectangle 7 cm long and 4 cm wide? | 28 square cm | 22 square cm | 11 square cm | 28 cm | Area is length times width.
+4 | What is the area of a square with sides of 9 m? | 81 square m | 36 square m | 18 square m | 72 square m
+4 | Which of these is a factor of 24? | 8 | 5 | 7 | 9
+4 | Which number is NOT a factor of 36? | 8 | 9 | 12 | 4
+4 | How many factors does 12 have? | 6 | 4 | 5 | 3 | 1, 2, 3, 4, 6 and 12.
+4 | What is the Roman numeral for 9? | IX | XI | VIIII | IIX
+4 | What is the Roman numeral for 50? | L | C | D | V
+4 | What number is XIV in Roman numerals? | 14 | 16 | 9 | 104
+4 | What number is XL in Roman numerals? | 40 | 60 | 90 | 15
+4 | What is 4:30 pm on a 24-hour clock? | 16:30 | 14:30 | 4:30 | 18:30
+4 | What is 21:15 on a 12-hour clock? | 9:15 pm | 9:15 am | 11:15 pm | 8:15 pm
+4 | How many degrees are in a straight line? | 180 | 90 | 360 | 100
+4 | How many degrees are in a full turn? | 360 | 180 | 100 | 400
+4 | What is 6,789 rounded to the nearest thousand? | 7,000 | 6,000 | 6,800 | 6,790
+4 | What is 4,550 rounded to the nearest hundred? | 4,600 | 4,500 | 5,000 | 4,550
+4 | Which of these is a multiple of both 3 and 4? | 24 | 16 | 18 | 30
+4 | What is 1/4 + 1/2? | 3/4 | 2/6 | 1/6 | 2/4
+4 | What is 9 x 7 - 3? | 60 | 36 | 66 | 63
+4 | How many months are in 3 years? | 36 | 30 | 33 | 24
+4 | How many seconds are in 5 minutes? | 300 | 500 | 250 | 350
+4 | A school has 24 classes with 30 students each. How many students? | 720 | 540 | 620 | 820
+4 | A box holds 12 eggs. How many boxes are needed for 100 eggs? | 9 | 8 | 10 | 12 | 8 boxes hold only 96, so a 9th box is needed.
+4 | What is 2 x 3 x 5 x 7? | 210 | 105 | 17 | 230
+4 | What is 1.2 x 10? | 12 | 1.20 | 120 | 0.12
+4 | What is 45 divided by 10? | 4.5 | 0.45 | 450 | 45.10
+4 | What is 3.6 divided by 100? | 0.036 | 0.36 | 360 | 0.0036
+4 | What is 10% of 50? | 5 | 10 | 50 | 0.5
+4 | How many lines of symmetry does a regular hexagon have? | 6 | 3 | 2 | 12
+4 | What is the name of a triangle with all sides the same length? | Equilateral | Isosceles | Scalene | Right-angled
+4 | What is the name of a triangle with two equal sides? | Isosceles | Equilateral | Scalene | Obtuse
+4 | What is a polygon with 10 sides called? | Decagon | Nonagon | Dodecagon | Octagon
+4 | What is 7 x 6 + 8? | 50 | 98 | 56 | 48
+4 | What is the next number: 1, 4, 9, 16, 25, ...? | 36 | 30 | 35 | 49 | These are square numbers.
+4 | 1 kg of mangoes costs 300 rupees. How much do 2.5 kg cost? | 750 rupees | 600 rupees | 650 rupees | 800 rupees
+4 | What is 5,000 g in kilograms? | 5 kg | 50 kg | 0.5 kg | 500 kg
+4 | What is 2.3 litres in millilitres? | 2,300 ml | 230 ml | 23 ml | 23,000 ml
+4 | What is 450 cm in metres? | 4.5 m | 45 m | 0.45 m | 4.05 m
+4 | Which number is between 0.3 and 0.4? | 0.35 | 0.45 | 0.29 | 0.04
+4 | What is 1/5 of 35? | 7 | 5 | 30 | 175
+4 | What is 3/8 of 40? | 15 | 12 | 24 | 5
+4 | What is 30 x 40? | 1,200 | 120 | 12,000 | 700
+4 | What is 99 x 2? | 198 | 188 | 199 | 189
+4 | What is 1,001 - 999? | 2 | 1 | 12 | 20
+4 | Which is the same as 3 hours 15 minutes? | 195 minutes | 315 minutes | 165 minutes | 185 minutes
+4 | Which is NOT a multiple of 6? | 32 | 36 | 42 | 48
+4 | What is the smallest number you can make with the digits 7, 2 and 9, using each once? | 279 | 297 | 729 | 927
+4 | What is the largest 4-digit number? | 9,999 | 9,000 | 10,000 | 999
+4 | Which angle is an obtuse angle? | 120 degrees | 45 degrees | 90 degrees | 200 degrees
+4 | What is 64 divided by 8, then times 7? | 56 | 49 | 63 | 15
+4 | Which fraction is the largest? | 5/6 | 3/4 | 2/3 | 7/12
+4 | A rope is 3 m long. You cut off 75 cm. How long is the rest? | 2.25 m | 2.75 m | 2.5 m | 225 m
+
+# ---------- Grade 5 ----------
+5 | What is 1/2 + 1/3? | 5/6 | 2/5 | 1/5 | 2/6
+5 | What is 3/4 - 1/3? | 5/12 | 2/1 | 1/2 | 2/7
+5 | What is 2/3 x 3/4? | 1/2 | 5/7 | 6/7 | 3/4
+5 | What is 1/2 of 3/5? | 3/10 | 3/5 | 1/5 | 6/5
+5 | What is 2 1/2 as an improper fraction? | 5/2 | 3/2 | 7/2 | 21/2
+5 | What is 11/4 as a mixed number? | 2 3/4 | 3 1/4 | 2 1/4 | 1 3/4
+5 | What is 3/5 as a percentage? | 60% | 35% | 30% | 50%
+5 | What is 0.45 as a percentage? | 45% | 4.5% | 450% | 0.45%
+5 | What is 25% of 80? | 20 | 25 | 40 | 32
+5 | What is 50% of 250? | 125 | 100 | 150 | 25
+5 | What is 75% of 40? | 30 | 25 | 35 | 10
+5 | What is 3.2 x 4? | 12.8 | 12.2 | 128 | 7.2
+5 | What is 6.3 - 2.75? | 3.55 | 4.45 | 3.45 | 4.55
+5 | What is 0.6 x 0.5? | 0.3 | 3 | 0.03 | 1.1
+5 | What is 7.2 divided by 8? | 0.9 | 9 | 0.09 | 0.8
+5 | Which is a prime number? | 29 | 27 | 33 | 21 | A prime has exactly two factors: 1 and itself.
+5 | Which is NOT a prime number? | 51 | 53 | 47 | 41 | 51 = 3 x 17.
+5 | How many prime numbers are there between 1 and 20? | 8 | 7 | 9 | 10 | 2, 3, 5, 7, 11, 13, 17 and 19.
+5 | Is 1 a prime number? | No, it has only one factor | Yes, the smallest prime | Yes, but only sometimes | No, because it is odd
+5 | What is the only even prime number? | 2 | 4 | 0 | 6
+5 | What is 8 squared? | 64 | 16 | 88 | 56
+5 | What is the square root of 81? | 9 | 8 | 40.5 | 27
+5 | What is 3 cubed? | 27 | 9 | 6 | 33
+5 | What is the volume of a cube with sides of 4 cm? | 64 cubic cm | 16 cubic cm | 48 cubic cm | 12 cubic cm
+5 | What is the volume of a box 5 cm by 3 cm by 2 cm? | 30 cubic cm | 10 cubic cm | 60 cubic cm | 25 cubic cm
+5 | The angles of a triangle add up to how many degrees? | 180 | 360 | 90 | 270
+5 | Two angles of a triangle are 50 and 60 degrees. What is the third? | 70 degrees | 80 degrees | 60 degrees | 90 degrees
+5 | The angles in a quadrilateral add up to how many degrees? | 360 | 180 | 540 | 400
+5 | What is -3 + 7? | 4 | -4 | 10 | -10
+5 | What is 2 - 9? | -7 | 7 | -11 | 11
+5 | The temperature is -5 degrees and rises by 8 degrees. What is it now? | 3 degrees | 13 degrees | -13 degrees | -3 degrees
+5 | What is one million written in digits? | 1,000,000 | 100,000 | 10,000,000 | 1,000,000,000
+5 | What is the value of the 7 in 4,720,000? | 700,000 | 70,000 | 7,000,000 | 7,000
+5 | How many thousands are in one million? | 1,000 | 100 | 10,000 | 1,000,000
+5 | What is 456 x 10? | 4,560 | 45,600 | 456.0 | 4,056
+5 | What is 23 x 45? | 1,035 | 935 | 1,135 | 1,025
+5 | What is 864 divided by 12? | 72 | 62 | 82 | 74
+5 | What is 1,750 divided by 25? | 70 | 75 | 65 | 7
+5 | What is the lowest common multiple of 4 and 6? | 12 | 24 | 2 | 10
+5 | What is the highest common factor of 18 and 24? | 6 | 3 | 12 | 2
+5 | What is 0.125 as a fraction? | 1/8 | 1/125 | 12/5 | 1/4
+5 | Which is larger: 5/8 or 0.6? | 5/8 | 0.6 | They are equal | Can't tell | 5/8 = 0.625.
+5 | Write 3/20 as a decimal. | 0.15 | 0.32 | 0.3 | 1.5
+5 | A shirt costs 800 rupees and is 25% off. What is the sale price? | 600 rupees | 200 rupees | 775 rupees | 640 rupees
+5 | A car travels 60 km in 1 hour. How far does it go in 2.5 hours? | 150 km | 120 km | 125 km | 160 km
+5 | What is 2/5 + 3/10? | 7/10 | 5/15 | 5/10 | 6/10
+5 | What is 1 - 3/8? | 5/8 | 3/8 | 1/8 | 2/8
+5 | Which is the same as 4 x 4 x 4? | 4 cubed | 4 squared | 12 | 4 x 3
+5 | What is 10 x 10 x 10? | 1,000 | 100 | 30 | 10,000
+5 | What is 1.5 hours in minutes? | 90 | 150 | 105 | 75
+5 | What is the mean of 2, 4, 6 and 8? | 5 | 4 | 6 | 20 | Add them (20) and divide by how many there are (4).
+5 | How many edges does a triangular prism have? | 9 | 6 | 12 | 5
+5 | How many faces does a square-based pyramid have? | 5 | 4 | 6 | 8
+5 | What is 3,999 + 1? | 4,000 | 3,000 | 3,990 | 4,999
+5 | What is 1,000,000 - 1? | 999,999 | 99,999 | 9,999,999 | 900,000
+5 | Which is the same as 3.04? | 3 and 4 hundredths | 3 and 4 tenths | 34 hundredths | 3 and 4 thousandths
+5 | What is 0.9 + 0.11? | 1.01 | 0.20 | 1.1 | 0.101
+5 | Round 3.467 to one decimal place. | 3.5 | 3.4 | 3.47 | 3.0
+5 | Round 12.5 to the nearest whole number. | 13 | 12 | 12.0 | 10
+5 | What is the perimeter of a regular pentagon with sides of 6 cm? | 30 cm | 36 cm | 24 cm | 25 cm
+5 | What is 7 x 8 x 0 x 9? | 0 | 504 | 24 | 1
+5 | What is 15% of 200? | 30 | 15 | 20 | 300
+5 | How many millimetres are in a metre? | 1,000 | 100 | 10 | 10,000
+5 | A recipe needs 3 eggs for 12 biscuits. How many eggs for 36 biscuits? | 9 | 6 | 12 | 36
+5 | What is 0.3 as a fraction? | 3/10 | 1/3 | 3/100 | 30/10
+5 | What is 6 x 7 x 10? | 420 | 42 | 4,200 | 130
+5 | Which number is a square number? | 49 | 50 | 24 | 18
+5 | Which number is a cube number? | 125 | 100 | 150 | 25
+5 | What is the next prime after 31? | 37 | 33 | 35 | 39
+5 | Which is the same as 2,500 metres? | 2.5 km | 25 km | 0.25 km | 250 km
+
+# ---------- Grade 6 ----------
+6 | Solve: x + 7 = 15. What is x? | 8 | 22 | 7 | 9
+6 | Solve: 3x = 27. What is x? | 9 | 24 | 30 | 81
+6 | Solve: 2x - 5 = 11. What is x? | 8 | 3 | 6 | 16
+6 | Solve: x / 4 = 6. What is x? | 24 | 1.5 | 10 | 2
+6 | What is 3 + 4 x 2? | 11 | 14 | 9 | 10 | Multiply before adding.
+6 | What is (3 + 4) x 2? | 14 | 11 | 10 | 24
+6 | What is 20 - 12 / 4? | 17 | 2 | 8 | 5
+6 | What is 2 + 3 squared? | 11 | 25 | 10 | 13 | Powers come before adding: 2 + 9.
+6 | If a = 5, what is 3a + 2? | 17 | 35 | 10 | 15
+6 | If n = 4, what is n squared - n? | 12 | 8 | 4 | 16
+6 | Simplify: 4y + 3y - 2y | 5y | 9y | 5 | 9y squared
+6 | The ratio of boys to girls is 2:3. There are 10 boys. How many girls? | 15 | 12 | 6 | 20
+6 | Share 60 in the ratio 1:2. What is the larger share? | 40 | 30 | 20 | 45
+6 | Simplify the ratio 12:18. | 2:3 | 3:4 | 6:9 | 4:6
+6 | What is 20% of 350? | 70 | 35 | 65 | 175
+6 | What is 12.5% of 64? | 8 | 12.5 | 6.4 | 16 | 12.5% is one eighth.
+6 | A price goes from 200 to 250 rupees. What is the percentage increase? | 25% | 50% | 20% | 5%
+6 | 30 is what percentage of 120? | 25% | 30% | 40% | 4%
+6 | Increase 80 by 15%. | 92 | 95 | 88 | 120
+6 | What is the diameter of a circle with a radius of 7 cm? | 14 cm | 3.5 cm | 49 cm | 21 cm
+6 | The distance around a circle is called its... | Circumference | Diameter | Radius | Area
+6 | Pi is approximately equal to... | 3.14 | 2.72 | 1.62 | 3.41
+6 | Approximately what is the circumference of a circle with a diameter of 10 cm? | 31.4 cm | 15.7 cm | 314 cm | 62.8 cm | Circumference = pi x diameter.
+6 | Approximately what is the area of a circle with a radius of 10 cm? | 314 square cm | 31.4 square cm | 62.8 square cm | 100 square cm | Area = pi x radius x radius.
+6 | What is the area of a triangle with base 8 cm and height 5 cm? | 20 square cm | 40 square cm | 13 square cm | 26 square cm | Half of base times height.
+6 | What is the area of a parallelogram with base 9 m and height 4 m? | 36 square m | 18 square m | 26 square m | 13 square m
+6 | What is the median of 3, 9, 4, 7, 5? | 5 | 4 | 7 | 9 | Put them in order: 3, 4, 5, 7, 9; the middle one is 5.
+6 | What is the mode of 2, 5, 5, 6, 8, 8, 8? | 8 | 5 | 6 | 2
+6 | What is the range of 4, 11, 7, 2, 9? | 9 | 11 | 7 | 2 | Largest minus smallest: 11 - 2.
+6 | What is the mean of 10, 20, 30, 40, 50? | 30 | 25 | 150 | 35
+6 | The angles inside a pentagon add up to how many degrees? | 540 | 360 | 720 | 450
+6 | Each angle inside a regular hexagon is how many degrees? | 120 | 108 | 135 | 60
+6 | Angles on a straight line add up to 180. One is 65 degrees. What is the other? | 115 degrees | 125 degrees | 25 degrees | 295 degrees
+6 | What do angles around a point add up to? | 360 degrees | 180 degrees | 90 degrees | 270 degrees
+6 | What is 2 x 2 x 3 x 3 x 5? | 180 | 90 | 150 | 360
+6 | What is the prime factorisation of 60? | 2 x 2 x 3 x 5 | 2 x 3 x 10 | 6 x 10 | 2 x 2 x 15
+6 | What is the lowest common multiple of 6 and 8? | 24 | 48 | 14 | 2
+6 | What is the highest common factor of 36 and 48? | 12 | 6 | 4 | 24
+6 | In the coordinates (3, 5), what is the x-coordinate? | 3 | 5 | 8 | 15
+6 | Which point lies on the x-axis? | (4, 0) | (0, 4) | (4, 4) | (1, 1)
+6 | What is -4 x 3? | -12 | 12 | -1 | -7
+6 | What is -6 x -2? | 12 | -12 | -8 | 8 | A negative times a negative is positive.
+6 | What is -15 / 3? | -5 | 5 | -45 | -12
+6 | What is 0.2 as a percentage? | 20% | 2% | 0.2% | 200%
+6 | What is 7/8 as a decimal? | 0.875 | 0.78 | 0.87 | 0.785
+6 | What is 1/3 as a recurring decimal? | 0.333... | 0.3 | 0.13 | 0.33 exactly
+6 | Which is the largest? | 2/3 | 0.6 | 65% | 5/8 | 2/3 is 0.667, the biggest of these.
+6 | What is 2 to the power of 5? | 32 | 10 | 25 | 64
+6 | What is 10 to the power of 4? | 10,000 | 40 | 1,000 | 100,000
+6 | What is the square root of 144? | 12 | 14 | 72 | 16
+6 | What is 15 squared? | 225 | 150 | 215 | 30
+6 | A car travels 180 km in 3 hours. What is its average speed? | 60 km/h | 540 km/h | 90 km/h | 45 km/h
+6 | How long does it take to travel 150 km at 50 km/h? | 3 hours | 2.5 hours | 4 hours | 100 hours
+6 | What is the volume of a cuboid 6 cm by 4 cm by 3 cm? | 72 cubic cm | 13 cubic cm | 36 cubic cm | 84 cubic cm
+6 | How many cubic centimetres are in one litre? | 1,000 | 100 | 10 | 10,000
+6 | What is 3/4 divided by 3? | 1/4 | 9/4 | 1/12 | 3/4
+6 | What is 2/3 divided by 1/3? | 2 | 2/9 | 1/2 | 6
+6 | What is 1.2 x 0.3? | 0.36 | 3.6 | 0.036 | 1.5
+6 | What is 4.8 divided by 0.2? | 24 | 2.4 | 0.24 | 9.6
+6 | A bag has 3 red and 7 blue marbles. What is the probability of picking red? | 3/10 | 3/7 | 7/10 | 1/3
+6 | What is the probability of rolling a 6 on a fair dice? | 1/6 | 1/2 | 6/6 | 1/5
+6 | What is the probability of getting heads when tossing a fair coin? | 1/2 | 1/4 | 1 | 0
+6 | What comes next: 1, 1, 2, 3, 5, 8, ...? | 13 | 11 | 12 | 16 | Each number is the sum of the two before it.
+6 | What is the nth term of 3, 5, 7, 9, ...? | 2n + 1 | n + 2 | 2n + 3 | 3n
+6 | Which of these is a cube number? | 64 | 36 | 81 | 100
+6 | How many sides does a polygon have if its interior angles add up to 720 degrees? | 6 | 8 | 5 | 7
+6 | What is 5% of 1,200? | 60 | 6 | 600 | 120
+6 | What is 999 x 3? | 2,997 | 2,977 | 2,999 | 3,997
+6 | Round 0.04567 to two significant figures. | 0.046 | 0.05 | 0.045 | 0.0457
+6 | What is 3.5 x 10 to the power of 2? | 350 | 35 | 3,500 | 3.52
+6 | If 5 pens cost 150 rupees, how much do 8 pens cost? | 240 rupees | 200 rupees | 230 rupees | 300 rupees
