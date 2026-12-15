@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/wordwich/wordmark.css">
+  <link rel="stylesheet" href="/back-to-school/wordmark.css">
   <style>
     :root {
       --bg: #e9ecf7;
@@ -308,24 +309,22 @@
       <a class="game" href="/back-to-school/">
         <div class="art bts" aria-hidden="true">
           <style>
-            .bts .paper { position: relative; display: grid; gap: 6px; width: min(15.5rem, 86%); padding: 10px 12px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
-            .bts .chip { justify-self: start; padding: 1px 8px; border-radius: 99px; background: #f2c230; color: #3a2c00; font-size: 0.72rem; font-weight: 800; }
-            .bts .q { font-size: 0.86rem; font-weight: 700; line-height: 1.2; }
-            .bts .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-            .bts .opts span { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
-            .bts .opts .ok { background: #dcf1e3; border-color: #1f7a47; color: #14512f; animation: bts-ok 4.5s ease-in-out infinite; }
-            @media (prefers-color-scheme: dark) { .bts .opts .ok { background: #173323; border-color: #79d79c; color: #c9f2d8; } }
-            .bts .grade { position: absolute; right: -14px; bottom: -16px; display: grid; place-items: center; width: 46px; height: 46px; border: 2.5px solid #c8372d; border-radius: 50%; color: #c8372d; background: var(--surface); font-weight: 800; font-size: 1.05rem; transform: rotate(-10deg); animation: bts-stamp 4.5s ease-in-out infinite; }
-            @keyframes bts-ok { 0%, 35% { background: transparent; border-color: var(--line); color: inherit; } 45%, 100% { } }
-            @keyframes bts-stamp { 0%, 50% { opacity: 0; transform: rotate(-10deg) scale(1.6); } 60%, 92% { opacity: 1; transform: rotate(-10deg) scale(1); } 100% { opacity: 0; } }
-            @media (prefers-reduced-motion: reduce) { .bts .opts .ok, .bts .grade { animation: none; } }
+            .bts .bts-mark { font-size: 3.1rem; color: var(--ink); --bts-top: var(--muted); transform: translateX(-0.4rem); }
           </style>
-          <div class="paper">
-            <span class="chip">Grade 4 · Science</span>
-            <span class="q">Which gas do plants take in to make food?</span>
-            <div class="opts"><span>Oxygen</span><span class="ok">Carbon dioxide</span><span>Helium</span><span>Nitrogen</span></div>
-            <span class="grade">A+</span>
-          </div>
+          <svg width="0" height="0" style="position:absolute" focusable="false">
+            <defs>
+              <symbol id="bts-bell" viewBox="0 0 64 72">
+                <g class="bts-bell-swing">
+                  <g class="bts-bell-clapper"><path class="bts-bell-rod" d="M32 30v26"/><circle class="bts-bell-ball" cx="32" cy="60" r="6"/></g>
+                  <rect class="bts-bell-knob" x="27" y="2" width="10" height="9" rx="3"/>
+                  <path class="bts-bell-body" d="M32 10C19 10 13 20 13 33v11c0 6-4 10-8 13h54c-4-3-8-7-8-13V33c0-13-6-23-19-23Z"/>
+                  <rect class="bts-bell-rim" x="3" y="55" width="58" height="6" rx="3"/>
+                  <path class="bts-bell-shine" d="M22 21c-3 5-4 11-4 18"/>
+                </g>
+              </symbol>
+            </defs>
+          </svg>
+          <span class="bts-mark bts-loop"><span class="bts-top"><span>Back to</span><svg class="bts-bell" viewBox="0 0 64 72"><use href="#bts-bell"/></svg></span><span class="bts-school">School<svg class="bts-pen" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2 8C30 3 60 10 118 4"/></svg><span class="bts-stamp">A+</span></span></span>
         </div>
         <div class="body">
           <div class="title"><h2>Back to School</h2><span class="new">NEW</span><span class="beta">BETA</span></div>

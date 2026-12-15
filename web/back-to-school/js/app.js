@@ -505,6 +505,18 @@ if (invite && /^[A-Z]{4}$/.test(invite)) {
   $('code-input').value = invite;
   markInvite(invite, { enterJoins: false });
 }
+// The title's bell rings again on hover or tap (two animation names in turn, so each one restarts)
+{
+  const bell = $('bts-bell-btn');
+  let turnB = false;
+  const ring = () => {
+    bell.classList.remove('bts-ring-a', 'bts-ring-b');
+    turnB = !turnB;
+    bell.classList.add(turnB ? 'bts-ring-b' : 'bts-ring-a');
+  };
+  bell.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ring(); });
+  bell.addEventListener('click', ring);
+}
 if (new URLSearchParams(location.search).has('debug')) {
   window.__backtoschool = { get S() { return { state, selfId }; }, link };
 }

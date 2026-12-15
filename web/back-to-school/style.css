@@ -48,16 +48,8 @@ label { display: block; font-weight: 700; }
 .actions { flex-wrap: wrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Wordmark: "School" underlined in red pen ---------- */
-.bts-mark { display: grid; line-height: .95; letter-spacing: -.02em; }
-.bts-mark small { font-size: clamp(1.2rem, 3.4vw, 1.6rem); font-weight: 700; color: var(--muted); letter-spacing: 0; }
-.bts-mark span {
-  position: relative; justify-self: start; font-size: clamp(3rem, 10vw, 5.2rem); font-weight: 800; padding-bottom: .12em;
-}
-.bts-mark span::after {
-  content: ""; position: absolute; left: .04em; right: -.1em; bottom: 0; height: .14em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C30 2 60 9 118 3' fill='none' stroke='%23c8372d' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
-}
+/* ---------- Wordmark: see wordmark.css (shared with the games-page card) ---------- */
+.intro .bts-mark { --bts-top: var(--muted); margin-bottom: .2rem; }
 
 /* ---------- Home ---------- */
 .screen { width: min(100%, 68rem); min-height: 100svh; margin: auto; padding: 1rem clamp(1rem, 4vw, 2rem) 2rem; }
