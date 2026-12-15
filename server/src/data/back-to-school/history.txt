@@ -1,0 +1,439 @@
+# Back to School: History. One question per line:
+# grade | question | right answer | wrong 1 | wrong 2 | wrong 3 | short explanation (optional)
+# Well-established facts only; no current office-holders or anything that changes.
+
+# ---------- Grade 1 ----------
+1 | Who is called the Quaid-e-Azam, the founder of Pakistan? | Muhammad Ali Jinnah | Allama Iqbal | Liaquat Ali Khan | Sir Syed Ahmad Khan
+1 | On which date is Pakistan's Independence Day? | 14 August | 23 March | 25 December | 6 September
+1 | In which year did Pakistan become independent? | 1947 | 1940 | 1956 | 1971
+1 | Who is known as the national poet of Pakistan? | Allama Muhammad Iqbal | Faiz Ahmed Faiz | Mirza Ghalib | Ahmad Faraz
+1 | What is the name of Pakistan's national anthem? | Qaumi Taranah | Dil Dil Pakistan | Jeevay Jeevay Pakistan | Sohni Dharti
+1 | Who wrote the words of Pakistan's national anthem? | Hafeez Jalandhari | Allama Iqbal | Faiz Ahmed Faiz | Ahmad Nadeem Qasmi
+1 | Which day is celebrated as Pakistan Day? | 23 March | 14 August | 11 September | 9 November
+1 | On which date was Quaid-e-Azam born? | 25 December | 14 August | 9 November | 23 March
+1 | On which date was Allama Iqbal born? | 9 November | 25 December | 21 April | 14 August
+1 | Who was the first Prime Minister of Pakistan? | Liaquat Ali Khan | Muhammad Ali Jinnah | Khawaja Nazimuddin | Zulfikar Ali Bhutto
+1 | Who was the first Governor-General of Pakistan? | Muhammad Ali Jinnah | Liaquat Ali Khan | Iskander Mirza | Ghulam Muhammad
+1 | Who was known as Madar-e-Millat (Mother of the Nation)? | Fatima Jinnah | Begum Ra'ana Liaquat Ali Khan | Benazir Bhutto | Bilquis Edhi
+1 | Which famous Pakistani was known for his huge charity and ambulance service? | Abdul Sattar Edhi | Imran Khan | Abdul Qadeer Khan | Ansar Burney
+1 | What did people use to travel long distances across deserts long ago? | Camels | Cars | Trains | Aeroplanes
+1 | What did people in the past write on before paper was common? | Stone, clay and animal skins | Phones | Plastic | Computers
+1 | Who built the pyramids in Egypt? | The ancient Egyptians | The Romans | The Vikings | The Mughals
+1 | What were large, ancient reptiles that lived millions of years ago called? | Dinosaurs | Dragons | Mammoths | Crocodiles
+1 | Did people and dinosaurs live at the same time? | No, dinosaurs died out long before people | Yes, always | Yes, in Pakistan only | Only in cities
+1 | What large hairy elephant lived during the Ice Age? | Woolly mammoth | Giraffe | Hippo | Rhino
+1 | What did early people live in before houses? | Caves | Flats | Tents made of plastic | Castles
+1 | Who were the first people to walk on the Moon? | American astronauts | Pakistani pilots | Chinese sailors | Roman soldiers
+1 | What do we call a very old object kept in a museum? | Artefact | Toy | Gadget | Souvenir
+1 | Where can you see old objects from history? | Museum | Bakery | Bank | Petrol station
+1 | Who lived in castles long ago? | Kings, queens and knights | Astronauts | Footballers | Pilots
+1 | What did knights wear to protect themselves? | Armour | Raincoats | Pyjamas | Life jackets
+1 | Who invented the light bulb that became widely used? | Thomas Edison | Isaac Newton | Albert Einstein | Galileo
+1 | Which brothers flew the first powered aeroplane? | The Wright brothers | The Grimm brothers | The Marx brothers | The Jonas brothers
+1 | What did ancient Egyptians use to preserve bodies? | Mummification | Freezing | Painting | Burning
+1 | What is the name of a king of ancient Egypt? | Pharaoh | Sultan | Emperor of Rome | Shah
+1 | Which big wall was built in China long ago? | The Great Wall | Hadrian's Wall | The Berlin Wall | The Wailing Wall
+1 | What did people use to tell the time before clocks? | Sundials | Phones | Watches | Computers
+1 | How did people send messages long ago before phones? | Letters and messengers | Emails | Text messages | Video calls
+1 | Which animal did people ride into battle in the past? | Horse | Cow | Goat | Dog
+1 | Which building did Shah Jahan build in memory of his wife? | Taj Mahal | Badshahi Mosque | Lahore Fort | Red Fort
+1 | What is the name of the famous mosque built by Emperor Aurangzeb in Lahore? | Badshahi Mosque | Faisal Mosque | Wazir Khan Mosque | Masjid-e-Tooba
+1 | What is a person who studies history called? | Historian | Doctor | Pilot | Chemist
+1 | What do we call the time before people could write? | Prehistory | The future | The present | Modern times
+1 | Which came first: cars or horse carts? | Horse carts | Cars | Both at the same time | Neither
+1 | Which came first: the telephone or the mobile phone? | The telephone | The mobile phone | Both together | Neither
+1 | What is the name of the white building where Pakistan's Quaid is buried? | Mazar-e-Quaid | Minar-e-Pakistan | Faisal Mosque | Data Darbar
+1 | Which tall tower in Lahore marks where the Pakistan Resolution was passed? | Minar-e-Pakistan | Eiffel Tower | Qutb Minar | CN Tower
+1 | Which famous boy wizard's books were first published in 1997? | Harry Potter | Peter Pan | Aladdin | Pinocchio
+1 | Which sport did Pakistan win the World Cup in, in 1992? | Cricket | Hockey | Football | Squash
+1 | Which is Pakistan's national sport? | Field hockey | Cricket | Squash | Kabaddi
+1 | Which Pakistani squash player won the British Open 10 times in a row? | Jahangir Khan | Hashim Khan | Jansher Khan | Qamar Zaman
+1 | Which Pakistani girl won the Nobel Peace Prize in 2014? | Malala Yousafzai | Arfa Karim | Benazir Bhutto | Fatima Jinnah
+1 | Who was the first woman Prime Minister of Pakistan? | Benazir Bhutto | Fatima Jinnah | Hina Rabbani Khar | Maryam Nawaz
+1 | Who was the Prophet Muhammad's (PBUH) first wife? | Hazrat Khadija (RA) | Hazrat Aisha (RA) | Hazrat Fatima (RA) | Hazrat Hafsa (RA)
+1 | In which city was the Prophet Muhammad (PBUH) born? | Makkah | Madinah | Taif | Jerusalem
+1 | To which city did the Prophet Muhammad (PBUH) migrate in the Hijrah? | Madinah | Makkah | Damascus | Baghdad
+1 | Which calendar starts from the Hijrah? | The Islamic (Hijri) calendar | The Gregorian calendar | The Chinese calendar | The Roman calendar
+1 | What was the old name for Sri Lanka? | Ceylon | Burma | Siam | Persia
+1 | What was the old name for Iran? | Persia | Ceylon | Siam | Mesopotamia
+1 | What was the old name for Thailand? | Siam | Burma | Persia | Ceylon
+1 | What was the old name for Myanmar? | Burma | Siam | Ceylon | Bengal
+1 | Which ship hit an iceberg and sank in 1912? | Titanic | Mayflower | Queen Mary | Santa Maria
+1 | What did ancient Romans build to carry water to cities? | Aqueducts | Pipelines of plastic | Canals of glass | Pumps
+1 | What were Viking ships famous for? | Their long, narrow shape and dragon heads | Their engines | Their sails made of metal | Being underwater
+1 | Who painted the Mona Lisa? | Leonardo da Vinci | Pablo Picasso | Vincent van Gogh | Michelangelo
+1 | What is a crown worn by? | A king or queen | A farmer | A pilot | A doctor
+1 | Where did the Olympic Games begin? | Ancient Greece | Ancient Egypt | China | Pakistan
+1 | Which ancient people built Mohenjo-daro? | The Indus Valley people | The Romans | The Aztecs | The Vikings
+1 | What did the ancient Indus people use for building houses? | Baked bricks | Glass | Steel | Plastic
+1 | Which leader is on Pakistan's banknotes? | Quaid-e-Azam Muhammad Ali Jinnah | Allama Iqbal | Liaquat Ali Khan | Tipu Sultan
+1 | Which ancient wonder was a huge lighthouse in Egypt? | Lighthouse of Alexandria | Colossus of Rhodes | Hanging Gardens | Great Pyramid
+1 | What did early humans discover to cook food and keep warm? | Fire | Electricity | Gas cookers | Microwaves
+1 | What is a long journey to a holy place called? | Pilgrimage | Picnic | Holiday | Parade
+1 | Which month is the holy month of fasting for Muslims? | Ramadan | Shawwal | Muharram | Rajab
+1 | Which festival marks the end of Ramadan? | Eid ul-Fitr | Eid ul-Adha | Shab-e-Barat | Milad
+1 | Who was the first person in space? | Yuri Gagarin | Neil Armstrong | Buzz Aldrin | Laika the dog
+
+# ---------- Grade 2 ----------
+2 | Where was the Pakistan Resolution passed in 1940? | Lahore | Karachi | Delhi | Dhaka
+2 | In which year was the Lahore Resolution (Pakistan Resolution) passed? | 1940 | 1947 | 1930 | 1906
+2 | In which year was the All-India Muslim League founded? | 1906 | 1885 | 1919 | 1947
+2 | In which city was the All-India Muslim League founded? | Dhaka | Lahore | Aligarh | Karachi
+2 | In which city was Quaid-e-Azam born? | Karachi | Lahore | Bombay | Ziarat
+2 | In which year did Quaid-e-Azam pass away? | 1948 | 1947 | 1951 | 1949
+2 | In which city was Allama Iqbal born? | Sialkot | Lahore | Gujranwala | Amritsar
+2 | Who gave the idea of a separate Muslim homeland in his Allahabad address of 1930? | Allama Iqbal | Quaid-e-Azam | Sir Syed Ahmad Khan | Chaudhry Rehmat Ali
+2 | Who came up with the name "Pakistan"? | Chaudhry Rehmat Ali | Allama Iqbal | Liaquat Ali Khan | Maulana Jauhar
+2 | Who founded Aligarh's Muhammadan Anglo-Oriental College? | Sir Syed Ahmad Khan | Allama Iqbal | Quaid-e-Azam | Maulana Shaukat Ali
+2 | Which city was Pakistan's first capital? | Karachi | Lahore | Rawalpindi | Islamabad
+2 | Which was the last Mughal emperor? | Bahadur Shah Zafar | Aurangzeb | Akbar | Shah Jahan
+2 | Who founded the Mughal Empire in India? | Babur | Akbar | Humayun | Aurangzeb
+2 | In which year did Babur win the First Battle of Panipat? | 1526 | 1556 | 1761 | 1857
+2 | Which Mughal emperor built the Taj Mahal? | Shah Jahan | Akbar | Jahangir | Aurangzeb
+2 | Which Mughal emperor was known as "the Great"? | Akbar | Babur | Shah Jahan | Humayun
+2 | Which Mughal emperor is buried in Lahore at Shahdara? | Jahangir | Akbar | Babur | Shah Jahan
+2 | Which Mughal empress was famous as a powerful queen and is buried in Lahore? | Nur Jahan | Mumtaz Mahal | Jodha Bai | Gulbadan Begum
+2 | Which Arab general conquered Sindh in 712 CE? | Muhammad bin Qasim | Mahmud of Ghazni | Babur | Qutb-ud-din Aibak
+2 | Which ruler from Ghazni raided India 17 times? | Mahmud of Ghazni | Muhammad Ghori | Babur | Timur
+2 | Which famous ruler of Mysore was called the Tiger of Mysore? | Tipu Sultan | Haider Ali | Ranjit Singh | Shivaji
+2 | Who was the Sikh ruler of Punjab with his capital at Lahore in the early 1800s? | Maharaja Ranjit Singh | Guru Nanak | Kharak Singh | Hari Singh
+2 | Which company ruled much of India before the British Crown took over? | East India Company | Dutch Trading Company | Mughal Company | Bengal Bank
+2 | In which year did the War of Independence (the uprising against the East India Company) happen? | 1857 | 1757 | 1947 | 1906
+2 | In which year was the Battle of Plassey? | 1757 | 1857 | 1526 | 1799
+2 | Which ancient city in Sindh is one of the world's oldest planned cities? | Mohenjo-daro | Taxila | Thatta | Multan
+2 | What is the name of the Great Bath's city in the Indus Valley Civilisation? | Mohenjo-daro | Harappa | Lothal | Mehrgarh
+2 | About how old is the Indus Valley Civilisation's peak? | About 4,500 years | About 450 years | About 45,000 years | About 1,500 years
+2 | Which ancient civilisation built Machu Picchu? | The Inca | The Aztecs | The Maya | The Romans
+2 | Which ancient civilisation had its capital at Tenochtitlan (today's Mexico City)? | The Aztecs | The Inca | The Maya | The Olmec
+2 | Which ancient people wrote in hieroglyphs? | The Egyptians | The Greeks | The Romans | The Vikings
+2 | What did the ancient Romans call their leaders after Augustus? | Emperors | Pharaohs | Sultans | Shahs
+2 | Who was the first Roman emperor? | Augustus | Julius Caesar | Nero | Constantine
+2 | Which Roman leader was killed on the Ides of March, 44 BCE? | Julius Caesar | Augustus | Nero | Caligula
+2 | Which Greek city-state was famous for its warriors? | Sparta | Athens | Corinth | Troy
+2 | Which Greek city is known as the birthplace of democracy? | Athens | Sparta | Rome | Alexandria
+2 | Which Macedonian king conquered lands all the way to the Indus? | Alexander the Great | Darius | Xerxes | Julius Caesar
+2 | Which river battle did Alexander fight against King Porus in 326 BCE? | Battle of the Hydaspes (Jhelum) | Battle of Panipat | Battle of Plassey | Battle of Badr
+2 | What was the first battle in Islamic history, fought in 624 CE? | Battle of Badr | Battle of Uhud | Battle of the Trench | Battle of Hunayn
+2 | Who was the first Caliph of Islam? | Hazrat Abu Bakr (RA) | Hazrat Umar (RA) | Hazrat Usman (RA) | Hazrat Ali (RA)
+2 | Who was the second Caliph of Islam? | Hazrat Umar (RA) | Hazrat Abu Bakr (RA) | Hazrat Usman (RA) | Hazrat Ali (RA)
+2 | Under which Caliph was the Quran compiled into one standard copy for all cities? | Hazrat Usman (RA) | Hazrat Abu Bakr (RA) | Hazrat Umar (RA) | Hazrat Ali (RA)
+2 | Who was the fourth Caliph of Islam? | Hazrat Ali (RA) | Hazrat Usman (RA) | Hazrat Umar (RA) | Hazrat Hasan (RA)
+2 | Which explorer sailed to the Americas in 1492? | Christopher Columbus | Vasco da Gama | Marco Polo | Ibn Battuta
+2 | Which explorer was the first European to sail to India around Africa (1498)? | Vasco da Gama | Christopher Columbus | Ferdinand Magellan | James Cook
+2 | Which Moroccan traveller journeyed across the Muslim world in the 1300s? | Ibn Battuta | Ibn Sina | Al-Biruni | Marco Polo
+2 | Which Venetian traveller wrote about his visit to Kublai Khan's China? | Marco Polo | Christopher Columbus | Vasco da Gama | Ibn Battuta
+2 | Which trade route linked China with the Middle East and Europe? | The Silk Road | The Spice Line | The Grand Trunk Road | The Amber Road
+2 | Who invented the printing press in Europe around 1440? | Johannes Gutenberg | Leonardo da Vinci | Galileo | William Caxton
+2 | Who was the first President of the United States? | George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
+2 | Which US president ended slavery during the Civil War? | Abraham Lincoln | George Washington | Theodore Roosevelt | Thomas Jefferson
+2 | Who was the leader of India's independence movement known for non-violence? | Mahatma Gandhi | Jawaharlal Nehru | Subhas Chandra Bose | Sardar Patel
+2 | Who was South Africa's first Black president, after 27 years in prison? | Nelson Mandela | Desmond Tutu | Kofi Annan | Jomo Kenyatta
+2 | Which ship carried English Pilgrims to America in 1620? | Mayflower | Titanic | Santa Maria | Endeavour
+2 | When did the First World War begin? | 1914 | 1939 | 1918 | 1905
+2 | When did the Second World War end? | 1945 | 1939 | 1918 | 1950
+2 | Which city was the first to be hit by an atomic bomb, in 1945? | Hiroshima | Nagasaki | Tokyo | Osaka
+2 | Which organisation was founded in 1945 to keep world peace? | United Nations | League of Nations | NATO | European Union
+2 | In which year did Pakistan join the United Nations? | 1947 | 1945 | 1950 | 1956
+2 | Which Pakistani mountaineer was the first from Pakistan to climb Everest, in 2000? | Nazir Sabir | Ashraf Aman | Hassan Sadpara | Samina Baig
+2 | Who was the first Pakistani woman to climb Mount Everest, in 2013? | Samina Baig | Naila Kiani | Nimsdai | Malala Yousafzai
+2 | Which Pakistani scientist is known as the father of Pakistan's nuclear programme in the public eye? | Abdul Qadeer Khan | Abdus Salam | Samar Mubarakmand | Atta-ur-Rahman
+2 | In which year did Pakistan win the Cricket World Cup? | 1992 | 1987 | 1996 | 1999
+2 | Who captained Pakistan to the 1992 Cricket World Cup win? | Imran Khan | Javed Miandad | Wasim Akram | Inzamam-ul-Haq
+2 | In which year did Pakistan win the ICC World Twenty20? | 2009 | 2007 | 2012 | 2017
+2 | Which tournament did Pakistan win in 2017 by beating India in the final? | ICC Champions Trophy | Cricket World Cup | Asia Cup | World Twenty20
+2 | How many times has Pakistan won the men's Hockey World Cup? | 4 | 2 | 3 | 5 | 1971, 1978, 1982 and 1994.
+2 | Who was Pakistan's first President? | Iskander Mirza | Ayub Khan | Muhammad Ali Jinnah | Liaquat Ali Khan
+2 | In which year did Pakistan become an Islamic Republic with its first constitution? | 1956 | 1947 | 1962 | 1973
+2 | In which year was Pakistan's current constitution passed? | 1973 | 1956 | 1962 | 1985
+
+# ---------- Grade 3 ----------
+3 | What were the Fourteen Points of 1929? | Quaid-e-Azam's proposals for Muslim rights | Allama Iqbal's poems | A cricket score | The Mughal laws
+3 | Which act of 1947 created the independent states of Pakistan and India? | Indian Independence Act | Government of India Act 1935 | Rowlatt Act | Pitt's India Act
+3 | Who was the last Viceroy of British India? | Lord Mountbatten | Lord Curzon | Lord Minto | Lord Wavell
+3 | In which year did Lord Curzon partition Bengal? | 1905 | 1911 | 1947 | 1857
+3 | In which year was the partition of Bengal cancelled? | 1911 | 1905 | 1919 | 1940
+3 | Which 1919 massacre happened at Jallianwala Bagh in Amritsar? | British troops fired on an unarmed crowd | A flood destroyed the city | A train accident | An earthquake
+3 | What was the Khilafat Movement trying to protect? | The Ottoman Caliphate | The Mughal throne | The Sikh Empire | The British Raj
+3 | Which brothers led the Khilafat Movement? | Maulana Muhammad Ali Jauhar and Maulana Shaukat Ali | The Wright brothers | The Bhutto brothers | Allama Iqbal and his brother
+3 | Which mission came to India in 1946 to plan a handover of power? | Cabinet Mission | Simon Commission | Cripps Mission | Lahore Mission
+3 | Which commission of 1927 had no Indian members and was boycotted? | Simon Commission | Cabinet Mission | Hunter Commission | Radcliffe Commission
+3 | Which Pakistani leader gave the famous speech on 11 August 1947 to the Constituent Assembly? | Quaid-e-Azam | Liaquat Ali Khan | Allama Iqbal | Khawaja Nazimuddin
+3 | What was the Objectives Resolution of 1949? | A statement of the principles for Pakistan's constitution | A cricket rule | A trade treaty | A military plan
+3 | In which city was Liaquat Ali Khan assassinated in 1951? | Rawalpindi | Karachi | Lahore | Peshawar
+3 | In which year did Pakistan's capital officially move toward Islamabad, with Rawalpindi as the interim capital? | 1959 | 1947 | 1971 | 1985
+3 | Which general became Pakistan's first military ruler in 1958? | Ayub Khan | Yahya Khan | Zia-ul-Haq | Pervez Musharraf
+3 | In which year did East Pakistan become Bangladesh? | 1971 | 1965 | 1947 | 1977
+3 | Which war between Pakistan and India is remembered on Defence Day, 6 September? | The 1965 war | The 1971 war | The 1948 war | The Kargil conflict
+3 | In which year did Pakistan carry out its nuclear tests at Chagai? | 1998 | 1974 | 1988 | 2001
+3 | Which day marks Pakistan's nuclear tests, celebrated as Youm-e-Takbeer? | 28 May | 6 September | 23 March | 14 August
+3 | Which ruler built the Grand Trunk Road's main route in the 1500s? | Sher Shah Suri | Akbar | Babur | Ranjit Singh
+3 | Which Afghan ruler defeated the Mughal emperor Humayun in 1540? | Sher Shah Suri | Ahmad Shah Abdali | Mahmud of Ghazni | Babur
+3 | Which Afghan king won the Third Battle of Panipat in 1761? | Ahmad Shah Abdali (Durrani) | Sher Shah Suri | Nadir Shah | Babur
+3 | Which Persian ruler sacked Delhi in 1739 and took the Peacock Throne? | Nadir Shah | Ahmad Shah Abdali | Timur | Shah Abbas
+3 | Which Mughal emperor started the Din-i Ilahi? | Akbar | Aurangzeb | Jahangir | Babur
+3 | Which Mughal emperor wrote the autobiography "Tuzk-e-Babri" (Baburnama)? | Babur | Akbar | Jahangir | Humayun
+3 | Which Mughal emperor ruled from 1658 to 1707? | Aurangzeb | Shah Jahan | Jahangir | Humayun
+3 | Which Sufi saint's shrine in Lahore is called Data Darbar? | Ali Hujwiri | Bulleh Shah | Baba Farid | Lal Shahbaz Qalandar
+3 | Whose shrine is in Sehwan Sharif? | Lal Shahbaz Qalandar | Shah Abdul Latif Bhittai | Bahauddin Zakariya | Sachal Sarmast
+3 | Which Sufi poet wrote the "Shah Jo Risalo" in Sindhi? | Shah Abdul Latif Bhittai | Bulleh Shah | Waris Shah | Rehman Baba
+3 | Which poet wrote the famous Punjabi story-poem "Heer"? | Waris Shah | Bulleh Shah | Sultan Bahu | Mian Muhammad Bakhsh
+3 | Which Pashto poet is called the Nightingale of Pashto? | Rehman Baba | Khushal Khan Khattak | Ghani Khan | Hamza Shinwari
+3 | Which Urdu poet of Delhi is famous for ghazals and lived during the last Mughal days? | Mirza Ghalib | Faiz Ahmed Faiz | Ahmad Faraz | Parveen Shakir
+3 | Which ancient Buddhist kingdom had its centre around Peshawar and Taxila? | Gandhara | Magadha | Maurya | Kushan Bengal
+3 | Which Mauryan emperor became a Buddhist and spread its message by carved edicts? | Ashoka | Chandragupta | Kanishka | Harsha
+3 | Which Kushan king built a great stupa near Peshawar? | Kanishka | Ashoka | Porus | Menander
+3 | Which ancient wonder is the only one still standing? | The Great Pyramid of Giza | The Hanging Gardens | The Colossus of Rhodes | The Lighthouse of Alexandria
+3 | Who was the Egyptian boy king whose tomb was found nearly intact in 1922? | Tutankhamun | Ramesses II | Cleopatra | Akhenaten
+3 | Who was the last active ruler of Ptolemaic Egypt? | Cleopatra | Nefertiti | Hatshepsut | Tutankhamun
+3 | Which river was the centre of ancient Egyptian life? | Nile | Tigris | Indus | Euphrates
+3 | Which land between the Tigris and Euphrates is called a cradle of civilisation? | Mesopotamia | Persia | Anatolia | Levant
+3 | Which ancient people invented cuneiform writing? | The Sumerians | The Egyptians | The Chinese | The Indus people
+3 | Who wrote one of the first known law codes, in Babylon? | Hammurabi | Nebuchadnezzar | Cyrus | Darius
+3 | Which Persian king founded the Achaemenid Empire? | Cyrus the Great | Darius | Xerxes | Shah Abbas
+3 | Which Chinese dynasty began building much of the Great Wall we see today? | The Ming | The Qin | The Han | The Tang | The first emperor of Qin joined earlier walls; most surviving brick sections are Ming.
+3 | Who was the first emperor of a united China? | Qin Shi Huang | Kublai Khan | Confucius | Sun Yat-sen
+3 | What army of clay statues guards the tomb of China's first emperor? | The Terracotta Army | The Stone Guard | The Bronze Legion | The Jade Army
+3 | Which Mongol leader built the largest land empire of his time in the 1200s? | Genghis Khan | Kublai Khan | Timur | Attila
+3 | Which city was the capital of the Abbasid Caliphate and home of the House of Wisdom? | Baghdad | Damascus | Cairo | Cordoba
+3 | Which dynasty ruled from Damascus after the four rightly guided Caliphs? | The Umayyads | The Abbasids | The Ottomans | The Fatimids
+3 | Which Muslim general crossed into Spain in 711, giving his name to Gibraltar? | Tariq ibn Ziyad | Salahuddin Ayyubi | Musa ibn Nusayr | Khalid bin Walid
+3 | Which Muslim leader recaptured Jerusalem from the Crusaders in 1187? | Salahuddin Ayyubi (Saladin) | Mehmed II | Tariq ibn Ziyad | Harun al-Rashid
+3 | Which Ottoman sultan conquered Constantinople in 1453? | Mehmed II | Suleiman the Magnificent | Osman I | Selim I
+3 | What was Istanbul called before 1453? | Constantinople | Byzantium Nova | Ankara | Troy
+3 | Which famous Muslim doctor wrote "The Canon of Medicine"? | Ibn Sina (Avicenna) | Al-Razi | Ibn Rushd | Al-Khwarizmi
+3 | Which mathematician's name gave us the word "algorithm"? | Al-Khwarizmi | Al-Biruni | Omar Khayyam | Ibn Sina
+3 | Which scholar wrote a famous book about India ("Kitab al-Hind") in the 1000s? | Al-Biruni | Ibn Battuta | Al-Farabi | Ibn Khaldun
+3 | What was the period of "rebirth" of art and learning in Europe from about the 1300s called? | The Renaissance | The Dark Ages | The Industrial Revolution | The Reformation
+3 | Who painted the ceiling of the Sistine Chapel? | Michelangelo | Leonardo da Vinci | Raphael | Donatello
+3 | Who was the queen of England when Shakespeare's plays were first performed in the 1590s? | Elizabeth I | Victoria | Mary I | Anne
+3 | What was the war between the northern and southern states of the USA (1861–1865) called? | The American Civil War | The War of 1812 | The Revolutionary War | The Cold War
+3 | In which year did the USA declare independence? | 1776 | 1789 | 1812 | 1492
+3 | Which French revolution event happened on 14 July 1789? | Storming of the Bastille | Battle of Waterloo | Crowning of Napoleon | Fall of the Berlin Wall
+3 | At which battle was Napoleon finally defeated in 1815? | Waterloo | Trafalgar | Austerlitz | Hastings
+3 | Which country gifted the Statue of Liberty to the USA? | France | United Kingdom | Spain | Italy
+3 | Who was the British queen for most of the 1800s, ruling 63 years? | Queen Victoria | Elizabeth I | Queen Anne | Mary II
+3 | Which famous nurse cared for soldiers in the Crimean War? | Florence Nightingale | Mary Seacole only | Clara Barton | Edith Cavell
+3 | When did the Berlin Wall fall? | 1989 | 1961 | 1991 | 1945
+
+3 | Which Chinese thinker taught respect for family and elders around 500 BCE? | Confucius | Laozi | Sun Tzu | Mencius
+3 | Which ancient Greek philosopher wrote "The Republic"? | Plato | Aristotle | Socrates | Homer
+3 | Which Greek poet is traditionally credited with the "Iliad" and the "Odyssey"? | Homer | Sophocles | Virgil | Aesop
+3 | Which king was taught by Aristotle as a boy? | Alexander the Great | Julius Caesar | Pericles | Darius
+
+# ---------- Grade 4 ----------
+4 | What was the main idea of the Two-Nation Theory? | Muslims and Hindus were separate nations | Pakistan should have two capitals | India should be split into two parts at random | Two nations should share one army
+4 | Who said "Unity, Faith, Discipline" was Pakistan's motto? | Quaid-e-Azam | Allama Iqbal | Liaquat Ali Khan | Sir Syed Ahmad Khan
+4 | What is Pakistan's national motto in Urdu? | Ittehad, Yaqeen, Tanzeem | Pakistan Zindabad | Jeevay Pakistan | Hum Ek Hain
+4 | Which 1916 agreement between the Muslim League and Congress accepted separate electorates? | Lucknow Pact | Delhi Proposals | Nehru Report | Simla Agreement
+4 | Which 1928 report did Muslims reject because it dropped separate electorates? | Nehru Report | Simon Report | Cripps Report | Lucknow Report
+4 | What were the Round Table Conferences (1930–32) held in London about? | India's future constitution | Cricket rules | Trade with China | Ending the Mughal Empire
+4 | Which act of 1935 gave Indian provinces their own elected governments? | Government of India Act 1935 | Indian Councils Act 1909 | Indian Independence Act | Rowlatt Act
+4 | What were the Morley-Minto Reforms of 1909 known for? | Separate electorates for Muslims | Ending British rule | Creating Pakistan | Starting the railway
+4 | In the 1945–46 elections, which party won almost all Muslim seats? | All-India Muslim League | Indian National Congress | Unionist Party | Khilafat Party
+4 | Which day did the Muslim League call "Direct Action Day" in 1946? | 16 August 1946 | 14 August 1947 | 23 March 1940 | 3 June 1947
+4 | On which date was the partition plan (the 3rd June Plan) announced? | 3 June 1947 | 14 August 1947 | 23 March 1940 | 16 August 1946
+4 | Which province voted in a 1947 referendum to join Pakistan? | North-West Frontier Province | Punjab | Bengal | Sindh | Sindh joined by a vote of its assembly; NWFP and Sylhet by referendum.
+4 | Which Bengali district voted in a referendum in 1947 to join East Pakistan? | Sylhet | Calcutta | Chittagong | Khulna
+4 | Which state's accession was disputed by Pakistan and India from 1947, leading to the first war? | Jammu and Kashmir | Hyderabad | Junagadh | Bahawalpur
+4 | Who was known as Sher-e-Bangal and presented the Lahore Resolution? | A.K. Fazlul Huq | Huseyn Shaheed Suhrawardy | Khawaja Nazimuddin | Sheikh Mujibur Rahman
+4 | Who was the second Governor-General of Pakistan? | Khawaja Nazimuddin | Ghulam Muhammad | Liaquat Ali Khan | Iskander Mirza
+4 | Which Prime Minister of Pakistan negotiated the Liaquat–Nehru Pact of 1950? | Liaquat Ali Khan | Muhammad Ali Bogra | Khawaja Nazimuddin | Feroz Khan Noon
+4 | Under which Prime Minister did Gwadar become part of Pakistan in 1958? | Feroz Khan Noon | Liaquat Ali Khan | Zulfikar Ali Bhutto | Ayub Khan
+4 | From which country did Pakistan buy Gwadar in 1958? | Oman | Iran | United Kingdom | India
+4 | Which major dam was built after the Indus Waters Treaty on the Jhelum and finished in 1967? | Mangla Dam | Tarbela Dam | Warsak Dam | Kotri Barrage
+4 | Who was the founder of the Pakistan Peoples Party in 1967? | Zulfikar Ali Bhutto | Benazir Bhutto | Asif Ali Zardari | Ayub Khan
+4 | Which 1966 agreement ended the 1965 war between Pakistan and India? | Tashkent Declaration | Simla Agreement | Lahore Declaration | Indus Waters Treaty
+4 | Which 1972 agreement was signed after the 1971 war? | Simla Agreement | Tashkent Declaration | Lahore Declaration | Karachi Agreement
+4 | Which 1999 conflict took place in the mountains of Kashmir? | Kargil | Siachen | Rann of Kutch | Tashkent
+4 | Which Pakistani soldier received the Nishan-e-Haider for bravery in the 1965 war, near Lahore? | Major Raja Aziz Bhatti | Captain Karnal Sher Khan | Rashid Minhas | Major Shabbir Sharif
+4 | What is Pakistan's highest military award for bravery? | Nishan-e-Haider | Sitara-e-Jurat | Hilal-e-Imtiaz | Tamgha-e-Basalat
+4 | Who was the youngest Nishan-e-Haider recipient, a pilot officer in 1971? | Rashid Minhas | Aziz Bhatti | Muhammad Mahfuz | Karnal Sher Khan
+4 | In which year did the first Pakistani general elections under adult franchise take place? | 1970 | 1947 | 1958 | 1985
+4 | Which city hosted the Islamic Summit of 1974 in Pakistan? | Lahore | Karachi | Islamabad | Peshawar
+4 | Which organisation of Muslim countries, founded in 1969, did Pakistan help build? | Organisation of Islamic Cooperation (OIC) | Arab League | SAARC | ECO
+4 | Which South Asian regional group was founded in 1985? | SAARC | ASEAN | OIC | ECO
+4 | Which regional group links Pakistan, Iran and Turkey, founded in 1985 from an older RCD? | Economic Cooperation Organization (ECO) | SAARC | OIC | NATO
+4 | In which year did digging begin at Mohenjo-daro? | 1922 | 1857 | 1947 | 1890 | Digging there began under R.D. Banerji in 1922.
+4 | Which ancient site in Balochistan is one of the earliest farming villages in South Asia? | Mehrgarh | Harappa | Taxila | Kot Diji
+4 | About how old is Mehrgarh? | About 9,000 years | About 900 years | About 90,000 years | About 2,000 years
+4 | What language was the main court language of the Mughal Empire? | Persian | Urdu | Arabic | Turkish
+4 | Which Mughal emperor built the Shalimar Gardens in Lahore? | Shah Jahan | Akbar | Jahangir | Aurangzeb
+4 | Which Mughal emperor built the Badshahi Mosque in Lahore? | Aurangzeb | Shah Jahan | Akbar | Jahangir
+4 | Which governor built the Wazir Khan Mosque in Lahore under Shah Jahan? | Hakim Ilmuddin Ansari (Wazir Khan) | Asif Khan | Mir Jumla | Ali Mardan Khan
+4 | What happened at the Battle of Tarain in 1192? | Muhammad Ghori defeated Prithviraj Chauhan | Babur defeated Ibrahim Lodi | Akbar defeated Hemu | Ahmad Shah defeated the Marathas
+4 | Who founded the Delhi Sultanate's first (Slave) dynasty in 1206? | Qutb-ud-din Aibak | Iltutmish | Balban | Alauddin Khilji
+4 | Which woman ruled the Delhi Sultanate in the 1230s? | Razia Sultana | Nur Jahan | Chand Bibi | Mumtaz Mahal
+4 | Which tall minaret in Delhi was started by Qutb-ud-din Aibak? | Qutb Minar | Minar-e-Pakistan | Charminar | Hiran Minar
+4 | Which Delhi Sultanate ruler fought off Mongol invasions and controlled market prices? | Alauddin Khilji | Firoz Shah Tughlaq | Ibrahim Lodi | Balban
+4 | Which Sultan moved his capital from Delhi to Daulatabad for a time? | Muhammad bin Tughlaq | Firoz Shah Tughlaq | Alauddin Khilji | Bahlul Lodi
+4 | Which Central Asian conqueror sacked Delhi in 1398? | Timur | Genghis Khan | Nadir Shah | Babur
+4 | Which family of rulers came last in the Delhi Sultanate, before the Mughals? | The Lodis | The Tughlaqs | The Khiljis | The Sayyids
+4 | Who founded Sikhism? | Guru Nanak | Guru Gobind Singh | Maharaja Ranjit Singh | Guru Arjan
+4 | Where was Guru Nanak born? | Nankana Sahib, near Lahore | Amritsar | Delhi | Kartarpur
+4 | What was the Industrial Revolution? | The change to machines and factories, starting in Britain | A war in France | A revolt in India | A new religion
+4 | Which invention by James Watt (improved) powered factories in the Industrial Revolution? | Steam engine | Electric motor | Petrol engine | Solar panel
+4 | Who invented the telephone (patented in 1876)? | Alexander Graham Bell | Thomas Edison | Nikola Tesla | Guglielmo Marconi
+4 | Who is known for early radio transmissions across the Atlantic in 1901? | Guglielmo Marconi | Alexander Graham Bell | Samuel Morse | Michael Faraday
+4 | Which event began the First World War in 1914? | The killing of Archduke Franz Ferdinand | The sinking of the Titanic | The attack on Pearl Harbor | Germany invading Poland
+4 | Which event began the Second World War in Europe in 1939? | Germany invading Poland | The killing of Franz Ferdinand | The fall of France | The Russian Revolution
+4 | Which attack in December 1941 brought the USA into the Second World War? | Pearl Harbor | D-Day | Dunkirk | Hiroshima
+4 | What was D-Day (6 June 1944)? | The Allied landings in Normandy | The end of the war | The first atomic bomb | Germany's invasion of Russia
+4 | Who was Britain's prime minister for most of the Second World War? | Winston Churchill | Neville Chamberlain | Clement Attlee | Margaret Thatcher
+4 | Which leader ruled the Soviet Union during the Second World War? | Joseph Stalin | Vladimir Lenin | Nikita Khrushchev | Leon Trotsky
+4 | Which revolution in 1917 brought communists to power in Russia? | The Russian (October) Revolution | The French Revolution | The Glorious Revolution | The Cultural Revolution
+4 | What was the Cold War? | Rivalry between the USA and the USSR without direct full war | A war fought in the Arctic | A war in winter | A war between Britain and France
+4 | What was the name of the first artificial satellite, launched in 1957? | Sputnik 1 | Apollo 11 | Explorer 1 | Vostok 1
+4 | What was the name of the mission that first landed people on the Moon? | Apollo 11 | Apollo 13 | Gemini 4 | Vostok 1
+4 | Which US civil rights leader gave the "I Have a Dream" speech in 1963? | Martin Luther King Jr. | Malcolm X | Rosa Parks | Barack Obama
+4 | Who refused to give up her bus seat in Montgomery in 1955? | Rosa Parks | Harriet Tubman | Maya Angelou | Michelle Obama
+
+4 | Which treaty ended the American Revolutionary War in 1783? | Treaty of Paris | Treaty of Versailles | Treaty of Ghent | Treaty of Vienna
+4 | Who was the main writer of the US Declaration of Independence? | Thomas Jefferson | George Washington | Benjamin Franklin | John Adams
+4 | Which country was the first to give all women the vote in national elections, in 1893? | New Zealand | United Kingdom | USA | Australia
+4 | Who was the first woman to win a Nobel Prize? | Marie Curie | Mother Teresa | Florence Nightingale | Jane Addams
+4 | In which year was the Berlin Wall built? | 1961 | 1945 | 1949 | 1989
+
+# ---------- Grade 5 ----------
+5 | Who wrote the famous letter to Quaid-e-Azam (1937) urging a separate Muslim state in North-West India? | Allama Iqbal | Liaquat Ali Khan | Fatima Jinnah | Chaudhry Rehmat Ali
+5 | In which year did Chaudhry Rehmat Ali publish "Now or Never", coining "Pakstan"? | 1933 | 1930 | 1940 | 1947
+5 | What did the letters in Rehmat Ali's name "Pakstan" stand for? | Punjab, Afghania (NWFP), Kashmir, Sindh and Balochistan | Peace, Allah, Kindness, Strength, Truth | Provinces of the Arabian Kingdom | Peshawar, Attock, Karachi, Sialkot
+5 | In which year did Quaid-e-Azam return from London to lead the Muslim League again? | 1934 | 1920 | 1940 | 1928
+5 | Which party did Quaid-e-Azam leave in 1920 over its methods? | Indian National Congress | All-India Muslim League | Unionist Party | Khilafat Committee
+5 | What is the Quaid-e-Azam's famous residency in Balochistan, where he spent his last days? | Ziarat Residency | Flagstaff House | Governor House Quetta | Wazir Mansion
+5 | In which building in Karachi was Quaid-e-Azam born? | Wazir Mansion | Flagstaff House | Mohatta Palace | Frere Hall
+5 | Who was Pakistan's first Chief Justice? | Sir Abdul Rashid | Muhammad Munir | A.R. Cornelius | Hamoodur Rahman
+5 | Which court case of 1955 upheld the dissolution of Pakistan's first Constituent Assembly? | The Maulvi Tamizuddin case | The Asma Jilani case | The Dosso case | The Nusrat Bhutto case
+5 | Which plan merged West Pakistan's provinces into one unit in 1955? | One Unit scheme | Basic Democracies | Objectives Resolution | Legal Framework Order
+5 | Which system of local government did Ayub Khan introduce in 1959? | Basic Democracies | One Unit | Panchayat Raj | Local Bodies Act 2001
+5 | Which reform under Ayub Khan increased crop yields with new seeds and fertilisers in the 1960s? | The Green Revolution | The White Revolution | The Land Act | Nationalisation
+5 | Which election result in 1970 led to the crisis of 1971? | The Awami League won a majority but power was not transferred | PPP won every seat | No one voted | The Muslim League won
+5 | Who led the Awami League in 1970? | Sheikh Mujibur Rahman | Zulfikar Ali Bhutto | Maulana Bhashani | Yahya Khan
+5 | Which policy of the 1970s brought banks and large industries under government control in Pakistan? | Nationalisation | Privatisation | Green Revolution | Basic Democracies
+5 | Who became President of Pakistan after 1977's martial law? | General Zia-ul-Haq | General Ayub Khan | General Yahya Khan | General Musharraf
+5 | Which Soviet action in 1979 made Pakistan a frontline state? | Invading Afghanistan | Invading Iran | Launching Sputnik | Building the Berlin Wall
+5 | In which year did General Zia-ul-Haq die in a plane crash near Bahawalpur? | 1988 | 1979 | 1985 | 1991
+5 | In which year did Benazir Bhutto first become Prime Minister? | 1988 | 1977 | 1993 | 1999
+5 | Which Pakistani was the first Muslim woman to lead a Muslim-majority country through elections? | Benazir Bhutto | Fatima Jinnah | Hasina Wajed | Tansu Çiller
+5 | Which 1999 meeting between Pakistan and India led to the Lahore Declaration? | Nawaz Sharif and Atal Bihari Vajpayee | Benazir Bhutto and Rajiv Gandhi | Ayub Khan and Nehru | Musharraf and Manmohan Singh
+5 | Which corridor opened in 2019 lets Sikh pilgrims visit Gurdwara Darbar Sahib in Pakistan? | Kartarpur Corridor | Wagah Corridor | Khunjerab Corridor | Attari Corridor
+5 | Which border crossing near Lahore is famous for its daily flag-lowering ceremony? | Wagah | Torkham | Chaman | Taftan
+5 | Which German-born doctor and nun led the fight against leprosy in Pakistan? | Dr Ruth Pfau | Mother Teresa | Florence Nightingale | Dr Annemarie Schimmel
+5 | Which battle in 1757 gave the East India Company control of Bengal? | Plassey | Buxar | Panipat | Seringapatam
+5 | Which battle of 1764 confirmed British power in Bengal over the Mughal emperor and allies? | Buxar | Plassey | Panipat | Waterloo
+5 | In which year did Tipu Sultan die defending Seringapatam? | 1799 | 1757 | 1857 | 1818
+5 | In which year did the British annex Punjab after the Anglo-Sikh wars? | 1849 | 1799 | 1857 | 1901
+5 | In which year did the British conquer Sindh? | 1843 | 1803 | 1857 | 1891
+5 | Which British general conquered Sindh in 1843? | Charles Napier | Robert Clive | Lord Dalhousie | Arthur Wellesley
+5 | Which policy let the East India Company take over states without a natural heir? | Doctrine of Lapse | Subsidiary Alliance | Permanent Settlement | Divide and Rule
+5 | Which governor-general brought in the Doctrine of Lapse? | Lord Dalhousie | Lord Wellesley | Lord Cornwallis | Lord Curzon
+5 | Which governor-general introduced the Subsidiary Alliance system? | Lord Wellesley | Lord Dalhousie | Lord Clive | Lord Canning
+5 | Which Muslim reformer wrote "The Causes of the Indian Revolt" after 1857? | Sir Syed Ahmad Khan | Allama Iqbal | Shah Waliullah | Syed Ahmad Barelvi
+5 | Which 18th-century Delhi scholar translated the Quran into Persian? | Shah Waliullah | Sir Syed Ahmad Khan | Mujaddid Alf Sani | Syed Ahmad Barelvi
+5 | Which scholar is called Mujaddid Alf Sani and opposed Akbar's Din-i Ilahi? | Shaikh Ahmad Sirhindi | Shah Waliullah | Ali Hujwiri | Abul Fazl
+5 | Which reform movement in Bengal led by Haji Shariatullah worked for poor Muslim farmers? | Faraizi Movement | Aligarh Movement | Khilafat Movement | Deoband Movement
+5 | Which Islamic seminary was founded in 1866 in northern India? | Darul Uloom Deoband | Aligarh College | Nadwatul Ulama | Jamia Millia
+5 | Which famous Persian poet of Shiraz wrote "Gulistan" and "Bostan"? | Saadi | Hafez | Rumi | Firdausi
+5 | Which Persian poet wrote the epic "Shahnameh"? | Firdausi | Saadi | Rumi | Omar Khayyam
+5 | Which mystic poet founded the order of the "whirling dervishes" through his followers? | Rumi | Saadi | Hafez | Attar
+5 | Which Ottoman sultan was called "the Magnificent" and "the Lawgiver"? | Suleiman I | Mehmed II | Selim I | Osman I
+5 | Which dynasty built the Alhambra palace in Granada? | The Nasrids | The Umayyads | The Ottomans | The Mughals
+5 | In which year did Granada, the last Muslim kingdom in Spain, fall? | 1492 | 1453 | 1236 | 1526
+5 | Which Persian dynasty ruled Iran from Isfahan in the 1500s–1700s? | The Safavids | The Achaemenids | The Seljuks | The Qajars
+5 | Which Turkish dynasty defeated the Byzantines at Manzikert in 1071? | The Seljuks | The Ottomans | The Mamluks | The Abbasids
+5 | Which Egyptian dynasty of slave soldiers defeated the Mongols at Ain Jalut in 1260? | The Mamluks | The Fatimids | The Ayyubids | The Ottomans
+5 | In which year did the Mongols destroy Baghdad? | 1258 | 1099 | 1453 | 1187
+5 | Which Muslim dynasty founded Cairo and Al-Azhar? | The Fatimids | The Abbasids | The Umayyads | The Mamluks
+5 | Which European war (1618–1648) was largely fought in Germany? | The Thirty Years' War | The Hundred Years' War | The Seven Years' War | The Crimean War
+5 | Which English king's barons forced him to sign the Magna Carta in 1215? | King John | Henry VIII | Richard I | William I
+5 | Which 1066 battle brought the Normans to power in England? | Battle of Hastings | Battle of Agincourt | Battle of Bosworth | Battle of Waterloo
+5 | Which English king broke with the Pope and had six wives? | Henry VIII | Henry VII | Edward VI | James I
+5 | Who started the Protestant Reformation in 1517? | Martin Luther | John Calvin | Henry VIII | Erasmus
+5 | Who led the first expedition to sail around the world (1519–1522), though he died on the way? | Ferdinand Magellan | Francis Drake | James Cook | Vasco da Gama
+5 | Which Spanish conqueror defeated the Aztec Empire? | Hernán Cortés | Francisco Pizarro | Christopher Columbus | Ponce de León
+5 | Which Spanish conqueror defeated the Inca Empire? | Francisco Pizarro | Hernán Cortés | Vasco Núñez de Balboa | Hernando de Soto
+5 | Who was the French emperor who crowned himself in 1804? | Napoleon Bonaparte | Louis XVI | Charles de Gaulle | Louis XIV
+5 | Which French king was executed in 1793 during the Revolution? | Louis XVI | Louis XIV | Louis XV | Charles X
+5 | Which war (1853–1856) saw Britain, France and the Ottomans fight Russia? | The Crimean War | The Napoleonic Wars | The Boer War | The Seven Years' War
+5 | Which treaty ended the First World War with Germany in 1919? | Treaty of Versailles | Treaty of Paris | Treaty of Vienna | Treaty of Rome
+5 | Which organisation was set up after the First World War to keep peace, but failed? | League of Nations | United Nations | NATO | Warsaw Pact
+5 | Who founded modern Turkey in 1923? | Mustafa Kemal Atatürk | Enver Pasha | Ismet Inonu | Sultan Mehmed VI
+5 | Which country did India and Pakistan become independent from? | United Kingdom | France | Portugal | Netherlands
+
+5 | Which Mughal emperor's tomb in Delhi inspired the design of the Taj Mahal? | Humayun | Akbar | Babur | Jahangir
+5 | Which Mughal emperor is buried at Sikandra near Agra? | Akbar | Babur | Humayun | Shah Jahan
+5 | In which city is the Mughal emperor Babur buried? | Kabul | Agra | Delhi | Samarkand
+5 | Which Bengali leader became Prime Minister of Pakistan in 1956? | Huseyn Shaheed Suhrawardy | A.K. Fazlul Huq | Sheikh Mujibur Rahman | Khawaja Nazimuddin
+5 | Which Prime Minister of Pakistan (1953–55) proposed the "Bogra formula"? | Muhammad Ali Bogra | Chaudhry Muhammad Ali | I.I. Chundrigar | Feroz Khan Noon
+5 | Who was Prime Minister when Pakistan's 1956 constitution was adopted? | Chaudhry Muhammad Ali | Liaquat Ali Khan | Feroz Khan Noon | Huseyn Shaheed Suhrawardy
+
+# ---------- Grade 6 ----------
+6 | Which act passed by the British in 1919 allowed arrest without trial and sparked protests? | Rowlatt Act | Government of India Act | Pitt's India Act | Ilbert Bill
+6 | Which 1940s British mission offered India dominion status after the war in 1942? | Cripps Mission | Cabinet Mission | Simon Commission | Wavell Plan
+6 | Which 1945 conference at a hill station failed over who could nominate Muslim members? | Simla Conference | Round Table Conference | Lahore Conference | Delhi Conference
+6 | Which plan of 1946 proposed grouping provinces in a loose Indian union? | Cabinet Mission Plan | Mountbatten Plan | Cripps Plan | Nehru Report
+6 | Who headed the commission that drew the boundary between India and Pakistan? | Sir Cyril Radcliffe | Lord Mountbatten | Lord Wavell | Sir Stafford Cripps
+6 | Which Muslim-majority district in Punjab, given to India in 1947, gave India a land route to Kashmir? | Gurdaspur | Lahore | Sialkot | Ferozepur
+6 | Which princely state with a Muslim ruler and Hindu majority was annexed by India in 1948? | Hyderabad | Junagadh | Bahawalpur | Kalat
+6 | Which state's Muslim ruler joined Pakistan in 1947 but was taken over by India? | Junagadh | Hyderabad | Kashmir | Bhopal
+6 | Which was the largest princely state of Balochistan, joining Pakistan in March 1948? | Kalat | Las Bela | Makran | Kharan | Las Bela, Makran and Kharan also joined; Kalat was the largest.
+6 | Which body was meant to write Pakistan's first constitution after 1947? | Constituent Assembly | Senate | National Assembly of 1973 | Council of Muslim League
+6 | Which Governor-General dissolved the first Constituent Assembly in 1954? | Ghulam Muhammad | Iskander Mirza | Khawaja Nazimuddin | Liaquat Ali Khan
+6 | Which constitution introduced a presidential system in Pakistan? | 1962 | 1956 | 1973 | 1985
+6 | In which year was the Eighteenth Amendment passed, giving more powers to the provinces? | 2010 | 1985 | 1999 | 2002
+6 | Which amendment in 1985 strengthened the president's power to dissolve the National Assembly? | Eighth Amendment | Eighteenth Amendment | Thirteenth Amendment | First Amendment
+6 | Which new province name did the NWFP get in 2010? | Khyber Pakhtunkhwa | Pakhtunistan | Gandhara | Hazara
+6 | Which defence alliances did Pakistan join in 1954 and 1955? | SEATO and CENTO (Baghdad Pact) | NATO and the Warsaw Pact | ASEAN and SAARC | OIC and Arab League
+6 | In 1971, which US official flew secretly from Pakistan to China, opening US–China relations? | Henry Kissinger | Richard Nixon | Robert McNamara | Dean Rusk
+6 | What was the Hamoodur Rahman Commission about? | Investigating the 1971 war and the loss of East Pakistan | Writing the 1973 constitution | Building Tarbela Dam | The 1965 war ceasefire
+6 | In which year did Pakistan test its first ballistic missile from the Ghauri series? | 1998 | 1988 | 2008 | 1974
+6 | Which country helped Pakistan build Pakistan Steel Mills in Karachi? | The Soviet Union | The USA | China | The United Kingdom
+6 | Which ancient script of the Indus Valley Civilisation has still not been deciphered? | The Indus script | Cuneiform | Egyptian hieroglyphs | Linear B
+6 | Which British archaeologist led major digs at Mohenjo-daro in the 1920s? | Sir John Marshall | Howard Carter | Mortimer Wheeler only | Arthur Evans
+6 | Which Indo-Greek king of Gandhara is known in Buddhist texts as Milinda? | Menander | Kanishka | Ashoka | Alexander
+6 | Which Chinese pilgrim visited Taxila and Gandhara in the 600s? | Xuanzang | Faxian only | Marco Polo | Ibn Battuta
+6 | Which Muslim scholar measured the Earth's radius at Nandana Fort near Jhelum? | Al-Biruni | Ibn Sina | Al-Khwarizmi | Ibn al-Haytham
+6 | Which famous scholar wrote the "Muqaddimah", an early work on history and society? | Ibn Khaldun | Ibn Rushd | Al-Ghazali | Al-Farabi
+6 | Who was the Andalusian philosopher known in Europe as Averroes? | Ibn Rushd | Ibn Sina | Al-Farabi | Ibn Tufail
+6 | Which Abbasid caliph is famous for the House of Wisdom and the "Thousand and One Nights" setting? | Harun al-Rashid | Al-Mansur | Al-Mamun | Al-Mutawakkil
+6 | Which Abbasid caliph founded Baghdad in 762? | Al-Mansur | Harun al-Rashid | Al-Saffah | Al-Mamun
+6 | Which treaty of 628 CE between the Muslims and the Quraysh led to the peaceful conquest of Makkah? | Treaty of Hudaybiyyah | Charter of Madinah | Pact of Umar | Treaty of Aqaba
+6 | In which year did the Muslims peacefully enter Makkah? | 630 CE | 622 CE | 624 CE | 632 CE
+6 | Which battle of 636 CE opened Persia to the Muslim armies? | Battle of Qadisiyyah | Battle of Yarmouk | Battle of Badr | Battle of Tours
+6 | Which battle of 636 CE opened Syria to the Muslim armies against the Byzantines? | Battle of Yarmouk | Battle of Qadisiyyah | Battle of Uhud | Battle of Manzikert
+6 | Which battle of 732 stopped the Umayyad advance in France? | Battle of Tours (Poitiers) | Battle of Hastings | Battle of Talas | Battle of Lepanto
+6 | Which Chinese–Abbasid battle of 751 is said to have brought paper-making to the Muslim world? | Battle of Talas | Battle of Tours | Battle of Ain Jalut | Battle of Manzikert
+6 | Which Mughal emperor was defeated by Sher Shah and spent 15 years in exile? | Humayun | Babur | Akbar | Jahangir
+6 | Which Mughal minister and historian wrote the "Akbarnama"? | Abul Fazl | Faizi | Birbal | Todar Mal
+6 | Who was Akbar's finance minister, known for land revenue reforms? | Raja Todar Mal | Birbal | Man Singh | Abul Fazl
+6 | Which Mughal princess, daughter of Shah Jahan, was a powerful figure and builder? | Jahanara Begum | Mumtaz Mahal | Nur Jahan | Gulbadan Begum
+6 | Which Maratha leader founded a kingdom that challenged the Mughals in the 1600s? | Shivaji | Baji Rao | Ranjit Singh | Tipu Sultan
+6 | Which Englishman won the Battle of Plassey for the East India Company? | Robert Clive | Warren Hastings | Lord Cornwallis | Arthur Wellesley
+6 | Who was the first Governor-General of Bengal (1773)? | Warren Hastings | Robert Clive | Lord Cornwallis | Lord Wellesley
+6 | Which act of 1858 moved power from the East India Company to the British Crown? | Government of India Act 1858 | Regulating Act 1773 | Pitt's India Act 1784 | Charter Act 1833
+6 | Which mutiny-related grievance of 1857 involved greased rifle cartridges? | Rumours they were greased with cow and pig fat | They were too heavy | They exploded | They were made in France
+6 | Where did the 1857 uprising begin, on 10 May? | Meerut | Delhi | Lucknow | Kanpur
+6 | Which queen of Jhansi fought the British in 1857? | Rani Lakshmibai | Begum Hazrat Mahal | Razia Sultana | Chand Bibi
+6 | Which Mughal emperor was exiled to Rangoon after 1857? | Bahadur Shah Zafar | Akbar II | Shah Alam II | Muhammad Shah
+6 | Which Urdu newspaper did Maulana Zafar Ali Khan edit from Lahore? | Zamindar | Comrade | Al-Hilal | Dawn
+6 | Which English-language newspaper did Quaid-e-Azam found in 1941? | Dawn | The Statesman | The Pakistan Times | The Nation
+6 | Which journal did Maulana Muhammad Ali Jauhar publish in English? | Comrade | Hamdard | Dawn | Al-Hilal
+6 | Which British PM announced in 1947 that Britain would leave India by June 1948? | Clement Attlee | Winston Churchill | Ramsay MacDonald | Harold Wilson
+6 | Which conference in 1945 set up the United Nations Charter? | San Francisco Conference | Yalta Conference | Potsdam Conference | Bretton Woods Conference
+6 | Which plan helped rebuild Western Europe after the Second World War? | The Marshall Plan | The Schlieffen Plan | The Dawes Plan | The Monroe Doctrine
+6 | Which 1962 crisis brought the USA and USSR close to nuclear war? | Cuban Missile Crisis | Suez Crisis | Berlin Airlift | Korean War
+6 | Which 1956 crisis followed Egypt nationalising a canal? | Suez Crisis | Cuban Missile Crisis | Six-Day War | Iran Hostage Crisis
+6 | In which year did the Soviet Union break up? | 1991 | 1989 | 1985 | 1995
+6 | Which leader's reforms called "glasnost" and "perestroika" preceded the Soviet collapse? | Mikhail Gorbachev | Boris Yeltsin | Leonid Brezhnev | Nikita Khrushchev
+6 | Which country was ruled by apartheid until the early 1990s? | South Africa | Zimbabwe | Namibia only | Kenya
+6 | Who led China's Communist revolution, founding the People's Republic in 1949? | Mao Zedong | Chiang Kai-shek | Deng Xiaoping | Sun Yat-sen
+6 | Which country did Vietnam fight for independence before the USA's involvement? | France | Britain | Japan | China
+6 | Which country was split into two at the 38th parallel after 1945? | Korea | Vietnam | Germany | China
+6 | Which ruler of Persia ruled until the 1979 revolution? | Mohammad Reza Shah Pahlavi | Reza Khan | Nader Shah | Ahmad Shah Qajar
+6 | Which 1648 peace treaties are often said to have created the modern idea of state sovereignty? | Peace of Westphalia | Treaty of Utrecht | Treaty of Tordesillas | Congress of Vienna
+6 | Which 1494 treaty divided newly found lands between Spain and Portugal? | Treaty of Tordesillas | Treaty of Westphalia | Treaty of Paris | Treaty of Utrecht
+6 | Which 1815 meeting redrew Europe's map after Napoleon? | Congress of Vienna | Congress of Berlin | Treaty of Versailles | Yalta Conference
+6 | Which treaty of 1923 recognised the borders of the new Republic of Turkey? | Treaty of Lausanne | Treaty of Sèvres | Treaty of Versailles | Treaty of Trianon
+6 | Which secret 1916 agreement divided Ottoman Arab lands between Britain and France? | Sykes–Picot Agreement | Balfour Declaration | Treaty of Sèvres | Treaty of Lausanne
+6 | Which 1878 congress redrew the map of the Balkans after a Russo-Turkish war? | Congress of Berlin | Congress of Vienna | Treaty of Paris | Treaty of Utrecht
+6 | Which Mughal emperor's farman of 1717 gave the East India Company duty-free trade in Bengal? | Farrukhsiyar | Aurangzeb | Muhammad Shah | Bahadur Shah I
+6 | Which Achaemenid Persian king added the Indus region to his empire around 518 BCE? | Darius I | Cyrus the Great | Xerxes | Artaxerxes

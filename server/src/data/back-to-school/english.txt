@@ -1,0 +1,438 @@
+# Back to School: English. One question per line:
+# grade | question | right answer | wrong 1 | wrong 2 | wrong 3 | short explanation (optional)
+# Never test a spelling that differs between British and American English.
+
+# ---------- Grade 1 ----------
+1 | Which letter comes after D in the alphabet? | E | C | F | G
+1 | Which letter comes before M in the alphabet? | L | N | K | O
+1 | How many letters are in the English alphabet? | 26 | 24 | 25 | 28
+1 | How many vowels are in the English alphabet (a, e, i, o, u)? | 5 | 6 | 4 | 7
+1 | Which of these letters is a vowel? | O | B | T | S
+1 | Which of these letters is a consonant? | K | A | E | I
+1 | What is the opposite of "hot"? | Cold | Warm | Big | Wet
+1 | What is the opposite of "big"? | Small | Tall | Fat | Long
+1 | What is the opposite of "happy"? | Sad | Glad | Funny | Kind
+1 | What is the opposite of "up"? | Down | Over | In | On
+1 | What is the opposite of "day"? | Night | Sun | Morning | Week
+1 | What is the opposite of "open"? | Closed | Empty | Full | Wide
+1 | What is the opposite of "fast"? | Slow | Quick | Late | Far
+1 | What is the opposite of "old" (for a toy)? | New | Young | Broken | Big
+1 | Which word rhymes with "cat"? | Hat | Cot | Cut | Car
+1 | Which word rhymes with "tree"? | Bee | Try | Toy | Tray
+1 | Which word rhymes with "ball"? | Tall | Bell | Bill | Bowl
+1 | Which word rhymes with "cake"? | Lake | Cook | Kick | Cape
+1 | Which word rhymes with "sun"? | Run | Sand | Sin | Soon
+1 | What is the plural of "cat"? | Cats | Cates | Caties | Cat
+1 | What is the plural of "box"? | Boxes | Boxs | Boxen | Box
+1 | What is the plural of "baby"? | Babies | Babys | Babyes | Babes
+1 | What is the plural of "man"? | Men | Mans | Manes | Mens
+1 | What is the plural of "child"? | Children | Childs | Childes | Childrens
+1 | What is the plural of "foot"? | Feet | Foots | Feets | Footes
+1 | What is the plural of "tooth"? | Teeth | Tooths | Teeths | Toothes
+1 | What is the plural of "mouse" (the animal)? | Mice | Mouses | Mices | Meese
+1 | Which word is a colour? | Blue | Bread | Bird | Bus
+1 | Which word is an animal? | Lion | Table | Apple | Shoe
+1 | Which word is a fruit? | Mango | Carrot | Potato | Onion
+1 | Which word is a number? | Twelve | Twist | Twin | Tweet
+1 | What do we put at the end of a telling sentence? | A full stop | A question mark | A comma | Nothing
+1 | What do we put at the end of a question? | A question mark | A full stop | A comma | An apostrophe
+1 | Which word should start with a capital letter? | Lahore | apple | table | happy
+1 | Every sentence should begin with a... | Capital letter | Small letter | Number | Comma
+1 | Which word is a naming word (noun)? | Chair | Jump | Quickly | Blue
+1 | Which word is a doing word (verb)? | Run | Ball | Green | Happy
+1 | Which word describes something (adjective)? | Soft | Sit | Sofa | Sing
+1 | What is the missing word: "The cat ___ on the mat." | sat | sit-ed | sitting | sats
+1 | Which word means the same as "big"? | Large | Tiny | Short | Thin
+1 | Which word means the same as "small"? | Little | Huge | Tall | Wide
+1 | Which word means the same as "shut"? | Close | Open | Push | Lift
+1 | Which word means the same as "begin"? | Start | Finish | Stop | End
+1 | Which word means the same as "glad"? | Happy | Angry | Tired | Sad
+1 | Which is the correct word: "I ___ a book." | have | has | haves | having
+1 | Which is the correct word: "She ___ to school." | goes | go | going | goed
+1 | Which is the correct word: "They ___ playing." | are | is | am | be
+1 | Which is the correct word: "I ___ happy." | am | is | are | be
+1 | Which word goes with "an" (not "a")? | Apple | Banana | Car | Dog
+1 | Which word goes with "a" (not "an")? | Dog | Egg | Orange | Umbrella
+1 | Which word is spelled correctly? | Friend | Freind | Frend | Friennd
+1 | Which word is spelled correctly? | School | Skool | Scool | Schoool
+1 | Which word is spelled correctly? | Because | Becoz | Becuase | Beacause
+1 | How many syllables are in "banana"? | 3 | 2 | 4 | 1
+1 | How many syllables are in "cat"? | 1 | 2 | 3 | 0
+1 | Which letter is silent in "knee"? | K | N | E | None
+1 | Which letter is silent in "write"? | W | R | T | I
+1 | What sound does "ch" make in "chair"? | The sound at the start of "cheese" | The sound in "ship" | The sound in "kite" | The sound in "jam"
+1 | Which word starts with the same sound as "phone"? | Fish | Pin | Hat | Pot
+1 | What is the first letter of the word "elephant"? | E | L | A | F
+1 | Which word has the most letters? | Butterfly | Bee | Ant | Moth
+1 | Which word is a day of the week? | Friday | June | Winter | Morning
+1 | Which word is a month? | May | Monday | Summer | Noon
+1 | Which word is a body part? | Elbow | Pillow | Window | Yellow
+1 | Which word is a place where you can borrow books? | Library | Kitchen | Garage | Stable
+1 | Who writes a story? | An author | A pilot | A chef | A farmer
+1 | Who draws the pictures in a picture book? | An illustrator | An editor | A reader | A printer
+1 | What is the front of a book called? | Cover | Spine | Page | Index
+1 | In alphabetical order, which word comes first? | Apple | Cat | Ball | Dog
+
+1 | Which word is a shape? | Circle | Cookie | Candle | Carpet
+
+# ---------- Grade 2 ----------
+2 | What is a noun? | A naming word | A doing word | A describing word | A joining word
+2 | What is a verb? | A doing or being word | A naming word | A describing word | A word like "and"
+2 | What is an adjective? | A word that describes a noun | A word that names a thing | A word that shows an action | A word that joins sentences
+2 | Which word is a proper noun? | Karachi | city | river | country
+2 | Which word is a common noun? | dog | Ali | Pakistan | Monday
+2 | Which word is a pronoun? | She | Sara | Girl | Pretty
+2 | Which pronoun could replace "Ali and I"? | We | They | Us | Them
+2 | Which pronoun could replace "the book"? | It | He | She | They
+2 | What is the past tense of "jump"? | Jumped | Jumps | Jumping | Jumpt
+2 | What is the past tense of "go"? | Went | Goed | Gone | Going
+2 | What is the past tense of "eat"? | Ate | Eated | Eaten | Eats
+2 | What is the past tense of "run"? | Ran | Runned | Runs | Running
+2 | What is the past tense of "see"? | Saw | Seed | Seen | Sees
+2 | What is the past tense of "write"? | Wrote | Writed | Written | Writes
+2 | What is the past tense of "buy"? | Bought | Buyed | Brought | Buys
+2 | What is the past tense of "bring"? | Brought | Bringed | Brang | Bought
+2 | What is the past tense of "swim"? | Swam | Swimmed | Swum | Swims
+2 | What is the past tense of "catch"? | Caught | Catched | Catch-ed | Cought
+2 | What is the plural of "leaf"? | Leaves | Leafs | Leafes | Leavs
+2 | What is the plural of "knife"? | Knives | Knifes | Knifs | Knive
+2 | What is the plural of "sheep"? | Sheep | Sheeps | Sheepes | Shoop
+2 | What is the plural of "fish" (several of one kind)? | Fish | Fishs | Fishies | Fishen
+2 | What is the plural of "woman"? | Women | Womans | Womens | Womanes
+2 | What is the plural of "potato"? | Potatoes | Potatos | Potatoe | Potatis
+2 | What is the plural of "city"? | Cities | Citys | Cityes | Citties
+2 | Which word is the opposite of "early"? | Late | Soon | First | Quick
+2 | Which word is the opposite of "brave"? | Cowardly | Bold | Strong | Fearless
+2 | Which word is the opposite of "remember"? | Forget | Recall | Think | Know
+2 | Which word is the opposite of "arrive"? | Leave | Reach | Come | Enter
+2 | Which word is the opposite of "heavy"? | Light | Large | Thick | Strong
+2 | Which word is the opposite of "noisy"? | Quiet | Loud | Busy | Happy
+2 | Which word means the same as "quick"? | Fast | Slow | Late | Lazy
+2 | Which word means the same as "difficult"? | Hard | Easy | Simple | Soft
+2 | Which word means the same as "angry"? | Cross | Calm | Pleased | Kind
+2 | Which word means the same as "tired"? | Sleepy | Awake | Lively | Busy
+2 | Which word means the same as "shout"? | Yell | Whisper | Mutter | Hum
+2 | Which word is a compound word? | Football | Running | Happy | Garden
+2 | Which two words make "sunflower"? | Sun and flower | Sunf and lower | Su and nflower | Sunny and flow
+2 | What is the short form (contraction) of "do not"? | Don't | Do'nt | Dont' | Doesn't
+2 | What is the short form of "I am"? | I'm | Im' | I'am | Iam
+2 | What is the short form of "it is"? | It's | Its | Its' | I'ts
+2 | What is the short form of "they are"? | They're | Their | There | Theyre'
+2 | Which word is spelled correctly? | Beautiful | Beutiful | Beautifull | Beatiful
+2 | Which word is spelled correctly? | Tomorrow | Tommorow | Tomorow | Tommorrow
+2 | Which word is spelled correctly? | Different | Diffrent | Diferent | Differant
+2 | Which word is spelled correctly? | People | Peeple | Poeple | Pepole
+2 | Which word is spelled correctly? | Answer | Anser | Answere | Ansewr
+2 | Fill in the gap: "I have two ___ (brother)." | brothers | brotheres | brother's | brotherz
+2 | Fill in the gap: "There ___ three apples." | are | is | am | be
+2 | Fill in the gap: "Yesterday, we ___ to the park." | went | go | goes | will go
+2 | Fill in the gap: "Ali is ___ than Omar." (tall) | taller | more tall | tallest | tallier
+2 | Fill in the gap: "This is the ___ day of my life!" (happy) | happiest | happier | most happy | happyest
+2 | Fill in the gap: "The bird is ___ the tree." | in | of | to | for
+2 | Which word joins two ideas, like "and" or "but"? | Conjunction | Noun | Adjective | Pronoun
+2 | Choose the conjunction: "I like tea ___ I don't like coffee." | but | or | so that | until
+2 | What punctuation mark shows excitement or surprise? | Exclamation mark | Question mark | Comma | Full stop
+2 | What is used to separate items in a list? | Commas | Full stops | Question marks | Brackets
+2 | Which sentence is a question? | Where is my bag? | My bag is here. | Find my bag! | I lost my bag.
+2 | Which sentence is a command? | Close the door. | The door is closed. | Is the door closed? | What a big door!
+2 | In alphabetical order, which word comes first? | Bread | Butter | Bun | Biscuit
+2 | In alphabetical order, which word comes last? | Zebra | Yak | Wolf | Fox
+2 | Which word has a long "a" sound, as in "cake"? | Rain | Cat | Hat | Man
+2 | Which word has a soft "c" sound, like "s"? | City | Cat | Cup | Cold
+2 | Which word has a hard "g" sound, as in "goat"? | Game | Giant | Gem | Ginger
+2 | What is a word that sounds like another but means something different, like "sea" and "see"? | A homophone | An antonym | A synonym | A plural
+2 | Which pair are homophones? | Two and too | Big and small | Cat and cot | Run and ran
+2 | What do we call words with the same meaning? | Synonyms | Antonyms | Homophones | Plurals
+2 | What do we call words with opposite meanings? | Antonyms | Synonyms | Rhymes | Nouns
+2 | Which is a story that is not true, made up by the writer? | Fiction | Non-fiction | Biography | Dictionary
+2 | Which book tells you what words mean? | Dictionary | Atlas | Novel | Comic
+
+# ---------- Grade 3 ----------
+3 | What is an adverb? | A word that describes a verb | A word that names a place | A word that joins sentences | A word that replaces a noun
+3 | Which word is an adverb? | Slowly | Slow | Slowness | Slower
+3 | Find the adverb: "She sang beautifully." | beautifully | sang | she | none
+3 | Find the adjective: "The tall man waved." | tall | man | waved | the
+3 | Find the verb: "The dog barked loudly." | barked | dog | loudly | the
+3 | Find the noun: "The happy children played." | children | happy | played | the
+3 | Which word is a preposition? | Under | Quickly | Happy | Jump
+3 | Find the preposition: "The keys are on the table." | on | keys | table | are
+3 | What is a word that means a group of cows? | Herd | Flock | Pack | Swarm
+3 | What is a group of sheep called? | Flock | Herd | Pride | School
+3 | What is a group of lions called? | Pride | Pack | Herd | Gaggle
+3 | What is a group of fish called? | School (or shoal) | Flock | Pride | Colony of fish
+3 | What is a group of bees called? | Swarm | Herd | Pack | Litter
+3 | What is a group of wolves called? | Pack | Pride | Flock | Swarm
+3 | What is the female of "lion"? | Lioness | Lionet | Liona | Lionella
+3 | What is the female of "king"? | Queen | Princess | Duchess | Kingess
+3 | What is the male of "hen"? | Cock (rooster) | Drake | Gander | Stag
+3 | What is a young goat called? | Kid | Calf | Cub | Foal
+3 | What is a young sheep called? | Lamb | Kid | Calf | Piglet
+3 | What do we call the sound a lion makes? | Roar | Bark | Neigh | Bleat
+3 | What do we call the sound a horse makes? | Neigh | Bray | Moo | Hiss
+3 | Which prefix makes "happy" mean the opposite? | Un- | Dis- | Im- | Re-
+3 | Which prefix makes "possible" mean the opposite? | Im- | Un- | Dis- | In-
+3 | Which prefix makes "agree" mean the opposite? | Dis- | Un- | Im- | Mis-
+3 | What does the prefix "re-" mean, as in "replay"? | Again | Not | Before | Under
+3 | What does the prefix "pre-" mean, as in "preview"? | Before | After | Again | Not
+3 | What does the suffix "-less" mean, as in "careless"? | Without | Full of | Again | Before
+3 | What does the suffix "-ful" mean, as in "helpful"? | Full of | Without | Not | Less than
+3 | Add a suffix to make "teach" into a person: | Teacher | Teaching | Teached | Teachful
+3 | Which word is in the future tense? | Will play | Played | Plays | Playing now
+3 | Which sentence is in the past tense? | I walked home. | I walk home. | I will walk home. | I am walking home.
+3 | Which sentence is correct? | She doesn't like milk. | She don't like milk. | She not like milk. | She doesn't likes milk.
+3 | Which sentence is correct? | We were late. | We was late. | We is late. | We be late.
+3 | Which sentence uses "their" correctly? | They forgot their bags. | Their going home. | Put it over their. | Their is a cat.
+3 | Which sentence uses "your" correctly? | Is this your pen? | Your late again. | Your the best. | I think your right.
+3 | Which sentence uses "its" correctly? | The dog wagged its tail. | Its raining today. | Its been ages. | Its my turn.
+3 | Which word completes it: "I ___ my homework already." | have done | has done | have did | done have
+3 | What is the comparative of "good"? | Better | Gooder | Best | More good
+3 | What is the superlative of "bad"? | Worst | Baddest | Worse | Most bad
+3 | What is the comparative of "far"? | Farther (or further) | Farer | Farest | More far
+3 | What punctuation shows that something belongs to someone, as in "Sara's bag"? | Apostrophe | Comma | Colon | Hyphen
+3 | What are the marks " " used for in a story? | To show someone speaking | To end a sentence | To join words | To show a list
+3 | Which word is a synonym of "begin"? | Commence | Conclude | Cease | Complete
+3 | Which word is a synonym of "enormous"? | Huge | Tiny | Narrow | Average
+3 | Which word is a synonym of "rapid"? | Swift | Sluggish | Steady | Gentle
+3 | Which word is an antonym of "ancient"? | Modern | Old | Historic | Antique
+3 | Which word is an antonym of "victory"? | Defeat | Win | Triumph | Success
+3 | Which word is an antonym of "generous"? | Mean (selfish) | Kind | Giving | Charitable
+3 | Which word is spelled correctly? | Necessary | Neccessary | Necesary | Neccesary
+3 | Which word is spelled correctly? | Separate | Seperate | Separete | Seperete
+3 | Which word is spelled correctly? | February | Febuary | Februery | Febrary
+3 | Which word is spelled correctly? | Believe | Beleive | Belive | Beleave
+3 | Which word is spelled correctly? | Wednesday | Wensday | Wednsday | Wednesdy
+3 | What is the root word of "unhelpful"? | Help | Unhelp | Helpful | Pful
+3 | How many syllables are in "elephant"? | 3 | 2 | 4 | 5
+3 | Which word is a homophone of "knight"? | Night | Knife | Kite | Nine
+3 | Which word is a homophone of "flour"? | Flower | Floor | Four | Fleur
+3 | Which word is a homophone of "male"? | Mail | Meal | Mile | Mall
+3 | What type of word is "Oh!" or "Wow!"? | Interjection | Conjunction | Preposition | Pronoun
+3 | What do we call a poem of three lines with 5, 7 and 5 syllables? | Haiku | Limerick | Sonnet | Ballad
+3 | What do we call a funny five-line poem with an AABBA rhyme? | Limerick | Haiku | Sonnet | Ode
+3 | What is the main character in a story often called? | Protagonist | Narrator | Author | Antagonist only
+3 | What do we call where and when a story takes place? | Setting | Plot | Theme | Character
+3 | What do we call the events that happen in a story? | Plot | Setting | Title | Moral
+3 | What is the lesson of a fable called? | Moral | Setting | Rhyme | Chorus
+3 | Who wrote fables like "The Tortoise and the Hare"? | Aesop | Shakespeare | Grimm | Andersen
+3 | In which book does Alice fall down a rabbit hole? | Alice's Adventures in Wonderland | Peter Pan | The Wizard of Oz | Matilda
+3 | Which book features a boy who never grows up? | Peter Pan | Pinocchio | Oliver Twist | Heidi
+3 | Which puppet's nose grows when he tells lies? | Pinocchio | Peter Pan | Aladdin | Tom Thumb
+
+3 | What is a group of birds called? | Flock | Herd | School | Pride
+
+# ---------- Grade 4 ----------
+4 | What is a simile? | A comparison using "like" or "as" | A word that sounds like its meaning | A comparison without "like" or "as" | Giving human qualities to things
+4 | Which sentence contains a simile? | He ran like the wind. | He is a lion in battle. | The wind howled. | Buzz went the bee.
+4 | What is a metaphor? | Saying something IS something else to compare | A comparison using "like" | A sound word | An exaggeration
+4 | Which sentence contains a metaphor? | The classroom was a zoo. | The classroom was like a zoo. | The classroom was noisy. | Bang! went the door.
+4 | What is onomatopoeia? | A word that imitates a sound | A very long word | A word with two meanings | A repeated first letter
+4 | Which word is an example of onomatopoeia? | Sizzle | Silent | Shiny | Simple
+4 | What is alliteration? | Several nearby words starting with the same sound | Words that rhyme | A comparison with "as" | A word that means the opposite
+4 | Which phrase uses alliteration? | Sally sells seashells | The red apple | Big and small | Run, jump and play
+4 | What is personification? | Giving human qualities to non-human things | Using a lot of adjectives | Talking about yourself | Writing a biography
+4 | Which sentence uses personification? | The sun smiled down on us. | The sun was hot. | The sun is a star. | The sun set at six.
+4 | What is hyperbole? | Exaggeration for effect | An understatement | A question | A sound word
+4 | Which sentence is hyperbole? | I've told you a million times! | I told you twice. | I told you yesterday. | Did I tell you?
+4 | What does the idiom "it's raining cats and dogs" mean? | It's raining very heavily | Animals are falling | It's a little rainy | Pets are outside
+4 | What does "a piece of cake" mean? | Something very easy | A dessert | Something expensive | A small part
+4 | What does "break the ice" mean? | Start a conversation in an awkward situation | Smash something frozen | Ruin a party | Get very cold
+4 | What does "let the cat out of the bag" mean? | Reveal a secret | Free an animal | Go shopping | Make a mess
+4 | What does "under the weather" mean? | Feeling ill | Standing in the rain | Very happy | Outside
+4 | What does "hit the books" mean? | Study hard | Throw books | Go to the library | Stop reading
+4 | What does "once in a blue moon" mean? | Very rarely | Every month | At night | Never
+4 | What does "cost an arm and a leg" mean? | Be very expensive | Cause an injury | Be very cheap | Be free
+4 | What is the subject in "The old man fed the birds"? | The old man | The birds | fed | old
+4 | What is the object in "Sara kicked the ball"? | the ball | Sara | kicked | the
+4 | What is a sentence with two main clauses joined by "and", "but" or "or" called? | Compound sentence | Simple sentence | Fragment | Question
+4 | Which is a complete sentence? | The bus arrived late. | Because the bus. | Running to the bus. | After the late bus.
+4 | What is the past participle of "write"? | Written | Wrote | Writed | Writing
+4 | What is the past participle of "eat"? | Eaten | Ate | Eated | Eating
+4 | What is the past participle of "go"? | Gone | Went | Goed | Going
+4 | Which is in the present perfect tense? | I have finished. | I finished. | I will finish. | I am finishing.
+4 | Which is in the present continuous tense? | She is reading. | She reads. | She read. | She has read.
+4 | Which sentence is in the passive voice? | The cake was eaten by Ali. | Ali ate the cake. | Ali is eating cake. | Ali will eat cake.
+4 | Which sentence uses a comma correctly? | After lunch, we went outside. | After, lunch we went outside. | After lunch we, went outside. | After lunch we went, outside.
+4 | What punctuation mark introduces a list or explanation, like this ":"? | Colon | Semicolon | Dash | Hyphen
+4 | Choose the correct word: "Please ___ me your pen." | lend | borrow | lent | borrowed
+4 | Choose the correct word: "The news ___ good." | is | are | were | be
+4 | Choose the correct word: "There are ___ people here than yesterday." | fewer | less | lesser | few
+4 | Choose the correct word: "Between you and ___" | me | I | myself | mine
+4 | Which word is a synonym of "brave"? | Courageous | Timid | Fearful | Cautious
+4 | Which word is a synonym of "famous"? | Renowned | Unknown | Humble | Ordinary
+4 | Which word is a synonym of "ask"? | Question | Reply | Answer | Tell
+4 | Which word is an antonym of "expand"? | Contract | Grow | Enlarge | Spread
+4 | Which word is an antonym of "transparent"? | Opaque | Clear | Glassy | See-through
+4 | Which word is an antonym of "accept"? | Reject | Receive | Agree | Allow
+4 | Which word is spelled correctly? | Government | Goverment | Govenment | Governmant
+4 | Which word is spelled correctly? | Environment | Enviroment | Envirnment | Enviornment
+4 | Which word is spelled correctly? | Definitely | Definately | Definitly | Defenitely
+4 | Which word is spelled correctly? | Occasion | Ocassion | Occassion | Ocasion
+4 | Which word is spelled correctly? | Receive | Recieve | Receeve | Riceive
+4 | What is the meaning of "benevolent"? | Kind and generous | Angry and cruel | Lazy | Clever
+4 | What is the meaning of "fragile"? | Easily broken | Very strong | Heavy | Ancient
+4 | What is the meaning of "abundant"? | Plentiful | Rare | Empty | Small
+4 | What is the meaning of "reluctant"? | Unwilling | Eager | Excited | Quick
+4 | What is the meaning of "vast"? | Very large | Very small | Very fast | Very old
+4 | What is a word that is spelled the same forwards and backwards, like "level"? | Palindrome | Anagram | Acronym | Homonym
+4 | What is "listen" rearranged into "silent" an example of? | Anagram | Palindrome | Synonym | Compound word
+4 | What is a word made from the first letters of other words, like NASA? | Acronym | Abbreviation only | Anagram | Alliteration
+4 | Who wrote "Charlie and the Chocolate Factory"? | Roald Dahl | J.K. Rowling | Enid Blyton | C.S. Lewis
+4 | Who wrote the "Harry Potter" books? | J.K. Rowling | Roald Dahl | J.R.R. Tolkien | Philip Pullman
+4 | Who wrote "The Jungle Book"? | Rudyard Kipling | Charles Dickens | Mark Twain | Lewis Carroll
+4 | Who wrote "Alice's Adventures in Wonderland"? | Lewis Carroll | Roald Dahl | Rudyard Kipling | Hans Christian Andersen
+4 | Which author created "The Famous Five"? | Enid Blyton | Roald Dahl | Beatrix Potter | C.S. Lewis
+4 | Who wrote "The Lion, the Witch and the Wardrobe"? | C.S. Lewis | J.R.R. Tolkien | Roald Dahl | Lewis Carroll
+4 | Who is the author of the "Peter Rabbit" stories? | Beatrix Potter | A.A. Milne | Enid Blyton | Kenneth Grahame
+4 | Who created Winnie-the-Pooh? | A.A. Milne | Beatrix Potter | Roald Dahl | Dr. Seuss
+4 | Which famous detective lives at 221B Baker Street? | Sherlock Holmes | Hercule Poirot | Miss Marple | Nancy Drew
+
+4 | Which word is a conjunction? | Although | Quickly | Under | Beautiful
+4 | What is the plural of "crisis"? | Crises | Crisises | Crisis | Crisi
+4 | Which word is a collective noun? | Team | Player | Run | Fast
+4 | What is the abstract noun from "brave"? | Bravery | Bravely | Braver | Bravest
+4 | What is the abstract noun from "free"? | Freedom | Freely | Freer | Freeing
+4 | Who wrote "Matilda"? | Roald Dahl | Enid Blyton | J.K. Rowling | Jacqueline Wilson
+
+# ---------- Grade 5 ----------
+5 | What is a clause? | A group of words with a subject and a verb | A single word | A punctuation mark | A paragraph
+5 | What is a subordinate (dependent) clause? | A clause that can't stand alone as a sentence | A clause that is always first | A complete sentence | A list of nouns
+5 | Find the subordinate clause: "Although it rained, we played." | Although it rained | we played | it rained, we | played
+5 | What is a relative pronoun? | Who, which or that, introducing a clause | A pronoun for family | A pronoun like I or me | A pronoun that shows ownership
+5 | Which sentence uses a relative clause? | The boy who won is my cousin. | The boy won. | The boy is my cousin. | Win, boy!
+5 | Which sentence uses a semicolon correctly? | It was late; we went home. | It was; late we went home. | It was late we; went home. | It; was late.
+5 | When is a hyphen used? | To join words, as in "well-known" | To end a sentence | To show speech | To show possession
+5 | Which sentence uses brackets (parentheses) correctly? | My aunt (who lives in Quetta) is visiting. | My (aunt who) lives in Quetta. | (My aunt) (is) visiting. | My aunt is visiting ().
+5 | Which is the correct possessive for several girls? | The girls' books | The girl's books (for many girls) | The girls's books | The girls book's
+5 | Which is the correct possessive: "the bag of James"? | James's bag (or James' bag) | Jame's bag | Jameses bag | James bag's
+5 | What is the active form of "The window was broken by the boy"? | The boy broke the window. | The window broke the boy. | The window was broken. | The boy was broken by the window.
+5 | Which is in the future perfect tense? | I will have finished. | I will finish. | I had finished. | I have finished.
+5 | Which is in the past perfect tense? | She had left. | She left. | She has left. | She was leaving.
+5 | What is a modal verb? | A verb like can, might or must | A verb that ends in -ing | A verb in the past tense | A naming word
+5 | What is the subjunctive in "If I were you..."? | A form used for wishes and imaginary situations | A spelling mistake | The past tense | A command
+5 | Which sentence is correct? | If I were rich, I would travel. | If I was rich, I will travel. | If I am rich, I would travel. | If I were rich, I will travel.
+5 | Which word is a synonym of "meticulous"? | Careful | Careless | Messy | Quick
+5 | Which word is a synonym of "candid"? | Frank | Secretive | Sweet | Shy
+5 | Which word is a synonym of "diligent"? | Hard-working | Lazy | Clever | Late
+5 | Which word is a synonym of "obsolete"? | Outdated | Modern | Useful | Popular
+5 | Which word is a synonym of "inevitable"? | Unavoidable | Unlikely | Avoidable | Uncertain
+5 | Which word is an antonym of "scarce"? | Plentiful | Rare | Limited | Hidden
+5 | Which word is an antonym of "humble"? | Arrogant | Modest | Meek | Simple
+5 | Which word is an antonym of "temporary"? | Permanent | Brief | Passing | Short
+5 | Which word is an antonym of "optimistic"? | Pessimistic | Hopeful | Positive | Cheerful
+5 | What does "procrastinate" mean? | Delay doing something | Work very hard | Plan ahead | Finish early
+5 | What does "ambiguous" mean? | Having more than one possible meaning | Very clear | Very large | Ambitious
+5 | What does "eloquent" mean? | Fluent and persuasive in speaking | Silent | Rude | Confused
+5 | What does "unanimous" mean? | Agreed by everyone | Unknown | Divided | Unfriendly
+5 | What does "ominous" mean? | Suggesting something bad will happen | Very happy | All-knowing | Huge
+5 | What does "the ball is in your court" mean? | It's your turn to decide or act | You are playing tennis | You have lost | You must leave
+5 | What does "bite the bullet" mean? | Face something unpleasant bravely | Eat quickly | Get hurt | Give up
+5 | What does "spill the beans" mean? | Reveal a secret | Make a mess | Cook dinner | Waste food
+5 | What does "burn the midnight oil" mean? | Work or study late into the night | Waste fuel | Start a fire | Sleep early
+5 | What does "a blessing in disguise" mean? | Something good that seemed bad at first | A hidden gift | A costume party | A lucky charm
+5 | Which word is spelled correctly? | Accommodation | Accomodation | Acommodation | Accommadation
+5 | Which word is spelled correctly? | Embarrass | Embarass | Embaras | Emberrass
+5 | Which word is spelled correctly? | Conscience | Conscence | Consience | Concience
+5 | Which word is spelled correctly? | Rhythm | Rythm | Rhythem | Rhytm
+5 | Which word is spelled correctly? | Committee | Comittee | Commitee | Committe
+5 | Which word is spelled correctly? | Millennium | Millenium | Milennium | Millenneum
+5 | Which word is spelled correctly? | Questionnaire | Questionaire | Questionnair | Questionnare
+5 | Choose the correct word: "The weather will ___ our plans." | affect | effect | affection | effected
+5 | Choose the correct word: "The medicine had a good ___." | effect | affect | affecting | affected
+5 | Choose the correct word: "I'll meet you ___ the meeting." | after | then | than | them
+5 | Choose the correct word: "She is taller ___ her brother." | than | then | that | as
+5 | Choose the correct word: "Who's or whose: ___ bag is this?" | Whose | Who's | Whos | Who is
+5 | What is the narrator called when the story uses "I"? | First-person narrator | Third-person narrator | Second-person narrator | Omniscient author
+5 | What is a story of someone's life written by someone else called? | Biography | Autobiography | Fiction | Fable
+5 | What is a story of someone's life written by themselves called? | Autobiography | Biography | Diary only | Novel
+5 | What is a 14-line poem called? | Sonnet | Haiku | Limerick | Ode
+5 | Which play by Shakespeare features two young lovers from feuding families? | Romeo and Juliet | Macbeth | Hamlet | Othello
+5 | Who wrote "Oliver Twist"? | Charles Dickens | Jane Austen | Mark Twain | Thomas Hardy
+5 | Who wrote "Pride and Prejudice"? | Jane Austen | Charlotte Brontë | Emily Brontë | Mary Shelley
+5 | Who wrote "Treasure Island"? | Robert Louis Stevenson | Daniel Defoe | Jules Verne | Jonathan Swift
+5 | Who wrote "Robinson Crusoe"? | Daniel Defoe | Jonathan Swift | Robert Louis Stevenson | Charles Dickens
+5 | Who wrote "Gulliver's Travels"? | Jonathan Swift | Daniel Defoe | Lewis Carroll | H.G. Wells
+5 | Who wrote "The Adventures of Tom Sawyer"? | Mark Twain | Charles Dickens | Jack London | Herman Melville
+5 | Who wrote "Around the World in Eighty Days"? | Jules Verne | H.G. Wells | Alexandre Dumas | Victor Hugo
+5 | Who wrote the novel "Frankenstein"? | Mary Shelley | Bram Stoker | Jane Austen | Emily Brontë
+5 | What is the moral of "The Boy Who Cried Wolf"? | Liars are not believed even when they tell the truth | Wolves are dangerous | Always run fast | Sheep need dogs
+5 | What is a word borrowed into English from Urdu or Hindi? | Shampoo | Window | Breakfast | Kitchen
+5 | Which English word comes from Urdu/Hindi "lūṭ"? | Loot | Look | Lute | Lot
+5 | What does the Latin prefix "sub-" mean? | Under | Over | Across | Against
+5 | What does the Greek root "tele" mean, as in "telephone"? | Far | Sound | Near | Write
+
+5 | What does "magnanimous" mean? | Generous and forgiving | Huge | Magnetic | Unkind
+5 | What does "notorious" mean? | Famous for something bad | Well liked | Hidden | Easy to notice
+5 | What is "dialogue" in a story? | Conversation between characters | A long description | A poem | A summary
+5 | What is the plural of "phenomenon"? | Phenomena | Phenomenon | Phenomenas | Phenomenae
+
+# ---------- Grade 6 ----------
+6 | What is an oxymoron? | Two opposite ideas side by side, like "deafening silence" | A very silly person | An exaggeration | A sound word
+6 | Which is an oxymoron? | Bittersweet | Very sweet | Bitter lemon | Sweet tooth
+6 | What is irony? | When the opposite of what is expected happens or is meant | A metal object | A rhyme pattern | A type of poem
+6 | What is foreshadowing? | Hints about what will happen later | A flashback | A dream | The ending
+6 | What is a flashback in a story? | A scene from an earlier time | A scene in the future | A sudden twist | The title page
+6 | What is a euphemism? | A mild word used instead of a harsh one | A strong insult | A word that sounds like its meaning | A long sentence
+6 | Which is a euphemism for "died"? | Passed away | Was born | Fell asleep in class | Went shopping
+6 | What is a pun? | A joke that plays on words with more than one meaning | A rhyme | A long story | An insult
+6 | What is an allusion? | A brief reference to a well-known person, place or story | An illusion | A false belief | A rhyme
+6 | What is iambic pentameter? | A line of ten syllables with alternating weak and strong beats | A five-line poem | A poem about iron | A type of essay
+6 | What is a soliloquy? | A speech a character gives alone, revealing thoughts | A song for two | A short poem | A list of characters
+6 | Which Shakespeare play has the line "To be, or not to be"? | Hamlet | Macbeth | King Lear | Othello
+6 | Which Shakespeare play features three witches? | Macbeth | Hamlet | The Tempest | Julius Caesar
+6 | Which Shakespeare play has the line "Et tu, Brute?" | Julius Caesar | Antony and Cleopatra | Coriolanus | Richard III
+6 | Who wrote "Nineteen Eighty-Four" and "Animal Farm"? | George Orwell | Aldous Huxley | H.G. Wells | William Golding
+6 | Who wrote "Lord of the Flies"? | William Golding | George Orwell | J.D. Salinger | John Steinbeck
+6 | Who wrote "To Kill a Mockingbird"? | Harper Lee | Toni Morrison | John Steinbeck | Mark Twain
+6 | Who wrote "Jane Eyre"? | Charlotte Brontë | Emily Brontë | Jane Austen | George Eliot
+6 | Who wrote "Wuthering Heights"? | Emily Brontë | Charlotte Brontë | Anne Brontë | Jane Austen
+6 | Who wrote "The Old Man and the Sea"? | Ernest Hemingway | F. Scott Fitzgerald | John Steinbeck | Herman Melville
+6 | Who wrote "The Great Gatsby"? | F. Scott Fitzgerald | Ernest Hemingway | Mark Twain | William Faulkner
+6 | Who wrote "War and Peace"? | Leo Tolstoy | Fyodor Dostoevsky | Anton Chekhov | Alexander Pushkin
+6 | Who wrote "Things Fall Apart"? | Chinua Achebe | Wole Soyinka | Ngũgĩ wa Thiong'o | Ben Okri
+6 | Which Pakistani writer wrote the novel "Ice-Candy-Man" (published as "Cracking India" in the USA)? | Bapsi Sidhwa | Kamila Shamsie | Mohsin Hamid | Mohammed Hanif
+6 | Who wrote "The Reluctant Fundamentalist"? | Mohsin Hamid | Kamila Shamsie | Bapsi Sidhwa | Nadeem Aslam
+6 | Which poet wrote "The Road Not Taken"? | Robert Frost | William Wordsworth | Walt Whitman | John Keats
+6 | Which poet wrote "Daffodils" ("I wandered lonely as a cloud")? | William Wordsworth | John Keats | Lord Byron | Robert Frost
+6 | Which poet wrote the English-language poem "Night of the Scorpion"? | Nissim Ezekiel | Rudyard Kipling | Robert Frost | Ted Hughes
+6 | What is a gerund? | A verb form ending in -ing used as a noun | A type of adjective | A past tense verb | A kind of pronoun
+6 | Find the gerund: "Swimming is good exercise." | Swimming | good | exercise | is
+6 | What is an infinitive? | "To" plus the base verb, like "to run" | A verb ending in -ed | A verb with no subject | A never-ending sentence
+6 | What is a split infinitive? | Putting a word between "to" and the verb, as in "to boldly go" | Two verbs in one sentence | A verb split by a full stop | A misspelt verb
+6 | Which sentence has a dangling modifier? | Walking to school, the rain started. | Walking to school, I got wet. | I walked to school in the rain. | The rain started as I walked.
+6 | In reported speech, "I am tired," he said becomes... | He said that he was tired. | He said that I am tired. | He says he were tired. | He said that he is being tired.
+6 | Which sentence is correct? | Each of the students has a book. | Each of the students have a book. | Each of the student have books. | Each students has a book.
+6 | Which sentence is correct? | Whom did you call? | Who did you called? | Whom you called? | Whom did you calls?
+6 | Which word correctly completes: "He was ___ by the loud noise." | startled | startling | startle | startlingly
+6 | Which word means "to make something less severe"? | Mitigate | Aggravate | Exaggerate | Instigate
+6 | Which word means "to give up a throne or a duty"? | Abdicate | Advocate | Allocate | Abduct
+6 | Which word means "a person who doesn't believe in something widely accepted"? | Sceptic (skeptic) | Fanatic | Disciple | Optimist
+6 | What does "ubiquitous" mean? | Found everywhere | Very rare | Unique | Unclear
+6 | What does "ephemeral" mean? | Lasting a very short time | Lasting forever | Very old | Imaginary
+6 | What does "gregarious" mean? | Sociable, fond of company | Greedy | Shy | Grumpy
+6 | What does "pragmatic" mean? | Practical and realistic | Dreamy | Dramatic | Stubborn
+6 | What does "benign" mean? | Gentle and harmless | Dangerous | Clever | Boring
+6 | What does "plagiarism" mean? | Copying someone else's work as your own | A type of disease | Writing poetry | Telling the truth
+6 | What does "Achilles' heel" mean? | A weak spot | A strong point | A sore foot | A Greek shoe
+6 | What does "the elephant in the room" mean? | An obvious problem nobody talks about | A huge mess | A circus act | A surprise guest
+6 | What does "to cross the Rubicon" mean? | To pass a point of no return | To cross a river slowly | To change one's mind | To win a race
+6 | What does "a Pyrrhic victory" mean? | A win that costs so much it's almost a defeat | An easy win | A win by fire | A shared win
+6 | What does "carpe diem" mean? | Seize the day | Love the fish | Count the days | Rest in peace
+6 | What does "e.g." stand for? | For example (exempli gratia) | That is (id est) | And so on | Note well
+6 | What does "i.e." stand for? | That is (id est) | For example | In emergency | Including everything
+6 | What does "etc." stand for? | And so on (et cetera) | Each time counted | Extra time | Except
+6 | Which word comes from French and means "already seen"? | Déjà vu | Faux pas | Cliché | Encore
+6 | What does "faux pas" mean? | An embarrassing social mistake | A fake passport | A dance step | A fast pace
+6 | Which word is spelled correctly? | Bureaucracy | Beaurocracy | Bureacracy | Bureaucrasy
+6 | Which word is spelled correctly? | Entrepreneur | Entrepeneur | Enterpreneur | Entrepreneaur
+6 | Which word is spelled correctly? | Liaison | Liason | Laison | Liasion
+6 | Which word is spelled correctly? | Mischievous | Mischievious | Mischevous | Mischeivous
+6 | Which word is spelled correctly? | Pronunciation | Pronounciation | Pronunsiation | Prononciation
+6 | Which word is spelled correctly? | Supersede | Supercede | Superseed | Supperseed
+6 | What is a "malapropism"? | Using a wrong word that sounds similar, often funnily | A bad smell | A grammar rule | A long word
+6 | What is "the passive voice" best used for? | When the action matters more than who did it | Showing anger | Asking questions | Giving orders
+6 | What is a thesis statement in an essay? | The main argument, usually in the introduction | The last line of the conclusion | A list of sources | The title
+6 | Which is a formal way to end a letter that began "Dear Sir or Madam"? | Yours faithfully | Lots of love | Cheers | See you soon
+6 | Which is a formal way to end a letter to a named person, "Dear Mr Khan"? | Yours sincerely | Yours faithfully | Bye for now | XOXO
+6 | What does "verbose" mean? | Using more words than needed | Very brief | Spoken aloud | Very loud
+6 | What does "cacophony" mean? | A harsh mix of sounds | Pleasant music | Silence | A coughing fit
+6 | What does "serendipity" mean? | Finding good things by chance | Calmness | Sadness | Careful planning

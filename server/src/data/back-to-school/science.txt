@@ -1,0 +1,435 @@
+# Back to School: Science. One question per line:
+# grade | question | right answer | wrong 1 | wrong 2 | wrong 3 | short explanation (optional)
+
+# ---------- Grade 1 ----------
+1 | How many legs does a spider have? | 8 | 6 | 10 | 4
+1 | How many legs does an insect have? | 6 | 8 | 4 | 10
+1 | Which sense do you use your nose for? | Smell | Taste | Touch | Hearing
+1 | Which sense do you use your ears for? | Hearing | Sight | Smell | Taste
+1 | Which body part helps you see? | Eyes | Ears | Nose | Tongue
+1 | What do plants need from the sky to make food? | Sunlight | Moonlight | Clouds | Wind
+1 | What is frozen water called? | Ice | Steam | Rain | Fog
+1 | What does a caterpillar turn into? | Butterfly | Bee | Spider | Beetle
+1 | What does a tadpole grow into? | Frog | Fish | Snake | Lizard
+1 | Which animal is a mammal? | Cow | Snake | Sparrow | Frog
+1 | Which animal lays eggs? | Hen | Cow | Goat | Cat
+1 | What do bees make? | Honey | Milk | Silk | Wax paper
+1 | What is a baby cat called? | Kitten | Puppy | Calf | Cub
+1 | What is a baby dog called? | Puppy | Kitten | Foal | Lamb
+1 | What is a baby cow called? | Calf | Kid | Foal | Piglet
+1 | What is a baby horse called? | Foal | Calf | Cub | Chick
+1 | Which animal has a trunk? | Elephant | Giraffe | Camel | Rhino
+1 | Which animal has a very long neck? | Giraffe | Zebra | Lion | Hippo
+1 | Where do fish live? | Water | Trees | Burrows | Deserts only
+1 | What do we call animals that eat only plants? | Herbivores | Carnivores | Omnivores | Predators
+1 | Which part of a plant is usually under the ground? | Roots | Leaves | Flowers | Fruit
+1 | Which part of a plant is usually green and flat? | Leaf | Root | Seed | Bark
+1 | What colour is the sky on a clear sunny day? | Blue | Green | Red | Yellow
+1 | What gives us light and heat during the day? | The Sun | The Moon | The stars | Clouds
+1 | What do we call water falling from clouds? | Rain | Lightning | Dew | Steam
+1 | Which season is usually the hottest? | Summer | Winter | Autumn | Spring
+1 | Which season is usually the coldest? | Winter | Summer | Spring | Autumn
+1 | Which of these is a living thing? | Tree | Rock | Chair | Cloud
+1 | Which of these is NOT a living thing? | Stone | Bird | Grass | Fish
+1 | What do we breathe in to stay alive? | Air | Water | Sand | Smoke
+1 | How many teeth does an adult usually have? | 32 | 20 | 28 | 40
+1 | Which organ pumps blood around your body? | Heart | Lungs | Stomach | Brain
+1 | Which organ do you think with? | Brain | Heart | Liver | Stomach
+1 | Which animal says "moo"? | Cow | Sheep | Goat | Horse
+1 | Which animal can fly? | Eagle | Penguin | Ostrich | Kiwi
+1 | Which of these animals lives in the sea? | Dolphin | Camel | Squirrel | Deer
+1 | What covers a bird's body? | Feathers | Fur | Scales | Shell
+1 | What covers a fish's body? | Scales | Feathers | Fur | Wool
+1 | Which animal is known for carrying its home on its back? | Snail | Ant | Worm | Rabbit
+1 | What do magnets pull towards them? | Iron | Wood | Plastic | Paper
+1 | Which material is see-through? | Glass | Wood | Brick | Metal
+1 | Which material is soft? | Cotton | Stone | Iron | Glass
+1 | What happens to ice when you leave it in the sun? | It melts | It grows | It freezes harder | It turns to stone
+1 | What do we call the white, fluffy things in the sky? | Clouds | Stars | Planets | Smoke
+1 | Which of these comes from a sheep? | Wool | Silk | Cotton | Feathers
+1 | What does a seed grow into? | A plant | A rock | A bird | A cloud
+1 | What do cows eat mostly? | Grass | Meat | Fish | Insects
+1 | Which animal hops and carries its baby in a pouch? | Kangaroo | Rabbit | Frog | Monkey
+1 | Which is the largest animal living today? | Blue whale | Elephant | Giraffe | Great white shark
+1 | What do you call the animal home of a bird? | Nest | Den | Burrow | Hive
+1 | Where do bees live? | Hive | Nest of twigs | Burrow | Stable
+1 | Which animal is the fastest on land? | Cheetah | Lion | Horse | Rabbit
+1 | When you shine a torch on a ball, what appears behind it? | A shadow | A rainbow | A mirror | A cloud
+1 | What do we see in the sky at night that twinkles? | Stars | Clouds | Rainbows | The Sun
+1 | What shape is the Earth? | Round, like a ball | Flat, like a plate | Square | Like a triangle
+1 | Which of these do plants need to grow? | Water | Salt | Sugar | Oil
+1 | Which body part do you use to taste? | Tongue | Nose | Eyes | Fingers
+1 | Which part of your body has your fingers? | Hand | Foot | Arm | Leg
+1 | Which animal sleeps hanging upside down? | Bat | Owl | Parrot | Monkey
+1 | Which bird cannot fly? | Ostrich | Crow | Pigeon | Eagle
+1 | What is the hard outside of a tree trunk called? | Bark | Leaf | Root | Petal
+1 | What do we call a young plant just starting to grow from a seed? | Seedling | Fruit | Flower | Branch
+1 | Which animal gives us milk? | Cow | Hen | Duck | Fish
+1 | What is the colour of most leaves? | Green | Blue | Purple | Black
+1 | Which animal is a reptile? | Crocodile | Frog | Whale | Parrot
+1 | Which way does a ball go if you drop it? | Down | Up | Sideways | It floats
+1 | Which of these is hot? | Fire | Ice | Snow | Cold water
+1 | What do you call the coloured arch in the sky after rain? | Rainbow | Halo | Lightning | Comet
+1 | Which animal is the king of the jungle in stories? | Lion | Tiger | Bear | Wolf
+1 | What do we use to hear sounds? | Ears | Eyes | Hands | Nose
+
+# ---------- Grade 2 ----------
+2 | What are the three states of matter? | Solid, liquid and gas | Hot, warm and cold | Soft, hard and rough | Rock, water and fire
+2 | What is water turning into steam called? | Evaporation | Freezing | Melting | Condensation
+2 | What is water vapour turning back into liquid called? | Condensation | Evaporation | Melting | Freezing
+2 | At what temperature does pure water freeze? | 0 °C | 10 °C | 100 °C | -10 °C
+2 | At what temperature does pure water boil at sea level? | 100 °C | 50 °C | 90 °C | 212 °C
+2 | Which gas do plants take in from the air to make food? | Carbon dioxide | Oxygen | Nitrogen | Helium
+2 | Which gas do we need to breathe in? | Oxygen | Carbon dioxide | Helium | Hydrogen
+2 | What do we call the process of plants making food from sunlight? | Photosynthesis | Respiration | Digestion | Pollination
+2 | Which part of a plant makes seeds? | Flower | Root | Stem | Bark
+2 | What carries water from the roots to the leaves? | The stem | The petals | The seeds | The fruit
+2 | What do we call an animal that eats both plants and meat? | Omnivore | Herbivore | Carnivore | Insectivore
+2 | Which of these is a carnivore? | Lion | Cow | Goat | Rabbit
+2 | Which of these is a herbivore? | Deer | Tiger | Wolf | Shark
+2 | What do we call animals with a backbone? | Vertebrates | Invertebrates | Insects | Mollusks
+2 | Which animal is an amphibian? | Frog | Lizard | Snake | Turtle
+2 | Which animal is a bird? | Penguin | Bat | Flying fish | Butterfly
+2 | Which animal is a mammal that lives in the sea? | Whale | Shark | Octopus | Tuna
+2 | What do we call animals that are active at night? | Nocturnal | Hibernating | Migrating | Domestic
+2 | What do some animals do in winter by sleeping for a long time? | Hibernate | Migrate | Camouflage | Moult
+2 | When birds fly to a warmer place for winter, it is called... | Migration | Hibernation | Evaporation | Pollination
+2 | Which part of your body helps you breathe? | Lungs | Kidneys | Stomach | Bones
+2 | What are the bones of your body together called? | Skeleton | Muscles | Organs | Skin
+2 | Which part of the body protects the brain? | Skull | Ribs | Spine | Pelvis
+2 | Which part of the body protects the heart and lungs? | Ribs | Skull | Kneecap | Jaw
+2 | Which food group mainly helps you grow and repair your body? | Protein | Sugar | Fat | Salt
+2 | Which food is a good source of protein? | Lentils | Sweets | Butter | Fizzy drink
+2 | Which of these gives our bodies calcium for strong bones? | Milk | Crisps | Sugar | Tea
+2 | What is the Moon? | Earth's natural satellite | A star | A planet | A comet
+2 | What does the Moon reflect to shine? | Sunlight | Its own fire | Earth's light only | Starlight only
+2 | What is the closest star to the Earth? | The Sun | The North Star | Sirius | The Moon
+2 | Which planet do we live on? | Earth | Mars | Venus | Jupiter
+2 | Which is the largest planet in our solar system? | Jupiter | Saturn | Earth | Neptune
+2 | Which planet is closest to the Sun? | Mercury | Venus | Earth | Mars
+2 | Which planet is known as the Red Planet? | Mars | Jupiter | Venus | Mercury
+2 | What causes day and night on Earth? | Earth spinning on its axis | The Moon covering the Sun | The Sun moving around the Earth | Clouds
+2 | How long does it take the Earth to spin once? | About 24 hours | About a week | About a month | About a year
+2 | How long does Earth take to go around the Sun? | About a year | About a day | About a month | About 10 years
+2 | Which material is a good conductor of electricity? | Copper | Rubber | Wood | Plastic
+2 | Which material is a good insulator? | Plastic | Copper | Iron | Aluminium
+2 | What is a push or a pull called? | A force | A magnet | A lever | A gas
+2 | What force pulls things down towards the Earth? | Gravity | Friction | Magnetism | Wind
+2 | Which force slows a sliding box on the floor? | Friction | Gravity | Magnetism | Buoyancy
+2 | What are the two ends of a magnet called? | Poles | Corners | Sides | Tips
+2 | What happens when two north poles of magnets face each other? | They push apart | They pull together | Nothing | They stick
+2 | What does a thermometer measure? | Temperature | Weight | Length | Speed
+2 | What is the main gas in the air we breathe? | Nitrogen | Oxygen | Carbon dioxide | Hydrogen
+2 | Which of these is a source of light? | A candle flame | A mirror | The Moon on its own | A window
+2 | What do we call it when light bounces off a mirror? | Reflection | Refraction | Absorption | Shadow
+2 | Which animal changes colour to hide? | Chameleon | Giraffe | Cow | Elephant
+2 | What do we call it when an animal blends into its background? | Camouflage | Migration | Hibernation | Mimicry of sound
+2 | What do bees carry from flower to flower? | Pollen | Water | Seeds | Leaves
+2 | What does the heart pump? | Blood | Air | Food | Water only
+2 | Which sense organ is the largest? | Skin | Eyes | Ears | Tongue
+2 | Which of these is a renewable source of energy? | Sunlight | Coal | Oil | Natural gas
+2 | Which of these is a fossil fuel? | Coal | Wind | Sunlight | Water
+2 | What do we call a scientist who studies rocks? | Geologist | Biologist | Astronomer | Chemist
+2 | What do we call a scientist who studies stars and planets? | Astronomer | Geologist | Botanist | Zoologist
+2 | What is a group of stars making a pattern in the sky called? | Constellation | Galaxy | Comet | Orbit
+2 | Which part of the plant holds it firmly in the ground? | Roots | Leaves | Flowers | Fruits
+2 | What do you call the young of a frog? | Tadpole | Larva | Kid | Calf
+2 | What do caterpillars mainly eat? | Leaves | Meat | Seeds only | Nectar only
+2 | How many stages are in a butterfly's life cycle? | 4 | 3 | 2 | 6 | Egg, caterpillar, pupa (chrysalis), adult.
+2 | What do we call the hard covering of a turtle? | Shell | Scale | Feather | Fin
+2 | Which of these animals breathes through gills? | Fish | Whale | Dolphin | Seal
+2 | What gas do we breathe out more of than we breathe in? | Carbon dioxide | Oxygen | Nitrogen | Helium
+2 | Which of these is a liquid at room temperature? | Milk | Ice | Wood | Steam
+2 | Which of these is a gas? | Steam | Ice | Sugar | Butter
+2 | Why do we wear light-coloured clothes in summer? | They reflect more sunlight | They are heavier | They hold heat | They are waterproof
+2 | Where does a plant store food in a potato? | In the underground stem (tuber) | In the flower | In the leaves only | In the seeds
+2 | What are the tiny openings on leaves that let gases in and out? | Stomata | Roots | Petals | Veins
+
+# ---------- Grade 3 ----------
+3 | What is the boiling point of water in Fahrenheit at sea level? | 212 °F | 100 °F | 180 °F | 32 °F
+3 | What is the freezing point of water in Fahrenheit? | 32 °F | 0 °F | 12 °F | 100 °F
+3 | Which planet has the most famous rings? | Saturn | Mars | Mercury | Venus
+3 | How many planets are in our solar system? | 8 | 9 | 7 | 10 | Pluto was reclassified as a dwarf planet in 2006.
+3 | Which planet is the hottest? | Venus | Mercury | Mars | Jupiter | Venus's thick clouds trap heat, making it hotter than Mercury.
+3 | What is at the centre of our solar system? | The Sun | The Earth | The Moon | Jupiter
+3 | Which planet is farthest from the Sun? | Neptune | Uranus | Saturn | Pluto
+3 | What is the name of the galaxy we live in? | The Milky Way | Andromeda | The Big Dipper | Orion
+3 | What do we call a rock from space that lands on Earth? | Meteorite | Comet | Asteroid belt | Satellite
+3 | What is the hardest natural substance? | Diamond | Gold | Iron | Quartz
+3 | What type of rock is formed from cooled lava? | Igneous | Sedimentary | Metamorphic | Fossil rock
+3 | What type of rock forms in layers from sand and mud? | Sedimentary | Igneous | Metamorphic | Volcanic
+3 | What are the remains of ancient living things preserved in rock called? | Fossils | Minerals | Crystals | Gems
+3 | Which part of the plant attracts insects with colour and smell? | Petals | Roots | Stem | Bark
+3 | What is the transfer of pollen called? | Pollination | Germination | Photosynthesis | Evaporation
+3 | What is it called when a seed starts to grow? | Germination | Pollination | Fertiliser | Transpiration
+3 | What do we call water evaporating from leaves? | Transpiration | Condensation | Precipitation | Respiration
+3 | What is rain, snow, sleet or hail falling from clouds called? | Precipitation | Evaporation | Transpiration | Condensation
+3 | Which organ cleans the blood and makes urine? | Kidneys | Lungs | Heart | Stomach
+3 | Where does most digestion of food begin chemically? | Mouth | Stomach | Large intestine | Liver
+3 | Which tube carries food from the mouth to the stomach? | Oesophagus | Windpipe | Artery | Vein
+3 | Which blood vessels carry blood away from the heart? | Arteries | Veins | Capillaries | Nerves
+3 | How many chambers does the human heart have? | 4 | 2 | 3 | 6
+3 | Which teeth are best for cutting food? | Incisors | Molars | Canines | Wisdom teeth
+3 | Which teeth are best for grinding food? | Molars | Incisors | Canines | Milk teeth
+3 | Which vitamin does our skin make in sunlight? | Vitamin D | Vitamin C | Vitamin A | Vitamin K
+3 | Eating citrus fruit like oranges gives us lots of which vitamin? | Vitamin C | Vitamin D | Vitamin B12 | Vitamin K
+3 | What is the largest bone in the human body? | Femur (thigh bone) | Skull | Spine | Rib
+3 | What is the largest organ inside the human body? | Liver | Heart | Lungs | Brain
+3 | What connects muscles to bones? | Tendons | Ligaments | Nerves | Cartilage
+3 | A food chain usually starts with... | A plant | A lion | A human | A decomposer
+3 | In the food chain grass → goat → lion, which is the producer? | Grass | Goat | Lion | The Sun
+3 | Which animal is a decomposer? | Earthworm | Eagle | Lion | Cow
+3 | Which of these is an insect? | Ant | Spider | Scorpion | Centipede
+3 | Which group does a spider belong to? | Arachnids | Insects | Crustaceans | Reptiles
+3 | Which mammal can truly fly? | Bat | Flying squirrel | Ostrich | Penguin
+3 | Which animal is a marsupial? | Kangaroo | Rabbit | Monkey | Deer
+3 | What do we call the place where an animal or plant naturally lives? | Habitat | Zoo | Climate | Diet
+3 | Which animal is well adapted to live in the desert? | Camel | Polar bear | Penguin | Seal
+3 | What helps a polar bear stay warm? | Thick fur and fat | Long legs | Big ears | Thin skin
+3 | What is the main job of a fish's gills? | Take oxygen from water | Help it swim faster | Store food | See in the dark
+3 | Which simple machine is a see-saw? | Lever | Pulley | Wheel and axle | Screw
+3 | Which simple machine is a ramp? | Inclined plane | Lever | Pulley | Wedge
+3 | What does an electric circuit need to work? | A complete loop | A broken wire | A magnet | Water
+3 | What does a switch do in a circuit? | Opens or closes it | Makes electricity | Stores energy | Changes colour
+3 | Which of these stores electrical energy for a torch? | Battery | Bulb | Switch | Wire
+3 | Sound travels as... | Vibrations | Light | Electricity | Magnetism
+3 | Can sound travel through space where there is no air? | No | Yes, very fast | Yes, slowly | Only at night
+3 | Which travels faster, light or sound? | Light | Sound | They are the same | It depends on the weather
+3 | What is it called when light bends as it passes from air into water? | Refraction | Reflection | Diffraction | Absorption
+3 | What colours make white light? | All the colours of the rainbow | Red only | Black and white | Blue and yellow
+3 | How many colours are traditionally named in a rainbow? | 7 | 5 | 6 | 9
+3 | Which colour of the rainbow is on the outside of the arch? | Red | Violet | Green | Blue
+3 | What do we call the path a planet takes around the Sun? | Orbit | Axis | Equator | Spin
+3 | Why does the Moon seem to change shape during a month? | We see different parts of its lit side | It grows and shrinks | Clouds cover it | The Earth's shadow always covers it
+3 | About how long does the Moon take to go through all its phases? | About a month | About a week | About a year | About a day
+3 | What is the Earth's outer layer called? | Crust | Core | Mantle | Magma
+3 | What is the centre of the Earth called? | Core | Crust | Mantle | Equator
+3 | What do we call molten rock under the ground? | Magma | Lava | Granite | Sediment
+3 | What is a scientist who studies plants called? | Botanist | Zoologist | Geologist | Physicist
+3 | What is a scientist who studies animals called? | Zoologist | Botanist | Astronomer | Chemist
+3 | What instrument is used to look at very small things? | Microscope | Telescope | Periscope | Stethoscope
+3 | What instrument is used to look at distant stars? | Telescope | Microscope | Thermometer | Barometer
+3 | What do doctors use to listen to your heart? | Stethoscope | Microscope | Thermometer | X-ray
+3 | Which part of the eye controls how much light gets in? | Iris | Retina | Lens | Eyelash
+3 | What is the hard white material on the outside of teeth? | Enamel | Bone | Gum | Plaque
+3 | Which gas makes up about 21% of the air? | Oxygen | Nitrogen | Carbon dioxide | Argon
+3 | Which material is magnetic? | Iron | Copper | Aluminium | Glass
+3 | Which unit is used to measure force? | Newton | Kilogram | Litre | Metre
+3 | What do we call animals that hunt other animals for food? | Predators | Prey | Producers | Scavengers
+3 | Which part of a flower becomes the fruit? | Ovary | Petal | Stem | Leaf
+
+# ---------- Grade 4 ----------
+4 | What is the chemical symbol for water? | H2O | CO2 | O2 | HO
+4 | What is the chemical symbol for oxygen? | O | Ox | Oy | Om
+4 | What is the chemical symbol for gold? | Au | Go | Gd | Ag
+4 | What is the chemical symbol for sodium? | Na | So | Sd | S
+4 | What is the chemical symbol for iron? | Fe | Ir | In | I
+4 | What is the chemical symbol for silver? | Ag | Si | Sv | Au
+4 | What gas do we call CO2? | Carbon dioxide | Carbon monoxide | Oxygen | Calcium oxide
+4 | Which is the lightest gas? | Hydrogen | Helium | Oxygen | Nitrogen
+4 | Which gas fills party balloons so they float? | Helium | Oxygen | Carbon dioxide | Nitrogen
+4 | What is the smallest unit of a living thing? | Cell | Atom | Organ | Tissue
+4 | What part of a cell controls its activities? | Nucleus | Cell wall | Cytoplasm | Membrane
+4 | Which structure do plant cells have that animal cells do not? | Cell wall | Nucleus | Cell membrane | Cytoplasm
+4 | What is the green pigment in plants called? | Chlorophyll | Chloride | Carotene | Melanin
+4 | What do we call a mixture where one substance dissolves into another? | Solution | Suspension | Alloy | Compound
+4 | What is it called when a solid dissolves completely, like sugar in tea? | Dissolving | Melting | Evaporating | Freezing
+4 | Which method separates sand from water? | Filtering | Magnetising | Boiling only | Freezing
+4 | Which method gets salt back from salty water? | Evaporation | Filtering | Sieving | Using a magnet
+4 | Which of these changes is irreversible? | Burning paper | Melting ice | Freezing water | Dissolving salt
+4 | Which of these changes is reversible? | Melting chocolate | Baking a cake | Burning wood | Frying an egg
+4 | Which two things does iron need in order to rust? | Water and oxygen | Sand and salt | Light and heat | Oil and nitrogen
+4 | What does rust form on? | Iron | Gold | Plastic | Glass
+4 | What is the unit of electrical current? | Ampere | Volt | Watt | Ohm
+4 | What is the unit of electrical power? | Watt | Volt | Ampere | Joule
+4 | Which device changes electrical energy into light? | Light bulb | Battery | Generator | Fuse
+4 | What protects a home circuit by breaking if too much current flows? | Fuse | Switch | Plug | Socket
+4 | Which organ system includes the brain and nerves? | Nervous system | Digestive system | Skeletal system | Respiratory system
+4 | Which organ system breaks down food? | Digestive system | Nervous system | Circulatory system | Respiratory system
+4 | Where in the digestive system is most water absorbed? | Large intestine | Stomach | Mouth | Oesophagus
+4 | Which acid is found in the stomach? | Hydrochloric acid | Citric acid | Sulphuric acid | Lactic acid
+4 | Tiny blood vessels that connect arteries and veins are called... | Capillaries | Valves | Tendons | Nerves
+4 | Which blood cells fight germs? | White blood cells | Red blood cells | Platelets | Plasma
+4 | Which blood cells carry oxygen? | Red blood cells | White blood cells | Platelets | Nerve cells
+4 | Which part of the blood helps it clot? | Platelets | Plasma | Red blood cells | Haemoglobin
+4 | What disease is caused by not getting enough vitamin C? | Scurvy | Rickets | Malaria | Diabetes
+4 | Which disease is spread by mosquitoes? | Malaria | Cholera | Tuberculosis | Measles
+4 | Who discovered penicillin? | Alexander Fleming | Louis Pasteur | Isaac Newton | Marie Curie
+4 | Which scientist is famous for the laws of motion and gravity? | Isaac Newton | Albert Einstein | Galileo Galilei | Charles Darwin
+4 | Which scientist is famous for the theory of evolution by natural selection? | Charles Darwin | Gregor Mendel | Isaac Newton | Louis Pasteur
+4 | What do we call the energy of a moving object? | Kinetic energy | Potential energy | Chemical energy | Nuclear energy
+4 | What type of energy is stored in food? | Chemical energy | Kinetic energy | Sound energy | Light energy
+4 | What type of energy does a stretched rubber band have? | Elastic potential energy | Kinetic energy | Heat energy | Sound energy
+4 | A solar panel changes sunlight into which kind of energy? | Electrical | Chemical | Sound | Nuclear
+4 | Which layer of the atmosphere do we live in? | Troposphere | Stratosphere | Mesosphere | Thermosphere
+4 | Which layer protects us from the Sun's harmful UV rays? | Ozone layer | Crust | Troposphere | Clouds
+4 | What causes the seasons on Earth? | The tilt of Earth's axis | Earth's distance from the Moon | Clouds | The Sun getting hotter and colder
+4 | What is a solar eclipse? | The Moon blocks the Sun | The Earth blocks the Moon | The Sun blocks the Moon | A cloud blocks the Sun
+4 | What is a lunar eclipse? | Earth's shadow falls on the Moon | The Moon blocks the Sun | A planet blocks the Moon | The Sun stops shining
+4 | Which planet is famous for its Great Red Spot, a giant storm? | Jupiter | Mars | Saturn | Neptune
+4 | Which planet spins on its side, almost lying down? | Uranus | Saturn | Neptune | Venus
+4 | What is a light-year? | The distance light travels in a year | The time light takes to reach Earth | A year on another planet | A very bright year
+4 | What are animals without a backbone called? | Invertebrates | Vertebrates | Mammals | Amphibians
+4 | Which animal group has cold blood, dry scales and lays eggs on land? | Reptiles | Amphibians | Fish | Mammals
+4 | Which is the largest bird in the world? | Ostrich | Eagle | Albatross | Emu
+4 | Which egg-laying mammal has a bill like a duck? | Platypus | Kangaroo | Koala | Armadillo
+4 | Which is the tallest animal? | Giraffe | Elephant | Camel | Ostrich
+4 | An octopus has how many arms? | 8 | 6 | 10 | 12
+4 | How many hearts does an octopus have? | 3 | 1 | 2 | 8
+4 | Which of these is a mollusc? | Snail | Crab | Starfish | Jellyfish
+4 | What do we call an animal that feeds on dead animals? | Scavenger | Herbivore | Producer | Parasite
+4 | In a food web, what do arrows show? | The direction energy flows | Who is bigger | Where animals live | Which animals are friends
+4 | Which part of the ear helps you balance? | Inner ear | Earlobe | Eardrum | Ear canal
+4 | What is the coloured part of the eye called? | Iris | Pupil | Cornea | Retina
+4 | Through which part of the eye does light enter? | Pupil | Iris | Eyelid | Optic nerve
+4 | What happens to most materials when they are heated? | They expand | They shrink | They get heavier | They become magnetic
+4 | What travels from a radio station to your radio? | Radio waves | Sound waves | X-rays | Electric current through air
+4 | Which of these is NOT a mixture? | Pure water | Salad | Air | Sea water
+4 | Which unit is used to measure energy in food? | Calories (or kilojoules) | Litres | Metres | Volts
+4 | What is the main gas produced when we burn fossil fuels? | Carbon dioxide | Oxygen | Hydrogen | Helium
+4 | Why do things float in water? | Water pushes up on them enough (upthrust) | They have no weight | They are always hollow | Air pulls them up
+4 | Which property of a material tells us if it lets light through? | Transparency | Hardness | Flexibility | Magnetism
+
+# ---------- Grade 5 ----------
+5 | What is the chemical symbol for potassium? | K | P | Po | Pt
+5 | What is the chemical symbol for lead? | Pb | Ld | Le | Pl
+5 | What is the chemical symbol for copper? | Cu | Co | Cp | C
+5 | Which element has the chemical symbol C? | Carbon | Calcium | Copper | Chlorine
+5 | Which element has the chemical symbol N? | Nitrogen | Neon | Nickel | Sodium
+5 | Which element has the chemical symbol Ca? | Calcium | Carbon | Cadmium | Caesium
+5 | What are the three particles in an atom? | Protons, neutrons and electrons | Cells, nuclei and walls | Atoms, molecules and ions | Solids, liquids and gases
+5 | Which particle in an atom has a negative charge? | Electron | Proton | Neutron | Nucleus
+5 | Which particle in an atom has no charge? | Neutron | Proton | Electron | Ion
+5 | Where are protons found? | In the nucleus | Orbiting the nucleus | Outside the atom | In the electrons
+5 | What is the table that lists all the elements called? | Periodic table | Times table | Mendel table | Atomic list
+5 | Who is known for creating the periodic table? | Dmitri Mendeleev | Isaac Newton | John Dalton | Niels Bohr
+5 | What is pH 7 described as? | Neutral | Acidic | Alkaline | Toxic
+5 | Lemon juice is... | Acidic | Alkaline | Neutral | A metal
+5 | Soap and baking soda are usually... | Alkaline | Acidic | Neutral | Gases
+5 | What forms when an acid and an alkali react? | Salt and water | Oxygen and gold | Only gas | Rust
+5 | What is the most abundant element in the universe? | Hydrogen | Helium | Oxygen | Carbon
+5 | What is the most common element in Earth's crust? | Oxygen | Iron | Silicon | Carbon | Oxygen is about 46% of the crust by mass, mostly bound in rocks.
+5 | What is the speed of light in a vacuum, approximately? | 300,000 km per second | 300 km per second | 3,000 km per hour | 30,000 km per hour
+5 | About how long does sunlight take to reach Earth? | About 8 minutes | About 8 seconds | About 8 hours | About 8 days
+5 | Which force keeps planets in orbit around the Sun? | Gravity | Friction | Magnetism | Air resistance
+5 | What is the unit of frequency? | Hertz | Decibel | Newton | Watt
+5 | What is the unit used to measure loudness of sound? | Decibel | Hertz | Joule | Lumen
+5 | What do we call sound with a frequency too high for humans to hear? | Ultrasound | Infrasound | Echo | Static
+5 | What is a reflected sound called? | Echo | Pitch | Vibration | Amplitude
+5 | What does a higher pitch sound mean about the vibrations? | Faster vibrations | Slower vibrations | Bigger vibrations | No vibrations
+5 | What is the formula for speed? | Distance divided by time | Time divided by distance | Distance times time | Mass times speed
+5 | Which colour of visible light has the longest wavelength? | Red | Violet | Green | Blue
+5 | What is the name of the process by which cells release energy from food? | Respiration | Photosynthesis | Digestion | Transpiration
+5 | Which part of the cell releases energy? | Mitochondria | Nucleus | Cell wall | Vacuole
+5 | Where does photosynthesis take place in a plant cell? | Chloroplasts | Mitochondria | Nucleus | Cell membrane
+5 | What carries genetic information in cells? | DNA | ATP | Plasma | Glucose
+5 | Who is known as the father of genetics for his work on pea plants? | Gregor Mendel | Charles Darwin | Louis Pasteur | Robert Hooke
+5 | Who first used the word "cell" after looking at cork under a microscope? | Robert Hooke | Antonie van Leeuwenhoek | Isaac Newton | Galileo
+5 | Which vitamin deficiency causes rickets? | Vitamin D | Vitamin C | Vitamin A | Vitamin B1
+5 | Which mineral is needed to make haemoglobin in red blood cells? | Iron | Calcium | Sodium | Zinc
+5 | Which organ produces insulin? | Pancreas | Liver | Kidney | Gall bladder
+5 | Which disease happens when the body cannot control blood sugar properly? | Diabetes | Asthma | Anaemia | Scurvy
+5 | Which organ stores bile made by the liver? | Gall bladder | Pancreas | Spleen | Appendix
+5 | Which gas do plants release during photosynthesis? | Oxygen | Carbon dioxide | Nitrogen | Methane
+5 | Which word equation shows photosynthesis? | Carbon dioxide + water → glucose + oxygen | Glucose + oxygen → carbon dioxide + water | Oxygen + water → carbon dioxide | Glucose → water + light
+5 | What do vaccines help the body do? | Build immunity against a disease | Digest food | Grow taller | Make more blood
+5 | Who developed the first smallpox vaccine? | Edward Jenner | Louis Pasteur | Alexander Fleming | Jonas Salk
+5 | What are germs that are killed by antibiotics? | Bacteria | Viruses | Fungi only | All germs
+5 | Which part of the brain controls balance and coordination? | Cerebellum | Cerebrum | Brain stem | Spinal cord
+5 | What do we call the joints that move like a door, such as the knee? | Hinge joints | Ball and socket joints | Fixed joints | Pivot joints
+5 | What type of joint is the shoulder? | Ball and socket | Hinge | Fixed | Gliding
+5 | How many bones are there in an adult human body? | 206 | 106 | 306 | 186
+5 | Which is the smallest bone in the human body? | Stapes (in the ear) | Finger bone | Toe bone | Kneecap
+5 | Which planet has the shortest year? | Mercury | Venus | Mars | Earth
+5 | Which is the largest moon in our solar system? | Ganymede | Titan | Our Moon | Europa
+5 | Which space telescope was launched in 1990 and named after an astronomer? | Hubble | Kepler | Webb | Galileo
+5 | Who was the first person to walk on the Moon? | Neil Armstrong | Buzz Aldrin | Yuri Gagarin | Michael Collins
+5 | Who was the first person to travel into space? | Yuri Gagarin | Neil Armstrong | Alan Shepard | John Glenn
+5 | In what year did humans first land on the Moon? | 1969 | 1959 | 1972 | 1965
+5 | What is the boundary of a black hole beyond which nothing escapes called? | Event horizon | Orbit | Corona | Photosphere
+5 | What type of energy comes from splitting atoms? | Nuclear energy | Solar energy | Wind energy | Tidal energy
+5 | Which renewable energy uses the heat inside the Earth? | Geothermal | Hydroelectric | Solar | Wind
+5 | Which renewable energy uses flowing water behind a dam? | Hydroelectric | Geothermal | Solar | Biomass
+5 | Which gas, given off by cows and rubbish tips, is a strong greenhouse gas? | Methane | Oxygen | Hydrogen | Argon
+5 | Which instrument measures air pressure? | Barometer | Thermometer | Anemometer | Hygrometer
+5 | Which instrument measures wind speed? | Anemometer | Barometer | Seismograph | Altimeter
+5 | Which instrument records earthquakes? | Seismograph | Barometer | Compass | Thermometer
+5 | Which scale is used for the strength of earthquakes in everyday news? | Richter (magnitude) scale | Beaufort scale | Kelvin scale | Mohs scale
+5 | Which scale measures the hardness of minerals? | Mohs scale | Richter scale | Beaufort scale | pH scale
+5 | What is an alloy? | A mixture of metals | A pure element | A gas | A type of rock
+5 | Brass is an alloy of copper and... | Zinc | Tin | Iron | Silver
+5 | Bronze is an alloy of copper and... | Tin | Zinc | Gold | Lead
+5 | Steel is made mostly of... | Iron | Copper | Aluminium | Silver
+5 | What is the name for the force that pushes up on objects in water? | Upthrust | Gravity | Friction | Tension
+
+# ---------- Grade 6 ----------
+6 | What is Newton's first law about? | Objects keep moving or stay still unless a force acts | Every action has an equal reaction | Force equals mass times acceleration | Gravity weakens with distance
+6 | What does F = m x a stand for? | Force equals mass times acceleration | Friction equals mass times area | Force equals motion times air | Frequency equals mass times amplitude
+6 | "For every action there is an equal and opposite reaction" is Newton's... | Third law | First law | Second law | Law of gravity
+6 | What is the unit of energy? | Joule | Watt | Newton | Pascal
+6 | What is the unit of pressure? | Pascal | Joule | Hertz | Coulomb
+6 | What is the unit of electrical resistance? | Ohm | Volt | Ampere | Watt
+6 | Ohm's law says voltage equals... | Current times resistance | Current divided by resistance | Power times time | Resistance divided by current
+6 | What is the weight of an object? | The force of gravity on its mass | The amount of matter in it | Its volume | Its density
+6 | Which is the same on the Moon as on Earth? | Your mass | Your weight | How high you can jump | The pull of gravity
+6 | What is density? | Mass divided by volume | Volume divided by mass | Mass times volume | Weight times height
+6 | Why does ice float on water? | Ice is less dense than liquid water | Ice is hollow | Ice contains helium | Water is sticky
+6 | What is absolute zero on the Celsius scale, approximately? | -273 °C | -100 °C | 0 °C | -459 °C
+6 | Which temperature scale starts at absolute zero? | Kelvin | Celsius | Fahrenheit | Beaufort
+6 | What type of wave is sound? | Longitudinal | Transverse | Electromagnetic | Radio
+6 | Which of these is NOT an electromagnetic wave? | Sound | X-rays | Microwaves | Visible light
+6 | Which electromagnetic waves are used in hospital scans of bones? | X-rays | Radio waves | Microwaves | Infrared
+6 | Which waves do TV remote controls usually use? | Infrared | Ultraviolet | Gamma rays | X-rays
+6 | What causes a rainbow? | Sunlight refracting and reflecting in raindrops | Light from the clouds | Reflection from the sea | Dust in the air
+6 | What is the atomic number of an element? | Number of protons | Number of neutrons | Number of atoms | Mass of the atom
+6 | Which element has atomic number 1? | Hydrogen | Helium | Lithium | Oxygen
+6 | Which element has atomic number 6? | Carbon | Oxygen | Nitrogen | Boron
+6 | Which group of the periodic table holds the noble gases? | The last column (group 18) | The first column | The middle block | The bottom rows
+6 | Which of these is a noble gas? | Neon | Nitrogen | Chlorine | Fluorine
+6 | Which metal is liquid at room temperature? | Mercury | Lead | Tin | Sodium
+6 | Which element is the main part of diamonds and graphite? | Carbon | Silicon | Calcium | Boron
+6 | What is the chemical formula of table salt? | NaCl | KCl | NaOH | CaCO3
+6 | What is the chemical formula of methane? | CH4 | CO2 | C2H6 | NH3
+6 | What is the chemical formula of ammonia? | NH3 | NH4 | N2O | HN3
+6 | Chalk and limestone are mostly made of... | Calcium carbonate | Sodium chloride | Silicon dioxide | Iron oxide
+6 | What gas is produced when an acid reacts with a metal like zinc? | Hydrogen | Oxygen | Carbon dioxide | Chlorine
+6 | What is a substance that speeds up a reaction without being used up? | Catalyst | Reactant | Product | Solvent
+6 | What do we call a reaction that gives out heat? | Exothermic | Endothermic | Neutral | Reversible
+6 | What is oxidation in simple terms? | A substance gaining oxygen | A substance losing mass | A gas turning liquid | A metal melting
+6 | What kind of bond forms when atoms share electrons? | Covalent | Ionic | Metallic | Magnetic
+6 | Which scientist proposed the theory of relativity? | Albert Einstein | Niels Bohr | Max Planck | Stephen Hawking
+6 | Who discovered radium and polonium and won two Nobel Prizes? | Marie Curie | Rosalind Franklin | Lise Meitner | Dorothy Hodgkin
+6 | Which Pakistani physicist won the Nobel Prize in Physics in 1979? | Abdus Salam | Pervez Hoodbhoy | Atta-ur-Rahman | Salimuzzaman Siddiqui
+6 | Which scientist showed that Earth and the planets go around the Sun (the heliocentric model) in 1543? | Nicolaus Copernicus | Ptolemy | Aristotle | Johannes Kepler
+6 | The Muslim scholar Ibn al-Haytham is famous for early work on... | Optics and light | Electricity | Evolution | Vaccines
+6 | What is the shape of DNA? | Double helix | Single circle | Triple spiral | Straight line
+6 | Which scientists described the structure of DNA in 1953? | Watson and Crick | Darwin and Wallace | Pasteur and Koch | Newton and Hooke
+6 | How many chromosomes does a typical human body cell have? | 46 | 23 | 44 | 48
+6 | What is the basic unit of heredity? | Gene | Cell wall | Protein | Enzyme
+6 | Which blood group is often called the universal donor? | O negative | AB positive | A positive | B negative
+6 | Which organelle makes proteins in a cell? | Ribosome | Vacuole | Cell wall | Chloroplast
+6 | What do enzymes do in digestion? | Speed up the breakdown of food | Store fat | Carry oxygen | Make bile
+6 | Which part of the plant takes in most of its water? | Root hair cells | Petals | Stomata | Chloroplasts
+6 | Which tissue carries water in plants? | Xylem | Phloem | Cambium | Cuticle
+6 | Which tissue carries sugars in plants? | Phloem | Xylem | Root cap | Epidermis
+6 | What does the theory of natural selection say survives best? | Those best adapted to their environment | Always the biggest | Always the fastest | Those that eat the most
+6 | What is the SI unit of mass? | Kilogram | Newton | Pound | Gram-force
+6 | Which process in stars like the Sun produces their energy? | Nuclear fusion | Nuclear fission | Burning coal | Chemical explosions
+6 | What will our Sun become near the end of its life? | A red giant, then a white dwarf | A black hole | A neutron star | A new planet
+6 | What is the approximate age of the universe? | About 13.8 billion years | About 4.5 billion years | About 6,000 years | About 1 million years
+6 | What is the approximate age of the Earth? | About 4.5 billion years | About 13.8 billion years | About 500 million years | About 10,000 years
+6 | What do we call the theory that the universe began expanding from a hot, dense state? | The Big Bang | Continental drift | Plate tectonics | Steady state
+6 | What causes ocean tides? | Mainly the Moon's gravity | Wind | Earth's core | Fish movements
+6 | The Earth's large moving pieces of crust are called... | Tectonic plates | Fault lines | Continents only | Mantles
+6 | What is the boundary between the crust and mantle called? | Moho | Equator | Core line | Ozone
+6 | Which gas makes up most of the Sun? | Hydrogen | Oxygen | Helium | Nitrogen
+6 | What is a group of similar cells working together called? | A tissue | An organ | A system | An organism
+6 | Which is the correct order from smallest to largest? | Cell, tissue, organ, organ system | Organ, cell, tissue, system | Tissue, cell, organ, system | System, organ, tissue, cell
+6 | What is the function of the alveoli in the lungs? | Gas exchange | Making blood | Filtering urine | Producing hormones
+6 | What is the gas exchanged into the blood at the alveoli? | Oxygen | Carbon dioxide | Nitrogen | Water vapour
+6 | Which hormone controls the "fight or flight" response? | Adrenaline | Insulin | Oestrogen | Thyroxine
+6 | Which organ filters about 180 litres of blood plasma a day? | Kidneys | Liver | Heart | Lungs
+6 | What does a step-up transformer do? | Increases voltage | Increases power for free | Stores electricity | Turns AC into DC
+6 | Why are power lines high-voltage? | To reduce energy lost as heat | To make electricity cheaper to produce | So birds avoid them | To make lights brighter
+6 | Which electric current changes direction many times a second? | Alternating current (AC) | Direct current (DC) | Static electricity | Battery current
+6 | What is half-life? | Time for half of a radioactive sample to decay | Half the age of a star | Half the speed of light | Time for a cell to divide

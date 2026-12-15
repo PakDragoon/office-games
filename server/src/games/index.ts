@@ -1,6 +1,7 @@
 import type { GameModule } from '../core/game';
 import { alzheimers } from './alzheimers';
 import { atozap } from './atozap';
+import { backToSchool } from './back-to-school';
 import { fastFingers } from './fastfingers';
 import { flipchip } from './flipchip';
 import { forehead } from './forehead';
@@ -36,4 +37,5 @@ export const GAMES: Record<string, GameModule> = {
   ludo,
   lowball,
   'wordwich': wordwich,
+  'back-to-school': backToSchool,
 };

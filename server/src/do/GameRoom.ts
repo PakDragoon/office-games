@@ -6,6 +6,7 @@ import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
 import { crewInfo, recordGame } from '../db/stats';
 import { markSeen, seenItems, voteItem } from '../db/items';
+import { schoolPool, schoolQuestions } from '../db/school';
 import { replayStore } from '../db/replays';
 import { rateGame, ratingsFor } from '../db/ratings';
 
@@ -289,6 +290,8 @@ export class GameRoom extends DurableObject<Env> {
       seenItems: (game, players) => seenItems(self.env.DB, game, players),
       markSeen: (game, players, items) => markSeen(self.env.DB, game, players, items),
       voteItem: (game, player, item, vote) => voteItem(self.env.DB, game, player, item, vote),
+      schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
+      schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {
         try {
           self.env.EVENTS?.writeDataPoint({
