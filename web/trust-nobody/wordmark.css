@@ -1,0 +1,9 @@
+.tn-logo {display:inline-grid;justify-items:start;line-height:.92;font-weight:800;letter-spacing:-.065em;transform:rotate(-4deg);width:max-content;padding:.06em .1em .12em}
+.tn-logo > span {display:flex;align-items:center;gap:.16em;padding-left:.12em}
+.tn-logo img {width:.94em;height:.94em;transform:rotate(10deg)}
+.tn-logo strong {background:#ffb844;color:#202136;padding:.02em .15em .12em;border-radius:.12em;box-shadow:.045em .055em #202136;font-weight:inherit}
+.art.tn-cover {background:repeating-linear-gradient(130deg,#242641 0 15px,#282a47 15px 30px);color:#fff9eb;font-size:48px}
+@media(prefers-reduced-motion:no-preference){
+  .tn-logo img {animation:tn-peek 4s ease-in-out infinite}
+  @keyframes tn-peek {0%,72%,100%{transform:rotate(10deg)}78%,92%{transform:rotate(-8deg) translateX(.07em)}}
+}

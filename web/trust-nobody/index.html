@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="There’s one seat left. You promised it to three people. Pick your getaway and leave with the most cash.">
+  <title>Trust Nobody</title>
+  <link rel="icon" href="mask.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="wordmark.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
+    <div class="home-grid">
+      <section class="intro">
+        <h1 aria-label="Trust Nobody"><span class="tn-logo"><span>Trust <img src="/trust-nobody/mask.svg" alt=""></span><strong>Nobody</strong></span></h1>
+        <p>There’s one seat left. You promised it to three people. Pick your getaway and leave with the most cash.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <button class="btn link" type="button" data-rules>How to play</button>
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <p>Find an open room, or host a private game for friends.</p>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+        <section class="card choice steps">
+          <h2>How a round goes</h2>
+          <ol>
+            <li><b>Make a deal</b><span>Talk for 30 seconds. Promises are optional.</span></li>
+            <li><b>Pick a ride</b><span>Lock in secretly in 10 seconds. Miss it and you stay behind.</span></li>
+            <li><b>Get away</b><span>Overfill a ride and everyone aboard gets busted.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="topbar room-bar">
+      <b id="bar-code"></b>
+      <span id="bar-phase" class="muted"></span>
+      <time class="clock" id="clock" aria-label="Seconds left"></time>
+      <button class="btn icon-btn" type="button" data-rules aria-label="How to play">?</button>
+      <button class="btn icon-btn" type="button" id="leave" aria-label="Leave room">×</button>
+    </header>
+
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-code stack">
+        <p class="muted">Room code</p>
+        <strong id="room-code" class="room-code"></strong>
+        <button class="btn" type="button" id="invite">Copy invite link</button>
+      </div>
+      <section class="card how stack" aria-label="How to play">
+        <h2>How to play</h2>
+        <ol class="how-list">
+          <li>Talk it over, then <b>lock in a ride</b> in secret.</li>
+          <li>Each passenger gets the listed cash. Too many people? <b>Everyone aboard loses the fare.</b></li>
+          <li>Watch for special rules. Most cash after <b>eight rounds</b> wins.</li>
+        </ol>
+      </section>
+      <div class="lobby-list stack">
+        <ul id="lobby-players" class="lobby-players"></ul>
+        <button class="btn link" type="button" id="leave-lobby">Leave room</button>
+      </div>
+      <div class="lobby-actions stack">
+        <div id="host-settings" class="stack">
+          <button class="btn primary big" type="button" id="start">Start the getaway</button>
+          <p id="start-note" class="muted">At least 4 players needed.</p>
+          <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+          <p class="muted small" id="public-note"></p>
+          <form id="crew-form" class="stack">
+            <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+            <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+            <p class="muted" id="crew-status"></p>
+          </form>
+        </div>
+        <p id="wait-host" class="muted">Waiting for the host to start the getaway.</p>
+        <p id="public-line" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="play" hidden>
+      <div class="stage stack">
+        <h2 id="headline"></h2>
+        <p id="hint"></p>
+        <div id="rides"></div>
+        <p id="notice" aria-live="polite"></p>
+        <div id="controls" class="actions">
+          <label id="snitch">Report <select id="report"><option value="0">Choose a ride</option><option value="1">Helicopter</option><option value="2">Sports car</option><option value="3">Van</option></select></label>
+          <button class="btn primary" id="lock">Lock in</button>
+        </div>
+      </div>
+      <div class="below">
+        <section class="card stack" id="talk">
+          <h2>Make a deal</h2>
+          <div id="messages" role="log"></div>
+          <form id="chat" class="field-row"><input id="line" aria-label="Message" placeholder="I’m taking the van…" maxlength="100" autocomplete="off"><button class="btn">Send</button></form>
+        </section>
+        <section class="card stack"><h2>The crew</h2><ul id="players" class="lobby-players"></ul></section>
+      </div>
+    </section>
+    <section id="result" class="result" hidden>
+      <h1 id="result-title"></h1>
+      <p id="result-sub" class="muted"></p>
+      <ol id="standings" class="standings"></ol>
+      <div class="actions" id="result-actions">
+        <button class="btn primary big" type="button" id="again">Play again</button>
+        <button class="btn" type="button" id="back">Back to lobby</button>
+      </div>
+      <p id="result-wait" class="muted">Waiting for the host.</p>
+      <p class="muted" id="result-crew"></p>
+    </section>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <ol class="how-list">          <li>Talk it over, then <b>lock in a ride</b> in secret.</li>
+          <li>Each passenger gets the listed cash. Too many people? <b>Everyone aboard loses the fare.</b></li>
+          <li>Watch for special rules. Most cash after <b>eight rounds</b> wins.</li></ol>
+      <p>Talk for 30 seconds, then choose and lock in within 10 seconds. Miss the deadline and earn nothing. A $6k ride pays each passenger $6,000.</p>
+      <p>Special rules appear above the rides. In Last second, your first choice stands unless you lock in a new one. Tied winners share the win.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

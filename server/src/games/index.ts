@@ -1,3 +1,4 @@
+import { trustNobody } from './trust-nobody';
 import type { GameModule } from '../core/game';
 import { alzheimers } from './alzheimers';
 import { atozap } from './atozap';
@@ -36,6 +37,7 @@ export const GAMES: Record<string, GameModule> = {
   'pin-drop': pinDrop,
   ludo,
   lowball,
+  'trust-nobody': trustNobody,
   'wordwich': wordwich,
   'back-to-school': backToSchool,
 };

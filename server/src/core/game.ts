@@ -110,6 +110,7 @@ export interface RoomCtx {
   markSeen(game: string, players: string[], items: string[]): Promise<void>;
   /** One player's vote on an item: 1 good, -1 bad, 0 takes it back. */
   voteItem(game: string, player: string, item: string, vote: number): Promise<void>;
+  trustRounds(): Promise<TrustRound[]>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */
@@ -148,4 +149,8 @@ export interface GameModule {
   rate: { perSec: number; burst: number };
   create(ctx: RoomCtx, opts: { public: boolean }): GameInstance;
   restore(ctx: RoomCtx, snap: unknown): GameInstance;
+}
+
+export interface TrustRound {
+  rule: string; title: string; hint: string; heli: number; car: number; van: number;
 }
