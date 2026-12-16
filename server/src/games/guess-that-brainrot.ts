@@ -20,6 +20,8 @@ interface Room extends BaseRoom<Player> {
   round: number;
   endsAt: number;
   request: number;
+  catsOnly: boolean;
+  recent: string[];
 }
 
 class BrainrotRoom extends SeatRoom<Player, Room> {
@@ -33,6 +35,11 @@ class BrainrotRoom extends SeatRoom<Player, Room> {
 
   protected hostMessage(_p: Player, msg: Msg): boolean {
     const r = this.room;
+    if (msg.t === 'mode' && r.status === 'lobby' && typeof msg.catsOnly === 'boolean') {
+      r.catsOnly = msg.catsOnly;
+      this.broadcast();
+      return true;
+    }
     if (msg.t === 'lobby' && r.status === 'result') {
       r.status = 'lobby';
       this.broadcast();
@@ -51,8 +58,9 @@ class BrainrotRoom extends SeatRoom<Player, Room> {
         if (r.status !== 'loading' || request !== r.request) return;
         const players = r.players.filter(p => p.connected);
         if (players.length < E.MIN_PLAYERS) return this.cancel();
-        const previous = r.deck.map(q => q.clip);
-        r.deck = E.deal(rows, previous, () => this.ctx.random());
+        const previous = r.recent ?? r.deck.map(q => q.clip);
+        r.deck = E.deal(rows, previous, () => this.ctx.random(), r.catsOnly);
+        r.recent = E.remember(previous, r.deck);
         r.players = players.map(p => this.newSeat({ ...p, inGame: true }));
         r.game++;
         r.round = 0;
@@ -136,7 +144,7 @@ class BrainrotRoom extends SeatRoom<Player, Room> {
     const reveal = r.status === 'reveal';
     const picking = r.status === 'pick';
     return {
-      t: 'state', code: r.code, public: r.public, status: r.status, game: r.game,
+      t: 'state', catsOnly: !!r.catsOnly, code: r.code, public: r.public, status: r.status, game: r.game,
       crew: r.crew, crewStatus: r.crewStatus, round: r.round, rounds: E.ROUNDS,
       endsIn: Math.max(0, r.endsAt - this.ctx.now()),
       ...(r.status === 'ready' || picking || reveal ? { clip: row.clip } : {}),
@@ -157,7 +165,7 @@ export const brainrot: GameModule = {
   create(ctx, opts) {
     return new BrainrotRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      deck: [], round: 0, endsAt: 0, request: 0,
+      deck: [], recent: [], catsOnly: false, round: 0, endsAt: 0, request: 0,
     });
   },
   restore(ctx, snap) {

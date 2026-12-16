@@ -128,6 +128,7 @@ $('crew-form').onsubmit = (event) => {
   event.preventDefault();
   send({ t: 'crew', name: $('crew-name').value });
 };
+$('cats-only').onchange = () => send({ t: 'mode', catsOnly: $('cats-only').checked });
 $('start').onclick = $('again').onclick = () => send({ t: 'begin' });
 $('back').onclick = () => send({ t: 'lobby' });
 
@@ -141,6 +142,8 @@ function make(tag, className, text) {
 }
 const me = () => state?.players.find((p) => p.id === selfId);
 function renderLobby(host) {
+  $('cats-only').checked = state.catsOnly;
+  write('mode-note', state.catsOnly ? 'Cats only · 10 rounds, three cats per question.' : 'Mixed · 8 viral clips and 2 cat rounds.');
   show('host-settings', host);
   show('wait-host', !host);
   paintPublic(state);
@@ -187,7 +190,7 @@ if (invite && /^[A-Z]{4}$/.test(invite)) {
 let context, output, current, pending, media, playToken = 0;
 const decoded = new Map();
 async function pack(name) {
-  const response = await fetch('/api/' + GAME + '/' + name);
+  const response = await fetch('/api/' + GAME + '/' + name + '?pack=2');
   if (!response.ok) throw Error('Media unavailable');
   return response.json();
 }

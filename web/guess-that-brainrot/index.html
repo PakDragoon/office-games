@@ -86,7 +86,9 @@
         <button class="btn link" type="button" id="leave-lobby">Leave room</button>
       </div>
       <div class="lobby-actions stack">
+        <p id="mode-note" class="muted" aria-live="polite"></p>
         <div id="host-settings" class="stack">
+          <label class="check"><input type="checkbox" id="cats-only"> Cats only</label>
           <button class="btn primary big" type="button" id="start">Start the quiz</button>
           <p id="start-note" class="muted">At least 2 players needed.</p>
           <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
@@ -135,7 +137,7 @@
           <li>Pick one picture in <b>eight seconds</b>. Your first pick is final.</li>
           <li>Earn <b>500 to 1,000 points</b> for a correct answer. Fastest gets the most. Wrong or late scores zero.</li>
       </ol>
-      <p>Ten rounds. Highest score wins. Replay keeps the clock running. You can also press 1, 2 or 3.</p>
+      <p>Mixed games include two cat rounds. Turn on Cats only for ten. Highest score wins. Replay keeps the clock running. You can also press 1, 2 or 3.</p>
       <form method="dialog"><button class="btn primary">Got it</button></form>
     </div>
   </dialog>
