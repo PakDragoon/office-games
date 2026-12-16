@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { Env } from '../env';
-import { PROTOCOL, type GameInstance, type GameModule, type GameReport, type Identity, type Listing, type Msg, type RoomCtx } from '../core/game';
+import { PROTOCOL, type GameInstance, type GameModule, type GameReport, type Identity, type Listing, type Msg, type RoomCtx, type TrustRound } from '../core/game';
 import { Bucket, randomId, Rng } from '../core/util';
 import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
@@ -290,6 +290,7 @@ export class GameRoom extends DurableObject<Env> {
       seenItems: (game, players) => seenItems(self.env.DB, game, players),
       markSeen: (game, players, items) => markSeen(self.env.DB, game, players, items),
       voteItem: (game, player, item, vote) => voteItem(self.env.DB, game, player, item, vote),
+      trustRounds: async () => (await self.env.DB.prepare('SELECT * FROM trust_rounds ORDER BY rule').all<TrustRound>()).results,
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {

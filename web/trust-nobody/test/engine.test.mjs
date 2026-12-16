@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { deal, rides, settle, counts } from '../js/engine.js';
+
+const db = new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('../../../migrations/0012_trust_nobody.sql', import.meta.url), 'utf8'));
+const rows = db.prepare('SELECT * FROM trust_rounds').all();
+const deck = deal(rows, () => 0.4);
+assert.equal(deck[0].rule, 'normal');
+assert.equal(new Set(deck.map(r => r.rule)).size, 8);
+assert.throws(() => deal([], Math.random));
+const routes = rule => rides(rows.find(r => r.rule === rule), 6, () => 0);
+const crew = [1, 1, 2, 3, 3, 0].map((pick, i) => ({ pick, score: i, report: 1 }));
+const play = rule => settle(rule, routes(rule), crew);
+assert.deepEqual(counts(crew), [2, 1, 2]);
+assert.deepEqual(play('normal'), [0, 0, 6, 3, 3, 0]);
+assert.deepEqual(play('pairs'), [9, 9, 0, 5, 5, 0]);
+assert.deepEqual(play('snitch'), [4, 4, 9, 7, 7, 0]);
+assert.equal(routes('jackpot')[0].cash, 24);
+assert.equal(routes('raid')[0].seats, 0);
+assert.deepEqual(play('risk'), [0, -1, 8, 5, 5, 0]);
+crew[4].score = 20;
+assert.deepEqual(play('leader'), [0, 0, 6, 6, 3, 0]);
+db.close();

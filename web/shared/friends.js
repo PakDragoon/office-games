@@ -23,6 +23,7 @@ const GAME_NAMES = {
   'pin-drop': 'Pin Drop',
   ludo: 'Ludo',
   lowball: 'Lowball',
+  'trust-nobody': 'Trust Nobody',
   'wordwich': 'Wordwich',
   'back-to-school': 'Back to School',
 };

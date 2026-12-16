@@ -1,6 +1,9 @@
 # Handoff: Office Games
 
-Updated Dec 15, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 16, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 16** · Trust Nobody (§27) adds an eight-round getaway game for 4–8 players. Every new game's dataset goes in D1 from now on (§2).
+- **Game idea · meme sounds.** Play a short sound and show three images. Players pick the matching meme before time runs out. Source matched clips and images, verify reuse rights, and store the pairings and credits in D1. Keep answers on the server until reveal.
 
 **Dec 15, later** · **Badges:** The Liar lost its NEW MODE pill on the games page, and the Numbers announcement on its home screen (`.news-note`) and the NEW chip on the lobby's Numbers button were removed (the `.news-note` / `.new-chip` styles stay in `web/the-liar/style.css` for the next announcement). Lowball lost NEW and keeps BETA. The Liar's card still sits near the top; move it back after Rotten if wanted.
 - **Bundle size:** 2,835 KiB gzip of the 3 MiB (3,072 KiB) free-plan limit, so **about 237 KiB is left** (measured with `npx wrangler deploy --dry-run`). Big new data goes to D1, like Back to School's questions (§26), not into the Worker.
@@ -51,6 +54,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Trust Nobody** (BETA) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
 | **Back to School** (BETA, Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
 | **Wordwich** (BETA, Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
 | **Ludo** (BETA, live Nov 19) | [/ludo/](https://play.orcavalley.com/ludo/) | 2–4 (or 2 vs 2, + watchers) |
@@ -115,7 +119,7 @@ These rules apply to **every** change in any game. Follow them so nothing drifts
 
 **Adding a feature to a room game:** engine.js (rules) → `server/src/games/<game>.ts` (state, messages, view) → `web/<game>/js/app.js` (UI and `toHost` calls) → server test in `server/test/` → engine test → browser round → push.
 
-**Adding a new game:** copy the shape of a recent one: `web/<game>/` (index.html, style.css, js/engine.js, js/app.js using `createRoomLink`, js/cloud.js re-exporting `web/shared/cloud.js`), a module in `server/src/games/<game>.ts` extending `SeatRoom`, register it in `server/src/games/index.ts`, add a card to `web/index.html`. Word lists go in `web/<game>/words/*.txt`, sorted with `LC_ALL=C sort`, imported as text.
+**Adding a new game:** copy the shape of a recent one: `web/<game>/` (index.html, style.css, js/engine.js, js/app.js using `createRoomLink`, js/cloud.js re-exporting `web/shared/cloud.js`), a module in `server/src/games/<game>.ts` extending `SeatRoom`, register it in `server/src/games/index.ts`, add a card to `web/index.html`. **Every new game's dataset goes in D1.** Seed it through versioned SQL migrations and read it on the server. Keep datasets out of the Worker bundle and browser. Existing games can keep their current data sources.
 
 ---
 
@@ -814,3 +818,9 @@ School questions adults should know but often don't. `/back-to-school/`, game id
 
 **Tests.** Engine `web/back-to-school/test/engine.test.mjs` (8: settings, subjects, settle incl. cheat sheet, detention, letters/report card/share text, places, question picking, and the bank: source checks pass and the committed seeds match). Server `server/test/back-to-school.test.ts` (7: a full 2-player game from D1 with no answers leaking, detention, cheat-sheet rules, timeouts, practice, seen_items + new questions next game + votes, host-only settings). Test clients are paced at 100 ms per message to stay under the rate limit. Browser round on `npm run dev`: 2 players to the report cards (laptop 1280 light + iPhone 13 dark), cheat sheet, detention, 👍, share text; games page at 1280 and 375 (every card has its Play button, no sideways scroll). Still open: a real-people round (then drop BETA), a look at the 👍/👎 tally after a week (`SELECT item, SUM(vote) FROM item_votes WHERE game = 'back-to-school' GROUP BY item ORDER BY 2`), and a daily (10 questions, Grade 1 → 6, same for everyone) for the Today's dailies row: the D1 bank, `E.reportCard` and `E.shareText` are ready for it.
 
+
+## 27. Trust Nobody
+
+The server loads the round titles, hints and payouts from D1 (`trust_rounds`, migration 0012) once per match. Round one is standard. Seven different specials follow in random order. The server keeps the deck and individual picks private. Chat is open to players during the 30-second discussion. Players have 10 seconds to lock in. Missing a pick pays nothing. Last second adds an 8-second chance to change after anonymous counts. The reveal lasts 7 seconds. The richest players share first place. Scores are in thousands.
+
+Room logic lives in `server/src/games/trust-nobody.ts`. Rules and scoring live in `web/trust-nobody/js/engine.js`. The home page and catalogue share `wordmark.css` and `mask.svg`. Apply local D1 migrations before playing.
