@@ -2,8 +2,9 @@
 
 Updated Dec 16, 2026 · Hassan Ali (PakDragoon)
 
+**Dec 16 · Guess That Brainrot** (§28) adds a ten-round sound quiz with three pictures per clip. The deck includes Pakistani, Indian and global viral clips. The media import is separate from the public repository.
+
 **Dec 16** · Trust Nobody (§27) adds an eight-round getaway game for 4–8 players. Every new game's dataset goes in D1 from now on (§2).
-- **Game idea · meme sounds.** Play a short sound and show three images. Players pick the matching meme before time runs out. Source matched clips and images, verify reuse rights, and store the pairings and credits in D1. Keep answers on the server until reveal.
 
 **Dec 15, later** · **Badges:** The Liar lost its NEW MODE pill on the games page, and the Numbers announcement on its home screen (`.news-note`) and the NEW chip on the lobby's Numbers button were removed (the `.news-note` / `.new-chip` styles stay in `web/the-liar/style.css` for the next announcement). Lowball lost NEW and keeps BETA. The Liar's card still sits near the top; move it back after Rotten if wanted.
 - **Bundle size:** 2,835 KiB gzip of the 3 MiB (3,072 KiB) free-plan limit, so **about 237 KiB is left** (measured with `npx wrangler deploy --dry-run`). Big new data goes to D1, like Back to School's questions (§26), not into the Worker.
@@ -54,6 +55,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Guess That Brainrot** (review) | [/guess-that-brainrot/](/guess-that-brainrot/) | 2–8 |
 | **Trust Nobody** (BETA) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
 | **Back to School** (BETA, Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
 | **Wordwich** (BETA, Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
@@ -824,3 +826,11 @@ School questions adults should know but often don't. `/back-to-school/`, game id
 The server loads the round titles, hints and payouts from D1 (`trust_rounds`, migration 0012) once per match. Round one is standard. Seven different specials follow in random order. The server keeps the deck and individual picks private. Chat is open to players during the 30-second discussion. Players have 10 seconds to lock in. Missing a pick pays nothing. Last second adds an 8-second chance to change after anonymous counts. The reveal lasts 7 seconds. The richest players share first place. Scores are in thousands.
 
 Room logic lives in `server/src/games/trust-nobody.ts`. Rules and scoring live in `web/trust-nobody/js/engine.js`. The home page and catalogue share `wordmark.css` and `mask.svg`. Apply local D1 migrations before playing.
+
+## 28. Guess That Brainrot
+
+Two to eight players hear a short clip and pick one of three stills. The room sends a two-second ready phase, eight seconds to pick and a 3.5-second reveal. First valid pick locks. A correct answer earns 500 points plus up to 500 for time remaining. Scores and the answer stay hidden until reveal. The next match favours clips the room just missed out on. Both the server and client use `web/guess-that-brainrot/js/engine.js`.
+
+Migration 0013 seeds 20 pairings, alt text and sources in D1. The 40 media records are kept in a separate review import. For local play, run the D1 migrations and then `npx wrangler d1 execute office-games --local --file=Brainrot-Media.sql`. Do not commit that import. The two pack routes under `/api/guess-that-brainrot/` serve base64 MP3 and WebP data keyed by independent SHA-256 prefixes. Pack order is independent of the matching pairs.
+
+Before public release, confirm reuse permissions or replace uncleared clips and stills, and provision the matching media rows in D1. The source links document provenance only. An empty media table prevents players entering a room.

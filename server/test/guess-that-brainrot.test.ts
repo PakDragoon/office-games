@@ -1,0 +1,43 @@
+import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
+import { describe, expect, it } from 'vitest';
+import { playersOf, room } from './helpers';
+
+const GAME = 'guess-that-brainrot';
+const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(GAME + ':' + code));
+const inside = <T>(code: string, fn: (r: Inner) => T) => runInDurableObject(stub(code), (o) => fn(o as unknown as Inner));
+/** Fire one of the room's timers now. */
+async function fire(code: string, name: string) {
+  await inside(code, (i) => { i.timers[name] = Date.now() - 1; });
+  await runDurableObjectAlarm(stub(code));
+}
+interface Inner { timers: Record<string, number> }
+
+describe('Guess That Brainrot', () => {
+  it('keeps answers private until reveal, locks the first valid pick and times out late players', async () => {
+    const { clients, code } = await room(GAME, ['Ann', 'Bob']);
+    const [a, b] = clients;
+    a.send({ t: 'begin' });
+    const start = await a.state(s => s.status === 'ready');
+    expect(start).not.toHaveProperty('choices');
+    expect(start).not.toHaveProperty('deck');
+    await fire(code, 'phase');
+    const pick = await a.state(s => s.status === 'pick');
+    expect(pick.choices).toHaveLength(3);
+    expect(pick).not.toHaveProperty('correct');
+    expect(pick).not.toHaveProperty('label');
+    const move = { t: 'pick', game: start.game, round: 1 };
+    a.send({ ...move, index: 2, round: 0 });
+    a.send({ ...move, index: -1 });
+    a.send({ ...move, index: 1 });
+    a.send({ ...move, index: 0 });
+    const hidden = await b.state(s => playersOf(s).some(p => p.locked));
+    expect(playersOf(hidden)[0]).toMatchObject({ score: 0, hits: 0 });
+    expect(playersOf(hidden)[0]).not.toHaveProperty('pick');
+    expect(playersOf(hidden)[0]).not.toHaveProperty('gain');
+    await fire(code, 'phase');
+    const result = await a.state(s => s.status === 'reveal');
+    expect(playersOf(result).map(p => p.pick)).toEqual([1, -1]);
+    expect(playersOf(result)[1].score).toBe(0);
+    expect([0, 1, 2]).toContain(result.correct);
+  });
+});
