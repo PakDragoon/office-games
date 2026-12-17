@@ -2,6 +2,8 @@
 
 Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
 
+**Dec 17 · Game cards** Removed NEW and BETA from Back to School (§26) and Wordwich (§25). All other badges are unchanged.
+
 **Dec 17, later · Guess That Brainrot** (§28) now has 300 pairings. CI syncs approved media after migrations. Configure the private source before merging.
 
 **Dec 17 · Guess That Brainrot** (§28) adds Hard Mode to both Mixed and Cats only. Each picture gets the same close-up whenever it appears. Full pictures return at reveal. D1 stores the framing and similar alternatives for each clip.
@@ -17,9 +19,9 @@ Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
 - **Dataset expansion round (planned):** current sizes are The Liar 2,208 words in 35 categories (Landmarks 20, Garden 24, Street 26, Desi home 21 are the thinnest) + 1,000 Numbers questions; Fast Fingers 118 passages; Forehead 1,545 cards; A to Zap 10,846 answers; Pecking Order 251 rounds (1,768 items); Pin Drop 555 world + 300 Pakistan; The Secret Sauce 296 rules; Lettuce Party 1,590 answers + 807 Hot & Cold targets; Rotten 8,669 letter prompts; Wordwich 396 / 370 / 334 / 303 pairs (3+ / 4+ / 5+ / 6+); Back to School 2,099 questions (D1). Most worth growing: Fast Fingers, The Liar's four small categories, Pin Drop Pakistan, Pecking Order.
 - **The Secret Sauce** is live on the games page but has no section in this handoff yet.
 
-**Dec 15** · New game **Back to School** (§26), first in the games grid, NEW + BETA. School trivia, Grades 1–6 in Maths, Science, Geography, English and History; pick a grade per question, bet its points, report card at the end. Its **2,099 questions live in D1** (`school_questions`, migrations `0006`–`0011`, built by `scripts/build-back-to-school.mjs` from `server/src/data/back-to-school/*.txt`), not in the Worker bundle (2,837 KiB gzip after, +9 KiB). Remembers questions per player and crew in `seen_items` and takes 👍/👎 like Numbers (§11).
+**Dec 15** · New game **Back to School** (§26) launched at the top of the games grid. School trivia, Grades 1–6 in Maths, Science, Geography, English and History; pick a grade per question, bet its points, report card at the end. Its **2,099 questions live in D1** (`school_questions`, migrations `0006`–`0011`, built by `scripts/build-back-to-school.mjs` from `server/src/data/back-to-school/*.txt`), not in the Worker bundle (2,837 KiB gzip after, +9 KiB). Remembers questions per player and crew in `seen_items` and takes 👍/👎 like Numbers (§11).
 
-**Dec 14** · **Wordwich** (§25) is first in the games grid and marked NEW + BETA. Its game page and card share a wordmark that highlights the first and last letters. Wordwich’s home navigation uses the same corner layout as the other games and its Friends button follows the light and dark themes. Pecking Order and Pin Drop lost their NEW and BETA badges. See [#44](https://github.com/PakDragoon/office-games/pull/44), [#45](https://github.com/PakDragoon/office-games/pull/45) and [#46](https://github.com/PakDragoon/office-games/pull/46).
+**Dec 14** · **Wordwich** (§25) launched at the top of the games grid. Its game page and card share a wordmark that highlights the first and last letters. Wordwich’s home navigation uses the same corner layout as the other games and its Friends button follows the light and dark themes. Pecking Order and Pin Drop lost their NEW and BETA badges. See [#44](https://github.com/PakDragoon/office-games/pull/44), [#45](https://github.com/PakDragoon/office-games/pull/45) and [#46](https://github.com/PakDragoon/office-games/pull/46).
 
 **Dec 10** · Numbers remembers questions per **crew** too; 80 % new questions, 20 % the least recently seen; when all are seen, oldest first. §11.
 
@@ -61,8 +63,8 @@ The migration summary is in §3 and the current server architecture is in §5.
 | **Games page** | [/](https://play.orcavalley.com/) | – |
 | **Guess That Brainrot** (review) | [/guess-that-brainrot/](/guess-that-brainrot/) | 2–8 |
 | **Trust Nobody** (BETA) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
-| **Back to School** (BETA, Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
-| **Wordwich** (BETA, Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
+| **Back to School** (Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
+| **Wordwich** (Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
 | **Ludo** (BETA, live Nov 19) | [/ludo/](https://play.orcavalley.com/ludo/) | 2–4 (or 2 vs 2, + watchers) |
 | **Alzheimer’s** (BETA, Nov 17) | [/alzheimers/](https://play.orcavalley.com/alzheimers/) | 2–8 |
 | **Forehead** | [/forehead/](https://play.orcavalley.com/forehead/) | 2–8 |
@@ -789,7 +791,7 @@ A place pops up ("Eiffel Tower", "Karachi", "K2"); everyone spins a 3D globe, ta
 
 Tests: `web/pin-drop/test/engine.test.mjs` (7: haversine against known city pairs, scoring curves for both maps, pin cleaning, place picking, data checks: ≥ 550 / ≥ 300 rows, valid lat/lng, Pakistan rows inside Pakistan's box, no duplicate names), `server/test/pin-drop.test.ts` (5: full Pakistan game to the podium, no coordinates in any view before the reveal, others' pins hidden, timeout with no pin / unlocked pin, a player leaving and host hand-over, host-only settings, latecomers watch). Browser rounds: 3 Playwright browsers (laptop light, Pixel 7 dark with real taps, laptop dark), full games in both modes and one with reduced motion. Still open: a real-people round on real phones. The BETA badge was removed Dec 14.
 
-## 25. Wordwich (Dec 14, BETA)
+## 25. Wordwich (Dec 14)
 
 A 2–8 player word race at `/wordwich/`. The first valid word the server receives that matches both end letters and the minimum length scores a point. Hosts can set the round timer to Off, 15, 30 or 60 seconds, the minimum word length to 3–6 letters, and the win target to 3, 5 or 7 points. Defaults are 15 seconds, 3 letters and first to 5. If everyone active passes or time runs out, the game shows example answers and awards no point.
 
@@ -801,7 +803,7 @@ A 2–8 player word race at `/wordwich/`. The first valid word the server receiv
 
 **Verification.** Engine tests live in `web/wordwich/test/engine.test.mjs`, room tests in `server/test/wordwich.test.ts`. The release passed 447 server tests and a two-player browser round. Follow-up browser checks covered the card, wordmark, navigation alignment and Friends contrast at desktop and mobile widths.
 
-## 26. Back to School (Dec 15, BETA)
+## 26. Back to School (Dec 15)
 
 School questions adults should know but often don't. `/back-to-school/`, game id `back-to-school`, 1–8 players (one player = practice; the home screen's **Practise on your own** hosts a private room and starts it at once). Server `server/src/games/back-to-school.ts`, rules `web/back-to-school/js/engine.js`, page `web/back-to-school/js/app.js`. `?debug` → `window.__backtoschool` (`S`: state, selfId; `link`). An original game in the quiz-show genre: don't borrow any TV show's name, wording, lifelines, ladder or look.
 
@@ -822,7 +824,7 @@ School questions adults should know but often don't. `/back-to-school/`, game id
 
 **Page.** Greyish paper look; pencil-yellow grade chips; light and dark. Answers are a 2 × 2 grid (one column on phones); grades 6 in a row (3 × 2 on phones). Card on the games page: the shared wordmark with the slow loop.
 
-**Tests.** Engine `web/back-to-school/test/engine.test.mjs` (8: settings, subjects, settle incl. cheat sheet, detention, letters/report card/share text, places, question picking, and the bank: source checks pass and the committed seeds match). Server `server/test/back-to-school.test.ts` (7: a full 2-player game from D1 with no answers leaking, detention, cheat-sheet rules, timeouts, practice, seen_items + new questions next game + votes, host-only settings). Test clients are paced at 100 ms per message to stay under the rate limit. Browser round on `npm run dev`: 2 players to the report cards (laptop 1280 light + iPhone 13 dark), cheat sheet, detention, 👍, share text; games page at 1280 and 375 (every card has its Play button, no sideways scroll). Still open: a real-people round (then drop BETA), a look at the 👍/👎 tally after a week (`SELECT item, SUM(vote) FROM item_votes WHERE game = 'back-to-school' GROUP BY item ORDER BY 2`), and a daily (10 questions, Grade 1 → 6, same for everyone) for the Today's dailies row: the D1 bank, `E.reportCard` and `E.shareText` are ready for it.
+**Tests.** Engine `web/back-to-school/test/engine.test.mjs` (8: settings, subjects, settle incl. cheat sheet, detention, letters/report card/share text, places, question picking, and the bank: source checks pass and the committed seeds match). Server `server/test/back-to-school.test.ts` (7: a full 2-player game from D1 with no answers leaking, detention, cheat-sheet rules, timeouts, practice, seen_items + new questions next game + votes, host-only settings). Test clients are paced at 100 ms per message to stay under the rate limit. Browser round on `npm run dev`: 2 players to the report cards (laptop 1280 light + iPhone 13 dark), cheat sheet, detention, 👍, share text; games page at 1280 and 375 (every card has its Play button, no sideways scroll). Still open: a real-people round, a look at the 👍/👎 tally after a week (`SELECT item, SUM(vote) FROM item_votes WHERE game = 'back-to-school' GROUP BY item ORDER BY 2`), and a daily (10 questions, Grade 1 → 6, same for everyone) for the Today's dailies row: the D1 bank, `E.reportCard` and `E.shareText` are ready for it.
 
 
 ## 27. Trust Nobody
