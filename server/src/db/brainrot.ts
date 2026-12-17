@@ -1,15 +1,15 @@
-// Return one unordered-by-question media pack, without sending any clip-to-picture links.
-export async function brainrotPack(db: D1Database, kind: 'sounds' | 'photos'): Promise<Response> {
+// A content hash addresses one binary asset. Never send a catalogue of answer pairs.
+export async function brainrotMedia(db: D1Database, kind: 'sounds' | 'photos', id: string): Promise<Response> {
+  if (!/^[a-f0-9]{16}$/.test(id)) return new Response(null, { status: 404 });
   const field = kind === 'sounds' ? 'clip' : 'photo';
-  const row = await db.prepare(`
-    SELECT json_group_object(id, data) AS payload, COUNT(*) AS n FROM (
-      SELECT id, data FROM brainrot_media
-      JOIN brainrot_clips ON id = ${field}
-      WHERE kind = ? AND active = 1 ORDER BY id
-    )
-  `).bind(kind).first<{ payload: string; n: number }>();
-  if (!row?.n) return new Response('No media available', { status: 503 });
-  return new Response(row.payload, { headers: {
-    'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300',
+  const data = await db.prepare(`
+    SELECT m.data FROM brainrot_media m JOIN brainrot_clips c ON c.${field} = m.id
+    WHERE m.id = ? AND m.kind = ? AND c.active = 1
+  `).bind(id, kind).first<string>('data');
+  if (!data) return new Response(null, { status: 404 });
+  return new Response(Uint8Array.from(atob(data), c => c.charCodeAt(0)), { headers: {
+    'Content-Type': kind === 'sounds' ? 'audio/mpeg' : 'image/webp',
+    'Cache-Control': 'public, max-age=86400, immutable',
+    'X-Content-Type-Options': 'nosniff',
   } });
 }

@@ -78,7 +78,7 @@ class BrainrotRoom extends SeatRoom<Player, Room> {
   private cancel() {
     this.ctx.clearTimer('phase');
     this.room.status = 'lobby';
-    this.toHost({ t: 'toast', text: 'Couldn’t start. Check the players and try again.' });
+    this.toHost({ t: 'toast', text: 'Couldn’t start. Check that two players and enough clips are available.' });
     this.broadcast();
   }
 
@@ -150,6 +150,7 @@ class BrainrotRoom extends SeatRoom<Player, Room> {
       crew: r.crew, crewStatus: r.crewStatus, round: r.round, rounds: E.ROUNDS,
       endsIn: Math.max(0, r.endsAt - this.ctx.now()),
       ...(r.status === 'ready' || picking || reveal ? { clip: row.clip } : {}),
+      ...(r.status === 'ready' ? { preload: row.choices.map(c => c.photo) } : {}),
       ...(picking || reveal ? { choices: row.choices } : {}),
       ...(reveal ? { correct: row.correct, label: row.label } : {}),
       players: r.players.map(p => ({

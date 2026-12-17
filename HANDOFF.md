@@ -2,6 +2,8 @@
 
 Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
 
+**Dec 17, later · Guess That Brainrot** (§28) now has 300 pairings. CI syncs approved media after migrations. Configure the private source before merging.
+
 **Dec 17 · Guess That Brainrot** (§28) adds Hard Mode to both Mixed and Cats only. Each picture gets the same close-up whenever it appears. Full pictures return at reveal. D1 stores the framing and similar alternatives for each clip.
 
 **Dec 16 · Guess That Brainrot** (§28) adds a ten-round sound quiz with three pictures per clip. The deck includes Pakistani, Indian and global viral clips plus cat memes. The media import is separate from the public repository.
@@ -831,8 +833,18 @@ Room logic lives in `server/src/games/trust-nobody.ts`. Rules and scoring live i
 
 ## 28. Guess That Brainrot
 
-Two to eight players hear a short clip and pick one of three stills. The room sends a two-second ready phase, eight seconds to pick and a 3.5-second reveal. First valid pick locks. A correct answer earns 500 points plus up to 500 for time remaining. Scores and the answer stay hidden until reveal. Mixed matches draw two Pakistani, three Indian, three global and two cat clips. Hosts can switch to Cats only in the lobby. Every cat question shows three cats. The room prioritizes unseen clips and recycles the least recently dealt ones first. Both the server and client use `web/guess-that-brainrot/js/engine.js`.
+Two to eight players hear a short clip and pick one of three stills. The room sends a two-second ready phase, eight seconds to pick and a 3.5-second reveal. First valid pick locks. A correct answer earns 500 points plus up to 500 for time remaining. Scores and the answer stay hidden until reveal. Mixed matches draw four South Asian, four global and two cat clips. Pakistani clips are spread through the South Asian rotation. Hosts can switch to Cats only in the lobby. Every cat question shows three cats. The room prioritizes unseen clips and recycles the least recently dealt ones first. Both the server and client use `web/guess-that-brainrot/js/engine.js`.
 
-Migrations 0013 through 0015 seed 72 pairings including 17 cats, with alt text and source links in D1. The 144 media records are kept in a separate review import. For local play, run the D1 migrations and then `npx wrangler d1 execute office-games --local --file=Brainrot-Media-v3.sql`. Do not commit that import. The two pack routes under `/api/guess-that-brainrot/` serve base64 MP3 and WebP data keyed by independent SHA-256 prefixes. Pack order is independent of the matching pairs.
+Migrations 0013 through 0016 seed 300 pairings with alt text, similar alternatives, framing and source links in D1. The deck contains 11 Pakistani, 109 Indian, 120 global and 60 cat clips. A room playing one mode gets 30 Mixed matches or six Cats only matches before an answer repeats. The modes share cat history. Wrong options may reappear. A new room starts fresh.
 
-Before public release, confirm reuse permissions or replace uncleared clips and stills, and provision the matching media rows in D1. The source links document provenance only. An empty media table prevents players entering a room.
+Only active pairs with both media rows are playable. The ready phase sends the sound ID and three photo IDs. The browser preloads those four binary assets from `/api/guess-that-brainrot/{sounds|photos}/{id}`. Hash-based URLs are cacheable for a day. The client keeps at most ten decoded sounds.
+
+### Media deployment
+
+The private `Brainrot-Media-v4.json` review file maps each 16-character SHA-256 prefix to base64 MP3 or WebP data. Keep this file and the offline HTML out of git. Source links record provenance only. Confirm reuse permissions or replace uncleared media before release.
+
+For local play, run `npx wrangler d1 migrations apply office-games --local` then `node scripts/brainrot-media.mjs --local /path/to/Brainrot-Media-v4.json`. The importer checks every missing entry against D1 before writing and skips existing IDs. It accepts data only and generates its own SQL.
+
+Before the first production deploy, put the approved JSON at a private HTTPS download URL accessible to Actions. Save the direct URL as the repository Actions secret `BRAINROT_MEDIA_URL`. The URL must return JSON without a login page. Replace expired signed URLs before adding clips. The main deployment applies migrations, checks D1 inventory, fetches the file only if assets are missing, verifies the import and deploys the Worker. A missing or invalid source with outstanding assets stops deployment. Fix the source and rerun the failed job. Pull requests never fetch private media.
+
+For updates, publish the expanded JSON to that location before merging the matching catalogue migration. Keep the old keys available until the rollout completes. Each new asset needs a new hash. No separate production SQL import is required.

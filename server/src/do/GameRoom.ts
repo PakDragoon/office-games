@@ -291,7 +291,13 @@ export class GameRoom extends DurableObject<Env> {
       markSeen: (game, players, items) => markSeen(self.env.DB, game, players, items),
       voteItem: (game, player, item, vote) => voteItem(self.env.DB, game, player, item, vote),
       trustRounds: async () => (await self.env.DB.prepare('SELECT * FROM trust_rounds ORDER BY rule').all<TrustRound>()).results,
-      brainrotClips: async () => (await self.env.DB.prepare('SELECT cat, region, photo, alt, clip, label, rivals, focus FROM brainrot_clips WHERE active = 1 ORDER BY clip').all<BrainrotClip>()).results,
+      brainrotClips: async () => (await self.env.DB.prepare(`
+        SELECT cat, region, photo, alt, clip, label, rivals, focus
+        FROM brainrot_clips c
+        JOIN brainrot_media s ON s.id = c.clip AND s.kind = 'sounds'
+        JOIN brainrot_media p ON p.id = c.photo AND p.kind = 'photos'
+        WHERE c.active = 1 ORDER BY c.clip
+      `).all<BrainrotClip>()).results,
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {

@@ -1,3 +1,8 @@
 node_modules/
 .wrangler/
 .dev.vars
+
+# Private quiz media and generated review files
+Brainrot-Media-*.json
+Brainrot-Media*.sql
+Guess-That-Brainrot*.html

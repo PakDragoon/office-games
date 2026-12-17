@@ -62,12 +62,6 @@ function goHome(error = '') {
 }
 
 function setName() {
-  if (!media) {
-    write('home-error', 'Loading clips…');
-    prepare().then(() => write('home-error', 'Clips ready. Try again.'))
-      .catch(() => write('home-error', 'The clip library is unavailable. Try again later.'));
-    return false;
-  }
   playerName = $('name-input').value.trim();
   if (!playerName) {
     write('home-error', 'Enter a name to play.');
@@ -188,21 +182,10 @@ if (invite && /^[A-Z]{4}$/.test(invite)) {
 }
 
 
-// Load media up front. The server keeps the pairings private.
-let context, output, current, pending, media, playToken = 0;
+// The ready phase fetches only this round. Content-addressed URLs use the browser cache.
+let context, output, current, playToken = 0;
 const decoded = new Map();
-async function pack(name) {
-  const response = await fetch('/api/' + GAME + '/' + name + '?pack=3');
-  if (!response.ok) throw Error('Media unavailable');
-  return response.json();
-}
-function prepare() {
-  return pending ??= Promise.all([pack('sounds'), pack('photos')]).then(([sounds, photos]) => {
-    media = { sounds, photos };
-    return media;
-  }).catch(error => { pending = null; throw error; });
-}
-prepare().catch(() => toast('Media didn’t load. Tap Test sound to retry.'));
+const mediaUrl = (kind, id) => '/api/' + GAME + '/' + kind + '/' + id;
 
 function enableSound() {
   if (!context) {
@@ -228,18 +211,21 @@ $('test-audio').onclick = () => {
   tone.frequency.value = 660;
   tone.start();
   tone.stop(context.currentTime + .4);
-  prepare().catch(() => toast('Couldn’t load the clips. Check your connection.'));
 };
 function stopSound() {
   playToken++;
   if (current) current.stop();
   current = null;
 }
-async function buffer(key) {
-  const { sounds } = await prepare();
+function buffer(key) {
   if (!decoded.has(key)) {
-    const bytes = Uint8Array.from(atob(sounds[key]), c => c.charCodeAt(0));
-    decoded.set(key, context.decodeAudioData(bytes.buffer));
+    if (decoded.size >= E.ROUNDS) decoded.delete(decoded.keys().next().value);
+    const loading = fetch(mediaUrl('sounds', key)).then(async response => {
+      if (!response.ok) throw Error('Audio unavailable');
+      return context.decodeAudioData(await response.arrayBuffer());
+    });
+    decoded.set(key, loading);
+    loading.catch(() => { if (decoded.get(key) === loading) decoded.delete(key); });
   }
   return decoded.get(key);
 }
@@ -289,15 +275,10 @@ function renderChoices() {
     $('choices').replaceChildren(...[1, 2, 3].map(() => make('div', 'answer waiting', '?')));
     return;
   }
-  if (!media) {
-    prepare().then(() => { if (state?.choices === choices) renderChoices(); })
-      .catch(() => toast('Couldn’t load pictures. Refresh to reconnect.'));
-    return;
-  }
   const cards = choices.map(({ photo, alt, focus }, i) => {
     const button = make('button', 'answer');
     const img = make('img');
-    img.src = 'data:image/webp;base64,' + media.photos[photo];
+    img.src = mediaUrl('photos', photo);
     img.alt = alt;
     if (!reveal) framePicture(img, focus);
     const correct = reveal && i === state.correct;
@@ -360,6 +341,7 @@ function render(changed) {
   if (changed && ready) {
     write('replay', 'Get ready');
     enableSound();
+    for (const photo of state.preload ?? []) new Image().src = mediaUrl('photos', photo);
     buffer(state.clip).catch(() => {});
   }
   if (changed && status === 'pick') listen();

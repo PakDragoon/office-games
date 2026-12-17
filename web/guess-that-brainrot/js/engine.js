@@ -13,18 +13,29 @@ function draw(items, count, random) {
 // Previous keys run oldest to newest. Shuffle unseen clips before recycling old ones.
 export function deal(rows, previous, random, catsOnly = false, hard = false) {
   const rank = new Map(previous.map((key, index) => [key, index]));
-  const pools = [
-    [rows.filter(r => r.cat), catsOnly ? ROUNDS : 2],
-    [rows.filter(r => !r.cat && r.region === 'PK'), 2],
-    [rows.filter(r => !r.cat && r.region === 'IN'), 3],
-    [rows.filter(r => !r.cat && r.region === 'WW'), 3],
-  ];
-  const selected = [];
-  for (const [pool, count] of (catsOnly ? pools.slice(0, 1) : pools)) {
+  const cats = rows.filter(r => r.cat);
+  const desi = rows.filter(r => !r.cat && r.region !== 'WW');
+  const global = rows.filter(r => !r.cat && r.region === 'WW');
+  function oldest(pool, count) {
     if (pool.length < count) throw Error('Not enough clips for this deck');
-    const ordered = draw(pool, pool.length, random).sort((a, b) =>
-      (rank.get(a.clip) ?? -1) - (rank.get(b.clip) ?? -1));
-    selected.push(...ordered.slice(0, count));
+    return draw(pool, pool.length, random).sort((a, b) =>
+      (rank.get(a.clip) ?? -1) - (rank.get(b.clip) ?? -1)).slice(0, count);
+  }
+  const selected = oldest(cats, catsOnly ? ROUNDS : 2);
+  if (!catsOnly) {
+    // Spread Pakistani clips across the cycle instead of exhausting them in the first few games.
+    const pk = desi.filter(r => r.region === 'PK');
+    const india = desi.filter(r => r.region === 'IN');
+    const seen = desi.filter(r => rank.has(r.clip)).length;
+    if (seen < desi.length) {
+      const target = Math.ceil(Math.min(seen + 4, desi.length) * pk.length / desi.length);
+      const count = Math.max(4 - india.length, Math.min(4, pk.length,
+        Math.max(0, target - pk.filter(r => rank.has(r.clip)).length)));
+      selected.push(...oldest(pk, count), ...oldest(india, 4 - count));
+    } else {
+      selected.push(...oldest(desi, 4));
+    }
+    selected.push(...oldest(global, 4));
   }
   return draw(selected, ROUNDS, random).map(answer => {
     // A meow should never give away the answer just because only one picture is a cat.
@@ -46,7 +57,7 @@ export function deal(rows, previous, random, catsOnly = false, hard = false) {
 
 export function remember(previous, deck) {
   const current = deck.map(q => q.clip);
-  return [...previous.filter(key => !current.includes(key)), ...current].slice(-100);
+  return [...previous.filter(key => !current.includes(key)), ...current];
 }
 
 export function points(remaining) {

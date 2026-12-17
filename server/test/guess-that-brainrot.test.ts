@@ -1,5 +1,5 @@
-import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { SELF, env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { playersOf, room } from './helpers';
 
 const GAME = 'guess-that-brainrot';
@@ -13,6 +13,26 @@ async function fire(code: string, name: string) {
 interface Inner { timers: Record<string, number> }
 
 describe('Guess That Brainrot', () => {
+  beforeEach(async () => {
+    await env.DB.prepare(`INSERT OR REPLACE INTO brainrot_media(id,kind,data)
+      SELECT clip, 'sounds', 'YWJj' FROM brainrot_clips
+      UNION ALL SELECT photo, 'photos', 'ZGVm' FROM brainrot_clips`).run();
+  });
+
+  it('serves one active binary asset by kind and rejects unmatched IDs', async () => {
+    const row = await env.DB.prepare('SELECT clip, photo FROM brainrot_clips LIMIT 1').first<{ clip: string; photo: string }>();
+    const get = (path: string) => SELF.fetch('https://play.test/api/' + GAME + '/' + path);
+    const audio = await get('sounds/' + row!.clip);
+    expect(audio.headers.get('Content-Type')).toBe('audio/mpeg');
+    expect(audio.headers.get('Cache-Control')).toContain('immutable');
+    expect(await audio.text()).toBe('abc');
+    expect(await (await get('photos/' + row!.photo)).text()).toBe('def');
+    expect((await get('photos/' + row!.clip)).status).toBe(404);
+    expect((await get('sounds/invalid')).status).toBe(404);
+    await env.DB.prepare('UPDATE brainrot_clips SET active = 0 WHERE clip = ?').bind(row!.clip).run();
+    expect((await get('sounds/' + row!.clip)).status).toBe(404);
+  });
+
   it('lets the host select cats in the lobby and keeps the mode fixed during play', async () => {
     const { clients, code } = await room(GAME, ['Ann', 'Bob']);
     const [host, guest] = clients;
@@ -38,6 +58,7 @@ describe('Guess That Brainrot', () => {
     const start = await a.state(s => s.status === 'ready');
     expect(start).not.toHaveProperty('choices');
     expect(start).not.toHaveProperty('deck');
+    expect(start.preload).toHaveLength(3);
     await fire(code, 'phase');
     const pick = await a.state(s => s.status === 'pick');
     expect(pick.choices).toHaveLength(3);

@@ -192,3 +192,5 @@ dialog .how-list b {color:inherit}
  #volume {width:4.5rem}
 }
 .answer img[style] + b {top:auto;left:auto;bottom:.4em;right:.4em}
+.answer {container-type:inline-size}
+.answer b {font-size:clamp(11px,10cqw,20px)}
