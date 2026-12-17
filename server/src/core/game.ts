@@ -111,6 +111,7 @@ export interface RoomCtx {
   /** One player's vote on an item: 1 good, -1 bad, 0 takes it back. */
   voteItem(game: string, player: string, item: string, vote: number): Promise<void>;
   trustRounds(): Promise<TrustRound[]>;
+  brainrotClips(): Promise<BrainrotClip[]>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */
@@ -154,3 +155,5 @@ export interface GameModule {
 export interface TrustRound {
   rule: string; title: string; hint: string; heli: number; car: number; van: number;
 }
+
+export interface BrainrotClip { rivals: string; focus: string; cat: number; region: string; photo: string; alt: string; label: string; clip: string }

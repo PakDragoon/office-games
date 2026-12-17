@@ -1,3 +1,4 @@
+import { brainrotMedia } from './db/brainrot';
 import type { Env } from './env';
 import { GAMES } from './games';
 import { CODE_RE, randomCode } from './core/util';
@@ -75,6 +76,9 @@ async function requestIdentities(request: Request, env: Env) {
 
 async function api(request: Request, env: Env, ctx: ExecutionContext, parts: string[]): Promise<Response> {
   const [, area, a, b] = parts;   // ["api", area, ...]
+  if (area === 'guess-that-brainrot' && (a === 'sounds' || a === 'photos') && parts.length === 4 && request.method === 'GET') {
+    return brainrotMedia(env.DB, a, b);
+  }
   if (area === 'play-counts' && !a && request.method === 'GET') {
     const key = new URL('/api/play-counts', request.url).href;
     const cached = await caches.default.match(key);

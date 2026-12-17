@@ -1,9 +1,14 @@
 # Handoff: Office Games
 
-Updated Dec 16, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 17, later · Guess That Brainrot** (§28) now has 300 pairings. CI syncs approved media after migrations. Configure the private source before merging.
+
+**Dec 17 · Guess That Brainrot** (§28) adds Hard Mode to both Mixed and Cats only. Each picture gets the same close-up whenever it appears. Full pictures return at reveal. D1 stores the framing and similar alternatives for each clip.
+
+**Dec 16 · Guess That Brainrot** (§28) adds a ten-round sound quiz with three pictures per clip. The deck includes Pakistani, Indian and global viral clips plus cat memes. The media import is separate from the public repository.
 
 **Dec 16** · Trust Nobody (§27) adds an eight-round getaway game for 4–8 players. Every new game's dataset goes in D1 from now on (§2).
-- **Game idea · meme sounds.** Play a short sound and show three images. Players pick the matching meme before time runs out. Source matched clips and images, verify reuse rights, and store the pairings and credits in D1. Keep answers on the server until reveal.
 
 **Dec 15, later** · **Badges:** The Liar lost its NEW MODE pill on the games page, and the Numbers announcement on its home screen (`.news-note`) and the NEW chip on the lobby's Numbers button were removed (the `.news-note` / `.new-chip` styles stay in `web/the-liar/style.css` for the next announcement). Lowball lost NEW and keeps BETA. The Liar's card still sits near the top; move it back after Rotten if wanted.
 - **Bundle size:** 2,835 KiB gzip of the 3 MiB (3,072 KiB) free-plan limit, so **about 237 KiB is left** (measured with `npx wrangler deploy --dry-run`). Big new data goes to D1, like Back to School's questions (§26), not into the Worker.
@@ -54,6 +59,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Guess That Brainrot** (review) | [/guess-that-brainrot/](/guess-that-brainrot/) | 2–8 |
 | **Trust Nobody** (BETA) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
 | **Back to School** (BETA, Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
 | **Wordwich** (BETA, Dec 14) | [/wordwich/](https://play.orcavalley.com/wordwich/) | 2–8 |
@@ -824,3 +830,23 @@ School questions adults should know but often don't. `/back-to-school/`, game id
 The server loads the round titles, hints and payouts from D1 (`trust_rounds`, migration 0012) once per match. Round one is standard. Seven different specials follow in random order. The server keeps the deck and individual picks private. Chat is open to players during the 30-second discussion. Players have 10 seconds to lock in. Missing a pick pays nothing. Last second adds an 8-second chance to change after anonymous counts. The reveal lasts 7 seconds. The richest players share first place. Scores are in thousands.
 
 Room logic lives in `server/src/games/trust-nobody.ts`. Rules and scoring live in `web/trust-nobody/js/engine.js`. The home page and catalogue share `wordmark.css` and `mask.svg`. Apply local D1 migrations before playing.
+
+## 28. Guess That Brainrot
+
+Two to eight players hear a short clip and pick one of three stills. The room sends a two-second ready phase, eight seconds to pick and a 3.5-second reveal. First valid pick locks. A correct answer earns 500 points plus up to 500 for time remaining. Scores and the answer stay hidden until reveal. Mixed matches draw four South Asian, four global and two cat clips. Pakistani clips are spread through the South Asian rotation. Hosts can switch to Cats only in the lobby. Every cat question shows three cats. The room prioritizes unseen clips and recycles the least recently dealt ones first. Both the server and client use `web/guess-that-brainrot/js/engine.js`.
+
+Migrations 0013 through 0016 seed 300 pairings with alt text, similar alternatives, framing and source links in D1. The deck contains 11 Pakistani, 109 Indian, 120 global and 60 cat clips. A room playing one mode gets 30 Mixed matches or six Cats only matches before an answer repeats. The modes share cat history. Wrong options may reappear. A new room starts fresh.
+
+Only active pairs with both media rows are playable. The ready phase sends the sound ID and three photo IDs. The browser preloads those four binary assets from `/api/guess-that-brainrot/{sounds|photos}/{id}`. Hash-based URLs are cacheable for a day. The client keeps at most ten decoded sounds.
+
+### Media deployment
+
+The private `Brainrot-Media-v4.json` review file maps each 16-character SHA-256 prefix to base64 MP3 or WebP data. Keep this file and the offline HTML out of git. Source links record provenance only. Confirm reuse permissions or replace uncleared media before release.
+
+For local play, run `npx wrangler d1 migrations apply office-games --local` then `node scripts/brainrot-media.mjs --local /path/to/Brainrot-Media-v4.json`. The importer checks every missing entry against D1 before writing and skips existing IDs. It accepts data only and generates its own SQL.
+
+Keep the approved JSON at `office-games-media/Brainrot-Media-v4.json` in private Cloudflare R2 in the deployment account. Under R2 API tokens create an Object Read only token scoped to that bucket. Add its Access Key ID and Secret Access Key as repository Actions secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. The workflow reuses `CLOUDFLARE_ACCOUNT_ID`. No public URL or signed link is required.
+
+On main, CI applies migrations and checks D1 inventory. Only when assets are missing does the sync step use curl with AWS Signature V4 to fetch the object. It verifies missing assets before writing and checks completeness before Worker deployment. If the source fails, correct the credentials or object and rerun the job. Pull requests never fetch private media.
+
+For updates, replace the JSON at the same key before merging the matching catalogue migration. Keep old keys available until rollout completes. Each new asset needs a new hash. No separate production SQL import is required.

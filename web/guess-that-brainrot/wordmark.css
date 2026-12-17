@@ -1,0 +1,9 @@
+.br-logo {display:inline-grid;justify-items:center;line-height:.92;font-weight:800;letter-spacing:-.063em;transform:rotate(-4deg);width:max-content}
+.br-logo > span {display:flex;align-items:center;gap:.2em;font-size:.61em;letter-spacing:-.045em}
+.br-logo img {width:1.9em;height:1.65em;transform:rotate(9deg);transform-origin:center bottom}
+.br-logo strong {background:#ff99c3;color:#241a3d;padding:.025em .15em .14em;border-radius:.18em;box-shadow:.05em .065em #231b39;font-weight:inherit}
+.art.br-cover {color:#fffaf3;background:radial-gradient(#ffffff24 1px,transparent 1.5px) 0 0/15px 15px,#453486;font-size:48px}
+@media(prefers-reduced-motion:no-preference){
+ .br-logo img {animation:br-bob 2.8s infinite}
+ @keyframes br-bob {0%,22%,45%,100%{transform:rotate(9deg)}11%,34%{transform:translateY(-.14em) rotate(-6deg)}}
+}
