@@ -1,6 +1,8 @@
 # Handoff: Office Games
 
-Updated Dec 16, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 17 · Guess That Brainrot** (§28) adds Hard Mode to both Mixed and Cats only. Each picture gets the same close-up whenever it appears. Full pictures return at reveal. D1 stores the framing and similar alternatives for each clip.
 
 **Dec 16 · Guess That Brainrot** (§28) adds a ten-round sound quiz with three pictures per clip. The deck includes Pakistani, Indian and global viral clips plus cat memes. The media import is separate from the public repository.
 
@@ -831,6 +833,6 @@ Room logic lives in `server/src/games/trust-nobody.ts`. Rules and scoring live i
 
 Two to eight players hear a short clip and pick one of three stills. The room sends a two-second ready phase, eight seconds to pick and a 3.5-second reveal. First valid pick locks. A correct answer earns 500 points plus up to 500 for time remaining. Scores and the answer stay hidden until reveal. Mixed matches draw two Pakistani, three Indian, three global and two cat clips. Hosts can switch to Cats only in the lobby. Every cat question shows three cats. The room prioritizes unseen clips and recycles the least recently dealt ones first. Both the server and client use `web/guess-that-brainrot/js/engine.js`.
 
-Migrations 0013 and 0014 seed 52 pairings including 12 cats, with alt text and source links in D1. The 104 media records are kept in a separate review import. For local play, run the D1 migrations and then `npx wrangler d1 execute office-games --local --file=Brainrot-Media-v2.sql`. Do not commit that import. The two pack routes under `/api/guess-that-brainrot/` serve base64 MP3 and WebP data keyed by independent SHA-256 prefixes. Pack order is independent of the matching pairs.
+Migrations 0013 through 0015 seed 72 pairings including 17 cats, with alt text and source links in D1. The 144 media records are kept in a separate review import. For local play, run the D1 migrations and then `npx wrangler d1 execute office-games --local --file=Brainrot-Media-v3.sql`. Do not commit that import. The two pack routes under `/api/guess-that-brainrot/` serve base64 MP3 and WebP data keyed by independent SHA-256 prefixes. Pack order is independent of the matching pairs.
 
 Before public release, confirm reuse permissions or replace uncleared clips and stills, and provision the matching media rows in D1. The source links document provenance only. An empty media table prevents players entering a room.

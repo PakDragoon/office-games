@@ -16,15 +16,17 @@ describe('Guess That Brainrot', () => {
   it('lets the host select cats in the lobby and keeps the mode fixed during play', async () => {
     const { clients, code } = await room(GAME, ['Ann', 'Bob']);
     const [host, guest] = clients;
-    host.send({ t: 'mode', catsOnly: true });
-    await guest.state(s => s.catsOnly === true);
-    guest.send({ t: 'mode', catsOnly: false });
+    host.send({ t: 'mode', catsOnly: true, hard: true });
+    await guest.state(s => s.catsOnly === true && s.hard === true);
+    guest.send({ t: 'mode', catsOnly: false, hard: false });
     host.send({ t: 'begin' });
     await host.state(s => s.status === 'ready');
-    host.send({ t: 'mode', catsOnly: false });
+    host.send({ t: 'mode', catsOnly: false, hard: false });
     await fire(code, 'phase');
     const s = await host.state(v => v.status === 'pick');
     expect(s.catsOnly).toBe(true);
+    expect(s.hard).toBe(true);
+    expect(s.choices).toEqual(expect.arrayContaining([expect.objectContaining({ focus: expect.any(String) })]));
     const catPhotos = await env.DB.prepare('SELECT photo FROM brainrot_clips WHERE cat = 1').all<{ photo: string }>();
     const photos = new Set(catPhotos.results.map(r => r.photo));
     for (const option of s.choices as { photo: string }[]) expect(photos.has(option.photo)).toBe(true);

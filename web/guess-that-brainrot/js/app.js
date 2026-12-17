@@ -128,6 +128,7 @@ $('crew-form').onsubmit = (event) => {
   event.preventDefault();
   send({ t: 'crew', name: $('crew-name').value });
 };
+$('hard').onchange = () => send({ t: 'mode', hard: $('hard').checked });
 $('cats-only').onchange = () => send({ t: 'mode', catsOnly: $('cats-only').checked });
 $('start').onclick = $('again').onclick = () => send({ t: 'begin' });
 $('back').onclick = () => send({ t: 'lobby' });
@@ -143,7 +144,8 @@ function make(tag, className, text) {
 const me = () => state?.players.find((p) => p.id === selfId);
 function renderLobby(host) {
   $('cats-only').checked = state.catsOnly;
-  write('mode-note', state.catsOnly ? 'Cats only · 10 rounds, three cats per question.' : 'Mixed · 8 viral clips and 2 cat rounds.');
+  $('hard').checked = state.hard;
+  write('mode-note', (state.hard ? 'Hard Mode · ' : '') + (state.catsOnly ? 'Cats only · 10 rounds, three cats per question.' : 'Mixed · 8 viral clips and 2 cat rounds.'));
   show('host-settings', host);
   show('wait-host', !host);
   paintPublic(state);
@@ -190,7 +192,7 @@ if (invite && /^[A-Z]{4}$/.test(invite)) {
 let context, output, current, pending, media, playToken = 0;
 const decoded = new Map();
 async function pack(name) {
-  const response = await fetch('/api/' + GAME + '/' + name + '?pack=2');
+  const response = await fetch('/api/' + GAME + '/' + name + '?pack=3');
   if (!response.ok) throw Error('Media unavailable');
   return response.json();
 }
@@ -271,6 +273,14 @@ document.addEventListener('keydown', event => {
   if (!event.repeat && !$('rules').open && /^[123]$/.test(event.key)) choose(Number(event.key) - 1);
 });
 
+function framePicture(img, focus) {
+  if (!focus) return;
+  const [x, y, zoom] = focus.split(',').map(Number);
+  img.style.objectFit = 'cover';
+  img.style.objectPosition = img.style.transformOrigin = x + '% ' + y + '%';
+  img.style.transform = 'scale(' + zoom + ')';
+}
+
 function renderChoices() {
   const reveal = state.status === 'reveal';
   const mine = me();
@@ -284,11 +294,12 @@ function renderChoices() {
       .catch(() => toast('Couldn’t load pictures. Refresh to reconnect.'));
     return;
   }
-  const cards = choices.map(({ photo, alt }, i) => {
+  const cards = choices.map(({ photo, alt, focus }, i) => {
     const button = make('button', 'answer');
     const img = make('img');
     img.src = 'data:image/webp;base64,' + media.photos[photo];
     img.alt = alt;
+    if (!reveal) framePicture(img, focus);
     const correct = reveal && i === state.correct;
     const picked = i === mine?.pick;
     button.disabled = reveal || !mine?.inGame || mine.pick !== -1;

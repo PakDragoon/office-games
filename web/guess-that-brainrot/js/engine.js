@@ -11,7 +11,7 @@ function draw(items, count, random) {
 }
 
 // Previous keys run oldest to newest. Shuffle unseen clips before recycling old ones.
-export function deal(rows, previous, random, catsOnly = false) {
+export function deal(rows, previous, random, catsOnly = false, hard = false) {
   const rank = new Map(previous.map((key, index) => [key, index]));
   const pools = [
     [rows.filter(r => r.cat), catsOnly ? ROUNDS : 2],
@@ -31,8 +31,15 @@ export function deal(rows, previous, random, catsOnly = false) {
     const pool = rows.filter(r => r.clip !== answer.clip && (answer.cat
       ? r.cat : !r.cat && (r.region === 'WW') === (answer.region === 'WW')));
     if (pool.length < 2) throw Error('Not enough matching pictures');
-    const options = draw([answer, ...draw(pool, 2, random)], 3, random);
-    const choices = options.map(({ photo, alt }) => ({ photo, alt }));
+    // Disabled or newly added clips may have fewer than two active rivals.
+    const rivals = hard ? new Set(answer.rivals?.split(',')) : new Set();
+    const close = pool.filter(r => rivals.has(r.clip));
+    const others = pool.filter(r => !rivals.has(r.clip));
+    const wrong = draw(close, Math.min(2, close.length), random);
+    wrong.push(...draw(others, 2 - wrong.length, random));
+    const options = draw([answer, ...wrong], 3, random);
+    const choices = options.map(({ photo, alt, focus }) =>
+      hard ? { photo, alt, focus } : { photo, alt });
     return { clip: answer.clip, label: answer.label, choices, correct: options.indexOf(answer) };
   });
 }

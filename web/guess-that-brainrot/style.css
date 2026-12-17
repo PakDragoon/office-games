@@ -191,3 +191,4 @@ dialog .how-list b {color:inherit}
  .audio-bar {flex-wrap:wrap}
  #volume {width:4.5rem}
 }
+.answer img[style] + b {top:auto;left:auto;bottom:.4em;right:.4em}

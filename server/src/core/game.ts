@@ -156,4 +156,4 @@ export interface TrustRound {
   rule: string; title: string; hint: string; heli: number; car: number; van: number;
 }
 
-export interface BrainrotClip { cat: number; region: string; photo: string; alt: string; label: string; clip: string }
+export interface BrainrotClip { rivals: string; focus: string; cat: number; region: string; photo: string; alt: string; label: string; clip: string }
