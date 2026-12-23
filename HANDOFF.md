@@ -2,6 +2,8 @@
 
 Updated Dec 23, 2026 · Hassan Ali (PakDragoon)
 
+**Dec 23, later · Spoiler Stripes card** says COMING SOON and isn't a link until Hassan says to open it. The game itself still runs at `/spoiler-stripes/`. To open it, turn the card's `<div class="game soon">` back into a link like the other cards.
+
 **Dec 23 · Spoiler Stripes** (§29) adds a film quiz for 1–8 players: a whole film as 160 colour stripes, three titles, 15 seconds. 550 films from 1990 on live in D1 (migration `0017`). The Worker is 2,844 KiB gzip after it, so about 228 KiB is left.
 
 **Dec 17 · Game cards** Removed NEW and BETA from Back to School (§26) and Wordwich (§25). All other badges are unchanged.
