@@ -71,14 +71,15 @@ describe('The Liar: Numbers questions across rooms', () => {
     expect(await inside(code, (_i, r) => r.seen[guests[1].key])).toEqual([]);
 
     const had = new Set(before);
-    const oldest = new Set(before.slice(0, 10));
     const games: string[][] = [];
     for (let g = 0; g < 5; g++) {
       for (const c of clients) c.drain();
       clients[0].send(g === 0 ? { t: 'begin', settings: { play: 'numbers' } } : { t: 'begin' });
       await clients[0].state((s) => s.status === 'role' && s.game === g + 1);
       const ids = await dealt(code);
-      expect(!had.has(ids[0]) || oldest.has(ids[0]), 'real question new, or one of the least recently seen').toBe(true);
+      // The ten she had longest ago, not counting any this room has already brought back
+      const oldest = before.filter((id) => !games.flat().includes(id)).slice(0, 10);
+      expect(!had.has(ids[0]) || oldest.includes(ids[0]), 'real question new, or one of the least recently seen').toBe(true);
       expect(had.has(ids[1]), 'liar’s question already seen in another room').toBe(false);
       games.push(ids);
       await playThrough(code, clients);
