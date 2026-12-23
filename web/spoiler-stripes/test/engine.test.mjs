@@ -27,9 +27,16 @@ for (const hard of [false, true]) {
   const answered = new Set();
   const places = [0, 0, 0];
   let previous = [];
+  let shown = [];
   for (let game = 0; game < Math.floor(pool.length / 10); game++) {
-    const deck = deal(films, previous, random, hard);
+    const deck = deal(films, previous, random, hard, shown);
     assert.equal(deck.length, 10);
+    assert.equal(new Set(deck.flatMap((q) => q.choices.map((c) => c.id))).size, 30, 'no film twice in a game');
+    // While enough films are left, last game's wrong options are not this game's answers
+    if (pool.length - previous.length - shown.length >= 10) {
+      assert.ok(deck.every((q) => !shown.includes(q.choices[q.correct].id)));
+    }
+    shown = deck.flatMap((q) => q.choices.filter((_, i) => i !== q.correct).map((c) => c.id));
     for (const { choices, correct } of deck) {
       assert.equal(new Set(choices.map((c) => c.id)).size, 3);
       assert.ok(choices.every((c) => !('strip' in c)));
