@@ -87,7 +87,9 @@
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
       text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .game:hover, .games li:hover > .game { transform: translateY(-2px); border-color: var(--ink); }
+    a.game:hover, .games li:hover > a.game { transform: translateY(-2px); border-color: var(--ink); }
+    .game.soon { cursor: default; }
+    .game.soon .play { background: none; color: var(--muted); border: 1px solid var(--line); }
     /* A credit sits on top of a card (outside its link, since links can't nest) */
     .games li.has-credit { position: relative; }
     .card-credit {
@@ -309,15 +311,16 @@
 
   <ul class="games">
     <li>
-      <a class="game" href="/spoiler-stripes/">
+      <!-- To open the game: <a class="game" href="/spoiler-stripes/"> here (and </a> at the end), the badge and the Play row like the other cards -->
+      <div class="game soon">
         <div class="art ss-cover" aria-hidden="true"><span class="ss-logo"><span>Spoiler</span><strong>Stripes</strong></span></div>
         <div class="body">
-          <div class="title"><h2>Spoiler Stripes</h2><span class="new">NEW</span><span class="beta">BETA</span></div>
+          <div class="title"><h2>Spoiler Stripes</h2><span class="beta">COMING SOON</span></div>
           <p>A whole film squeezed into stripes of colour, from its first scene to its last. Three titles, one is right. How fast can you name it?</p>
           <ul class="facts"><li>1 to 8 players</li><li>10 rounds</li><li>550 films</li></ul>
-          <div class="play-row"><span class="play">Play Spoiler Stripes</span><span class="play-count"></span></div>
+          <div class="play-row"><span class="play">Coming soon</span></div>
         </div>
-      </a>
+      </div>
     </li>
     <li>
       <a class="game" href="/guess-that-brainrot/">
@@ -781,7 +784,7 @@
       if (!response.ok) return;
       const counts = await response.json();
       const numbers = new Intl.NumberFormat('en');
-      for (const card of document.querySelectorAll('.games .game')) {
+      for (const card of document.querySelectorAll('.games a.game')) {
         const game = new URL(card.href).pathname.split('/')[1];
         const count = counts[game];
         if (Number.isSafeInteger(count) && count >= 0) {
