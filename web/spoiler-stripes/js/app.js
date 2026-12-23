@@ -350,16 +350,3 @@ function render(changed) {
     return li;
   }));
 }
-
-/* ---------- Home: a wave runs through the stripes, first to last ---------- */
-
-const WAVE = ['#1d3a8f', '#2f7fd6', '#43c3c9', '#f3c64b', '#f08a2c', '#d63a35', '#8f1f4d', '#5b2a86', '#e9689a', '#f6e3b4'];
-$('wave').append(...Array.from({ length: 50 }, (_, i) => {
-  const bar = make('i');
-  const at = i * (WAVE.length - 1) / 49;
-  const from = WAVE[Math.floor(at)];
-  const to = WAVE[Math.min(WAVE.length - 1, Math.floor(at) + 1)];
-  bar.style.background = `color-mix(in oklab, ${to} ${(at % 1) * 100}%, ${from})`;
-  bar.style.setProperty('--i', i);
-  return bar;
-}));

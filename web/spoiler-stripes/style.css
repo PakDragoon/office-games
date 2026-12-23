@@ -154,15 +154,15 @@ dialog::backdrop { background: #0008; }
 
 /* ---------- Spoiler Stripes ---------- */
 .intro h1 { font-size: clamp(3.2rem, 8vw, 5.6rem); }
-.wave { display: flex; align-items: center; height: 6.5rem; }
-.wave i { flex: 1; height: 45%; margin-right: -0.5px; animation: wave 5.5s calc(var(--i) * 40ms) infinite both; }
-.wave i:first-child { border-radius: 6px 0 0 6px; }
-.wave i:last-child { border-radius: 0 6px 6px 0; }
-/* Each stripe stretches, dips a little and settles; the delay per stripe makes it travel left to right */
+/* The logo's own stripes: a wave runs left to right, each one rising behind the title and settling back */
+.intro .ss-logo { isolation: isolate; text-shadow: 0 0 0.12em #000b, 0 0.03em 0.05em #000c; }
+.intro .ss-logo strong { position: relative; background: none; }
+.bars { position: absolute; inset: 0; z-index: -1; display: flex; }
+.bars i { flex: 1; margin-right: -0.5px; transform-origin: bottom; animation: wave 5s calc(var(--i) * 130ms) infinite both; }
 @keyframes wave {
-  0%, 26%, 100% { transform: scaleY(1); animation-timing-function: ease-in-out; }
-  9% { transform: scaleY(2.15); animation-timing-function: ease-in-out; }
-  19% { transform: scaleY(0.82); animation-timing-function: ease-in-out; }
+  0%, 28%, 100% { transform: scaleY(1); animation-timing-function: ease-in-out; }
+  10% { transform: scaleY(1.62); animation-timing-function: ease-in-out; }
+  20% { transform: scaleY(0.88); animation-timing-function: ease-in-out; }
 }
 .intro-links { display: flex; flex-wrap: wrap; }
 .intro-links .btn + .btn { padding-inline-start: 0.9rem; }
@@ -205,7 +205,6 @@ dialog .how-list b { color: inherit; }
   .stage { padding: 0.9rem 0.7rem; }
   .screen-strip { height: 24vh; }
   .ends { font-size: 0.7rem; }
-  .wave { height: 4.75rem; }
   #choices, #players { grid-template-columns: 1fr; gap: 0.5rem; }
   .answer { min-height: 3.6rem; padding: 0.5rem 0.7rem; }
   .answer .mini-strip { height: 1rem; }
