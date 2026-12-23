@@ -1,5 +1,5 @@
 .ss-logo {display:inline-grid;line-height:.95;font-weight:800;letter-spacing:-.055em;width:max-content;color:#fffaf0;background:#17151f;border-radius:.2em;overflow:hidden;box-shadow:.05em .07em 0 #0003}
-.ss-logo span {padding:.12em .22em .06em;font-size:.72em}
+.ss-logo > span {padding:.12em .22em .06em;font-size:.72em}
 .ss-logo strong {padding:.02em .16em .14em;font-weight:inherit;color:#fffaf0;text-shadow:0 0 .12em #000b,0 .03em .05em #000c;background:linear-gradient(90deg,#1d3a8f 0% 10%,#2f7fd6 10% 20%,#43c3c9 20% 30%,#f3c64b 30% 40%,#f08a2c 40% 50%,#d63a35 50% 60%,#8f1f4d 60% 70%,#5b2a86 70% 80%,#e9689a 80% 90%,#f6e3b4 90% 100%)}
 .art.ss-cover {background:#17151f linear-gradient(90deg,#1d3a8f 0% 10%,#2f7fd6 10% 20%,#43c3c9 20% 30%,#f3c64b 30% 40%,#f08a2c 40% 50%,#d63a35 50% 60%,#8f1f4d 60% 70%,#5b2a86 70% 80%,#e9689a 80% 90%,#f6e3b4 90% 100%);font-size:52px}
 .art.ss-cover .ss-logo {box-shadow:0 .1em .5em #0009}

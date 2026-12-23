@@ -23,23 +23,30 @@ export function mergeSeen(lists) {
   return [...latest].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
 
-/** Ten rounds. `previous` is film ids, oldest to newest: unseen films come first, then the least recent. */
-export function deal(films, previous, random, hard = false) {
+/**
+ * Ten rounds of three films. No film appears twice in a game, because the reveal shows the colours of all three.
+ * `previous`: films already answered, oldest to newest. Unseen films come first, then the least recent.
+ * `shown`: films lately revealed as wrong options. They wait behind the other unseen films.
+ */
+export function deal(films, previous, random, hard = false, shown = []) {
   const pool = hard ? films : films.filter((f) => f.easy);
-  if (pool.length < ROUNDS + 2) throw Error('Not enough films');
+  if (pool.length < ROUNDS * 3) throw Error('Not enough films');
   const rank = new Map(previous.map((id, i) => [id, i]));
+  const glimpsed = new Set(shown);
   const answers = draw(pool, pool.length, random)
-    .sort((a, b) => (rank.get(a.id) ?? -1) - (rank.get(b.id) ?? -1)).slice(0, ROUNDS);
+    .sort((a, b) => (rank.get(a.id) ?? -1) - (rank.get(b.id) ?? -1) || glimpsed.has(a.id) - glimpsed.has(b.id))
+    .slice(0, ROUNDS);
+  const used = new Set(answers.map((f) => f.id));
   return draw(answers, ROUNDS, random).map((answer) => {
     const rivals = answer.rivals.split(',').map(Number);
-    const close = new Set(hard ? rivals.slice(0, LOOKALIKES) : rivals);
-    const others = pool.filter((f) => f.id !== answer.id);
-    const alike = others.filter((f) => close.has(f.id));
-    const apart = others.filter((f) => !close.has(f.id));
+    const free = pool.filter((f) => !used.has(f.id));
+    const alike = rivals.map((id) => free.find((f) => f.id === id)).filter(Boolean);
+    const apart = free.filter((f) => !rivals.includes(f.id));
     // Hard: films with nearly the same colours. Easy: films that look clearly different.
-    const [first, second] = hard ? [alike, apart] : [apart, alike];
+    const [first, second] = hard ? [alike.slice(0, LOOKALIKES), apart] : [apart, alike];
     const wrong = draw(first, Math.min(2, first.length), random);
     wrong.push(...draw(second, 2 - wrong.length, random));
+    for (const f of wrong) used.add(f.id);
     const options = draw([answer, ...wrong], 3, random);
     return { choices: options.map(({ id, title, year, source }) => ({ id, title, year, source })), correct: options.indexOf(answer) };
   });

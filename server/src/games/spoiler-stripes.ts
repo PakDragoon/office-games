@@ -7,6 +7,8 @@ import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '
 import { crewKey } from '../db/stats';
 
 const GAME = 'spoiler-stripes';
+/** Wrong options remembered: the last three games' worth. */
+const SHOWN_MAX = 60;
 interface Player extends Seat {
   score: number;
   hits: number;
@@ -25,6 +27,8 @@ interface Room extends BaseRoom<Player> {
   hard: boolean;
   /** Films this room has had as answers, oldest first. */
   recent: number[];
+  /** Films lately revealed as wrong options, so they aren't the next game's answers. */
+  shown?: number[];
 }
 
 const personKey = (p: { uid: string | null; guest: string | null }) => (p.uid ? `u:${p.uid}` : p.guest ? `g:${p.guest}` : '');
@@ -73,7 +77,7 @@ class StripesRoom extends SeatRoom<Player, Room> {
         const seen = keys.length ? await this.ctx.seenItems(GAME, keys) : {};
         const films = await this.ctx.stripeFilms();
         const lists = [[...r.recent].reverse(), ...Object.values(seen).map((ids) => ids.map(Number))];
-        const deck = E.deal(films, E.mergeSeen(lists), () => this.ctx.random(), r.hard) as Round[];
+        const deck = E.deal(films, E.mergeSeen(lists), () => this.ctx.random(), r.hard, r.shown) as Round[];
         const ids = [...new Set(deck.flatMap((q) => q.choices.map((c) => c.id)))];
         const strips = await this.ctx.stripeColours(ids);
         if (ids.some((id) => !strips[id])) throw new Error('missing strips');
@@ -84,6 +88,8 @@ class StripesRoom extends SeatRoom<Player, Room> {
         r.strips = strips;
         const answers = deck.map((q) => q.choices[q.correct].id);
         r.recent = [...r.recent.filter((id) => !answers.includes(id)), ...answers];
+        const wrong = deck.flatMap((q) => q.choices.filter((_, i) => i !== q.correct).map((c) => c.id));
+        r.shown = [...(r.shown ?? []), ...wrong].slice(-SHOWN_MAX);
         r.players = players.map((p) => this.newSeat({ ...p, inGame: true }));
         r.game++;
         r.round = 0;

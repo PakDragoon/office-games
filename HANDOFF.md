@@ -864,6 +864,8 @@ A film is shown as 160 stripes, each the average colour of a moment, first scene
 
 - **Easy** (default) uses the 224 films with `easy = 1` (well known and colourful) and wrong answers that look clearly different. **Hard Mode** uses all films and takes the wrong answers from the eight closest colour matches in `rivals`.
 - Films seen by the players and the crew are remembered in `seen_items` under `spoiler-stripes`; unseen films are dealt first, then the ones seen longest ago.
+- No film appears twice in a game, as an answer or an option, because the reveal shows all three strips. Wrong options from the room's last three games (`shown`) wait behind other unseen films before they can be answers.
+- On the home page a wave runs through the logo's own ten stripes (CSS only, off with reduced motion).
 - The server sends titles and the strip while picking. The answer, film source and the other strips go out at the reveal. Film ids never leave the room.
 - The browser lifts every strip by the same CSS filter (`saturate(1.55) brightness(1.4)`), because averaged colours come out dull. The stored colours are untouched.
 
