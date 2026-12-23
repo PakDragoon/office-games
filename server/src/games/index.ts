@@ -1,4 +1,5 @@
 import { brainrot } from './guess-that-brainrot';
+import { spoilerStripes } from './spoiler-stripes';
 import { trustNobody } from './trust-nobody';
 import type { GameModule } from '../core/game';
 import { alzheimers } from './alzheimers';
@@ -40,6 +41,7 @@ export const GAMES: Record<string, GameModule> = {
   lowball,
   'trust-nobody': trustNobody,
   'guess-that-brainrot': brainrot,
+  'spoiler-stripes': spoilerStripes,
   'wordwich': wordwich,
   'back-to-school': backToSchool,
 };

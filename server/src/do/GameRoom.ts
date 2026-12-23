@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { Env } from '../env';
-import { PROTOCOL, type GameInstance, type GameModule, type GameReport, type Identity, type Listing, type Msg, type RoomCtx, type TrustRound, type BrainrotClip } from '../core/game';
+import { PROTOCOL, type GameInstance, type GameModule, type GameReport, type Identity, type Listing, type Msg, type RoomCtx, type TrustRound, type BrainrotClip, type StripeFilm } from '../core/game';
 import { Bucket, randomId, Rng } from '../core/util';
 import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
@@ -298,6 +298,13 @@ export class GameRoom extends DurableObject<Env> {
         JOIN brainrot_media p ON p.id = c.photo AND p.kind = 'photos'
         WHERE c.active = 1 ORDER BY c.clip
       `).all<BrainrotClip>()).results,
+      stripeFilms: async () => (await self.env.DB.prepare(
+        'SELECT id, title, year, source, easy, rivals FROM stripe_films WHERE active = 1 ORDER BY id').all<StripeFilm>()).results,
+      stripeColours: async (ids) => {
+        const rows = await self.env.DB.prepare(`SELECT id, strip FROM stripe_films WHERE id IN (${ids.map(() => '?').join(',')})`)
+          .bind(...ids).all<{ id: number; strip: string }>();
+        return Object.fromEntries(rows.results.map((r) => [r.id, r.strip]));
+      },
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {
