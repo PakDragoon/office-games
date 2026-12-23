@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A whole film as stripes of colour, first scene to last. Name it before your friends do.">
+  <title>Spoiler Stripes</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="wordmark.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
+    <div class="home-grid">
+      <section class="intro">
+        <h1 aria-label="Spoiler Stripes"><span class="ss-logo"><span>Spoiler</span><strong>Stripes</strong></span></h1>
+        <p>A whole film, squeezed into stripes of colour from its first scene to its last. Name it before your friends do.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <div class="intro-links"><button class="btn link" type="button" data-rules>How to play</button><button class="btn link" type="button" id="credits-btn">Credits</button></div>
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <p>Find an open room, or host a private game for friends.</p>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+          <button class="btn link" id="solo-btn" type="button">Practise on your own</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+        <section class="card choice steps">
+          <h2>How a round goes</h2>
+          <ol>
+            <li><b>Watch the stripes</b><span>Every stripe is the average colour of a moment, in order.</span></li>
+            <li><b>Name the film</b><span>Tap one of three films. You have 15 seconds.</span></li>
+            <li><b>Beat the clock</b><span>Correct picks score more when you’re quick.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="topbar room-bar">
+      <b id="bar-code"></b>
+      <span id="bar-phase" class="muted"></span>
+      <time class="clock" id="clock" aria-label="Seconds left"></time>
+      <button class="btn icon-btn" type="button" data-rules aria-label="How to play">?</button>
+      <button class="btn icon-btn" type="button" id="leave" aria-label="Leave room">×</button>
+    </header>
+
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-code stack">
+        <p class="muted">Room code</p>
+        <strong id="room-code" class="room-code"></strong>
+        <button class="btn" type="button" id="invite">Copy invite link</button>
+      </div>
+      <section class="card how stack" aria-label="How to play">
+        <h2>How to play</h2>
+        <ol class="how-list">
+          <li>A film plays as stripes of colour: its <b>first scene on the left, its last on the right</b>.</li>
+          <li>Pick one of three films in <b>15 seconds</b>. Your first pick is final.</li>
+          <li>Earn <b>500 to 1,000 points</b> for a correct answer. Fastest gets the most. Wrong or late scores zero.</li>
+        </ol>
+      </section>
+      <div class="lobby-list stack">
+        <ul id="lobby-players" class="lobby-players"></ul>
+        <button class="btn link" type="button" id="leave-lobby">Leave room</button>
+      </div>
+      <div class="lobby-actions stack">
+        <p id="mode-note" class="muted" aria-live="polite"></p>
+        <div id="host-settings" class="stack">
+          <label class="check"><input type="checkbox" id="hard"> Hard Mode · every film, lookalike colours</label>
+          <button class="btn primary big" type="button" id="start">Roll the film</button>
+          <p id="start-note" class="muted"></p>
+          <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+          <p class="muted small" id="public-note"></p>
+          <form id="crew-form" class="stack">
+            <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+            <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+            <p class="muted" id="crew-status"></p>
+          </form>
+        </div>
+        <p id="wait-host" class="muted">Waiting for the host to start.</p>
+        <p id="public-line" class="muted"></p>
+      </div>
+    </section>
+
+    <p id="loading" class="loading muted" hidden>Threading the projector…</p>
+    <section id="play" hidden>
+      <div class="stage stack">
+        <h2 id="headline" aria-live="polite"></h2>
+        <div class="screen-strip" id="screen">
+          <canvas id="strip" width="160" height="1" role="img" aria-label="The film’s colours, first scene to last"></canvas>
+          <i id="head" hidden></i>
+        </div>
+        <div class="ends" aria-hidden="true"><span>First scene</span><span id="source"></span><span>Last scene</span></div>
+        <div id="choices"></div>
+        <p id="notice" aria-live="polite"></p>
+      </div>
+      <ul id="players" class="lobby-players"></ul>
+    </section>
+    <section id="result" class="result" hidden>
+      <h1 id="result-title"></h1>
+      <p id="result-sub" class="muted"></p>
+      <ol id="standings" class="standings"></ol>
+      <div class="actions" id="result-actions">
+        <button class="btn primary big" type="button" id="again">Play again</button>
+        <button class="btn" type="button" id="back">Back to lobby</button>
+      </div>
+      <p id="result-wait" class="muted">Waiting for the host.</p>
+      <p class="muted" id="result-crew"></p>
+      <h2>Tonight’s films</h2>
+      <ol id="recap" class="recap"></ol>
+    </section>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <ol class="how-list">
+          <li>A film plays as stripes of colour: its <b>first scene on the left, its last on the right</b>.</li>
+          <li>Pick one of three films in <b>15 seconds</b>. Your first pick is final.</li>
+          <li>Earn <b>500 to 1,000 points</b> for a correct answer. Fastest gets the most. Wrong or late scores zero.</li>
+        </ol>
+      <p>Easy uses famous, colourful films. Hard Mode uses all 550 and picks wrong answers with nearly the same colours. Every film is from 1990 or later. Highest score wins.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <dialog id="credits">
+    <div class="stack">
+      <h2>Credits</h2>
+      <p>The colour strips were made from films by these projects, then resized and trimmed for this game:</p>
+      <ul class="credit-list">
+        <li><a href="https://github.com/Robson/Film-Barcodes-Visualisation" target="_blank" rel="noopener">Film Barcodes Visualisation</a> by Robson, used under the <a href="https://github.com/PakDragoon/office-games/blob/main/LICENSES/GPL-3.0.txt" target="_blank" rel="noopener">GPL-3.0</a>. <a href="https://github.com/PakDragoon/office-games/blob/main/migrations/0017_spoiler_stripes.sql" target="_blank" rel="noopener">Our changed copy of the data</a>.</li>
+        <li><a href="https://moviebarcode.tumblr.com/" target="_blank" rel="noopener">moviebarcode</a> on Tumblr</li>
+        <li><a href="https://fadetocolor.com/" target="_blank" rel="noopener">Fade to Color</a></li>
+      </ul>
+      <p class="muted small">Film titles belong to their owners. This game isn’t connected to or endorsed by any of these projects or studios.</p>
+      <form method="dialog"><button class="btn primary">Close</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

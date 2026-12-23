@@ -112,6 +112,10 @@ export interface RoomCtx {
   voteItem(game: string, player: string, item: string, vote: number): Promise<void>;
   trustRounds(): Promise<TrustRound[]>;
   brainrotClips(): Promise<BrainrotClip[]>;
+  /** Spoiler Stripes: every film in play, without its colours. */
+  stripeFilms(): Promise<StripeFilm[]>;
+  /** Spoiler Stripes: the colours of these films (base64 RGB bytes), by film id. */
+  stripeColours(ids: number[]): Promise<Record<string, string>>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */
@@ -155,5 +159,7 @@ export interface GameModule {
 export interface TrustRound {
   rule: string; title: string; hint: string; heli: number; car: number; van: number;
 }
+
+export interface StripeFilm { id: number; title: string; year: number; source: string; easy: number; rivals: string }
 
 export interface BrainrotClip { rivals: string; focus: string; cat: number; region: string; photo: string; alt: string; label: string; clip: string }

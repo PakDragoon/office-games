@@ -1,6 +1,8 @@
 # Handoff: Office Games
 
-Updated Dec 17, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 23, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 23 · Spoiler Stripes** (§29) adds a film quiz for 1–8 players: a whole film as 160 colour stripes, three titles, 15 seconds. 550 films from 1990 on live in D1 (migration `0017`). The Worker is 2,844 KiB gzip after it, so about 228 KiB is left.
 
 **Dec 17 · Game cards** Removed NEW and BETA from Back to School (§26) and Wordwich (§25). All other badges are unchanged.
 
@@ -61,6 +63,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Spoiler Stripes** (BETA, Dec 23) | [/spoiler-stripes/](https://play.orcavalley.com/spoiler-stripes/) | 1–8 (1 = practice) |
 | **Guess That Brainrot** (review) | [/guess-that-brainrot/](/guess-that-brainrot/) | 2–8 |
 | **Trust Nobody** (BETA) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
 | **Back to School** (Dec 15) | [/back-to-school/](https://play.orcavalley.com/back-to-school/) | 1–8 (1 = practice) |
@@ -852,3 +855,20 @@ Keep the approved JSON at `office-games-media/Brainrot-Media-v4.json` in private
 On main, CI applies migrations and checks D1 inventory. Only when assets are missing does the sync step use curl with AWS Signature V4 to fetch the object. It verifies missing assets before writing and checks completeness before Worker deployment. If the source fails, correct the credentials or object and rerun the job. Pull requests never fetch private media.
 
 For updates, replace the JSON at the same key before merging the matching catalogue migration. Keep old keys available until rollout completes. Each new asset needs a new hash. No separate production SQL import is required.
+
+---
+
+## 29. Spoiler Stripes (Dec 23)
+
+A film is shown as 160 stripes, each the average colour of a moment, first scene on the left and last on the right. The strip rolls out over six seconds, players pick one of three titles within 15 seconds, and the reveal shows the strips of all three. First valid pick locks. Points are 500 plus up to 500 for time left. Ten rounds; the result page lists every film with its strip. One player alone is a practice round (`solo` stat, never a win). "Practise on your own" hosts a private room and starts it.
+
+- **Easy** (default) uses the 224 films with `easy = 1` (well known and colourful) and wrong answers that look clearly different. **Hard Mode** uses all films and takes the wrong answers from the eight closest colour matches in `rivals`.
+- Films seen by the players and the crew are remembered in `seen_items` under `spoiler-stripes`; unseen films are dealt first, then the ones seen longest ago.
+- The server sends titles and the strip while picking. The answer, film source and the other strips go out at the reveal. Film ids never leave the room.
+- The browser lifts every strip by the same CSS filter (`saturate(1.55) brightness(1.4)`), because averaged colours come out dull. The stored colours are untouched.
+
+**Data.** `stripe_films` (migration `0017`): title, year, source, `easy`, `rivals`, `strip` (480 RGB bytes in base64). 464 films come from the moviebarcode Tumblr, 67 from Robson's Film Barcodes on GitHub and 19 from Fade to Color. When a film is in more than one, the order is Robson, Tumblr, Fade to Color; strips are never mixed. Black lead-ins and end credits are trimmed. Foreign-language films were left out except the ones in Robson's set. Robson's titles have no year, so they were matched to films by running time (his Frankenstein is the 1931 film and Nosferatu the 1922 one; both are left out).
+
+**Permissions.** Robson's data is GPL-3.0 (`LICENSES/GPL-3.0.txt`, credited in the game's Credits). No licence was found for the Tumblr collection or Fade to Color, which runs its own commercial guessing game; both are credited but neither has given permission yet. Ask both. To take a source out of play, add a migration with `UPDATE stripe_films SET active = 0 WHERE source = 'fade';`.
+
+**Next.** Indian films: no ready-made strips were found, so they need strips made from video files we may use (ffmpeg, one average colour per sample, resampled to 160). New rows need `rivals` recomputed or at least 24 ids filled in.
