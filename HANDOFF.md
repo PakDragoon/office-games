@@ -917,7 +917,7 @@ Everyone draws the same word in secret, then the drawings are revealed one by on
 
 - **Judge** (host setting): **Leonardo** (AI, 2+ players, 5 rounds), **One of you** (3+, everyone judges one round and picks or types its word, 0–10 per unnamed drawing) or **Everyone votes** (3+, 5 rounds, never for yourself).
 - **Time:** 1, 2, 3 or 5 minutes, or no limit (the host can call "Pens down"; it ends by itself after 15 minutes).
-- **Challenge:** once a game a player can ask **Nonna Lisa** (a second model) about their own drawing. If her mark is higher, theirs becomes the average of the two. It never goes down. (Nonna = grandma. She was called Moaning Lisa for a few hours; renamed because of the double meaning.)
+- **Challenge:** once a game a player can ask **Mona Lisa** (a second model) about their own drawing. If her mark is higher, theirs becomes the average of the two. It never goes down.
 - **When the AI doesn't answer** (allowance gone, timeout, broken reply twice) the round goes to a vote with 3+ drawings, and counts for nothing with two players.
 - **Secrets:** nobody gets another drawing before the pens are down; then the drawings go out as an unnamed shuffled `pile`, and names only at each reveal. Strokes are sent when a line is finished (`stroke`), never broadcast.
 

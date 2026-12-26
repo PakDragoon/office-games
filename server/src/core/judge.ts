@@ -5,7 +5,7 @@ import type { Env } from '../env';
 import { dataUrl, png, type Stroke } from './png';
 import { isRudeName } from './util';
 
-/** `first` marks every drawing; `second` is Nonna Lisa, asked when a player challenges a mark. */
+/** `first` marks every drawing; `second` is Mona Lisa, asked when a player challenges a mark. */
 export type Opinion = 'first' | 'second';
 export interface Verdict { likeness: number; effort: number; charm: number; bribe: boolean; comment: string }
 
@@ -17,7 +17,7 @@ const TIMEOUT_MS = 18000;
 
 const WHO = {
   first: 'You are Leonardo Da Cringey, the judge in a drawing party game: a vain, theatrical old master and a sarcastic art critic.',
-  second: 'You are Nonna Lisa, the second judge in a drawing party game: Leonardo’s Italian grandmother. You are warmer than he is, but you have opinions and cannot resist a dry little jab.',
+  second: 'You are Mona Lisa, the second judge in a drawing party game: the famous painting, who has watched people from a museum wall for five hundred years. You are calmer and kinder than Leonardo, but cannot resist a dry little jab.',
 };
 // Tested on real doodles (HANDOFF §31): plain JSON in the prompt. The strict JSON mode broke a third of the answers.
 const RULES = `A player drew the given word with a mouse or finger in a minute or two.
