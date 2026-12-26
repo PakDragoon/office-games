@@ -938,4 +938,6 @@ Everyone draws the same word in secret, then the drawings are revealed one by on
 
 **Words:** `cringey_words` (275, migration `0018`), remembered per player and crew in `seen_items`. **Stats:** marks (tenths), drawings, masterpieces, monaLosers, bribes.
 
+**Title:** the home page has its own inline copy of `leo.svg`, cut into head, eye and hands, so CSS can move them: the squiggle draws itself, he hides, peeks and flinches (9 s loop; hover or tap replays it by swapping two equal sets of keyframes). Still with reduced motion. Change the face in both places.
+
 **Local play and tests:** put `JUDGE_FAKE=1` in `.dev.vars` (never in production): marks come from the amount of ink and no sign-in is needed. Vitest sets it itself. Tests: `web/leonardo-da-cringey/test/engine.test.mjs`, `server/test/leonardo-da-cringey.test.ts` (10). Browser round on Dec 26: 3 players (laptop, phone, small window), AI and human judge, refresh while drawing, challenge, result; no page errors, no sideways scroll.

@@ -1,5 +1,5 @@
 .ldc-logo {display:inline-flex;align-items:flex-end;gap:.08em;width:max-content;line-height:.86;font-weight:800;letter-spacing:-.055em;color:#2b1c12}
-.ldc-logo > img {width:1.35em;height:auto;flex:none;margin-bottom:-.02em}
+.ldc-logo > img,.ldc-logo > svg {width:1.35em;height:auto;flex:none;margin-bottom:-.02em}
 .ldc-words {display:grid;justify-items:start}
 .ldc-words > span {font-size:.46em;letter-spacing:-.02em;padding-left:.12em}
 .ldc-words strong {position:relative;font-weight:inherit;color:#a32c22;padding-bottom:.2em}

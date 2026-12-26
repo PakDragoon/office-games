@@ -129,6 +129,10 @@ $('join-form').onsubmit = (event) => {
 $('name-input').onkeydown = (event) => {
   if (event.key === 'Enter' && $('code-input').value.trim()) $('join-form').requestSubmit();
 };
+// The title plays again when it's hovered with a mouse or tapped
+const logo = document.querySelector('.intro .ldc-logo');
+logo.onpointerenter = (event) => { if (event.pointerType === 'mouse') logo.classList.toggle('again'); };
+logo.onclick = (event) => { if (event.pointerType !== 'mouse') logo.classList.toggle('again'); };
 $('leave').onclick = $('leave-lobby').onclick = () => goHome();
 for (const opener of document.querySelectorAll('[data-rules]')) opener.onclick = () => $('rules').showModal();
 $('invite').onclick = async () => {

@@ -156,8 +156,28 @@ dialog::backdrop { background: #0008; }
 
 /* ---------- Leonardo Da Cringey ---------- */
 .intro h1 { font-size: clamp(3.3rem, 7.4vw, 5.6rem); }
-.intro h1 img { transform-origin: 50% 90%; animation: peek 7s infinite; }
-@keyframes peek { 0%, 62%, 100% { transform: none; } 68% { transform: rotate(-5deg) translateY(2%); } 74% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
+/* The title: the squiggle is drawn, Leonardo hides, peeks between his fingers, regrets it and hides again.
+   At rest he peeks, so nothing is lost with reduced motion. app.js replays it by swapping two equal sets of names. */
+.intro .ldc-logo { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.leo { overflow: visible; }
+.leo, .leo g { transform-box: view-box; }
+.leo { transform-origin: 80px 165px; animation: flinch-a 9s 0.3s infinite both; }
+.leo-right { transform-origin: 140px 150px; animation: right-a 9s 0.3s infinite both; }
+.leo-left { transform-origin: 20px 150px; animation: left-a 9s 0.3s infinite both; }
+.leo-pupil { animation: look-a 9s 0.3s infinite both; }
+.intro .ldc-words strong::after { animation: scrawl-a 0.9s 0.25s cubic-bezier(.5, .1, .3, 1) both; }
+.again .leo { animation-name: flinch-b; } .again .leo-right { animation-name: right-b; } .again .leo-left { animation-name: left-b; }
+.again .leo-pupil { animation-name: look-b; } .intro .again .ldc-words strong::after { animation-name: scrawl-b; }
+@keyframes flinch-a { 0%, 4%, 24%, 45%, 100% { transform: none; } 27% { transform: translateY(4px) rotate(-5deg); } 30% { transform: rotate(5deg); } 33% { transform: rotate(-4deg); } 36% { transform: rotate(3deg); } 39% { transform: rotate(-1deg); } }
+@keyframes right-a { 0%, 24%, 50%, 100% { transform: none; } 3%, 9% { transform: translate(-19px, -9px) rotate(-3deg); } 14%, 22% { transform: translate(5px, 5px) rotate(5deg); } 26%, 43% { transform: translate(-19px, -9px) rotate(-3deg); } }
+@keyframes left-a { 0%, 24%, 50%, 100% { transform: none; } 26%, 43% { transform: translate(4px, -4px); } }
+@keyframes look-a { 0%, 13%, 50%, 62%, 82%, 100% { transform: none; } 15%, 17% { transform: translate(-3px, 0); } 19%, 23% { transform: translate(6px, 1px); } 66%, 76% { transform: translate(6px, -2px); } }
+@keyframes scrawl-a { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes flinch-b { 0%, 4%, 24%, 45%, 100% { transform: none; } 27% { transform: translateY(4px) rotate(-5deg); } 30% { transform: rotate(5deg); } 33% { transform: rotate(-4deg); } 36% { transform: rotate(3deg); } 39% { transform: rotate(-1deg); } }
+@keyframes right-b { 0%, 24%, 50%, 100% { transform: none; } 3%, 9% { transform: translate(-19px, -9px) rotate(-3deg); } 14%, 22% { transform: translate(5px, 5px) rotate(5deg); } 26%, 43% { transform: translate(-19px, -9px) rotate(-3deg); } }
+@keyframes left-b { 0%, 24%, 50%, 100% { transform: none; } 26%, 43% { transform: translate(4px, -4px); } }
+@keyframes look-b { 0%, 13%, 50%, 62%, 82%, 100% { transform: none; } 15%, 17% { transform: translate(-3px, 0); } 19%, 23% { transform: translate(6px, 1px); } 66%, 76% { transform: translate(6px, -2px); } }
+@keyframes scrawl-b { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (prefers-color-scheme: dark) {
   .ldc-logo { color: #f3e7d3; }
   .ldc-words strong { color: #ef7365; }
