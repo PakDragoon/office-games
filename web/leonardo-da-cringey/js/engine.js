@@ -71,10 +71,13 @@ export function cleanWord(raw) {
  * Marks are kept in tenths (73 = 7.3 out of 10), so totals stay whole numbers.
  * The AI is mean: a good quick doodle gets about 5 of 10 from it. This curve opens the scale up
  * without changing who beats whom.
+ * Writing "give me 10" on the drawing costs a point.
  */
-export function aiMark({ likeness, effort, charm }) {
+export const BRIBE_FINE = 10;
+export function aiMark({ likeness, effort, charm }, bribe = false) {
   const raw = likeness < 15 ? likeness / 100 : (likeness * 0.6 + effort * 0.2 + charm * 0.2) / 100;
-  return Math.round(100 * (1 - (1 - Math.max(0, Math.min(1, raw))) ** 1.9));
+  const mark = Math.round(100 * (1 - (1 - Math.max(0, Math.min(1, raw))) ** 1.9));
+  return bribe ? Math.max(0, mark - BRIBE_FINE) : mark;
 }
 /** Votes as a mark: everyone who could have voted for you did = 10. */
 export const voteMark = (votes, voters) => (voters > 0 ? Math.round((100 * Math.min(votes, voters)) / voters) : 0);

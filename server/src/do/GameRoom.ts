@@ -7,7 +7,7 @@ import { newGuest, verifyFirebase, verifyGuest } from '../auth';
 import { crewInfo, recordGame } from '../db/stats';
 import { markSeen, seenItems, voteItem } from '../db/items';
 import { schoolPool, schoolQuestions } from '../db/school';
-import { bookJudge, returnJudge } from '../db/judge';
+import { bookJudge, bookUnlimited, returnJudge, unlimitedHost } from '../db/judge';
 import { judgeArt } from '../core/judge';
 import { replayStore } from '../db/replays';
 import { rateGame, ratingsFor } from '../db/ratings';
@@ -311,7 +311,8 @@ export class GameRoom extends DurableObject<Env> {
         .all<{ word: string }>()).results.map((r) => r.word),
       judgeArt: (opinion, word, strokes, style) => judgeArt(self.env, opinion, word, strokes, style),
       judgeNeedsAccount: self.env.JUDGE_FAKE !== '1',
-      bookJudge: (host, units) => bookJudge(self.env.DB, host, units),
+      bookJudge: (host, units) => (unlimitedHost(self.env.JUDGE_UNLIMITED, host)
+        ? bookUnlimited(self.env.DB, units) : bookJudge(self.env.DB, host, units)),
       returnJudge: (units, host, bookedAt) => returnJudge(self.env.DB, units, host, bookedAt),
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),

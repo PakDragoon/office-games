@@ -2,7 +2,7 @@ import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest';
 import { judgeArt, readVerdict } from '../src/core/judge';
 import { dataUrl, png, raster } from '../src/core/png';
-import { bookJudge, pruneJudge, returnJudge, SITE_UNITS } from '../src/db/judge';
+import { bookJudge, bookUnlimited, pruneJudge, returnJudge, SITE_UNITS, unlimitedHost } from '../src/db/judge';
 import { type Msg, playersOf, room, type TestClient } from './helpers';
 
 const GAME = 'leonardo-da-cringey';
@@ -230,6 +230,35 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(await bookJudge(env.DB, 'u:x', 600, now)).toBe('ok');
     await pruneJudge(env.DB, now + 30 * 86400000);
     expect((await env.DB.prepare('SELECT COUNT(*) n FROM judge_usage WHERE day LIKE ?').bind('2030%').first<{ n: number }>())!.n).toBe(0);
+  });
+
+  it('lets the listed accounts host without limits, and nobody else', async () => {
+    const list = 'abc, me1 ,';
+    expect(['u:abc', 'u:me1', 'u:me', 'u:', 'g:abc', 'local'].map((h) => unlimitedHost(list, h))).toEqual([true, true, false, false, false, false]);
+    expect(unlimitedHost(undefined, 'u:abc')).toBe(false);
+    const now = Date.UTC(2031, 0, 5);
+    expect(await bookJudge(env.DB, 'u:other', SITE_UNITS, now)).toBe('ok');
+    expect(await bookUnlimited(env.DB, 600, now)).toBe('ok');
+    expect((await env.DB.prepare("SELECT used FROM judge_usage WHERE day = '2031-01-05' AND player_id = 'site'").first<{ used: number }>())!.used).toBe(SITE_UNITS + 600);
+  });
+
+  it('takes a point off for a bribe, and a challenge does not win it back', async () => {
+    const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
+    await inside(code, (i) => { i.game.ctx.judgeArt = async () => ({ likeness: 50, effort: 50, charm: 50, bribe: true, comment: 'Shameless.' }); });
+    a.send({ t: 'begin' });
+    const m = at(await status(a, 'draw'));
+    for (const c of [a, b]) {
+      c.send({ t: 'stroke', ...m, s: line(5) });
+      c.send({ t: 'done', ...m, on: true });
+    }
+    await status(a, 'show');
+    await skip(code);
+    await skip(code);
+    const board = await status(a, 'board');
+    expect(shown(board)[0].mark).toBe(63);   // 7.3 without the bribe
+    a.send({ t: 'challenge', ...m });
+    const after = await a.state((s) => s.status === 'board' && shown(s).some((e) => e.second && !e.second.asking));
+    expect(shown(after).map((e) => e.mark)).toEqual([63, 63]);
   });
 
   it('draws the PNG itself from the lines', async () => {

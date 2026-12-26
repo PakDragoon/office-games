@@ -42,6 +42,8 @@ assert.equal(m(100), 100);
 for (let i = 1; i <= 100; i++) assert.ok(m(i) >= m(i - 1));
 assert.ok(m(12) < 25 && m(50) > 65 && m(50) < 80);
 assert.ok(E.aiMark({ likeness: 5, effort: 90, charm: 90 }) < 15, 'a lovely cat is still not an elephant');
+assert.equal(E.aiMark({ likeness: 50, effort: 50, charm: 50 }, true), m(50) - 10);
+assert.equal(E.aiMark({ likeness: 2, effort: 0, charm: 0 }, true), 0);
 assert.equal(E.voteMark(2, 2), 100);
 assert.equal(E.voteMark(1, 3), 33);
 assert.equal(E.voteMark(0, 0), 0);

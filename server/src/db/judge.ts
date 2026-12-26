@@ -30,6 +30,15 @@ export async function bookJudge(db: D1Database, host: string, units: number, now
   return 'site';
 }
 
+/** Accounts without limits (JUDGE_UNLIMITED). Their games still count towards the site's total, so others see an honest number. */
+export function unlimitedHost(list: string | undefined, host: string): boolean {
+  return host.startsWith('u:') && (list ?? '').split(',').some((id) => id.trim() !== '' && `u:${id.trim()}` === host);
+}
+export async function bookUnlimited(db: D1Database, units: number, now = Date.now()): Promise<'ok'> {
+  await take(db, day(now), SITE, units, Number.MAX_SAFE_INTEGER);
+  return 'ok';
+}
+
 /** Hand back what a game didn't use. `host` too when the AI never judged a round for them. */
 export async function returnJudge(db: D1Database, units: number, host: string | null, bookedAt: number): Promise<void> {
   const at = day(bookedAt);

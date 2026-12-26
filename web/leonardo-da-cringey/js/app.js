@@ -461,7 +461,7 @@ function renderBoard() {
     text.append(head);
     if (e.best || e.loser) text.append(make('span', 'award', e.best ? 'Masterpiece' : 'Mona Loser'));
     text.append(make('p', 'said', verdictText(e)));
-    if (e.bribe) text.append(make('p', 'bribe', 'Tried to bribe the judge'));
+    if (e.bribe) text.append(make('p', 'bribe', 'Tried to bribe the judge: −1'));
     if (e.second) {
       text.append(make('p', 'lisa', e.second.asking ? 'Mona Lisa is taking a look…'
         : `Mona Lisa (${E.showMark(e.second.mark)}${e.second.raised ? ', mark raised' : ', mark stays'}): ${e.second.comment}`));

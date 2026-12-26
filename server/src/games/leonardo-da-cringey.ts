@@ -336,7 +336,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
       }
       if (r.status !== 'judging' || request !== r.request) return;
       if (!answers) return this.faint();
-      jobs.forEach((e, i) => Object.assign(e, { mark: E.aiMark(answers[i]), comment: answers[i].comment, bribe: answers[i].bribe }));
+      jobs.forEach((e, i) => Object.assign(e, { mark: E.aiMark(answers[i], answers[i].bribe), comment: answers[i].comment, bribe: answers[i].bribe }));
       if (r.booking) r.booking.rounds++;
       this.reveal();
     });
@@ -457,7 +457,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
           this.tell(seat.id, { t: 'toast', text: 'Mona Lisa isn’t answering. Your challenge is still yours.' });
         }
       } else {
-        const mark = E.aiMark(answer);
+        const mark = E.aiMark(answer, now.bribe);   // a challenge doesn't win the bribe's point back
         const after = E.secondMark(now.mark!, mark);
         now.second = { asking: false, mark, comment: answer.comment, raised: after > now.mark! };
         if (seat) seat.score += after - now.mark!;
