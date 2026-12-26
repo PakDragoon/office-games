@@ -1,6 +1,9 @@
 // The contract between a room (the Durable Object) and a game's rules.
 // Nothing in here knows about Cloudflare: a game module only talks to RoomCtx.
 
+import type { Opinion, Verdict } from './judge';
+import type { Stroke } from './png';
+
 /** Bump when the browser and server message formats stop matching; old tabs are asked to reload. */
 export const PROTOCOL = 6;
 
@@ -116,6 +119,15 @@ export interface RoomCtx {
   stripeFilms(): Promise<StripeFilm[]>;
   /** Spoiler Stripes: the colours of these films (base64 RGB bytes), by film id. */
   stripeColours(ids: number[]): Promise<Record<string, string>>;
+  /** Leonardo Da Cringey: every word in play. */
+  cringeyWords(): Promise<string[]>;
+  /** Marks from the AI judge for one drawing. Throws when the judge can't answer. */
+  judgeArt(opinion: Opinion, word: string, strokes: Stroke[], style: string): Promise<Verdict>;
+  /** Whether hosts must be signed in to use the AI judge (not in tests and local play). */
+  readonly judgeNeedsAccount: boolean;
+  /** Book an AI game for this host; says whose daily limit is reached if it can't. */
+  bookJudge(host: string, units: number): Promise<'ok' | 'host' | 'site'>;
+  returnJudge(units: number, host: string | null, bookedAt: number): Promise<void>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */

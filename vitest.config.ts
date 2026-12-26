@@ -6,8 +6,9 @@ export default defineConfig(async () => {
   return {
     plugins: [
       cloudflareTest({
+        remoteBindings: false,
         wrangler: { configPath: './wrangler.jsonc' },
-        miniflare: { bindings: { TEST_MIGRATIONS: migrations, SERVER_SECRET: 'test-secret' } },
+        miniflare: { bindings: { TEST_MIGRATIONS: migrations, SERVER_SECRET: 'test-secret', JUDGE_FAKE: '1' } },
       }),
     ],
     test: {

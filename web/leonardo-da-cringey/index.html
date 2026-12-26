@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Everyone draws the same thing. A very rude old master marks your drawings.">
+  <title>Leonardo Da Cringey</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wordmark.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="home-nav">
+      <a class="all-games" href="/" aria-label="All office games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg>
+        <span>All games</span>
+      </a>
+      <button class="account-chip" id="account" type="button">Sign in</button>
+    </header>
+    <div class="home-grid">
+      <section class="intro">
+        <h1 aria-label="Leonardo Da Cringey"><span class="ldc-logo"><img src="leo.svg" alt=""><span class="ldc-words"><span>Leonardo Da</span><strong>Cringey</strong></span></span></h1>
+        <p>Everyone draws the same thing in secret. Then a very rude old master looks at what you’ve done.</p>
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="e.g. Sara">
+        <button class="btn link" type="button" data-rules>How to play</button>
+        <p id="home-error" class="error" role="alert"></p>
+      </section>
+      <div class="stack home-cards">
+        <section class="card choice stack">
+          <h2>Play now</h2>
+          <p>Find an open room, or host a private game for friends.</p>
+          <button class="btn primary" id="quick-btn" type="button">Quick Play</button>
+          <button class="btn" id="host-btn" type="button">Host a private room</button>
+        </section>
+        <form class="card choice stack" id="join-form">
+          <h2>Join a room</h2>
+          <label class="sr-only" for="code-input">Room code</label>
+          <input id="code-input" maxlength="4" autocomplete="off" placeholder="Room code">
+          <button class="btn" id="join-btn" type="submit">Join room</button>
+        </form>
+        <section class="card choice steps">
+          <h2>How a round goes</h2>
+          <ol>
+            <li><b>Get a word</b><span>An elephant. A samosa. A sumo wrestler.</span></li>
+            <li><b>Draw it</b><span>Nobody sees your sheet until the pens are down.</span></li>
+            <li><b>Face the critic</b><span>A mark out of 10, and a remark you didn’t ask for.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <header class="topbar room-bar">
+      <b id="bar-code"></b>
+      <span id="bar-phase" class="muted"></span>
+      <time class="clock" id="clock" aria-label="Time left"></time>
+      <button class="btn icon-btn" type="button" data-rules aria-label="How to play">?</button>
+      <button class="btn icon-btn" type="button" id="leave" aria-label="Leave room">×</button>
+    </header>
+
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-code stack">
+        <p class="muted">Room code</p>
+        <strong id="room-code" class="room-code"></strong>
+        <button class="btn" type="button" id="invite">Copy invite link</button>
+      </div>
+      <section class="card how stack" aria-label="How to play">
+        <h2>How to play</h2>
+        <ol class="how-list">
+          <li>Everyone draws <b>the same word</b>. Nobody sees the others’ sheets.</li>
+          <li>The judge gives each drawing <b>a mark out of 10</b>. The worst is shown first.</li>
+          <li>The lowest mark of the round is the <b>Mona Loser</b>. Most marks at the end wins.</li>
+        </ol>
+      </section>
+      <div class="lobby-list stack">
+        <ul id="lobby-players" class="lobby-players"></ul>
+        <button class="btn link" type="button" id="leave-lobby">Leave room</button>
+      </div>
+      <div class="lobby-actions stack">
+        <div id="host-settings" class="stack">
+          <fieldset id="judge-pick" class="picks">
+            <legend>Who judges?</legend>
+            <button type="button" class="pick" data-judge="ai"><b>Leonardo</b><small>AI, 2+ players</small></button>
+            <button type="button" class="pick" data-judge="human"><b>One of you</b><small>Takes turns, 3+</small></button>
+            <button type="button" class="pick" data-judge="vote"><b>Everyone votes</b><small>3+ players</small></button>
+          </fieldset>
+          <fieldset id="time-pick" class="picks times">
+            <legend>Drawing time</legend>
+            <button type="button" class="pick" data-time="60"><b>1 min</b></button>
+            <button type="button" class="pick" data-time="120"><b>2 min</b></button>
+            <button type="button" class="pick" data-time="180"><b>3 min</b></button>
+            <button type="button" class="pick" data-time="300"><b>5 min</b></button>
+            <button type="button" class="pick" data-time="0"><b>No limit</b></button>
+          </fieldset>
+          <button class="btn primary big" type="button" id="start">Start drawing</button>
+          <button class="btn" type="button" id="lobby-signin" hidden>Sign in with Google</button>
+          <p id="start-note" class="muted small" aria-live="polite"></p>
+          <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
+          <p class="muted small" id="public-note"></p>
+          <form id="crew-form" class="stack">
+            <label for="crew-name">Crew name <span class="muted">(optional)</span></label>
+            <div class="field-row"><input id="crew-name" maxlength="40" placeholder="e.g. Fourth floor"><button class="btn" type="submit">Use</button></div>
+            <p class="muted" id="crew-status"></p>
+          </form>
+        </div>
+        <div id="guest-settings" class="stack">
+          <p id="mode-line"></p>
+          <p class="muted">Waiting for the host to start.</p>
+          <p id="public-line" class="muted"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wait" class="wait" hidden>
+      <img src="leo.svg" alt="" id="wait-face">
+      <h2 id="wait-title" aria-live="polite"></h2>
+      <p id="wait-note" class="muted"></p>
+    </section>
+
+    <section id="word" class="word stack" hidden>
+      <h2>You’re the judge. What should they draw?</h2>
+      <div id="word-choices" class="word-choices"></div>
+      <form id="word-form" class="field-row">
+        <label class="sr-only" for="word-input">Your own word</label>
+        <input id="word-input" maxlength="30" autocomplete="off" placeholder="…or type your own">
+        <button class="btn primary" type="submit">Use it</button>
+      </form>
+    </section>
+
+    <section id="draw" class="draw" hidden>
+      <h2 class="prompt"><span class="muted">Draw</span> <strong id="draw-word"></strong></h2>
+      <div class="desk">
+        <div class="paper"><canvas id="pad" width="1600" height="1200" aria-label="Your drawing"></canvas></div>
+        <div class="tools" id="tools">
+          <div class="inks" id="inks" role="group" aria-label="Colour"></div>
+          <div class="nibs" id="nibs" role="group" aria-label="Pen size"></div>
+          <div class="tool-row">
+            <button class="btn" type="button" id="undo">Undo</button>
+            <button class="btn" type="button" id="clear">Clear</button>
+          </div>
+          <button class="btn primary big" type="button" id="done">Done</button>
+          <p id="draw-note" class="muted small" aria-live="polite"></p>
+          <button class="btn" type="button" id="stop" hidden>Pens down, everyone</button>
+        </div>
+      </div>
+      <ul id="draw-players" class="chips"></ul>
+    </section>
+
+    <section id="pile" class="pile stack" hidden>
+      <h2 id="pile-title"></h2>
+      <p id="pile-note" class="muted" aria-live="polite"></p>
+      <ol id="pile-list" class="pile-list"></ol>
+      <button class="btn primary big" type="button" id="marks-send" hidden>Hand in the marks</button>
+    </section>
+
+    <section id="show" class="show" hidden>
+      <p class="show-count muted" id="show-count"></p>
+      <div class="frame"><canvas id="show-art" width="1600" height="1200" role="img"></canvas><b class="stamp" id="stamp"></b></div>
+      <div class="verdict">
+        <img src="leo.svg" alt="" id="show-face">
+        <div class="speech" aria-live="polite">
+          <p id="show-comment"></p>
+          <p class="show-by"><strong id="show-name"></strong> <span id="show-mark"></span></p>
+          <p id="show-bribe" class="bribe" hidden>Tried to bribe the judge</p>
+        </div>
+      </div>
+      <button class="btn" type="button" id="show-next">Next drawing</button>
+    </section>
+
+    <section id="board" class="board stack" hidden>
+      <h2 id="board-title"></h2>
+      <ol id="board-list" class="board-list"></ol>
+      <div class="actions">
+        <button class="btn" type="button" id="challenge" hidden>Challenge the judge</button>
+        <button class="btn primary" type="button" id="board-next">Next round</button>
+      </div>
+      <p id="board-note" class="muted small"></p>
+      <ol id="totals" class="standings"></ol>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <h1 id="result-title"></h1>
+      <ol id="standings" class="standings"></ol>
+      <div class="actions" id="result-actions">
+        <button class="btn primary big" type="button" id="again">Play again</button>
+        <button class="btn" type="button" id="back">Back to lobby</button>
+      </div>
+      <p id="result-wait" class="muted">Waiting for the host.</p>
+      <p class="muted" id="result-crew"></p>
+      <h2 id="gallery-title">The exhibition</h2>
+      <ol id="gallery" class="gallery"></ol>
+    </section>
+  </main>
+
+  <dialog id="rules">
+    <div class="stack">
+      <h2>How to play</h2>
+      <ol class="how-list">
+        <li>Everyone draws <b>the same word</b>. Nobody sees the others’ sheets.</li>
+        <li>The judge gives each drawing <b>a mark out of 10</b>. The worst is shown first.</li>
+        <li>The lowest mark of the round is the <b>Mona Loser</b>. Most marks at the end wins.</li>
+      </ol>
+      <p><b>Leonardo</b> is an AI. A signed-in host gets one game a day with him. Think he’s wrong? Once a game you can challenge your mark: Moaning Lisa looks at the drawing too, and her mark can only help you.</p>
+      <p><b>One of you:</b> every player judges one round and picks its word. <b>Everyone votes:</b> pick your favourite, but not your own.</p>
+      <p class="muted small">Drawings judged by Leonardo are sent to Cloudflare’s AI service without your name. Don’t draw anything private.</p>
+      <form method="dialog"><button class="btn primary">Got it</button></form>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

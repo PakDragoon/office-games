@@ -1,0 +1,42 @@
+// How much AI judging has been used today (UTC), so one group can't use up the free allowance:
+// one AI game a day per host, and a ceiling for the whole site. Table: judge_usage (migration 0018).
+
+/** Workers AI gives 10,000 units ("neurons") a day for free. Stop a little before that. */
+export const SITE_UNITS = 9000;
+/** Measured Dec 26 and rounded up: Gemma about 7.1 a drawing, Mistral about 34.4 a challenge. */
+export const DRAWING_UNITS = 8;
+export const CHALLENGE_UNITS = 35;
+export const GAMES_A_DAY = 1;
+const SITE = 'site';
+
+const day = (now: number) => new Date(now).toISOString().slice(0, 10);
+
+/** Add to a counter unless that would pass its limit. */
+async function take(db: D1Database, at: string, who: string, n: number, max: number): Promise<boolean> {
+  if (n > max) return false;
+  const r = await db.prepare(`INSERT INTO judge_usage (day, player_id, used) VALUES (?1, ?2, ?3)
+    ON CONFLICT (day, player_id) DO UPDATE SET used = used + excluded.used WHERE used + excluded.used <= ?4`).bind(at, who, n, max).run();
+  return (r.meta.changes ?? 0) > 0;
+}
+const give = (db: D1Database, at: string, who: string, n: number) =>
+  db.prepare('UPDATE judge_usage SET used = MAX(0, used - ?3) WHERE day = ?1 AND player_id = ?2').bind(at, who, n);
+
+/** Book a whole game before it starts: 'ok', or whose limit is reached. */
+export async function bookJudge(db: D1Database, host: string, units: number, now = Date.now()): Promise<'ok' | 'host' | 'site'> {
+  const at = day(now);
+  if (!(await take(db, at, host, 1, GAMES_A_DAY))) return 'host';
+  if (await take(db, at, SITE, units, SITE_UNITS)) return 'ok';
+  await give(db, at, host, 1).run();
+  return 'site';
+}
+
+/** Hand back what a game didn't use. `host` too when the AI never judged a round for them. */
+export async function returnJudge(db: D1Database, units: number, host: string | null, bookedAt: number): Promise<void> {
+  const at = day(bookedAt);
+  const jobs = [...(units > 0 ? [give(db, at, SITE, units)] : []), ...(host ? [give(db, at, host, 1)] : [])];
+  if (jobs.length) await db.batch(jobs);
+}
+
+export async function pruneJudge(db: D1Database, now = Date.now()): Promise<void> {
+  await db.prepare('DELETE FROM judge_usage WHERE day < ?1').bind(day(now - 7 * 86400000)).run();
+}

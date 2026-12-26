@@ -37,6 +37,8 @@
   ],
   // Turn on Analytics Engine in the dashboard first, then add:
   // "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "office_games_events" }],
+  // Workers AI, for the judge in Leonardo Da Cringey. Free plan: stops at 10,000 units a day, never bills.
+  "ai": { "binding": "AI" },
   "triggers": { "crons": ["5 0 * * *"] },
   "vars": { "FIREBASE_PROJECT": "wordle-party-81870" },
   // Deploys keep variables set in the dashboard: MAINTENANCE (and MAINTENANCE_MESSAGE) live only there, never here.
