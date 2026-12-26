@@ -30,10 +30,14 @@ export async function bookJudge(db: D1Database, host: string, units: number, now
   return 'site';
 }
 
-/** Accounts without limits (JUDGE_UNLIMITED). Their games still count towards the site's total, so others see an honest number. */
-export function unlimitedHost(list: string | undefined, host: string): boolean {
-  return host.startsWith('u:') && (list ?? '').split(',').some((id) => id.trim() !== '' && `u:${id.trim()}` === host);
+/** Does this code match the secret? Too short a secret is ignored, so nobody can guess their way in. */
+export function passOk(secret: string | undefined, code: unknown): boolean {
+  if (!secret || secret.length < 12 || typeof code !== 'string' || code.length !== secret.length) return false;
+  let diff = 0;
+  for (let i = 0; i < secret.length; i++) diff |= secret.charCodeAt(i) ^ code.charCodeAt(i);
+  return diff === 0;
 }
+/** A host with the pass: no limits, but still counted in the site's total, so other hosts see an honest number. */
 export async function bookUnlimited(db: D1Database, units: number, now = Date.now()): Promise<'ok'> {
   await take(db, day(now), SITE, units, Number.MAX_SAFE_INTEGER);
   return 'ok';

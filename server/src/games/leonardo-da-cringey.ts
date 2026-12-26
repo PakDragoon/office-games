@@ -25,6 +25,8 @@ interface Player extends Seat {
   bests: number;
   losers: number;
   bribes: number;
+  /** Gave the secret code: hosts AI games without limits. Never sent to anyone. */
+  pass?: boolean;
 }
 /** One drawing of the round. `k` is its place in the shuffled pile: all anyone knows until its reveal. */
 interface Entry {
@@ -140,7 +142,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const ai = r.settings.judge === 'ai';
     const need = ai ? E.MIN_PLAYERS : E.MIN_WITH_PEOPLE;
     if (count < need) return this.toHost({ t: 'toast', text: `This needs at least ${need} players.` });
-    if (ai && !host?.uid && this.ctx.judgeNeedsAccount) {
+    if (ai && !host?.uid && !host?.pass && this.ctx.judgeNeedsAccount) {
       return this.toHost({ t: 'toast', text: 'Leonardo only works for hosts signed in with Google.' });
     }
     const request = ++r.request;
@@ -160,7 +162,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
           const units = seats.length * (E.ROUNDS * DRAWING_UNITS + CHALLENGE_UNITS);
           const key = host?.uid ? `u:${host.uid}` : 'local';
           const at = this.ctx.now();
-          const answer = this.ctx.judgeNeedsAccount || host?.uid ? await this.ctx.bookJudge(key, units) : 'ok';
+          const answer = this.ctx.judgeNeedsAccount || host?.uid ? await this.ctx.bookJudge(key, units, Boolean(host?.pass)) : 'ok';
           if (answer !== 'ok') {
             if (!stale()) {
               this.cancel(answer === 'host'
@@ -237,6 +239,13 @@ class CringeyRoom extends SeatRoom<Player, Room> {
 
   protected playerMessage(p: Player, msg: Msg): void {
     const r = this.room;
+    if (msg.t === 'pass') {
+      const ok = this.ctx.judgePass(msg.code);
+      p.pass = ok || undefined;
+      this.tell(p.id, { t: 'pass', ok });
+      this.broadcast();
+      return;
+    }
     if (!p.inGame || msg.game !== r.game || msg.round !== r.round) return;
     if (r.status === 'word') return this.chooseWord(p, msg);
     if (r.status === 'draw') return this.pen(p, msg);
@@ -542,7 +551,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const self = this.byId(id);
     return {
       t: 'state', code: r.code, public: r.public, status: r.status, game: r.game, crew: r.crew, crewStatus: r.crewStatus,
-      settings: r.settings, needsAccount: this.ctx.judgeNeedsAccount && !r.players.find((p) => p.isHost)?.uid,
+      settings: r.settings, needsAccount: this.ctx.judgeNeedsAccount && !r.players.some((p) => p.isHost && (p.uid || p.pass)),
       round: r.round, rounds: r.rounds, endsIn: Math.max(0, r.endsAt - this.ctx.now()), judge: r.judgeId, fainted: r.fainted,
       ...(r.status === 'word' && id === r.judgeId ? { choices: r.choices } : {}),
       ...(!['lobby', 'loading', 'word', 'result'].includes(r.status) ? { word: r.word } : {}),

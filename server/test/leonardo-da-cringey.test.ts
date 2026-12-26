@@ -2,7 +2,7 @@ import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest';
 import { judgeArt, readVerdict } from '../src/core/judge';
 import { dataUrl, png, raster } from '../src/core/png';
-import { bookJudge, bookUnlimited, pruneJudge, returnJudge, SITE_UNITS, unlimitedHost } from '../src/db/judge';
+import { bookJudge, bookUnlimited, passOk, pruneJudge, returnJudge, SITE_UNITS } from '../src/db/judge';
 import { type Msg, playersOf, room, type TestClient } from './helpers';
 
 const GAME = 'leonardo-da-cringey';
@@ -232,14 +232,30 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect((await env.DB.prepare('SELECT COUNT(*) n FROM judge_usage WHERE day LIKE ?').bind('2030%').first<{ n: number }>())!.n).toBe(0);
   });
 
-  it('lets the listed accounts host without limits, and nobody else', async () => {
-    const list = 'abc, me1 ,';
-    expect(['u:abc', 'u:me1', 'u:me', 'u:', 'g:abc', 'local'].map((h) => unlimitedHost(list, h))).toEqual([true, true, false, false, false, false]);
-    expect(unlimitedHost(undefined, 'u:abc')).toBe(false);
+  it('lets a host with the secret code play without limits or an account', async () => {
+    const secret = 'grumpy-old-master';
+    expect(['grumpy-old-master', 'grumpy-old-mastex', 'grumpy', '', null, 7].map((c) => passOk(secret, c))).toEqual([true, false, false, false, false, false]);
+    expect(passOk(undefined, '')).toBe(false);
+    expect(passOk('', '')).toBe(false);
+    expect(passOk('short', 'short')).toBe(false);
     const now = Date.UTC(2031, 0, 5);
     expect(await bookJudge(env.DB, 'u:other', SITE_UNITS, now)).toBe('ok');
     expect(await bookUnlimited(env.DB, 600, now)).toBe('ok');
     expect((await env.DB.prepare("SELECT used FROM judge_usage WHERE day = '2031-01-05' AND player_id = 'site'").first<{ used: number }>())!.used).toBe(SITE_UNITS + 600);
+
+    const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
+    await inside(code, (i) => { i.game.ctx.judgeNeedsAccount = true; });
+    a.send({ t: 'pass', code: 'wrong-code-here!' });
+    expect((await a.next((x) => x.t === 'pass')).ok).toBe(false);
+    a.send({ t: 'begin' });
+    expect((await a.next((x) => x.t === 'toast')).text).toMatch(/signed in/);
+    a.send({ t: 'pass', code: 'test-judge-pass' });
+    expect((await a.next((x) => x.t === 'pass')).ok).toBe(true);
+    a.drain();
+    b.drain();
+    a.send({ t: 'begin' });
+    const seen = await status(b, 'draw');
+    expect(JSON.stringify([seen, ...b.msgs])).not.toMatch(/"pass"|test-judge-pass/);
   });
 
   it('takes a point off for a bribe, and a challenge does not win it back', async () => {

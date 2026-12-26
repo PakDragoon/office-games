@@ -13,8 +13,8 @@ export interface Env {
   AI?: Ai;
   /** "1" (tests, local .dev.vars only): marks without the AI, and no sign-in needed to use the judge. */
   JUDGE_FAKE?: string;
-  /** Firebase user ids (comma separated) who may host any number of AI games a day (dashboard secret). */
-  JUDGE_UNLIMITED?: string;
+  /** Secret code: /leonardo-da-cringey/#pass=<code> hosts any number of AI games a day, signed in or not (dashboard secret). */
+  JUDGE_PASS?: string;
   EVENTS?: AnalyticsEngineDataset;
   /** Firebase project whose ID tokens we accept. */
   FIREBASE_PROJECT: string;

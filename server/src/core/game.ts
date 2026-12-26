@@ -125,8 +125,10 @@ export interface RoomCtx {
   judgeArt(opinion: Opinion, word: string, strokes: Stroke[], style: string): Promise<Verdict>;
   /** Whether hosts must be signed in to use the AI judge (not in tests and local play). */
   readonly judgeNeedsAccount: boolean;
+  /** Is this the secret code that lifts the daily limits (JUDGE_PASS)? */
+  judgePass(code: unknown): boolean;
   /** Book an AI game for this host; says whose daily limit is reached if it can't. */
-  bookJudge(host: string, units: number): Promise<'ok' | 'host' | 'site'>;
+  bookJudge(host: string, units: number, unlimited: boolean): Promise<'ok' | 'host' | 'site'>;
   returnJudge(units: number, host: string | null, bookedAt: number): Promise<void>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;

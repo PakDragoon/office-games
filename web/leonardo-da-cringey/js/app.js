@@ -35,12 +35,43 @@ function toast(text) {
   toastTimer = setTimeout(() => show('toast', false), 4500);
 }
 
+/* ---------- The secret code ---------- */
+
+// /leonardo-da-cringey/#pass=<code> lifts the daily AI limit for games this browser hosts. After the # so it never
+// reaches a server log; kept in this browser and taken out of the address bar, so it isn't shared by accident.
+const PASS_KEY = GAME + '.pass';
+let pass = '';
+let passNew = false;
+try { pass = localStorage.getItem(PASS_KEY) || ''; } catch { /* storage may be disabled */ }
+function readPass() {
+  const code = new URLSearchParams(location.hash.slice(1)).get('pass');
+  if (code === null) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  pass = code.trim();
+  passNew = Boolean(pass);
+  try { if (pass) localStorage.setItem(PASS_KEY, pass); else localStorage.removeItem(PASS_KEY); } catch { /* storage may be disabled */ }
+  if (state && pass) send({ t: 'pass', code: pass });
+  else toast(pass ? 'Code saved. Host a room to use it.' : 'Code removed.');
+}
+function forgetPass() {
+  pass = '';
+  try { localStorage.removeItem(PASS_KEY); } catch { /* storage may be disabled */ }
+}
+
 /* ---------- The room ---------- */
 
 const link = createRoomLink(GAME, {
   hello: () => ({ name: playerName, photo: cloud.getUser()?.photo || '' }),
   message(msg) {
-    if (msg.t === 'welcome') selfId = msg.id;
+    if (msg.t === 'welcome') {
+      selfId = msg.id;
+      if (pass) send({ t: 'pass', code: pass });
+    }
+    if (msg.t === 'pass') {
+      if (!msg.ok) forgetPass();
+      if (passNew || !msg.ok) toast(msg.ok ? 'Code accepted: no daily limit when you host.' : 'That code doesn’t work.');
+      passNew = false;
+    }
     if (msg.t === 'pile') {
       pile = msg;
       if (state) render(false);
@@ -146,6 +177,8 @@ $('invite').onclick = async () => {
     toast('Share room code ' + state.code + '.');
   }
 };
+addEventListener('hashchange', readPass);
+readPass();
 wirePublic(send);
 $('crew-form').onsubmit = (event) => {
   event.preventDefault();
