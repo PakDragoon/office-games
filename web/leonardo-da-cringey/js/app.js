@@ -463,8 +463,8 @@ function renderBoard() {
     text.append(make('p', 'said', verdictText(e)));
     if (e.bribe) text.append(make('p', 'bribe', 'Tried to bribe the judge'));
     if (e.second) {
-      text.append(make('p', 'lisa', e.second.asking ? 'Moaning Lisa is taking a look…'
-        : `Moaning Lisa (${E.showMark(e.second.mark)}${e.second.raised ? ', mark raised' : ', mark stays'}): ${e.second.comment}`));
+      text.append(make('p', 'lisa', e.second.asking ? 'Nonna Lisa is taking a look…'
+        : `Nonna Lisa (${E.showMark(e.second.mark)}${e.second.raised ? ', mark raised' : ', mark stays'}): ${e.second.comment}`));
     }
     li.append(picture(drawing(e.k), `${e.name}’s drawing`), text);
     return li;
@@ -473,7 +473,7 @@ function renderBoard() {
   show('board-next', Boolean(me()?.isHost));
   $('board-next').disabled = asking;
   write('board-next', last ? 'Final result' : 'Next round');
-  write('board-note', state.canChallenge ? 'One challenge per game. Moaning Lisa’s mark can only help you.' : '');
+  write('board-note', state.canChallenge ? 'One challenge per game. Nonna Lisa’s mark can only help you.' : '');
   renderTotals('totals');
 }
 

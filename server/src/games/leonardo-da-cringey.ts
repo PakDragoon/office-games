@@ -39,7 +39,7 @@ interface Entry {
   votes: number;
   best: boolean;
   loser: boolean;
-  /** Moaning Lisa's answer to a challenge. */
+  /** Nonna Lisa's answer to a challenge. */
   second?: { asking: boolean; mark: number; comment: string; raised: boolean };
 }
 interface Framed { round: number; word: string; name: string; color: number; mark: number; loser: boolean; strokes: Stroke[] }
@@ -454,7 +454,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
         now.second = undefined;
         if (seat) {
           seat.challenged = false;
-          this.tell(seat.id, { t: 'toast', text: 'Moaning Lisa isn’t answering. Your challenge is still yours.' });
+          this.tell(seat.id, { t: 'toast', text: 'Nonna Lisa isn’t answering. Your challenge is still yours.' });
         }
       } else {
         const mark = E.aiMark(answer);
