@@ -167,7 +167,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
             if (!stale()) {
               this.cancel(answer === 'host'
                 ? 'Leonardo judges one game a day per host. He’s back at midnight UTC. Pick a player as judge, or vote.'
-                : 'Leonardo has gone home for today. He’s back at midnight UTC. Pick a player as judge, or vote.');
+                : 'Leonardo has judged too much today and needs a rest. Try him again in a few hours. Pick a player as judge, or vote.');
             }
             return;
           }

@@ -125,7 +125,7 @@ describe('Leonardo Da Cringey: AI judge', () => {
     await expect.poll(async () => (await env.DB.prepare("SELECT winner FROM matches WHERE game = ?").bind(GAME).first<{ winner: string }>())?.winner).toBe('Ann');
     await expect.poll(async () => (await env.DB.prepare("SELECT COUNT(*) n FROM seen_items WHERE game = ? AND player_id = 'u:host1'").bind(GAME).first<{ n: number }>())?.n).toBe(5);
     // 10 drawings of 8 units were used; the two challenges went back
-    await expect.poll(async () => (await env.DB.prepare("SELECT used FROM judge_usage WHERE player_id = 'site'").first<{ used: number }>())?.used).toBe(80);
+    await expect.poll(async () => (await env.DB.prepare("SELECT SUM(used) used FROM judge_usage WHERE player_id = 'site'").first<{ used: number }>())?.used).toBe(80);
     a.send({ t: 'begin' });
     expect((await a.next((x) => x.t === 'toast')).text).toMatch(/one game a day/);
   });
@@ -232,6 +232,14 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect((await env.DB.prepare('SELECT COUNT(*) n FROM judge_usage WHERE day LIKE ?').bind('2030%').first<{ n: number }>())!.n).toBe(0);
   });
 
+  it('counts the site limit over the last 24 hours, not since midnight', async () => {
+    const late = Date.UTC(2032, 0, 5, 22);
+    expect(await bookJudge(env.DB, 'u:a', SITE_UNITS - 100, late)).toBe('ok');
+    expect(await bookJudge(env.DB, 'u:b', 200, late + 4 * 3600000)).toBe('site');   // a new day, but not 24 hours yet
+    expect(await bookJudge(env.DB, 'u:b', 100, late + 4 * 3600000)).toBe('ok');
+    expect(await bookJudge(env.DB, 'u:c', 200, late + 26 * 3600000)).toBe('ok');
+  });
+
   it('lets a host with the secret code play without limits or an account', async () => {
     const secret = 'grumpy-old-master';
     expect(['grumpy-old-master', 'grumpy-old-mastex', 'grumpy', '', null, 7].map((c) => passOk(secret, c))).toEqual([true, false, false, false, false, false]);
@@ -241,7 +249,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
     const now = Date.UTC(2031, 0, 5);
     expect(await bookJudge(env.DB, 'u:other', SITE_UNITS, now)).toBe('ok');
     expect(await bookUnlimited(env.DB, 600, now)).toBe('ok');
-    expect((await env.DB.prepare("SELECT used FROM judge_usage WHERE day = '2031-01-05' AND player_id = 'site'").first<{ used: number }>())!.used).toBe(SITE_UNITS + 600);
+    expect((await env.DB.prepare("SELECT SUM(used) used FROM judge_usage WHERE day LIKE '2031-01-05%' AND player_id = 'site'").first<{ used: number }>())!.used).toBe(SITE_UNITS + 600);
 
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
     await inside(code, (i) => { i.game.ctx.judgeNeedsAccount = true; });
