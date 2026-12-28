@@ -9,6 +9,12 @@ export interface Env {
   /** One per signed-in player: their open tabs, online status and invites (server/src/do/Hub.ts). */
   HUB: DurableObjectNamespace<Hub>;
   DB: D1Database;
+  /** Workers AI: the judge in Leonardo Da Cringey (server/src/core/judge.ts). */
+  AI?: Ai;
+  /** "1" (tests, local .dev.vars only): marks without the AI, and no sign-in needed to use the judge. */
+  JUDGE_FAKE?: string;
+  /** Secret code: /leonardo-da-cringey/#pass=<code> hosts any number of AI games a day, signed in or not (dashboard secret). */
+  JUDGE_PASS?: string;
   EVENTS?: AnalyticsEngineDataset;
   /** Firebase project whose ID tokens we accept. */
   FIREBASE_PROJECT: string;

@@ -10,6 +10,7 @@ import { flipchip } from './flipchip';
 import { forehead } from './forehead';
 import { guesstimate } from './guesstimate';
 import { lettuce } from './lettuce';
+import { daCringey } from './leonardo-da-cringey';
 import { liar } from './liar';
 import { lowball } from './lowball';
 import { ludo } from './ludo';
@@ -42,6 +43,7 @@ export const GAMES: Record<string, GameModule> = {
   'trust-nobody': trustNobody,
   'guess-that-brainrot': brainrot,
   'spoiler-stripes': spoilerStripes,
+  'leonardo-da-cringey': daCringey,
   'wordwich': wordwich,
   'back-to-school': backToSchool,
 };

@@ -401,6 +401,8 @@ const PLAYER_TABLES: ReadonlyArray<readonly [table: string, column: string]> = [
   // Numbers questions a player has had, and their 👍/👎 (db/items.ts)
   ['seen_items', 'player_id'],
   ['item_votes', 'player_id'],
+  // AI judge games hosted in the last week (db/judge.ts)
+  ['judge_usage', 'player_id'],
   ['players', 'id'],
 ];
 
