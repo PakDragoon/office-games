@@ -292,7 +292,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
   it('asks the judge in the mood the host picked', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
     const asked: string[][] = [];
-    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
+    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { faults: 5, likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
     b.send({ t: 'settings', settings: { mood: 'strict' } });
     a.send({ t: 'settings', settings: { mood: 'kind' } });
     a.send({ t: 'settings', settings: { mood: 'strict' } });
@@ -304,6 +304,9 @@ describe('Leonardo Da Cringey: the AI side', () => {
     a.send({ t: 'done', ...m, on: true });
     b.send({ t: 'done', ...m, on: true });
     await status(a, 'show');
+    await skip(code);
+    const board = await status(a, 'board').catch(async () => { await skip(code); return status(a, 'board'); });
+    expect(shown(board).find((e) => e.name === 'Ann')).toMatchObject({ faults: 5, mark: 57 });
     expect(asked).toHaveLength(1);
     expect(asked[0][0]).toBe('strict');
     expect(STRICT_STYLES).toContain(asked[0][1]);
@@ -322,10 +325,10 @@ describe('Leonardo Da Cringey: the AI side', () => {
     await skip(code);
     await skip(code);
     const board = await status(a, 'board');
-    expect(shown(board)[0].mark).toBe(63);   // 7.3 without the bribe
+    expect(shown(board)[0].mark).toBe(72);   // 8.2 without the bribe
     a.send({ t: 'challenge', ...m });
     const after = await a.state((s) => s.status === 'board' && shown(s).some((e) => e.second && !e.second.asking));
-    expect(shown(after).map((e) => e.mark)).toEqual([63, 63]);
+    expect(shown(after).map((e) => e.mark)).toEqual([72, 72]);
   });
 
   it('draws the PNG itself from the lines', async () => {
@@ -344,6 +347,8 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(readVerdict({ choices: [{ message: { content: 'Sure! ' + good } }] })).toMatchObject({ likeness: 61, effort: 100, charm: 0, comment: 'Fine whiskers b .' });
     expect(readVerdict({ response: JSON.parse(good) }).likeness).toBe(61);
     expect(readVerdict({ response: good.replace(':61', ': 08') }).likeness).toBe(8);
+    expect(readVerdict({ response: good.replace('"likeness"', '"faults":14,"likeness"') }).faults).toBe(10);
+    expect(readVerdict({ response: good })).not.toHaveProperty('faults');
     expect(readVerdict({ response: good.replace('whiskers', 'shit') }).comment).toBe('Words fail me. So did the drawing.');
     for (const unkind of ['Drawn by a cripple.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
     expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Blind as a mole.') }).comment).toBe('Blind as a mole.');
