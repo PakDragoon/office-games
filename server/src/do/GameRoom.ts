@@ -35,6 +35,8 @@ interface Saved {
 const CLEANUP_TIMER = '__cleanup';
 const EMPTY_ROOM_MS = 10 * 60 * 1000;
 const UNCLAIMED_MS = 3 * 60 * 1000;
+/** The join message carries a Google token (up to 4,096 characters), whatever a game's own limit is. */
+const MAX_JOIN_BYTES = 8192;
 const DEV_SECRET = 'dev-only-secret-change-me';
 
 /**
@@ -113,7 +115,8 @@ export class GameRoom extends DurableObject<Env> {
     const att = ws.deserializeAttachment() as Attachment | null;
     if (!att || !this.game || !this.module) return;
     const { connId } = att;
-    if (typeof data !== 'string' || data.length > this.module.maxMsgBytes) return this.strike(ws, connId);
+    const limit = att.joined ? this.module.maxMsgBytes : Math.max(this.module.maxMsgBytes, MAX_JOIN_BYTES);
+    if (typeof data !== 'string' || data.length > limit) return this.strike(ws, connId);
     let bucket = this.buckets.get(connId);
     if (!bucket) {
       bucket = new Bucket(this.module.rate.perSec, this.module.rate.burst);
@@ -141,6 +144,15 @@ export class GameRoom extends DurableObject<Env> {
         // The socket may have closed while we checked the token
         if (!this.ctx.getWebSockets(connId).length || !this.game) return;
         this.game.join(connId, msg);
+      } else if (msg.t === 'signin') {
+        // Signed in while sitting in the room: same seat, same host, now with an account
+        const user = msg.token ? await this.verify(msg.token) : null;
+        if (user) {
+          Object.assign(att, { uid: user.uid, guest: null, photo: user.photo });
+          ws.serializeAttachment(att);
+        }
+        if (!this.ctx.getWebSockets(connId).length || !this.game) return;
+        this.game.message(connId, { t: 'signin' });
       } else {
         this.game.message(connId, msg);
       }
@@ -202,9 +214,13 @@ export class GameRoom extends DurableObject<Env> {
 
   /* ---------- Helpers ---------- */
 
+  private verify(token: unknown) {
+    return verifyFirebase(token, this.env.FIREBASE_PROJECT);
+  }
+
   private async identify(ws: WebSocket, att: Attachment, msg: Msg): Promise<void> {
     const secret = this.env.SERVER_SECRET || DEV_SECRET;
-    const user = msg.token ? await verifyFirebase(msg.token, this.env.FIREBASE_PROJECT) : null;
+    const user = msg.token ? await this.verify(msg.token) : null;
     let guest = user ? null : await verifyGuest(msg.guest, secret);
     if (!user && !guest) {
       const fresh = await newGuest(secret);
