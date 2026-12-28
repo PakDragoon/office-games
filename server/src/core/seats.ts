@@ -179,6 +179,14 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
       this.afterPresence(p);
       this.broadcast();
     }
+    if (msg.t === 'signin') {
+      // The room has checked the token by now (do/GameRoom.ts); take over who they are
+      const ident = this.ctx.identity(connId);
+      if (ident.uid) Object.assign(p, { uid: ident.uid, guest: ident.guest, photo: cleanPhoto(ident.photo) || p.photo });
+      this.tell(connId, { t: 'signin', ok: Boolean(ident.uid) });
+      this.broadcast();
+      return;
+    }
     if (msg.t === 'focus') {
       // On another tab or app, or back (sent on change only, after a 2 s grace)
       if (INTEGRITY_GAMES.has(this.gameId) && typeof msg.away === 'boolean' && msg.away !== Boolean(p.elsewhere)) {

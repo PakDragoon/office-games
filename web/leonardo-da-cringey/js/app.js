@@ -65,8 +65,10 @@ const link = createRoomLink(GAME, {
   message(msg) {
     if (msg.t === 'welcome') {
       selfId = msg.id;
+      roomUid = cloud.getUser()?.uid || '';
       if (pass) send({ t: 'pass', code: pass });
     }
+    if (msg.t === 'signin' && !msg.ok) toast('Google didn’t confirm your sign-in. Try again.');
     if (msg.t === 'pass') {
       if (!msg.ok) forgetPass();
       if (passNew || !msg.ok) toast(msg.ok ? 'Code accepted: no daily limit when you host.' : 'That code doesn’t work.');
@@ -205,17 +207,24 @@ $('account').onclick = async () => {
 };
 $('lobby-signin').onclick = async () => {
   try {
-    if (!cloud.getUser()) await cloud.signIn();
-    // Sit down again as the signed-in player: the server only learns who you are when you join
-    if (state && cloud.getUser()) {
-      const alone = state.players.length < 2;
-      if (alone) link.host(state.public);
-      else link.join(state.code);
-    }
+    if (cloud.getUser()) await tellRoom();
+    else await cloud.signIn();   // onUser tells the room
   } catch (error) {
     toast(cloud.errorText(error));
   }
 };
+/** Signed in while in a room: tell it who this is, without leaving the seat (leaving would hand the host role on). */
+async function tellRoom() {
+  const token = await cloud.getIdToken();
+  if (token && state) send({ t: 'signin', token });
+}
+let roomUid = '';   // the account this room already knows about
+cloud.onUser((user) => {
+  if (!user) { roomUid = ''; return; }
+  if (!state || user.uid === roomUid) return;
+  roomUid = user.uid;
+  tellRoom();
+});
 try {
   if (!$('name-input').value) $('name-input').value = localStorage.getItem(GAME + '.name') || '';
 } catch { /* storage may be disabled */ }
