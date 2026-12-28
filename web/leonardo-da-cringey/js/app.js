@@ -68,6 +68,7 @@ const link = createRoomLink(GAME, {
       roomUid = cloud.getUser()?.uid || '';
       if (pass) send({ t: 'pass', code: pass });
     }
+    if (msg.t === 'offer-signin') offerSignin = true;
     if (msg.t === 'signin' && !msg.ok) toast('Google didn’t confirm your sign-in. Try again.');
     if (msg.t === 'pass') {
       if (!msg.ok) forgetPass();
@@ -187,6 +188,7 @@ $('crew-form').onsubmit = (event) => {
   send({ t: 'crew', name: $('crew-name').value });
 };
 for (const b of document.querySelectorAll('[data-judge]')) b.onclick = () => send({ t: 'settings', settings: { judge: b.dataset.judge } });
+for (const b of document.querySelectorAll('[data-mood]')) b.onclick = () => send({ t: 'settings', settings: { mood: b.dataset.mood } });
 for (const b of document.querySelectorAll('[data-time]')) b.onclick = () => send({ t: 'settings', settings: { seconds: Number(b.dataset.time) } });
 $('start').onclick = $('again').onclick = () => send({ t: 'begin' });
 $('back').onclick = () => send({ t: 'lobby' });
@@ -218,6 +220,8 @@ async function tellRoom() {
   const token = await cloud.getIdToken();
   if (token && state) send({ t: 'signin', token });
 }
+/** Today's guest game is used up: signing in gives one more. */
+let offerSignin = false;
 let roomUid = '';   // the account this room already knows about
 cloud.onUser((user) => {
   if (!user) { roomUid = ''; return; }
@@ -336,20 +340,20 @@ function chip(p, note) {
 }
 
 function renderLobby(host) {
-  const { judge, seconds } = state.settings;
+  const { judge, mood, seconds } = state.settings;
   show('host-settings', host);
   show('guest-settings', !host);
   for (const b of document.querySelectorAll('[data-judge]')) b.setAttribute('aria-pressed', b.dataset.judge === judge);
+  for (const b of document.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', b.dataset.mood === mood);
+  show('mood-pick', judge === 'ai');
   for (const b of document.querySelectorAll('[data-time]')) b.setAttribute('aria-pressed', Number(b.dataset.time) === seconds);
   const here = state.players.filter((p) => p.connected).length;
   const need = judge === 'ai' ? E.MIN_PLAYERS : E.MIN_WITH_PEOPLE;
-  const locked = judge === 'ai' && state.needsAccount;
-  $('start').disabled = here < need || locked;
-  show('lobby-signin', locked);
-  write('start-note', locked ? 'Leonardo judges one game a day per host, so he needs to know who you are. Or let your friends judge.'
-    : here < need ? `Waiting for ${need - here} more ${need - here === 1 ? 'player' : 'players'}.`
+  $('start').disabled = here < need;
+  show('lobby-signin', judge === 'ai' && offerSignin && !cloud.getUser());
+  write('start-note', here < need ? `Waiting for ${need - here} more ${need - here === 1 ? 'player' : 'players'}.`
     : judge === 'human' ? `${here} rounds: everyone judges once.` : `${E.ROUNDS} rounds.`);
-  write('mode-line', `${{ ai: 'Leonardo judges', human: 'You take turns judging', vote: 'Everyone votes' }[judge]} · ${TIME_TEXT[seconds]}`);
+  write('mode-line', `${{ ai: mood === 'strict' ? 'Leonardo judges, strictly' : 'Leonardo judges, savagely', human: 'You take turns judging', vote: 'Everyone votes' }[judge]} · ${TIME_TEXT[seconds]}`);
   paintPublic(state);
   $('public-line').innerHTML = host ? '' : publicLine(state);
   if (document.activeElement !== $('crew-name')) $('crew-name').value = state.crew?.name || '';

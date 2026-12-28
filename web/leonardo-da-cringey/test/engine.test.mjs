@@ -14,7 +14,9 @@ for (const w of words) assert.equal(E.cleanWord(w), w, w);
 
 // Settings
 assert.deepEqual(E.cleanSettings({ judge: 'boss', seconds: 7 }), E.DEFAULTS);
-assert.deepEqual(E.cleanSettings({ judge: 'human', seconds: 0 }), { judge: 'human', seconds: 0 });
+assert.deepEqual(E.cleanSettings({ judge: 'human', seconds: 0 }), { judge: 'human', mood: 'savage', seconds: 0 });
+assert.equal(E.cleanSettings({ mood: 'strict' }).mood, 'strict');
+assert.equal(E.cleanSettings({}, { judge: 'ai', seconds: 60 }).mood, 'savage');   // rooms from before moods
 
 // Lines
 assert.deepEqual(E.cleanStroke({ c: 1, w: 0, p: [-5, 10.4, 900, 700] }, 100), { c: 1, w: 0, p: [0, 10, 800, 600] });

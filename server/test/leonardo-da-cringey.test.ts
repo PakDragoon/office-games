@@ -1,13 +1,13 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
-import { judgeArt, readVerdict } from '../src/core/judge';
+import { judgeArt, readVerdict, STRICT_STYLES } from '../src/core/judge';
 import { dataUrl, png, raster } from '../src/core/png';
 import { bookJudge, bookUnlimited, passOk, pruneJudge, returnJudge, SITE_UNITS } from '../src/db/judge';
 import { type Msg, playersOf, room, type TestClient } from './helpers';
 
 const GAME = 'leonardo-da-cringey';
 interface Seat { id: string; name: string; uid: string | null; strokes: unknown[] }
-interface Inner { timers: Record<string, number>; game: { ctx: { judgeArt: unknown; judgeNeedsAccount: boolean }; room: Record<string, unknown> & { players: Seat[]; judgeId: string } } }
+interface Inner { timers: Record<string, number>; game: { ctx: { judgeArt: unknown; bookJudge: unknown; judgeLimits: boolean }; room: Record<string, unknown> & { players: Seat[]; judgeId: string } } }
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(GAME + ':' + code));
 const inside = <T>(code: string, fn: (r: Inner) => T) => runInDurableObject(stub(code), (o) => fn(o as unknown as Inner));
 async function skip(code: string) {
@@ -104,9 +104,7 @@ describe('Leonardo Da Cringey: AI judge', () => {
 
   it('plays to the end, saves the game with names, remembers the words and returns unused units', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
-    await inside(code, (i) => { i.game.ctx.judgeNeedsAccount = true; });
-    a.send({ t: 'begin' });
-    expect((await a.next((x) => x.t === 'toast')).text).toMatch(/signed in/);
+    await inside(code, (i) => { i.game.ctx.judgeLimits = true; });
     await inside(code, (i) => { i.game.room.players[0].uid = 'host1'; });
     a.send({ t: 'begin' });
     for (let r = 1; r <= 5; r++) {
@@ -252,11 +250,13 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect((await env.DB.prepare("SELECT SUM(used) used FROM judge_usage WHERE day LIKE '2031-01-05%' AND player_id = 'site'").first<{ used: number }>())!.used).toBe(SITE_UNITS + 600);
 
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
-    await inside(code, (i) => { i.game.ctx.judgeNeedsAccount = true; });
+    await inside(code, (i) => { i.game.ctx.judgeLimits = true; });
     a.send({ t: 'pass', code: 'wrong-code-here!' });
     expect((await a.next((x) => x.t === 'pass')).ok).toBe(false);
+    // Today's games are used up for everybody else (SITE_UNITS above is another day)
+    await inside(code, (i) => { i.game.ctx.bookJudge = async (_h: string, _u: number, unlimited: boolean) => (unlimited ? 'ok' : 'host'); });
     a.send({ t: 'begin' });
-    expect((await a.next((x) => x.t === 'toast')).text).toMatch(/signed in/);
+    expect((await a.next((x) => x.t === 'toast')).text).toMatch(/free game/);
     a.send({ t: 'pass', code: 'test-judge-pass' });
     expect((await a.next((x) => x.t === 'pass')).ok).toBe(true);
     a.drain();
@@ -264,6 +264,49 @@ describe('Leonardo Da Cringey: the AI side', () => {
     a.send({ t: 'begin' });
     const seen = await status(b, 'draw');
     expect(JSON.stringify([seen, ...b.msgs])).not.toMatch(/"pass"|test-judge-pass/);
+  });
+
+  it('asks again when the joke was out of bounds', async () => {
+    const say = (comment: string) => ({ response: JSON.stringify({ likeness: 40, effort: 40, charm: 40, bribe: false, comment }) });
+    const lines = ['Drawn by a blind mole.', 'A sausage with ambition.'];
+    const AI = { run: async () => say(lines.shift()!) };
+    expect((await judgeArt({ AI } as never, 'savage', 'cat', [{ c: 0, w: 0, p: [1, 1] }], '')).comment).toBe('A sausage with ambition.');
+  });
+
+  it('gives a guest one game a day, then offers signing in', async () => {
+    const { clients: [a, , c], code } = await room(GAME, ['Ann', 'Bob', 'Cat']);
+    await inside(code, (i) => { i.game.ctx.judgeLimits = true; });
+    a.send({ t: 'begin' });
+    await status(a, 'draw');
+    await inside(code, (i) => { i.game.room.status = 'lobby'; });
+    a.send({ t: 'begin' });
+    expect((await a.next((x) => x.t === 'toast')).text).toMatch(/Sign in with Google for one more/);
+    expect(a.msgs.some((x) => x.t === 'offer-signin')).toBe(true);
+    expect(c.msgs.some((x) => x.t === 'offer-signin')).toBe(false);
+    await inside(code, (i) => { i.game.room.players[0].uid = 'ann-now-signed-in'; });
+    a.drain();
+    a.send({ t: 'begin' });
+    await status(a, 'draw');
+  });
+
+  it('asks the judge in the mood the host picked', async () => {
+    const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
+    const asked: string[][] = [];
+    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
+    b.send({ t: 'settings', settings: { mood: 'strict' } });
+    a.send({ t: 'settings', settings: { mood: 'kind' } });
+    a.send({ t: 'settings', settings: { mood: 'strict' } });
+    const lobby = await b.state((s) => (s.settings as { mood: string }).mood === 'strict');
+    expect(lobby.settings).toEqual({ judge: 'ai', mood: 'strict', seconds: 120 });
+    a.send({ t: 'begin' });
+    const m = at(await status(a, 'draw'));
+    a.send({ t: 'stroke', ...m, s: line(5) });
+    a.send({ t: 'done', ...m, on: true });
+    b.send({ t: 'done', ...m, on: true });
+    await status(a, 'show');
+    expect(asked).toHaveLength(1);
+    expect(asked[0][0]).toBe('strict');
+    expect(STRICT_STYLES).toContain(asked[0][1]);
   });
 
   it('takes a point off for a bribe, and a challenge does not win it back', async () => {
@@ -300,12 +343,15 @@ describe('Leonardo Da Cringey: the AI side', () => {
     const good = '{"sees":"a cat","likeness":61,"effort":120,"charm":-4,"bribe":false,"comment":"Fine\\nwhiskers <b>."}';
     expect(readVerdict({ choices: [{ message: { content: 'Sure! ' + good } }] })).toMatchObject({ likeness: 61, effort: 100, charm: 0, comment: 'Fine whiskers b .' });
     expect(readVerdict({ response: JSON.parse(good) }).likeness).toBe(61);
+    expect(readVerdict({ response: good.replace(':61', ': 08') }).likeness).toBe(8);
     expect(readVerdict({ response: good.replace('whiskers', 'shit') }).comment).toBe('Words fail me. So did the drawing.');
+    for (const unkind of ['Drawn by a blind person.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
+    expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Drawn with your eyes closed.') }).comment).toBe('Drawn with your eyes closed.');
     for (const bad of [null, {}, { response: 'no' }, { response: '{"comment":"x"}' }]) expect(() => readVerdict(bad)).toThrow();
     let calls = 0;
     const seen: { model: string; input: { messages: { content: unknown }[] } }[] = [];
     const AI = { run: async (model: string, input: never) => { seen.push({ model, input }); if (!calls++) throw new Error('busy'); return { response: good }; } };
-    const verdict = await judgeArt({ AI, DB: env.DB } as never, 'first', 'cat', [{ c: 0, w: 0, p: [1, 1] }], 'Style.');
+    const verdict = await judgeArt({ AI, DB: env.DB } as never, 'savage', 'cat', [{ c: 0, w: 0, p: [1, 1] }], 'Style.');
     expect(verdict.likeness).toBe(61);
     expect(calls).toBe(2);
     expect(seen[0].model).toContain('gemma');

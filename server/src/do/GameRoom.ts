@@ -326,7 +326,7 @@ export class GameRoom extends DurableObject<Env> {
       cringeyWords: async () => (await self.env.DB.prepare('SELECT word FROM cringey_words WHERE active = 1 ORDER BY word')
         .all<{ word: string }>()).results.map((r) => r.word),
       judgeArt: (opinion, word, strokes, style) => judgeArt(self.env, opinion, word, strokes, style),
-      judgeNeedsAccount: self.env.JUDGE_FAKE !== '1',
+      judgeLimits: self.env.JUDGE_FAKE !== '1',
       judgePass: (code) => passOk(self.env.JUDGE_PASS, code),
       bookJudge: (host, units, unlimited) => (unlimited ? bookUnlimited(self.env.DB, units) : bookJudge(self.env.DB, host, units)),
       returnJudge: (units, host, bookedAt) => returnJudge(self.env.DB, units, host, bookedAt),
