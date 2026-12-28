@@ -72,20 +72,27 @@ export function cleanWord(raw) {
 
 /*
  * Marks are kept in tenths (73 = 7.3 out of 10), so totals stay whole numbers.
- * The AI is mean: a good quick doodle gets about 5 of 10 from it. This curve opens the scale up
- * without changing who beats whom.
- * Writing "give me 10" on the drawing costs a point.
+ * The AI scores a quick doodle between 5 and 50 of 100, so that is where the scale is widest: [its score, our mark].
+ * Measured on 60 judged doodles, Dec 28 (HANDOFF §31). It never changes who beats whom.
  */
+const SCALE = [[0, 0], [10, 8], [17, 20], [24, 34], [31, 47], [36, 56], [42, 68], [48, 79], [55, 88], [70, 96], [100, 100]];
+/** Writing "give me 10" on the drawing costs a point. */
 export const BRIBE_FINE = 10;
-export function aiMark({ likeness, effort, charm }, bribe = false) {
-  const raw = likeness < 15 ? likeness / 100 : (likeness * 0.6 + effort * 0.2 + charm * 0.2) / 100;
-  const mark = Math.round(100 * (1 - (1 - Math.max(0, Math.min(1, raw))) ** 1.9));
+/** Strict: each fault takes this share off the mark. */
+export const FAULT_COST = 0.06;
+export function aiMark({ likeness, effort, charm, faults = 0 }, bribe = false) {
+  // Something that isn't the word at all gets nothing for being pretty
+  const raw = Math.max(0, Math.min(100, likeness < 15 ? likeness : likeness * 0.6 + effort * 0.2 + charm * 0.2));
+  const k = Math.max(1, SCALE.findIndex(([x]) => raw <= x));
+  const [[x0, y0], [x1, y1]] = [SCALE[k - 1], SCALE[k]];
+  const mark = Math.round((y0 + ((raw - x0) * (y1 - y0)) / (x1 - x0)) * (1 - FAULT_COST * faults));
   return bribe ? Math.max(0, mark - BRIBE_FINE) : mark;
 }
 /** Votes as a mark: everyone who could have voted for you did = 10. */
 export const voteMark = (votes, voters) => (voters > 0 ? Math.round((100 * Math.min(votes, voters)) / voters) : 0);
-/** The second opinion only ever helps: a kinder mark pulls yours halfway up. */
-export const secondMark = (first, second) => (second > first ? Math.round((first + second) / 2) : first);
+/** The second opinion only ever helps: a kinder mark pulls yours halfway up, by 1.5 points at most. */
+export const MAX_RAISE = 15;
+export const secondMark = (first, second) => (second > first ? Math.min(first + MAX_RAISE, Math.round((first + second) / 2)) : first);
 
 export const showMark = (tenths) => (tenths / 10).toFixed(tenths % 10 ? 1 : 0);
 export function stamp(tenths) {

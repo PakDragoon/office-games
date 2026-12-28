@@ -347,7 +347,7 @@ function renderLobby(host) {
   for (const b of document.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', b.dataset.mood === mood);
   show('mood-pick', judge === 'ai');
   // Everyone sees what they're in for, not only the host
-  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude, and nothing you draw will be good enough.'
+  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude, counts every fault and takes marks off for each one. A 7 is rare.'
     : 'He will insult your drawing, your talent and your eyesight. It’s an AI joking, so don’t take it to heart.';
   write('mood-note', warning);
   write('mood-note-guest', warning);
@@ -452,6 +452,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let rolling = 0;
 const DRAW_MS = 2800;
 
+const faultText = (e) => (e.faults ? `${e.faults} ${e.faults === 1 ? 'fault' : 'faults'} found` : '');
 function verdictText(e) {
   if (e.comment) return e.comment;
   if (state.settings.judge === 'human' && !state.fainted) return { Bellissimo: 'A masterpiece!', 'Not bad': 'I would hang it. In the hall.', Meh: 'It is certainly a drawing.', Cringe: 'I have seen enough.' }[E.stamp(e.mark)];
@@ -467,7 +468,7 @@ function renderShow(changed) {
     $('show').dataset.done = '1';
     write('show-comment', verdictText(e));
     write('show-name', e.name);
-    write('show-mark', `${E.showMark(e.mark)} / 10`);
+    write('show-mark', `${E.showMark(e.mark)} / 10${e.faults ? ' · ' + faultText(e) : ''}`);
     write('stamp', E.stamp(e.mark));
     $('stamp').dataset.tone = E.stamp(e.mark);
     show('show-bribe', e.bribe);
@@ -512,6 +513,7 @@ function renderBoard() {
     text.append(head);
     if (e.best || e.loser) text.append(make('span', 'award', e.best ? 'Masterpiece' : 'Mona Loser'));
     text.append(make('p', 'said', verdictText(e)));
+    if (e.faults) text.append(make('p', 'muted small', faultText(e)));
     if (e.bribe) text.append(make('p', 'bribe', 'Tried to bribe the judge: −1'));
     if (e.second) {
       text.append(make('p', 'lisa', e.second.asking ? 'Mona Lisa is taking a look…'
