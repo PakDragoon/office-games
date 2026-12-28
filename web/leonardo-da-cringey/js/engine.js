@@ -5,6 +5,8 @@ export const MAX_PLAYERS = 8;
 export const MIN_WITH_PEOPLE = 3;
 export const ROUNDS = 5;
 
+/** How the AI judge behaves: savage roasts everything, strict finds a fault in everything. */
+export const MOODS = ['savage', 'strict'];
 export const JUDGES = ['ai', 'human', 'vote'];
 /** Drawing time in seconds; 0 = no limit. */
 export const TIMES = [60, 120, 180, 300, 0];
@@ -29,11 +31,12 @@ export const MAX_POINTS = 5000;
 /** Longest piece of a line in one message; longer lines go out in joined pieces. */
 export const MAX_PIECE = 700;
 
-export const DEFAULTS = { judge: 'ai', seconds: 120 };
+export const DEFAULTS = { judge: 'ai', mood: 'savage', seconds: 120 };
 export function cleanSettings(raw, old = DEFAULTS) {
   const s = raw && typeof raw === 'object' ? raw : {};
   return {
     judge: JUDGES.includes(s.judge) ? s.judge : old.judge,
+    mood: MOODS.includes(s.mood) ? s.mood : old.mood ?? DEFAULTS.mood,
     seconds: TIMES.includes(s.seconds) ? s.seconds : old.seconds,
   };
 }

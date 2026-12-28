@@ -3,7 +3,7 @@
 // Rules: web/leonardo-da-cringey/js/engine.js
 import * as E from '../../../web/leonardo-da-cringey/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
-import { STYLES } from '../core/judge';
+import { SAVAGE_STYLES, STRICT_STYLES, STYLES } from '../core/judge';
 import type { Stroke } from '../core/png';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 import { isRudeName } from '../core/util';
@@ -46,7 +46,7 @@ interface Entry {
 }
 interface Framed { round: number; word: string; name: string; color: number; mark: number; loser: boolean; strokes: Stroke[] }
 interface Room extends BaseRoom<Player> {
-  settings: { judge: JudgeKind; seconds: number };
+  settings: { judge: JudgeKind; mood: 'savage' | 'strict'; seconds: number };
   round: number;
   rounds: number;
   endsAt: number;
@@ -142,9 +142,6 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const ai = r.settings.judge === 'ai';
     const need = ai ? E.MIN_PLAYERS : E.MIN_WITH_PEOPLE;
     if (count < need) return this.toHost({ t: 'toast', text: `This needs at least ${need} players.` });
-    if (ai && !host?.uid && !host?.pass && this.ctx.judgeNeedsAccount) {
-      return this.toHost({ t: 'toast', text: 'Leonardo only works for hosts signed in with Google.' });
-    }
     const request = ++r.request;
     this.phase('loading', 15000);
     this.ctx.later(async () => {
@@ -160,13 +157,15 @@ class CringeyRoom extends SeatRoom<Player, Room> {
         if (words.length < E.MAX_PLAYERS * 3) throw new Error('not enough words');
         if (ai) {
           const units = seats.length * (E.ROUNDS * DRAWING_UNITS + CHALLENGE_UNITS);
-          const key = host?.uid ? `u:${host.uid}` : 'local';
+          const key = (host && personKey(host)) || 'local';
           const at = this.ctx.now();
-          const answer = this.ctx.judgeNeedsAccount || host?.uid ? await this.ctx.bookJudge(key, units, Boolean(host?.pass)) : 'ok';
+          const answer = this.ctx.judgeLimits ? await this.ctx.bookJudge(key, units, Boolean(host?.pass)) : 'ok';
           if (answer !== 'ok') {
             if (!stale()) {
+              if (answer === 'host' && !host?.uid) this.toHost({ t: 'offer-signin' });
               this.cancel(answer === 'host'
-                ? 'Leonardo judges one game a day per host. He’s back at midnight UTC. Pick a player as judge, or vote.'
+                ? host?.uid ? 'Leonardo judges one game a day per host. He’s back at midnight UTC. Pick a player as judge, or vote.'
+                  : 'That was today’s free game with Leonardo. Sign in with Google for one more, pick a player as judge, or vote.'
                 : 'Leonardo has judged too much today and needs a rest. Try him again in a few hours. Pick a player as judge, or vote.');
             }
             return;
@@ -335,11 +334,13 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     for (const e of r.entries) if (!jobs.includes(e)) Object.assign(e, { mark: 0, comment: 'A blank page. My favourite of your works so far.' });
     if (r.booking) r.booking.spent += jobs.length * DRAWING_UNITS;
     this.phase('judging', E.JUDGING_MS);
+    const { mood } = r.settings;
+    const styles = mood === 'strict' ? STRICT_STYLES : SAVAGE_STYLES;
     const from = Math.floor(this.ctx.random() * STYLES.length);
     this.ctx.later(async () => {
       let answers;
       try {
-        answers = await Promise.all(jobs.map((e, i) => this.ctx.judgeArt('first', word, e.strokes, STYLES[(from + i) % STYLES.length])));
+        answers = await Promise.all(jobs.map((e, i) => this.ctx.judgeArt(mood, word, e.strokes, styles[(from + i) % styles.length])));
       } catch (err) {
         console.error('leonardo-da-cringey: the judge failed', err);
       }
@@ -551,7 +552,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const self = this.byId(id);
     return {
       t: 'state', code: r.code, public: r.public, status: r.status, game: r.game, crew: r.crew, crewStatus: r.crewStatus,
-      settings: r.settings, needsAccount: this.ctx.judgeNeedsAccount && !r.players.some((p) => p.isHost && (p.uid || p.pass)),
+      settings: r.settings,
       round: r.round, rounds: r.rounds, endsIn: Math.max(0, r.endsAt - this.ctx.now()), judge: r.judgeId, fainted: r.fainted,
       ...(r.status === 'word' && id === r.judgeId ? { choices: r.choices } : {}),
       ...(!['lobby', 'loading', 'word', 'result'].includes(r.status) ? { word: r.word } : {}),
@@ -577,6 +578,7 @@ export const daCringey: GameModule = {
   },
   restore(ctx, snap) {
     const room = snap as Room;
+    room.settings = E.cleanSettings(room.settings) as Room['settings'];   // rooms from before moods
     restoreSeats(ctx, room);
     return new CringeyRoom(ctx, room);
   },

@@ -123,8 +123,8 @@ export interface RoomCtx {
   cringeyWords(): Promise<string[]>;
   /** Marks from the AI judge for one drawing. Throws when the judge can't answer. */
   judgeArt(opinion: Opinion, word: string, strokes: Stroke[], style: string): Promise<Verdict>;
-  /** Whether hosts must be signed in to use the AI judge (not in tests and local play). */
-  readonly judgeNeedsAccount: boolean;
+  /** Whether the daily limits on the AI judge count (not in tests and local play). */
+  readonly judgeLimits: boolean;
   /** Is this the secret code that lifts the daily limits (JUDGE_PASS)? */
   judgePass(code: unknown): boolean;
   /** Book an AI game for this host; says whose daily limit is reached if it can't. */
