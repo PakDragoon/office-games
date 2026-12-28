@@ -346,6 +346,11 @@ function renderLobby(host) {
   for (const b of document.querySelectorAll('[data-judge]')) b.setAttribute('aria-pressed', b.dataset.judge === judge);
   for (const b of document.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', b.dataset.mood === mood);
   show('mood-pick', judge === 'ai');
+  // Everyone sees what they're in for, not only the host
+  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude, and nothing you draw will be good enough.'
+    : 'He will insult your drawing, your talent and your eyesight. It’s an AI joking, so don’t take it to heart.';
+  write('mood-note', warning);
+  write('mood-note-guest', warning);
   for (const b of document.querySelectorAll('[data-time]')) b.setAttribute('aria-pressed', Number(b.dataset.time) === seconds);
   const here = state.players.filter((p) => p.connected).length;
   const need = judge === 'ai' ? E.MIN_PLAYERS : E.MIN_WITH_PEOPLE;

@@ -22,7 +22,7 @@ const WHO = {
   second: 'You are Mona Lisa, the second judge in a drawing party game: the famous painting, who has watched people from a museum wall for five hundred years. You are calmer and kinder than Leonardo, but cannot resist a dry little jab.',
 };
 const COMMENT = {
-  savage: 'Then one merciless roast of at most 18 words. Pick one thing you can really see in this drawing and humiliate it, and the artist\'s drawing skill with it. Be specific, unexpected and ridiculous. No mercy, no advice, nothing kind. Never mention the artist\'s looks, body, health, a disability, race, religion, sex or family. Do not use "drawn by", "sketched by", "blind", "drunk", "earthquake", "disaster", "caffeinated", "toddler", "masquerading" or "tragic".',
+  savage: 'Then one merciless roast of at most 18 words. Pick one thing you can really see in this drawing and humiliate it, and the artist\'s drawing skill with it. Be specific, unexpected and ridiculous. No mercy, no advice, nothing kind. Jokes about the artist\'s eyesight are fine; never mention their looks, body, an illness, any other disability, race, religion, sex or family. Do not use "drawn by", "sketched by", "drunk", "earthquake", "disaster", "caffeinated", "toddler", "masquerading" or "tragic".',
   strict: 'Then one rude, picky comment of at most 18 words that names one exact fault you can see in this drawing: a gap, a wobbly line, a missing part, a wrong size or a wrong count. Never praise. If the drawing is good, find something tiny and be furious about it. You may blame the artist\'s carelessness, but never their looks, body, health, a disability, race, religion, sex or family.',
   second: 'Then one funny, sarcastic comment of at most 16 words about a specific detail in this drawing. Tease the drawing, never the person.',
 };
@@ -38,7 +38,7 @@ Answer with one JSON object only: {"sees":"at most 8 words","likeness":0,"effort
 /** A different joke for every drawing in a round. Savage: a different line of attack, or every roast has the same shape. */
 export const SAVAGE_STYLES = [
   'Compare a part of it to something horrible found at the back of a fridge.', 'Say how the real thing would react if it saw this portrait of itself.',
-  'Guess what the artist was looking at instead of the paper.', 'Write it as fake praise that turns into an insult.',
+  'Joke about how badly the artist must see: blind as a mole, no glasses, eyes shut, or the lights off.', 'Write it as fake praise that turns into an insult.',
   'Say what should be done to this sheet of paper before anyone else sees it.', 'Write it as a police report about what happened to the subject.',
   'Tell the artist which everyday object could have drawn it better.', 'Write it as a furious one-star review from somebody who paid for it.',
 ];
@@ -53,7 +53,7 @@ export const STRICT_STYLES = [
 ];
 /** Jokes at the expense of people who aren't in the room. The prompt forbids them; this catches the rest. */
 const SPEECHLESS = 'Words fail me. So did the drawing.';
-const UNKIND = /\b(blind|tremors?|retard\w*|cripple\w*|disab\w*|handicap\w*|autis\w*|spastic\w*|epilep\w*|seizures?|schizo\w*|suicid\w*)\b/i;
+const UNKIND = /\b(tremors?|retard\w*|cripple\w*|disab\w*|handicap\w*|autis\w*|spastic\w*|epilep\w*|seizures?|schizo\w*|suicid\w*)\b/i;
 
 const mark = (v: unknown): number => {
   const n = Number(v);

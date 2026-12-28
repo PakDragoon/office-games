@@ -268,7 +268,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
 
   it('asks again when the joke was out of bounds', async () => {
     const say = (comment: string) => ({ response: JSON.stringify({ likeness: 40, effort: 40, charm: 40, bribe: false, comment }) });
-    const lines = ['Drawn by a blind mole.', 'A sausage with ambition.'];
+    const lines = ['A lion having a seizure.', 'A sausage with ambition.'];
     const AI = { run: async () => say(lines.shift()!) };
     expect((await judgeArt({ AI } as never, 'savage', 'cat', [{ c: 0, w: 0, p: [1, 1] }], '')).comment).toBe('A sausage with ambition.');
   });
@@ -345,8 +345,8 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(readVerdict({ response: JSON.parse(good) }).likeness).toBe(61);
     expect(readVerdict({ response: good.replace(':61', ': 08') }).likeness).toBe(8);
     expect(readVerdict({ response: good.replace('whiskers', 'shit') }).comment).toBe('Words fail me. So did the drawing.');
-    for (const unkind of ['Drawn by a blind person.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
-    expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Drawn with your eyes closed.') }).comment).toBe('Drawn with your eyes closed.');
+    for (const unkind of ['Drawn by a cripple.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
+    expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Blind as a mole.') }).comment).toBe('Blind as a mole.');
     for (const bad of [null, {}, { response: 'no' }, { response: '{"comment":"x"}' }]) expect(() => readVerdict(bad)).toThrow();
     let calls = 0;
     const seen: { model: string; input: { messages: { content: unknown }[] } }[] = [];
