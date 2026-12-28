@@ -1,6 +1,8 @@
 # Handoff: Office Games
 
-Updated Dec 27, 2026 · Hassan Ali (PakDragoon)
+Updated Dec 28, 2026 · Hassan Ali (PakDragoon)
+
+**Dec 28 · Google sign-in key** Sign-in failed in every game on play.orcavalley.com with `auth/permission-denied-on-the-service`, because the Firebase web API key's website list (Google Cloud → Credentials) still had only `pakdragoon.github.io` and `wordle-party-81870.firebaseapp.com`. Hassan replaced the GitHub address with play.orcavalley.com and play.officegames.workers.dev; no code changed. **A new address needs adding both there and in Firebase Auth → Authorized domains**, and the firebaseapp.com entry must stay (the sign-in window uses it). Sign-in on localhost needs `http://localhost:8787/*` too. Hassan also set the `JUDGE_PASS` secret (§31).
 
 **Dec 26 · Leonardo Da Cringey** (§31): a drawing game with an AI judge, a human judge or votes. First game that uses **Workers AI** (binding `AI`). The judge's own code was run against the live models on Dec 27 (105 of 105 answers read); the `AI` binding itself and Google sign-in can only be checked on the live site. Its card says COMING SOON and isn't a link until Hassan says to open it (comment above the card in `web/index.html`). `npm run dev` is now `wrangler dev --local`, because the AI binding otherwise asks for a Cloudflare login. The Worker is 2,852 KiB gzip, so about 220 KiB is left.
 
@@ -71,7 +73,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
-| **Leonardo Da Cringey** (COMING SOON on the games page, Dec 26, not merged yet) | [/leonardo-da-cringey/](https://play.orcavalley.com/leonardo-da-cringey/) | 2–8 |
+| **Leonardo Da Cringey** (COMING SOON on the games page, live at its address since Dec 28) | [/leonardo-da-cringey/](https://play.orcavalley.com/leonardo-da-cringey/) | 2–8 |
 | **Spoiler Stripes** (COMING SOON on the games page, Dec 23) | [/spoiler-stripes/](https://play.orcavalley.com/spoiler-stripes/) | 1–8 (1 = practice) |
 | **Guess That Brainrot** (BETA, Dec 17) | [/guess-that-brainrot/](https://play.orcavalley.com/guess-that-brainrot/) | 2–8 |
 | **Trust Nobody** (BETA, Dec 16) | [/trust-nobody/](https://play.orcavalley.com/trust-nobody/) | 4–8 |
