@@ -4,7 +4,7 @@
 
 // This config is meant to be public; Auth's authorized domains and API-key restrictions protect it.
 export const firebaseConfig = {
-  apiKey: 'AIzaSyAzZxF9QMPjN3iMIgjycybnHG7a5Va3Fxo',
+  apiKey: 'AIzaSyBcCWouK4tozGGHZH5V0EeafBLcyin6lTE',
   authDomain: 'wordle-party-81870.firebaseapp.com',
   projectId: 'wordle-party-81870',
   storageBucket: 'wordle-party-81870.firebasestorage.app',
