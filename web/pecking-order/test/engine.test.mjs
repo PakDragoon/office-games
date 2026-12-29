@@ -36,10 +36,10 @@ test('ties share a place', () => {
   assert.deepEqual(places([20, 31, 20, 5]), [2, 1, 2, 4]);
 });
 
-test('the rounds: at least 150, 30 from Pakistan, fair and well formed', () => {
-  assert.ok(ROUNDS.length >= 150, `${ROUNDS.length} rounds`);
-  assert.ok(ROUNDS.filter((r) => inDeck(r, 'pk')).length >= 30);
-  assert.ok(ROUNDS.filter((r) => inDeck(r, 'world')).length >= 100);
+test('the rounds: at least 400, 90 from Pakistan, fair and well formed', () => {
+  assert.ok(ROUNDS.length >= 400, `${ROUNDS.length} rounds`);
+  assert.ok(ROUNDS.filter((r) => inDeck(r, 'pk')).length >= 90);
+  assert.ok(ROUNDS.filter((r) => inDeck(r, 'world')).length >= 300);
   assert.equal(new Set(ROUNDS.map((r) => r.id)).size, ROUNDS.length, 'round ids are unique');
   for (const round of ROUNDS) {
     const where = round.id;
