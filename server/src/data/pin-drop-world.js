@@ -1,4 +1,5 @@
-// Pin Drop: World places. Server-only (never served to browsers): the room sends just the name and kind
+// Pin Drop: World places, the source of the D1 table pin_places. The Worker never imports this file; after an edit run
+// scripts/build-decks.mjs (it writes the migration). Never served to browsers: the room sends just the name and kind
 // of the current place, and the coordinates only at the reveal.
 // Row: [name, lat, lng, difficulty (e easy / m medium / h hard), kind, ISO country code ('' = sea or no single country), fun fact?]
 // Coordinates are WGS84 decimal degrees, checked against Natural Earth country shapes (web/pin-drop/tools/check-places.py).

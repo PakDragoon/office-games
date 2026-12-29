@@ -1,6 +1,7 @@
 // The contract between a room (the Durable Object) and a game's rules.
 // Nothing in here knows about Cloudflare: a game module only talks to RoomCtx.
 
+import type { PeckingCategory, PinPlace } from '../db/decks';
 import type { Opinion, Verdict } from './judge';
 import type { Stroke } from './png';
 
@@ -130,6 +131,12 @@ export interface RoomCtx {
   /** Book an AI game for this host; says whose daily limit is reached if it can't. */
   bookJudge(host: string, units: number, unlimited: boolean): Promise<'ok' | 'host' | 'site'>;
   returnJudge(units: number, host: string | null, bookedAt: number): Promise<void>;
+  /** Pecking Order: id and prompt of every category in a deck ('mix', 'pk' or 'world'). */
+  peckingPool(deck: string): Promise<Array<{ id: string; prompt: string }>>;
+  /** Pecking Order: these categories in full, in this order (values included: keep them on the server). */
+  peckingCategories(ids: string[]): Promise<PeckingCategory[]>;
+  /** Pin Drop: every place on a map (coordinates included: keep them on the server). */
+  pinPlaces(map: string): Promise<PinPlace[]>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */

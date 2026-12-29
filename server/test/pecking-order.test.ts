@@ -1,10 +1,11 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
+import { inDeck, ROUNDS } from '../src/data/pecking-order-rounds.js';
 import { type Msg, playersOf, room, type TestClient } from './helpers';
 
 const GAME = 'pecking-order';
 interface Inner {
-  game: { room: { answer: number[]; endsAt: number; nextAt: number; items: { label: string }[] } };
+  game: { room: { answer: number[]; endsAt: number; nextAt: number; items: { label: string }[]; plan: { prompt: string }[]; used: string[] } };
   timers: Record<string, number>;
 }
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(GAME + ':' + code));
@@ -163,5 +164,54 @@ describe('Pecking Order', () => {
     ann.send({ t: 'begin' });
     const sorting = await bob.state((v) => v.status === 'sort');
     expect(sorting.prompt).toBeTruthy();
+  });
+
+  it('reads its categories from D1 once per game, and a data change does not touch a game in progress', async () => {
+    const rows = await env.DB.prepare('SELECT deck, COUNT(*) AS n FROM pecking_categories WHERE active = 1 GROUP BY deck ORDER BY deck')
+      .all<{ deck: string; n: number }>();
+    expect(rows.results).toEqual(['pk', 'world'].map((deck) => ({ deck, n: ROUNDS.filter((r) => inDeck(r, deck)).length })));
+
+    const { code, clients: [ann] } = await room(GAME, ['Ann']);
+    ann.send({ t: 'settings', rounds: 5, deck: 'pk' });
+    await ann.state((s) => s.deck === 'pk');
+    ann.send({ t: 'begin' });
+    let now = await ann.state((s) => s.status === 'sort');
+    const { plan, used } = await insideRoom(code, (i) => ({ plan: i.game.room.plan.map((c) => c.prompt), used: [...i.game.room.used] }));
+    expect(plan).toHaveLength(5);
+    expect(new Set(used).size).toBe(5);
+    const pk = new Set(ROUNDS.filter((r) => inDeck(r, 'pk')).map((r) => r.id));
+    expect(used.every((id) => pk.has(id))).toBe(true);
+    // Only the current round's prompt is out, never the coming ones
+    const upcoming = plan.slice(1).filter((p) => p !== plan[0]);
+    for (const m of ann.msgs) for (const p of upcoming) expect(JSON.stringify(m)).not.toContain(JSON.stringify(p));
+
+    await env.DB.prepare('UPDATE pecking_categories SET active = 0').run();
+    try {
+      for (let round = 1; round <= 5; round++) {
+        if (round > 1) now = await ann.state((v) => v.status === 'sort' && v.round === round);
+        expect(now.prompt).toBe(plan[round - 1]);
+        ann.send({ t: 'lock', round });
+        await ann.state((v) => v.status === 'reveal' && v.round === round);
+        ann.send({ t: 'next', round });
+      }
+      await ann.state((v) => v.status === 'final');
+      // Nothing to deal: the host is told and the room stays usable
+      ann.send({ t: 'begin' });
+      expect((await ann.next((m) => m.t === 'toast')).text).toMatch(/Couldn’t load/);
+    } finally {
+      await env.DB.prepare('UPDATE pecking_categories SET active = 1').run();
+    }
+    ann.send({ t: 'begin' });
+    await ann.state((v) => v.status === 'sort' && v.round === 1);
+  });
+
+  it('a game that was running when the deck moved to D1 draws the rounds it still needs', async () => {
+    const { code, clients: [ann] } = await start(['Ann']);
+    await insideRoom(code, (i) => { i.game.room.plan = []; });
+    ann.send({ t: 'lock', round: 1 });
+    await ann.state((s) => s.status === 'reveal');
+    ann.send({ t: 'next', round: 1 });
+    await ann.state((s) => s.status === 'sort' && s.round === 2);
+    expect(new Set(await insideRoom(code, (i) => [...i.game.room.used])).size).toBe(9);   // 5 at the start, 4 drawn again
   });
 });

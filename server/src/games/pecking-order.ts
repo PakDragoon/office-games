@@ -1,23 +1,11 @@
 import * as E from '../../../web/pecking-order/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { inDeck, ROUNDS, valueLabel } from '../data/pecking-order-rounds.js';
+import type { PeckingCategory } from '../db/decks';
 
 const GAME = 'pecking-order';
 type Mark = 'exact' | 'near' | 'miss';
 type Deck = 'mix' | 'pk' | 'world';
-
-interface Category {
-  id: string;
-  prompt: string;
-  ends: [string, string];
-  items: [string, number, string?][];
-  dir: 'asc' | 'desc';
-  cmp: string;
-  note: string;
-  tags: string[];
-}
-const CATEGORIES = ROUNDS as Category[];
 
 interface Item { name: string; value: number; label: string }
 interface Result { order: number[]; locked: boolean; points: number; marks: Mark[]; perfect: boolean }
@@ -58,6 +46,8 @@ interface Room extends BaseRoom<Player> {
   endsAt: number;
   nextAt: number;
   used: string[];
+  /** This game's categories, one per round, copied from D1 when it starts so a data change can't shift it. */
+  plan: PeckingCategory[];
   log: LogRound[];
   stats: string[];
 }
@@ -74,6 +64,8 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
   protected readonly maxPlayers = E.MAX_PLAYERS;
   protected perPlayerView = true;
   private random = () => this.ctx.random();
+  /** Categories are on their way from D1. Not saved: after a restart the host simply taps Start again. */
+  private loading = false;
 
   protected newSeat(base: Seat): Player {
     return { ...base, ...freshGame(), ...freshRound() };
@@ -89,7 +81,7 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
     const room = this.room;
     switch (msg.t) {
       case 'settings':
-        if (room.status !== 'lobby') return true;
+        if (room.status !== 'lobby' || this.loading) return true;
         if (typeof msg.rounds === 'number' && E.ROUND_CHOICES.includes(msg.rounds)) room.rounds = msg.rounds;
         if (typeof msg.deck === 'string' && E.DECKS.includes(msg.deck)) room.deck = msg.deck as Deck;
         this.broadcast();
@@ -101,7 +93,7 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
         if (room.status === 'reveal' && msg.round === room.round) this.next();
         return true;
       case 'lobby':
-        if (room.status === 'final') {
+        if (room.status === 'final' && !this.loading) {
           room.status = 'lobby';
           room.players = room.players.filter((p) => p.connected);
           this.broadcast();
@@ -153,9 +145,35 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
   }
 
   private begin(): void {
+    if (this.loading || !this.room.players.some((p) => p.connected)) return;
+    this.load(this.room.rounds, (plan) => this.start(plan));
+  }
+
+  /** Draw categories for this many rounds from D1, then carry on with them. */
+  private load(count: number, then: (plan: PeckingCategory[]) => void): void {
+    const room = this.room;
+    this.loading = true;
+    this.ctx.later(async () => {
+      try {
+        const pool = await this.ctx.peckingPool(room.deck);
+        const drawn = E.pickRounds(pool, count, room.used, room.prompt, this.random);
+        const plan = await this.ctx.peckingCategories(drawn.ids);
+        room.used = drawn.used;
+        then(plan);
+      } catch (err) {
+        console.error('pecking-order: loading categories failed', err);
+        this.toHost({ t: 'toast', text: 'Couldn’t load the rounds. Try again in a moment.' });
+      } finally {
+        this.loading = false;
+      }
+    });
+  }
+
+  private start(plan: PeckingCategory[]): void {
     const room = this.room;
     const players = room.players.filter((p) => p.connected);
     if (players.length < E.MIN_PLAYERS) return;
+    room.plan = plan;
     for (const p of players) Object.assign(p, freshGame(), freshRound(), { inGame: false });
     Object.assign(room, { players, game: room.game + 1, round: 0, log: [], stats: [] });
     this.ctx.track('game_started', { players: players.length, rounds: room.rounds, deck: room.deck });
@@ -164,7 +182,7 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
 
   private startRound(): void {
     const room = this.room;
-    const category = this.drawCategory();
+    const category = room.plan[room.round];
     const picked = E.shuffled(category.items, this.random).slice(0, E.ITEMS);
     const sign = category.dir === 'asc' ? 1 : -1;
     const right = [...picked].sort((a, b) => sign * (a[1] - b[1]));
@@ -182,7 +200,7 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
       ends: category.ends,
       note: category.note,
       cmp: category.cmp,
-      items: shown.map((item) => ({ name: item[0], value: item[1], label: valueLabel(category, item) })),
+      items: shown.map((item) => ({ name: item[0], value: item[1], label: item[2] })),
       answer: right.map((item) => shown.indexOf(item)),
       startedAt: this.ctx.now(),
       endsAt: this.ctx.now() + E.SORT_MS,
@@ -196,23 +214,6 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
     this.ctx.clearTimer('next');
     this.ctx.setTimer('round', room.endsAt);
     this.broadcast();
-  }
-
-  private drawCategory(): Category {
-    const room = this.room;
-    const deck = CATEGORIES.filter((c) => inDeck(c, room.deck));
-    let fresh = deck.filter((c) => !room.used.includes(c.id));
-    if (!fresh.length) {
-      const ids = new Set(deck.map((c) => c.id));
-      room.used = room.used.filter((id) => !ids.has(id));
-      fresh = deck;
-    }
-    // Two rounds in a row never share a topic ("Countries: population" twice)
-    const varied = fresh.filter((c) => c.prompt !== room.prompt);
-    const pool = varied.length ? varied : fresh;
-    const category = pool[Math.floor(this.random() * pool.length)];
-    room.used.push(category.id);
-    return category;
   }
 
   private endRound(): void {
@@ -242,8 +243,15 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
   }
 
   private next(): void {
-    if (this.room.round >= this.room.rounds) this.finish();
-    else this.startRound();
+    const room = this.room;
+    if (room.round >= room.rounds) return this.finish();
+    if (room.plan[room.round]) return this.startRound();
+    // A game that was already running when the deck moved to D1 has no plan yet: draw the rounds it still needs
+    if (this.loading) return;
+    this.load(room.rounds - room.round, (plan) => {
+      room.plan = [...Array(room.round), ...plan];
+      this.startRound();
+    });
   }
 
   private finish(): void {
@@ -344,11 +352,12 @@ export const peckingOrder: GameModule = {
     return new PeckingOrderRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
       rounds: 8, deck: 'mix', round: 0, prompt: '', ends: ['', ''], note: '', cmp: '', items: [], answer: [],
-      startedAt: 0, endsAt: 0, nextAt: 0, used: [], log: [], stats: [], replayId: null,
+      startedAt: 0, endsAt: 0, nextAt: 0, used: [], plan: [], log: [], stats: [], replayId: null,
     });
   },
   restore(ctx, snap) {
     const room = snap as Room;
+    room.plan ??= [];
     restoreSeats(ctx, room);
     return new PeckingOrderRoom(ctx, room);
   },

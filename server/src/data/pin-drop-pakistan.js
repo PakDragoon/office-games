@@ -1,4 +1,4 @@
-// Pin Drop: Pakistan places. Server-only (never served to browsers), same row shape as pin-drop-world.js:
+// Pin Drop: Pakistan places. Same row shape and rules as pin-drop-world.js (source of D1’s pin_places, never bundled or served):
 // [name, lat, lng, difficulty (e / m / h), kind, province, fun fact?]
 // Province: PB Punjab, SD Sindh, KP Khyber Pakhtunkhwa, BL Balochistan, IS Islamabad, GB Gilgit-Baltistan, AJK Azad Kashmir.
 // Coordinates are WGS84, checked to fall inside Pakistan (web/pin-drop/tools/check-places.py).

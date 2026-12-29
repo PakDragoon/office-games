@@ -1,5 +1,6 @@
-// Pecking Order's rounds. Server-only: the browser gets item names in a shuffled order and sees the values
-// only at the reveal. Each category has 5 or more items; a round uses 5 of them, so rounds vary.
+// Pecking Order’s rounds: the source of the D1 table pecking_categories. The Worker never imports this file; after an
+// edit run scripts/build-decks.mjs (it writes the migration). The browser gets item names in a shuffled order and
+// sees the values only at the reveal. Each category has 5 or more items; a round uses 5 of them, so rounds vary.
 //
 // Rules for adding a category (test/engine.test.mjs checks the first three):
 // - at least 5 items, no duplicate names, values strictly ordered with no ties;
