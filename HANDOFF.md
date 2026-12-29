@@ -917,9 +917,9 @@ A word deduction game for 2–8 players. Each round has a secret rule ("Starts w
 
 **Deck.** `server/src/games/the-secret-sauce-deck.js`, 296 rules in the Worker bundle: 205 word patterns plus 91 everyday topics (`topic:` families such as food). Rounds alternate between topics and letter patterns, and a rule doesn't return until the deck has been used up in that room. Add new rules at the end: running rooms use `ORIGINAL_DECK_SIZE` and `deckSize` to pick up only what was added. The three wrong options are chosen to fit both example words when possible, so testing more words helps.
 
-**Code and tests.** Room `server/src/games/the-secret-sauce.ts`, shared limits and text cleaning in `web/the-secret-sauce/js/engine.js`. Tests: `web/the-secret-sauce/test/engine.test.mjs` and `server/test/the-secret-sauce.test.ts` (5: solving once, private tests, human judge, the ten-second window, judge rotation).
+**Code and tests.** Room `server/src/games/the-secret-sauce.ts`, shared limits and text cleaning in `web/the-secret-sauce/js/engine.js`. Tests: `web/the-secret-sauce/test/engine.test.mjs` and `server/test/the-secret-sauce.test.ts` (7: solving once, private tests, human judge, the ten-second window, judge rotation, the saved winner, a round nobody wins).
 
-**Known bug (found Dec 24, not fixed).** `finish()` passes `room.winner`, a seat id, to `saveGame`, which expects the player's name. The winner column in D1 `matches` is therefore saved empty for this game. Player and crew stats are not affected. Fix: pass `winner?.name ?? null`.
+**Saved winner (fixed Dec 29).** `finish()` passes the winner's name to `saveGame`; `room.winner` stays a seat id because the view uses it. Until this fix it passed the seat id, so older rows in D1 `matches` for this game have an empty winner. Those rows were not repaired.
 
 ## 31. Leonardo Da Cringey (Dec 26)
 
