@@ -103,7 +103,7 @@ for (const [cat, words] of Object.entries(CATEGORIES)) {
     total++;
   }
 }
-assert.ok(total >= 2200, `only ${total} words`);
+assert.ok(total >= 2400, `only ${total} words`);
 assert.ok(CATEGORY_NAMES.length >= 35);
 
 // 2. Picking words: no repeats until a category runs out, then it starts over
@@ -269,6 +269,10 @@ for (const [cat, words] of Object.entries(CATEGORIES)) {
       if (closeWords(cat, w).length) assert.ok(closeWords(cat, w).includes(d), `decoy for ${w} comes from its group`);
     }
   }
+}
+for (const cat of ['Landmarks', 'Garden', 'Street', 'Desi home']) {
+  assert.ok(CATEGORIES[cat].length >= 70, `${cat} has ${CATEGORIES[cat].length} words`);
+  for (const w of CATEGORIES[cat]) assert.ok(closeWords(cat, w).length, `${cat}: "${w}" is in no decoy group`);
 }
 assert.ok(closeWords('Drinks', 'chai').includes('karak chai'));
 assert.deepEqual(closeWords('Nope', 'chai'), []);

@@ -175,6 +175,11 @@ test('the daily: adding passages never changes an earlier day, new ones join fro
   for (const day of [E.DAILY_ONE, '2026-12-03', '2026-12-09']) {
     for (const [seed, hash] of Object.entries(before)) eq(E.hashString(E.dailyText(seed, day)), hash, `${seed} on ${day}`);
   }
+  // The same for the days between Dec 10 and Jan 4, before the 60 paragraphs of Dec 30
+  const second = { 'seed-one': 2794836643, k1: 2215465780, k2: 1187374819, abc123: 3648521752, 'daily-key-xyz': 853761059 };
+  for (const day of ['2026-12-10', '2026-12-30', '2027-01-04']) {
+    for (const [seed, hash] of Object.entries(second)) eq(E.hashString(E.dailyText(seed, day)), hash, `${seed} on ${day}`);
+  }
   // The pool table: dates go forward, pools only grow, and the last one covers every passage
   for (let k = 1; k < E.DAILY_POOLS.length; k++) {
     ok(E.DAILY_POOLS[k][0] > E.DAILY_POOLS[k - 1][0] && E.DAILY_POOLS[k][1] > E.DAILY_POOLS[k - 1][1], 'pools in order');
