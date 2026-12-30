@@ -1,13 +1,11 @@
 import * as E from '../../../web/pin-drop/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { PAKISTAN } from '../data/pin-drop-pakistan.js';
-import { WORLD } from '../data/pin-drop-world.js';
+import type { PinPlace } from '../db/decks';
 
 const GAME = 'pin-drop';
 type MapId = 'world' | 'pakistan';
 
-interface Place { name: string; lat: number; lng: number; diff: string; kind: string; fact: string }
 interface Pin { lat: number; lng: number }
 interface Guess { km: number | null; points: number; bullseye: boolean; lockMs: number | null }
 interface Player extends Seat {
@@ -23,8 +21,8 @@ interface Room extends BaseRoom<Player> {
   map: MapId;
   rounds: number;
   round: number;
-  /** This game's places, copied in so a deploy that edits the data can't shift a game in progress. */
-  places: Place[];
+  /** This game's places, copied from D1 when it starts so a data change can't shift a game in progress. */
+  places: PinPlace[];
   roundStart: number;
   roundEnds: number;
   revealEnds: number;
@@ -33,9 +31,6 @@ interface Room extends BaseRoom<Player> {
   awards: Award[];
 }
 
-const toPlace = ([name, lat, lng, diff, kind, , fact]: (typeof WORLD)[number]): Place =>
-  ({ name, lat, lng, diff, kind, fact: fact || '' });
-const DATA: Record<MapId, Place[]> = { world: WORLD.map(toPlace), pakistan: PAKISTAN.map(toPlace) };
 /** Places in one game stay this far apart, so a game doesn't ask for Badshahi Mosque and Lahore Fort. */
 const SPREAD_KM: Record<MapId, number> = { world: 300, pakistan: 25 };
 const SEEN_MAX = 200;
@@ -44,6 +39,8 @@ class PinDropRoom extends SeatRoom<Player, Room> {
   protected readonly gameId = GAME;
   protected readonly maxPlayers = E.MAX_PLAYERS;
   protected perPlayerView = true;
+  /** Places are on their way from D1. Not saved: after a restart the host simply taps Start again. */
+  private loading = false;
 
   protected newSeat(base: Seat): Player {
     return { ...base, score: 0, pin: null, locked: false, lockMs: null, history: [] };
@@ -53,7 +50,7 @@ class PinDropRoom extends SeatRoom<Player, Room> {
     const room = this.room;
     switch (msg.t) {
       case 'settings':
-        if (room.status !== 'lobby') return true;
+        if (room.status !== 'lobby' || this.loading) return true;
         if (E.isMap(msg.map)) room.map = msg.map as MapId;
         if (typeof msg.rounds === 'number' && E.ROUND_CHOICES.includes(msg.rounds)) room.rounds = msg.rounds;
         this.broadcast();
@@ -66,7 +63,7 @@ class PinDropRoom extends SeatRoom<Player, Room> {
         if (room.status === 'reveal' && msg.round === room.round) this.next();
         return true;
       case 'lobby':
-        if (room.status === 'over') {
+        if (room.status === 'over' && !this.loading) {
           room.status = 'lobby';
           this.broadcast();
         }
@@ -103,13 +100,29 @@ class PinDropRoom extends SeatRoom<Player, Room> {
   }
 
   private begin(): void {
+    if (this.loading || !this.room.players.some((p) => p.connected && !p.bot)) return;
+    this.loading = true;
+    this.ctx.later(async () => {
+      try {
+        const pool = await this.ctx.pinPlaces(this.room.map);
+        if (pool.length < this.room.rounds) throw new Error('only ' + pool.length + ' places');
+        this.start(pool);
+      } catch (err) {
+        console.error('pin-drop: loading places failed', err);
+        this.toHost({ t: 'toast', text: 'Couldn’t load the places. Try again in a moment.' });
+      } finally {
+        this.loading = false;
+      }
+    });
+  }
+
+  private start(pool: PinPlace[]): void {
     const room = this.room;
     const players = room.players.filter((p) => p.connected && !p.bot);
     if (players.length < E.MIN_PLAYERS) return;
     for (const p of room.players) {
       Object.assign(p, { score: 0, pin: null, locked: false, lockMs: null, history: [], inGame: players.includes(p) });
     }
-    const pool = DATA[room.map];
     const seenNames = new Set(room.seen[room.map]);
     const seen = pool.flatMap((place, i) => (seenNames.has(place.name) ? [i] : []));
     const picks = E.pickPlaces(pool, room.rounds, () => this.ctx.random(), { seen, spreadKm: SPREAD_KM[room.map] });
@@ -180,7 +193,7 @@ class PinDropRoom extends SeatRoom<Player, Room> {
     const ranks = E.ranks(scores);
     const best = Math.max(...scores);
     const winners = players.filter((p) => p.score === best);
-    const winner = winners.length === 1 ? winners[0].id : null;
+    const winner = winners.length === 1 ? winners[0].name : null;
     this.saveGame(players.map((p, i) => reportPlayer(p, ranks[i], p.score === best && best > 0, {
       points: p.score,
       bullseyes: p.history.filter((h) => h?.bullseye).length,
@@ -224,7 +237,7 @@ class PinDropRoom extends SeatRoom<Player, Room> {
 }
 
 /** Fun stats for the final screen. */
-function awards(players: Player[], places: Place[]): Award[] {
+function awards(players: Player[], places: PinPlace[]): Award[] {
   const rows = players.flatMap((p) => p.history.map((h, r) => ({ p, h, place: places[r] })).filter((x) => x.h));
   const pinned = rows.filter((x) => x.h.km != null);
   const out: Award[] = [];

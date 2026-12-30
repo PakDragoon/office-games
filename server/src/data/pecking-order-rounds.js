@@ -1,5 +1,6 @@
-// Pecking Order's rounds. Server-only: the browser gets item names in a shuffled order and sees the values
-// only at the reveal. Each category has 5 or more items; a round uses 5 of them, so rounds vary.
+// Pecking Order’s rounds: the source of the D1 table pecking_categories. The Worker never imports this file; after an
+// edit run scripts/build-decks.mjs (it writes the migration). The browser gets item names in a shuffled order and
+// sees the values only at the reveal. Each category has 5 or more items; a round uses 5 of them, so rounds vary.
 //
 // Rules for adding a category (test/engine.test.mjs checks the first three):
 // - at least 5 items, no duplicate names, values strictly ordered with no ties;
@@ -1124,6 +1125,683 @@ add('pk-weights', 'Traditional weights', ['Lightest', 'Heaviest'], [
   ['Chhatank', 58.3, '5 tola (58 g)'], ['Pao', 233, 'quarter seer (233 g)'], ['Seer', 933, '80 tola (933 g)'],
   ['Maund', 37320, '40 seer (37.3 kg)'],
 ], { cmp: 'is heavier than', ...pk });
+
+/* ---------------------------------------------------------------- More history, science and discoveries */
+
+years('ships', 'Famous ships: launched', [
+  ['Mary Rose', 1511], ['HMS Victory', 1765], ['Cutty Sark', 1869], ['Titanic', 1911], ['Bismarck', 1939],
+  ['Queen Elizabeth 2', 1967], ['Queen Mary 2', 2003],
+], { note: 'Year each ship was launched.' });
+years('bridges-opened', 'Bridges: opened', [
+  ['Forth Bridge (Scotland)', 1890], ['Manhattan Bridge', 1909], ['George Washington Bridge', 1931],
+  ['Akashi Kaikyo Bridge (Japan)', 1998], ['Øresund Bridge', 2000], ['Millau Viaduct (France)', 2004],
+  ['Hong Kong–Zhuhai–Macau Bridge', 2018],
+]);
+years('metros', 'Metro systems: first line opened', [
+  ['Budapest', 1896], ['Paris', 1900], ['New York Subway', 1904], ['Madrid', 1919], ['Moscow', 1935], ['Delhi', 2002],
+  ['Dubai', 2009], ['Lahore Orange Line', 2020],
+]);
+years('skyscrapers-year', 'Skyscrapers: opened', [
+  ['Flatiron Building', 1902], ['Chrysler Building', 1930], ['Taipei 101', 2004], ['The Shard (London)', 2013],
+  ['Burj Khalifa', 2010], ['Lotte World Tower (Seoul)', 2017],
+]);
+years('airports-opened', 'Airports: opened', [
+  ['London Heathrow', 1946], ['New York JFK', 1948], ['Dubai International', 1960], ['Paris Charles de Gaulle', 1974],
+  ['Singapore Changi', 1981], ['Hong Kong International', 1998], ['Hamad International, Doha', 2014],
+  ['New Islamabad International', 2018],
+]);
+years('theme-parks', 'Theme parks: opened', [
+  ['Tivoli Gardens (Copenhagen)', 1843], ['Legoland Billund', 1968], ['Alton Towers theme park', 1980],
+  ['Tokyo Disneyland', 1983], ['Universal Studios Florida', 1990], ['Ferrari World Abu Dhabi', 2010],
+  ['Shanghai Disneyland', 2016],
+]);
+years('museums', 'Museums: opened to the public', [
+  ['British Museum', 1759], ['Prado (Madrid)', 1819], ['Hermitage (St Petersburg)', 1852],
+  ['Guggenheim Museum, New York', 1959], ['Guggenheim Museum, Bilbao', 1997], ['Tate Modern', 2000],
+  ['Louvre Abu Dhabi', 2017],
+]);
+years('nobels', 'Nobel Prizes: year won', [
+  ['Marie Curie (her first)', 1903], ['Rabindranath Tagore', 1913], ['Albert Einstein', 1921],
+  ['Martin Luther King Jr.', 1964], ['Mother Teresa', 1979], ['Nelson Mandela', 1993], ['Barack Obama', 2009],
+  ['Bob Dylan', 2016],
+]);
+years('uk-pms', 'British prime ministers: first took office', [
+  ['Winston Churchill', 1940], ['Clement Attlee', 1945], ['Harold Wilson', 1964], ['Margaret Thatcher', 1979],
+  ['Tony Blair', 1997], ['David Cameron', 2010], ['Boris Johnson', 2019], ['Keir Starmer', 2024],
+]);
+years('monarchs', 'English and British monarchs: began their reign', [
+  ['William the Conqueror', 1066], ['Henry VIII', 1509], ['Elizabeth I', 1558], ['George III', 1760],
+  ['Victoria', 1837], ['George VI', 1936], ['Elizabeth II', 1952], ['Charles III', 2022],
+]);
+years('india-pms', 'Prime ministers of India: first took office', [
+  ['Jawaharlal Nehru', 1947], ['Lal Bahadur Shastri', 1964], ['Indira Gandhi', 1966], ['Rajiv Gandhi', 1984],
+  ['Atal Bihari Vajpayee', 1996], ['Manmohan Singh', 2004], ['Narendra Modi', 2014],
+]);
+years('us-statehood', 'US states: joined the Union', [
+  ['Delaware', 1787], ['Louisiana', 1812], ['Texas', 1845], ['California', 1850], ['Utah', 1896], ['Arizona', 1912],
+  ['Alaska', 1959],
+]);
+years('independence-africa', 'African countries: independence year', [
+  ['Ghana', 1957], ['Nigeria', 1960], ['Kenya', 1963], ['Mozambique', 1975], ['Zimbabwe', 1980], ['Namibia', 1990],
+  ['South Sudan', 2011],
+]);
+years('independence-asia', 'Asian countries: independence year', [
+  ['Sri Lanka', 1948], ['Malaysia (as Malaya)', 1957], ['Kuwait', 1961], ['Singapore', 1965],
+  ['United Arab Emirates', 1971], ['Brunei', 1984], ['Kazakhstan', 1991], ['Timor-Leste', 2002],
+]);
+years('joined-eu', 'Joined the European Union (or its forerunner)', [
+  ['Ireland', 1973], ['Greece', 1981], ['Spain', 1986], ['Sweden', 1995], ['Poland', 2004], ['Romania', 2007],
+  ['Croatia', 2013],
+]);
+years('women-vote', 'Women get the vote in national elections', [
+  ['New Zealand', 1893], ['Finland', 1906], ['United States', 1920], ['Turkey', 1934], ['France', 1944],
+  ['Switzerland', 1971],
+]);
+years('islamic-history', 'Moments in Islamic history', [
+  ['Hijra to Madinah', 622], ['Battle of Karbala', 680], ['Tariq ibn Ziyad lands in Spain', 711],
+  ['Salahuddin takes Jerusalem', 1187], ['Mongols sack Baghdad', 1258], ['Ottomans take Constantinople', 1453],
+  ['Ottoman caliphate abolished', 1924],
+]);
+years('battles', 'Battles through history', [
+  ['Marathon', -490], ['Cannae', -216], ['Badr', 624], ['Ain Jalut', 1260], ['Agincourt', 1415],
+  ['First Battle of Panipat', 1526], ['Plassey', 1757], ['Trafalgar', 1805], ['Stalingrad begins', 1942],
+]);
+years('disasters', 'Earthquakes, eruptions and tsunamis', [
+  ['Lisbon earthquake', 1755], ['Krakatoa erupts', 1883], ['San Francisco earthquake', 1906],
+  ['Mount St. Helens erupts', 1980], ['Indian Ocean tsunami', 2004], ['Fukushima tsunami', 2011],
+  ['Türkiye–Syria earthquakes', 2023],
+]);
+years('aviation', 'Flying firsts', [
+  ['First manned hot-air balloon flight', 1783], ['Blériot flies across the Channel', 1909],
+  ['Lindbergh flies the Atlantic alone', 1927], ['Amelia Earhart flies the Atlantic alone', 1932],
+  ['Yeager breaks the sound barrier', 1947], ['First flight of Concorde', 1969], ['Helicopter flies on Mars', 2021],
+]);
+years('physics', 'Science milestones', [
+  ["Galileo sees Jupiter's moons", 1610], ["Mendeleev's periodic table", 1869], ['Radioactivity discovered', 1896],
+  ["Einstein's E = mc²", 1905], ["Einstein's general relativity", 1915], ['Neutron discovered', 1932],
+  ['Higgs boson found', 2012], ['First image of a black hole', 2019],
+]);
+years('space-found', 'Space: year of discovery', [
+  ["Saturn's moon Titan", 1655], ['Uranus', 1781], ['Neptune', 1846], ['Pluto', 1930],
+  ['First planet around a Sun-like star', 1995], ['Dwarf planet Eris', 2005],
+]);
+years('biology', 'Life science milestones', [
+  ['Hooke names the cell', 1665], ["Darwin's On the Origin of Species", 1859],
+  ['Mendel publishes his pea experiments', 1866], ['Dolly the sheep is born', 1996],
+  ['Human Genome Project completed', 2003], ['CRISPR gene editing shown', 2012],
+]);
+years('vaccines', 'Vaccines: first available', [
+  ['Rabies', 1885], ['Polio (Salk)', 1955], ['Measles', 1963], ['Hepatitis B', 1981], ['HPV', 2006],
+  ['COVID-19', 2020],
+]);
+years('home-inventions', 'Everyday things: when they arrived', [
+  ['Safety pin', 1849], ['Modern air conditioning', 1902], ['Crossword puzzle', 1913], ['Band-Aid', 1920],
+  ['Frisbee (named)', 1957], ['Sony Walkman', 1979], ['Dyson bagless vacuum (DC01)', 1993],
+]);
+years('ai', 'AI milestones', [
+  ['Term "artificial intelligence" used at Dartmouth', 1956], ['ELIZA chatbot', 1966],
+  ['Deep Blue beats Kasparov', 1997], ['Siri on the iPhone', 2011], ['Amazon Alexa', 2014],
+  ['AlphaGo beats Lee Sedol', 2016], ['ChatGPT', 2022],
+]);
+add('prehistory', 'How long ago', ['Longest ago', 'Most recent'], [
+  ['Big Bang', 13800000000, '13.8 billion years'], ['Earth forms', 4540000000, '4.54 billion years'],
+  ['First dinosaurs', 230000000, 'about 230 million years'], ['Dinosaurs die out', 66000000, '66 million years'],
+  ['First Homo sapiens', 300000, 'about 300,000 years'], ['End of the last ice age', 11700, 'about 11,700 years'],
+  ['Great Pyramid built', 4600, 'about 4,600 years'],
+], { dir: 'desc', cmp: 'was more recent than', note: 'Scientific estimates, rounded.' });
+
+/* ---------------------------------------------------------------- More people */
+
+born('scholars', 'Scholars and poets of the Muslim world', [
+  ['Al-Khwarizmi', 780, 'c. 780'], ['Al-Biruni', 973], ['Omar Khayyam', 1048], ['Al-Ghazali', 1058, 'c. 1058'],
+  ['Ibn Rushd (Averroes)', 1126], ['Rumi', 1207], ['Ibn Battuta', 1304],
+]);
+born('inventors', 'Inventors', [
+  ['James Watt', 1736], ['Thomas Edison', 1847], ['Henry Ford', 1863], ['Wilbur Wright', 1867],
+  ['John Logie Baird', 1888], ['Tim Berners-Lee', 1955], ['James Dyson', 1947],
+]);
+born('scientists-2', 'Scientists', [
+  ['Archimedes', -287, 'c. 287 BC'], ['Nicolaus Copernicus', 1473], ['Johannes Kepler', 1571],
+  ['Michael Faraday', 1791], ['Louis Pasteur', 1822], ['Alan Turing', 1912], ['Rosalind Franklin', 1920],
+  ['Jane Goodall', 1934],
+]);
+born('composers', 'Composers', [
+  ['Antonio Vivaldi', 1678], ['Johann Sebastian Bach', 1685], ['Frédéric Chopin', 1810],
+  ['Pyotr Ilyich Tchaikovsky', 1840], ['Claude Debussy', 1862], ['John Williams', 1932], ['Hans Zimmer', 1957],
+  ['A. R. Rahman', 1967],
+]);
+born('singers', 'Singers', [
+  ['Frank Sinatra', 1915], ['Bob Marley', 1945], ['Madonna', 1958], ['Celine Dion', 1968], ['Eminem', 1972],
+  ['Shakira', 1977], ['Adele', 1988], ['Justin Bieber', 1994],
+]);
+born('bollywood-stars', 'Bollywood stars', [
+  ['Raj Kapoor', 1924], ['Amitabh Bachchan', 1942], ['Rekha', 1954], ['Madhuri Dixit', 1967], ['Aishwarya Rai', 1973],
+  ['Kareena Kapoor', 1980], ['Deepika Padukone', 1986], ['Alia Bhatt', 1993],
+]);
+born('actors-2', 'Actors', [
+  ['Audrey Hepburn', 1929], ['Morgan Freeman', 1937], ['Al Pacino', 1940], ['Denzel Washington', 1954],
+  ['Brad Pitt', 1963], ['Angelina Jolie', 1975], ['Scarlett Johansson', 1984], ['Tom Holland', 1996],
+]);
+born('world-leaders', 'World leaders', [
+  ['Joe Biden', 1942], ['Donald Trump', 1946], ['Narendra Modi', 1950], ['Vladimir Putin', 1952],
+  ['Recep Tayyip Erdoğan', 1954], ['Justin Trudeau', 1971], ['Emmanuel Macron', 1977], ['Mohammed bin Salman', 1985],
+]);
+born('tech-founders', 'Tech bosses', [
+  ['Larry Ellison', 1944], ['Steve Jobs', 1955], ['Jensen Huang', 1963], ['Satya Nadella', 1967],
+  ['Sundar Pichai', 1972], ['Jack Dorsey', 1976], ['Sam Altman', 1985],
+]);
+born('fast-bowlers', 'Fast bowlers', [
+  ['Dennis Lillee', 1949], ['Michael Holding', 1954], ['Malcolm Marshall', 1958], ['Curtly Ambrose', 1963],
+  ['Glenn McGrath', 1970], ['Brett Lee', 1976], ['Dale Steyn', 1983], ['Mitchell Starc', 1990],
+  ['Jasprit Bumrah', 1993],
+]);
+born('boxers', 'Boxers', [
+  ['Joe Louis', 1914], ['Joe Frazier', 1944], ['George Foreman', 1949], ['Mike Tyson', 1966],
+  ['Floyd Mayweather Jr.', 1977], ['Amir Khan', 1986], ['Anthony Joshua', 1989],
+]);
+born('footballers-2', 'Footballers', [
+  ['Franz Beckenbauer', 1945], ['Johan Cruyff', 1947], ['Paolo Maldini', 1968], ['Thierry Henry', 1977],
+  ['Kaká', 1982], ['Neymar', 1992], ['Erling Haaland', 2000], ['Lamine Yamal', 2007],
+]);
+born('wrestlers', 'Wrestling stars', [
+  ['Hulk Hogan', 1953], ['The Undertaker', 1965], ['Triple H', 1969], ['The Rock', 1972], ['John Cena', 1977],
+  ['Roman Reigns', 1985],
+]);
+
+/* ---------------------------------------------------------------- More brands and tech */
+
+years('watches', 'Luxury brands: founding year', [
+  ['Patek Philippe', 1839], ['Cartier', 1847], ['Louis Vuitton', 1854], ['Rolex', 1905], ['Prada', 1913],
+  ['Dior', 1946], ['Versace', 1978],
+]);
+years('sportswear', 'Sports and shoe brands: founding year', [
+  ['Converse', 1908], ['Puma', 1948], ['Nike', 1964], ['Vans', 1966], ['The North Face', 1968],
+  ['Under Armour', 1996],
+]);
+years('money-cos', 'Banks and payments: founding year', [
+  ['Barclays', 1690], ['Lloyds Bank', 1765], ['HSBC', 1865], ['Visa', 1958], ['PayPal', 1998], ['Stripe', 2010],
+  ['Revolut', 2015],
+]);
+years('press', 'Newspapers and magazines: first published', [
+  ['The Times (London)', 1785], ['The Economist', 1843], ['The New York Times', 1851], ['National Geographic', 1888],
+  ['Time', 1923], ['Dawn', 1941], ['USA Today', 1982],
+]);
+years('channels', 'TV channels: launch year', [
+  ['HBO', 1972], ['ESPN', 1979], ['MTV', 1981], ['Discovery Channel', 1985], ['Sky News', 1989],
+  ['Cartoon Network', 1992], ['Al Jazeera', 1996],
+]);
+years('galaxy', 'Samsung Galaxy phones: release year', [
+  ['Galaxy S', 2010], ['Galaxy S III', 2012], ['Galaxy S6', 2015], ['Galaxy S8', 2017], ['Galaxy S20', 2020],
+  ['Galaxy S24', 2024],
+]);
+years('nintendo', 'Nintendo consoles: first release', [
+  ['NES (as Famicom)', 1983], ['Game Boy', 1989], ['Nintendo 64', 1996], ['GameCube', 2001], ['Nintendo DS', 2004],
+  ['Wii', 2006], ['Nintendo 3DS', 2011], ['Nintendo Switch 2', 2025],
+]);
+years('game-series', 'Game series: first game', [
+  ['Street Fighter', 1987], ['Doom', 1993], ['Tomb Raider', 1996], ['The Sims', 2000], ['Call of Duty', 2003],
+  ["Assassin's Creed", 2007], ['Clash of Clans', 2012], ['Elden Ring', 2022],
+]);
+years('supercars', 'Sports cars: launch year', [
+  ['Porsche 911', 1964], ['Lamborghini Miura', 1966], ['Lamborghini Countach', 1974], ['Ferrari F40', 1987],
+  ['McLaren F1', 1992], ['Bugatti Veyron', 2005], ['Tesla Roadster', 2008],
+]);
+years('workhorses', 'Cars and bikes: launch year', [
+  ['Citroën 2CV', 1948], ['Honda Super Cub', 1958], ['Range Rover', 1970], ['Volkswagen Golf', 1974],
+  ['Mazda MX-5', 1989], ['Honda CR-V', 1995], ['Nissan Leaf', 2010],
+]);
+
+/* ---------------------------------------------------------------- More films, TV, music and stories */
+
+years('nolan', 'Christopher Nolan films: release year', [
+  ['Memento', 2000], ['Batman Begins', 2005], ['The Dark Knight', 2008], ['Inception', 2010], ['Interstellar', 2014],
+  ['Dunkirk', 2017], ['Tenet', 2020],
+]);
+years('ghibli', 'Studio Ghibli films: release year', [
+  ['My Neighbor Totoro', 1988], ['Porco Rosso', 1992], ['Princess Mononoke', 1997], ['Spirited Away', 2001],
+  ["Howl's Moving Castle", 2004], ['Ponyo', 2008], ['The Wind Rises', 2013], ['The Boy and the Heron', 2023],
+]);
+years('cartoon-series', 'Animated film series: first film', [
+  ['Shrek', 2001], ['Madagascar', 2005], ['Kung Fu Panda', 2008], ['Despicable Me', 2010],
+  ['Hotel Transylvania', 2012], ['Zootopia', 2016],
+]);
+years('potter-films', 'Wizarding World films: release year', [
+  ["The Philosopher's Stone", 2001], ['The Prisoner of Azkaban', 2004], ['The Order of the Phoenix', 2007],
+  ['The Half-Blood Prince', 2009], ['The Deathly Hallows, Part 2', 2011],
+  ['Fantastic Beasts and Where to Find Them', 2016],
+]);
+years('best-picture', 'Best Picture Oscar winners: release year', [
+  ['Gone with the Wind', 1939], ['Ben-Hur', 1959], ['The Sound of Music', 1965], ['Rocky', 1976], ['Gandhi', 1982],
+  ['Forrest Gump', 1994], ['Gladiator', 2000], ['Slumdog Millionaire', 2008], ['Parasite', 2019],
+]);
+years('action-films', 'Action films: release year', [
+  ['Dr. No', 1962], ['Enter the Dragon', 1973], ['The Terminator', 1984], ['Die Hard', 1988],
+  ['Mission: Impossible', 1996], ['The Fast and the Furious', 2001], ['Taken', 2008], ['John Wick', 2014],
+]);
+years('horror', 'Scary films: release year', [
+  ['Psycho', 1960], ['The Exorcist', 1973], ['Halloween', 1978], ['The Shining', 1980], ['Scream', 1996],
+  ['The Ring', 2002], ['The Conjuring', 2013], ['Get Out', 2017],
+]);
+years('bollywood-2', 'Bollywood films: release year', [
+  ['Mother India', 1957], ['Deewaar', 1975], ['Mr. India', 1987], ['Hum Aapke Hain Koun..!', 1994],
+  ['Devdas (Shah Rukh Khan)', 2002], ['Om Shanti Om', 2007], ['Bajrangi Bhaijaan', 2015], ['Jawan', 2023],
+]);
+years('tv-2', 'TV shows: first aired', [
+  ['Mr. Bean', 1990], ['The Sopranos', 1999], ['Prison Break', 2005], ['The Big Bang Theory', 2007],
+  ['Sherlock', 2010], ['Narcos', 2015], ['Money Heist', 2017], ['Bridgerton', 2020],
+]);
+years('songs-2', 'Hit singles: release year', [
+  ['Hey Jude (The Beatles)', 1968], ['Dancing Queen (ABBA)', 1976], ['Wonderwall (Oasis)', 1995],
+  ['My Heart Will Go On (Celine Dion)', 1997], ['Umbrella (Rihanna)', 2007], ['Rolling in the Deep (Adele)', 2010],
+  ['Uptown Funk', 2014], ['Blinding Lights (The Weeknd)', 2019],
+]);
+years('characters', 'Book characters: first appeared', [
+  ['Robinson Crusoe', 1719], ["Frankenstein's monster", 1818], ['Sherlock Holmes', 1887], ['Peter Pan', 1902],
+  ['Hercule Poirot', 1920], ['James Bond', 1953], ['Paddington Bear', 1958], ['Harry Potter', 1997],
+]);
+
+/* ---------------------------------------------------------------- More sport */
+
+years('ballon', "Ballon d'Or: first win", [
+  ['Johan Cruyff', 1971], ['Michel Platini', 1983], ['Ronaldo (Brazil)', 1997], ['Ronaldinho', 2005], ['Kaká', 2007],
+  ['Lionel Messi', 2009], ['Luka Modrić', 2018], ['Karim Benzema', 2022],
+]);
+years('euro-cups', 'European Cup / Champions League: first win', [
+  ['Real Madrid', 1956], ['AC Milan', 1963], ['Celtic', 1967], ['Ajax', 1971], ['Bayern Munich', 1974],
+  ['Liverpool', 1977], ['Barcelona', 1992], ['Chelsea', 2012], ['Manchester City', 2023],
+]);
+years('t20-wc', "Men's T20 World Cup wins", [
+  ["India's first win", 2007], ["Pakistan's win", 2009], ["West Indies' first win", 2012], ["Sri Lanka's win", 2014],
+  ["Australia's win", 2021], ["India's second win", 2024],
+]);
+years('test-grounds', 'Cricket grounds: first Test match', [
+  ['Melbourne Cricket Ground', 1877], ["Lord's", 1884], ['Eden Gardens, Kolkata', 1934],
+  ['National Stadium, Karachi', 1955], ['Gaddafi Stadium, Lahore', 1959], ['Sharjah', 2002], ['Dubai', 2010],
+]);
+years('winter-olympics', 'Winter Olympics hosts', [
+  ['Chamonix', 1924], ['Oslo', 1952], ['Sapporo', 1972], ['Calgary', 1988], ['Nagano', 1998],
+  ['Salt Lake City', 2002], ['Vancouver', 2010], ['Sochi', 2014], ['Beijing', 2022],
+]);
+years('ipl', 'IPL: first title', [
+  ['Rajasthan Royals', 2008], ['Chennai Super Kings', 2010], ['Mumbai Indians', 2013], ['Sunrisers Hyderabad', 2016],
+  ['Gujarat Titans', 2022], ['Royal Challengers Bengaluru', 2025],
+]);
+add('test-top', 'Highest score in a Test innings', ['Most', 'Fewest'], [
+  ['Brian Lara', 400], ['Mahela Jayawardene', 374], ['Hanif Mohammad', 337], ['Virender Sehwag', 319],
+  ['Javed Miandad', 280], ['Virat Kohli', 254], ['MS Dhoni', 224],
+], { dir: 'desc', unit: ' runs', cmp: 'scored fewer than', gap: 17, note: 'Career best in Tests (all retired from Tests).' });
+add('test-hundreds', 'Test hundreds (career)', ['Most', 'Fewest'], [
+  ['Sachin Tendulkar', 51], ['Jacques Kallis', 45], ['Kumar Sangakkara', 38], ['Brian Lara', 34], ['Don Bradman', 29],
+  ['Inzamam-ul-Haq', 25], ['Saeed Anwar', 11],
+], { dir: 'desc', cmp: 'made fewer than', note: 'Career Test hundreds (all retired).' });
+add('olympic-golds', 'Olympic gold medals (career)', ['Most', 'Fewest'], [
+  ['Michael Phelps', 23], ['Carl Lewis', 9], ['Usain Bolt', 8], ['Nadia Comăneci', 5], ['Jesse Owens', 4],
+  ['Kelly Holmes', 2],
+], { dir: 'desc', cmp: 'won fewer than', note: 'Career Olympic golds (all retired).' });
+add('athletics-distance', "Men's athletics: world record", ['Shortest', 'Longest'], [
+  ['High jump', 2.45], ['Pole vault', 6.3, 'about 6.3 m'], ['Long jump', 8.95], ['Triple jump', 18.29],
+  ['Shot put', 23.56], ['Hammer throw', 86.74], ['Javelin', 98.48],
+], { unit: ' m', cmp: 'goes farther than', note: 'World Athletics records as of 2025.' });
+add('athlete-height', 'Sports stars: height', ['Shortest', 'Tallest'], [
+  ['Simone Biles', 1.42], ['Lionel Messi', 1.7, '1.70 m'], ['Cristiano Ronaldo', 1.87], ['Usain Bolt', 1.95],
+  ['LeBron James', 2.06], ['Mohammad Irfan (cricketer)', 2.16], ['Yao Ming', 2.29],
+], { unit: ' m', cmp: 'is taller than', gap: 0.07, note: 'Commonly listed heights.' });
+add('boxing-weights', 'Boxing: weight limits', ['Lightest', 'Heaviest'], [
+  ['Flyweight', 50.8], ['Featherweight', 57.2], ['Lightweight', 61.2], ['Welterweight', 66.7], ['Middleweight', 72.6],
+  ['Light heavyweight', 79.4], ['Cruiserweight', 90.7],
+], { unit: ' kg', cmp: 'is heavier than', gap: 3.9, note: 'Professional limits for men, rounded.' });
+add('net-heights', 'Sports: how high is it?', ['Lowest', 'Highest'], [
+  ['Table tennis net', 15.25, '15.25 cm'], ['Cricket stumps', 71.1, '71.1 cm'], ['Tennis net', 91.4, '91.4 cm'],
+  ['Badminton net', 155, '1.55 m'], ['Field hockey crossbar', 214, '2.14 m'], ['Football crossbar', 244, '2.44 m'],
+  ['Basketball hoop', 305, '3.05 m'],
+], { cmp: 'is higher than', note: 'Standard heights (tennis at the centre, badminton at the posts).' });
+add('snooker', 'Snooker balls: points', ['Fewest', 'Most'], [
+  ['Red', 1], ['Yellow', 2], ['Green', 3], ['Brown', 4], ['Blue', 5], ['Pink', 6], ['Black', 7],
+], { cmp: 'is worth more than' });
+add('card-hands', 'Five-card hands: how rare', ['Most common', 'Rarest'], [
+  ['One pair', 2.37, '1 in 2.4'], ['Two pair', 21, '1 in 21'], ['Three of a kind', 47, '1 in 47'],
+  ['Straight', 255, '1 in 255'], ['Flush', 509, '1 in 509'], ['Full house', 694, '1 in 694'],
+  ['Four of a kind', 4165, '1 in 4,165'], ['Straight flush', 72193, '1 in 72,193'],
+  ['Royal flush', 649740, '1 in 649,740'],
+], { cmp: 'is rarer than', note: 'Chance of being dealt it in five cards.' });
+add('scrabble', 'English Scrabble tiles: points', ['Fewest', 'Most'], [
+  ['E', 1], ['D', 2], ['B', 3], ['F', 4], ['K', 5], ['J', 8], ['Q', 10],
+], { cmp: 'is worth more than' });
+
+/* ---------------------------------------------------------------- More places */
+
+add('seven-summits', 'Highest mountain on each continent', ['Highest', 'Lowest'], [
+  ['Everest (Asia)', 8849], ['Aconcagua (South America)', 6961], ['Denali (North America)', 6190],
+  ['Kilimanjaro (Africa)', 5895], ['Elbrus (Europe)', 5642], ['Vinson (Antarctica)', 4892],
+  ['Kosciuszko (Australia)', 2228],
+], { dir: 'desc', unit: ' m', cmp: 'is lower than', gap: 250 });
+add('rivers-americas', 'Rivers of the Americas: length', ['Longest', 'Shortest'], [
+  ['Amazon', 6400], ['Mississippi', 3770], ['Rio Grande', 3050], ['Colorado', 2330], ['Hudson', 507], ['Niagara', 58],
+], { dir: 'desc', unit: ' km', cmp: 'is shorter than', note: 'Approximate lengths.' });
+add('lake-depth', 'Lakes: deepest point', ['Deepest', 'Shallowest'], [
+  ['Baikal', 1642], ['Tanganyika', 1470], ['Caspian Sea', 1025], ['Crater Lake', 594], ['Superior', 406],
+  ['Loch Ness', 230], ['Victoria', 81],
+], { dir: 'desc', unit: ' m', cmp: 'is shallower than' });
+add('canals', 'Canals: length', ['Shortest', 'Longest'], [
+  ['Corinth Canal', 6.4], ['Panama Canal', 82], ['Kiel Canal', 98], ['Suez Canal', 193], ['Erie Canal', 584],
+  ['Grand Canal (China)', 1776],
+], { unit: ' km', cmp: 'is longer than' });
+add('tunnels', 'Tunnels: length', ['Shortest', 'Longest'], [
+  ['Khojak Tunnel (Pakistan)', 3.9], ['Mont Blanc Tunnel', 11.6], ['Laerdal Tunnel (Norway)', 24.5],
+  ['Channel Tunnel', 50.5], ['Gotthard Base Tunnel', 57.1],
+], { unit: ' km', cmp: 'is longer than' });
+add('bridge-spans', 'Bridges: longest span', ['Shortest', 'Longest'], [
+  ['Tower Bridge', 61], ['Sydney Harbour Bridge', 503], ['Bosphorus Bridge', 1074], ['Golden Gate Bridge', 1280],
+  ['Akashi Kaikyo Bridge', 1991],
+], { unit: ' m', cmp: 'has a longer span than', note: 'Main span only.' });
+add('floors', 'Skyscrapers: floors above ground', ['Fewest', 'Most'], [
+  ['Flatiron Building', 22], ['Petronas Towers', 88], ['Empire State Building', 102], ['Shanghai Tower', 128],
+  ['Burj Khalifa', 163], ['Chrysler Building', 77],
+], { unit: ' floors', cmp: 'has more floors than' });
+add('neighbours', 'Countries: how many land neighbours', ['Most', 'Fewest'], [
+  ['China', 14], ['Brazil', 10], ['Germany', 9], ['Pakistan', 4], ['United States', 2], ['Portugal', 1],
+], { dir: 'desc', cmp: 'has fewer neighbours than', note: 'Land borders; Brazil counts French Guiana.' });
+add('latitude', 'Cities: from north to south', ['Northernmost', 'Southernmost'], [
+  ['Reykjavík', 64.1, '64° N'], ['London', 51.5, '51.5° N'], ['Istanbul', 41, '41° N'], ['Karachi', 24.9, '25° N'],
+  ['Singapore', 1.35, '1° N'], ['Rio de Janeiro', -22.9, '23° S'], ['Sydney', -33.9, '34° S'],
+], { dir: 'desc', cmp: 'is south of', gap: 9, note: 'Latitude.' });
+add('longitude', 'Cities: from west to east', ['Westernmost', 'Easternmost'], [
+  ['Honolulu', -157.9, '158° W'], ['Los Angeles', -118.2, '118° W'], ['New York', -74, '74° W'],
+  ['London', -0.1, '0°'], ['Cairo', 31.2, '31° E'], ['Karachi', 67, '67° E'], ['Tokyo', 139.7, '140° E'],
+  ['Auckland', 174.8, '175° E'],
+], { cmp: 'is east of', gap: 30, note: 'Longitude.' });
+add('us-cities', 'US cities: population', ['Most people', 'Fewest people'], [
+  ['New York City', 8.8], ['Los Angeles', 3.9], ['Chicago', 2.75], ['Houston', 2.3], ['Phoenix', 1.61],
+  ['San Francisco', 0.87, '870,000'], ['Boston', 0.68, '680,000'], ['Miami', 0.44, '440,000'],
+], { dir: 'desc', fmt: 'millions', cmp: 'has fewer people than', note: '2020 census, city proper.' });
+add('india-states', 'Indian states: area', ['Biggest', 'Smallest'], [
+  ['Rajasthan', 342239], ['Uttar Pradesh', 240928], ['Gujarat', 196024], ['Tamil Nadu', 130058],
+  ['West Bengal', 88752], ['Punjab (India)', 50362], ['Kerala', 38863], ['Goa', 3702],
+], { dir: 'desc', fmt: 'area', cmp: 'is smaller than' });
+add('tiny-countries', 'Tiny countries: area', ['Smallest', 'Biggest'], [
+  ['Vatican City', 0.49], ['Monaco', 2.08], ['Nauru', 21], ['San Marino', 61], ['Liechtenstein', 160],
+  ['Maldives', 298], ['Andorra', 468],
+], { fmt: 'area', cmp: 'is bigger than' });
+add('area-africa', 'African countries: area', ['Biggest', 'Smallest'], [
+  ['Algeria', 2381700], ['Libya', 1759500], ['Nigeria', 923800], ['Kenya', 580400], ['Ghana', 238500],
+  ['Rwanda', 26300], ['Mauritius', 2040],
+], { dir: 'desc', fmt: 'area', cmp: 'is smaller than' });
+add('area-americas', 'Countries in the Americas: area', ['Biggest', 'Smallest'], [
+  ['Mexico', 1964400], ['Peru', 1285200], ['Chile', 756100], ['Paraguay', 406800], ['Cuba', 109900],
+  ['Jamaica', 10990], ['Barbados', 430],
+], { dir: 'desc', fmt: 'area', cmp: 'is smaller than' });
+add('pop-middle-east', 'Middle Eastern countries: population', ['Most people', 'Fewest people'], [
+  ['Iran', 91.6], ['Iraq', 46], ['Syria', 24.7], ['Jordan', 11.6], ['Oman', 5.3], ['Qatar', 3.05], ['Bahrain', 1.6],
+], { dir: 'desc', fmt: 'millions', cmp: 'has fewer people than', note: 'UN World Population Prospects, 2024 estimates.' });
+add('gdp', 'Countries: size of the economy', ['Biggest', 'Smallest'], [
+  ['United States', 29300000000000, '$29.3 trillion'], ['China', 18700000000000, '$18.7 trillion'],
+  ['Germany', 4750000000000, '$4.75 trillion'], ['Brazil', 2190000000000, '$2.19 trillion'],
+  ['Saudi Arabia', 1250000000000, '$1.25 trillion'], ['Pakistan', 373000000000, '$373 billion'],
+  ['Sri Lanka', 99600000000, '$99.6 billion'], ['Maldives', 7040000000, '$7.04 billion'],
+], { dir: 'desc', cmp: 'has a smaller economy than', note: 'GDP in 2024, World Bank.' });
+add('gdp-head', 'Countries: income per person', ['Highest', 'Lowest'], [
+  ['Switzerland', 108000], ['United States', 86200], ['United Kingdom', 53600], ['Japan', 33800], ['China', 13300],
+  ['India', 2590], ['Pakistan', 1480], ['Afghanistan', 417],
+], { dir: 'desc', fmt: 'usd', cmp: 'is poorer per person than', note: 'GDP per person in 2024, World Bank.' });
+add('density', 'Countries: people per km²', ['Most crowded', 'Emptiest'], [
+  ['Singapore', 8329], ['Bangladesh', 1333], ['India', 488], ['Pakistan', 326], ['China', 150], ['United States', 37],
+  ['Australia', 3.5], ['Mongolia', 2.3],
+], { dir: 'desc', cmp: 'is less crowded than', note: 'World Bank, 2024.' });
+add('life-expectancy', 'Countries: life expectancy', ['Longest', 'Shortest'], [
+  ['Japan', 84], ['China', 78], ['India', 72.2], ['Pakistan', 67.8], ['Nigeria', 54.6],
+], { dir: 'desc', unit: ' years', cmp: 'has a shorter life expectancy than', gap: 4, note: 'At birth, World Bank, 2024.' });
+add('urban', 'Countries: share living in cities', ['Highest', 'Lowest'], [
+  ['Kuwait', 100], ['United Kingdom', 83], ['China', 66], ['Pakistan', 39], ['Sri Lanka', 20],
+], { dir: 'desc', unit: '%', cmp: 'is less urban than', gap: 8, note: 'World Bank, 2024.' });
+add('exchange', 'One US dollar buys...', ['Fewest', 'Most'], [
+  ['Kuwaiti dinars', 0.31], ['Saudi riyals', 3.75], ['Indian rupees', 84], ['Japanese yen', 151],
+  ['Pakistani rupees', 279], ['Indonesian rupiah', 15855],
+], { cmp: 'is worth less than', note: 'Average exchange rates for 2024, World Bank.' });
+
+/* ---------------------------------------------------------------- More science and nature */
+
+add('day-length', 'Space: length of one spin', ['Shortest', 'Longest'], [
+  ['Jupiter', 9.9, '9.9 hours'], ['Neptune', 16.1, '16 hours'], ['Earth', 23.9, '24 hours'],
+  ['Pluto', 153, '6.4 days'], ['The Moon', 656, '27 days'], ['Mercury', 1408, '59 days'], ['Venus', 5833, '243 days'],
+], { cmp: 'spins slower than', note: 'Rotation measured against the stars (NASA), rounded.' });
+add('star-distance', 'Stars: distance from Earth', ['Nearest', 'Farthest'], [
+  ['The Sun', 1.58e-05, '8 light-minutes'], ['Proxima Centauri', 4.24, '4.2 light-years'],
+  ['Sirius', 8.6, '8.6 light-years'], ['Vega', 25, '25 light-years'], ['Aldebaran', 65, '65 light-years'],
+  ['Polaris (the North Star)', 440, 'about 440 light-years'], ['Rigel', 860, 'about 860 light-years'],
+], { cmp: 'is farther than', note: 'Approximate distances.' });
+add('density-stuff', 'How dense it is', ['Lightest', 'Densest'], [
+  ['Cork', 0.24], ['Water', 1], ['Aluminium', 2.7], ['Iron', 7.87], ['Lead', 11.3], ['Mercury (the metal)', 13.5],
+  ['Gold', 19.3],
+], { unit: ' g/cm³', cmp: 'is denser than', note: 'At room temperature.' });
+add('boiling', 'Boiling points', ['Lowest', 'Highest'], [
+  ['Helium', -269], ['Nitrogen', -196], ['Alcohol (ethanol)', 78], ['Water', 100], ['Mercury (the metal)', 357],
+  ['Lead', 1749], ['Iron', 2861],
+], { unit: ' °C', cmp: 'boils hotter than', gap: 20, note: 'At normal pressure, rounded.' });
+add('mohs', 'Hardness (Mohs scale)', ['Softest', 'Hardest'], [
+  ['Talc', 1], ['Calcite', 3], ['Window glass', 5.5], ['Quartz', 7], ['Topaz', 8], ['Ruby', 9], ['Diamond', 10],
+], { cmp: 'is harder than', note: 'Window glass is approximate.' });
+add('ph', 'Acid or alkali (pH)', ['Most acidic', 'Most alkaline'], [
+  ['Stomach acid', 1.5, 'about 1.5'], ['Lemon juice', 2.3, 'about 2.3'], ['Black coffee', 5, 'about 5'],
+  ['Pure water', 7, '7'], ['Baking soda in water', 8.3, 'about 8.3'], ['Bleach', 12.5, 'about 12.5'],
+], { cmp: 'is less acidic than', gap: 0.7, note: 'Typical values; samples vary.' });
+add('sound-speed', 'Speed of sound through...', ['Slowest', 'Fastest'], [
+  ['Air', 343], ['Helium', 1007], ['Water', 1480], ['Steel', 5960], ['Diamond', 12000],
+], { unit: ' m/s', cmp: 'carries sound faster than', note: 'Approximate, at room temperature.' });
+add('hearing', 'Highest pitch they can hear', ['Lowest', 'Highest'], [
+  ['Elephant', 12], ['Human', 20], ['Dog', 45], ['Cat', 64], ['Bottlenose dolphin', 150],
+], { unit: ' kHz', cmp: 'hears higher than', note: 'Approximate upper limits.' });
+add('heart-rate', 'Heartbeats a minute', ['Slowest', 'Fastest'], [
+  ['Horse', 36], ['Adult human', 70], ['Cat', 130], ['Mouse', 600], ['Hummingbird (flying)', 1200, 'about 1,200'],
+], { cmp: 'has a faster heartbeat than', note: 'Typical resting rates; the hummingbird is flying.' });
+add('birth-weight', 'Newborn animals: weight', ['Lightest', 'Heaviest'], [
+  ['Kangaroo', 1, 'about 1 g'], ['Giant panda', 100, 'about 100 g'], ['Lion', 1400, 'about 1.4 kg'],
+  ['Human', 3400, 'about 3.4 kg'], ['African elephant', 100000, 'about 100 kg'],
+  ['Blue whale', 2500000, 'about 2.5 tonnes'],
+], { cmp: 'is heavier than', note: 'Typical birth weights, rounded.' });
+add('hatching', 'Eggs: days until they hatch', ['Quickest', 'Longest'], [
+  ['House sparrow', 12], ['Pigeon', 18], ['Chicken', 21], ['Duck', 28], ['Ostrich', 42], ['Emperor penguin', 65],
+  ['Wandering albatross', 78],
+], { unit: ' days', cmp: 'takes longer than', note: 'Typical incubation.' });
+add('dinosaurs', 'Dinosaurs: length', ['Shortest', 'Longest'], [
+  ['Compsognathus', 1], ['Velociraptor', 2], ['Stegosaurus', 7], ['Tyrannosaurus rex', 12], ['Diplodocus', 26],
+  ['Argentinosaurus', 33],
+], { unit: ' m', cmp: 'is longer than', note: 'Approximate adult lengths from fossils.' });
+add('tiny-things', 'Very small things', ['Smallest', 'Biggest'], [
+  ['Atom', 0.1, 'about 0.1 nanometres'], ['Width of DNA', 2, '2 nanometres'],
+  ['Coronavirus', 100, 'about 100 nanometres'], ['E. coli bacterium', 2000, 'about 2 micrometres'],
+  ['Red blood cell', 7500, 'about 7.5 micrometres'], ['Thickness of a human hair', 75000, 'about 75 micrometres'],
+  ['Grain of sand', 500000, 'about 0.5 mm'], ['Ant', 5000000, 'about 5 mm'],
+], { cmp: 'is bigger than', note: 'Typical sizes.' });
+add('body-count', 'Count the body', ['Fewest', 'Most'], [
+  ['Chambers in the heart', 4], ['Milk teeth', 20], ['Ribs', 24], ['Vertebrae at birth', 33],
+  ['Chromosomes in a cell', 46], ['Bones in an adult', 206], ['Muscles', 600, 'over 600'],
+], { cmp: 'is more than', note: 'Usual numbers for a person.' });
+add('organs', 'Human organs: weight', ['Lightest', 'Heaviest'], [
+  ['Eyeball', 7.5, 'about 7.5 g'], ['Kidney', 140, 'about 140 g'], ['Heart', 300, 'about 300 g'],
+  ['Brain', 1350, 'about 1.35 kg'], ['Skin', 4000, 'about 4 kg'],
+], { cmp: 'is heavier than', note: 'Typical adult weights, rounded.' });
+
+/* ---------------------------------------------------------------- More food and everyday things */
+
+add('sugar', 'Sugar in 100 g', ['Least', 'Most'], [
+  ['Broccoli', 1.7], ['Strawberries', 4.9], ['Orange', 9.4], ['Banana', 12.2], ['Ketchup', 22],
+  ['Milk chocolate', 52], ['Honey', 82],
+], { unit: ' g', cmp: 'has more sugar than', note: 'Per 100 g, USDA values, rounded.' });
+add('vitamin-c', 'Vitamin C in 100 g', ['Least', 'Most'], [
+  ['Apple', 4.6], ['Banana', 8.7], ['Tomato', 14], ['Orange', 53], ['Kiwi', 93], ['Red bell pepper', 128],
+  ['Guava', 228],
+], { unit: ' mg', cmp: 'has more vitamin C than', note: 'Raw, per 100 g, USDA values, rounded.' });
+add('water-content', 'How much of it is water', ['Least', 'Most'], [
+  ['Peanuts', 6], ['Butter', 16], ['Cheddar cheese', 37], ['Cooked chicken breast', 65], ['Banana', 75],
+  ['Apple', 86], ['Cucumber', 95],
+], { unit: '%', cmp: 'is wetter than', gap: 8, note: 'USDA values, rounded.' });
+add('fibre', 'Fibre in 100 g', ['Least', 'Most'], [
+  ['Cooked white rice', 0.4], ['Tomato', 1.2], ['Apple', 2.4], ['Avocado', 6.7], ['Cooked lentils', 7.9],
+  ['Almonds', 12.5], ['Chia seeds', 34],
+], { unit: ' g', cmp: 'has more fibre than', note: 'Per 100 g, USDA values, rounded.' });
+add('water-footprint', 'Water needed to produce it', ['Least', 'Most'], [
+  ['Cup of tea', 30], ['Cup of coffee', 130], ['1 kg of tomatoes', 214], ['1 kg of rice', 2500],
+  ['1 kg of chicken', 4300], ['1 kg of beef', 15400],
+], { unit: ' litres', cmp: 'needs more water than', note: 'Rounded world averages (Water Footprint Network); estimates vary.' });
+add('burn', 'Calories burned in an hour', ['Fewest', 'Most'], [
+  ['Sleeping', 65, 'about 65 kcal'], ['Desk work', 105, 'about 105 kcal'],
+  ['Walking (5 km/h)', 245, 'about 245 kcal'], ['Playing cricket', 335, 'about 335 kcal'],
+  ['Running (10 km/h)', 690, 'about 690 kcal'],
+], { unit: ' kcal', cmp: 'burns more than', note: 'Rough figures for a 70 kg adult.' });
+add('strings', 'Instruments: strings', ['Fewest', 'Most'], [
+  ['Violin', 4], ['Guitar', 6], ['Twelve-string guitar', 12], ['Concert harp', 47],
+  ['Piano', 230, 'about 230 strings'],
+], { unit: ' strings', cmp: 'has more strings than', note: 'Standard instruments.' });
+add('anniversaries', 'Wedding anniversaries', ['Fewest years', 'Most years'], [
+  ['Paper', 1, '1 year'], ['Wood', 5], ['Tin', 10], ['China', 20], ['Silver', 25], ['Ruby', 40], ['Gold', 50],
+  ['Diamond', 60],
+], { unit: ' years', cmp: 'is longer than', note: 'Traditional names.' });
+add('alphabets', 'Alphabets: how many letters', ['Fewest', 'Most'], [
+  ['Hawaiian', 13], ['Italian', 21], ['Greek', 24], ['Arabic', 28], ['Russian', 33], ['Urdu', 39, 'about 39 letters'],
+], { unit: ' letters', cmp: 'has more letters than', note: 'Urdu is counted as 36 to 40 by different sources.' });
+add('members', 'How many member countries', ['Fewest', 'Most'], [
+  ['G7', 7], ['SAARC', 8], ['European Union', 27], ['NATO', 32], ['Organisation of Islamic Cooperation', 57],
+  ['United Nations', 193],
+], { cmp: 'has more members than', note: 'As of 2025.' });
+
+/* ---------------------------------------------------------------- Pakistan, continued */
+
+add('pk-notes', 'Rupee notes: which place is on the back?', ['Smallest note', 'Biggest note'], [
+  ['Khyber Pass', 10, 'Rs 10'], ['Mohenjo-daro', 20, 'Rs 20'], ['K2', 50, 'Rs 50'],
+  ['Ziarat Residency', 100, 'Rs 100'], ['Badshahi Mosque', 500, 'Rs 500'],
+  ['Islamia College, Peshawar', 1000, 'Rs 1,000'], ['Faisal Mosque', 5000, 'Rs 5,000'],
+], { cmp: 'is on a bigger note than', note: 'State Bank of Pakistan notes, 2005 series.', ...pk });
+add('pk-old-money', 'Old money, before 1961', ['Smallest', 'Largest'], [
+  ['Pie', 1, '1/192 of a rupee'], ['Paisa', 3, '1/64 of a rupee'], ['Anna', 12, '1/16 of a rupee'],
+  ['Duanni', 24, '2 annas'], ['Chawanni', 48, '4 annas'], ['Athanni', 96, '8 annas'], ['Rupee', 192, '16 annas'],
+], { cmp: 'is worth more than', note: 'One rupee was 16 annas, 64 paisa or 192 pies.', ...pk });
+add('pk-islamic-months', 'Islamic months: through the year', ['Earliest', 'Latest'], [
+  ['Muharram', 1, '1st month'], ['Safar', 2, '2nd month'], ['Rabi-ul-Awwal', 3, '3rd month'],
+  ['Rajab', 7, '7th month'], ['Shaban', 8, '8th month'], ['Ramzan', 9, '9th month'], ['Shawwal', 10, '10th month'],
+  ['Zilhaj', 12, '12th month'],
+], { cmp: 'comes later than', gap: 1, ...pk });
+add('pk-desi-months', 'Desi months: starting from Chet', ['Earliest', 'Latest'], [
+  ['Chet', 1, 'from mid-March'], ['Vaisakh', 2, 'from mid-April'], ['Jeth', 3, 'from mid-May'],
+  ['Harh', 4, 'from mid-June'], ['Sawan', 5, 'from mid-July'], ['Bhadon', 6, 'from mid-August'],
+  ['Katak', 8, 'from mid-October'], ['Poh', 10, 'from mid-December'], ['Phagun', 12, 'from mid-February'],
+], { cmp: 'comes later than', gap: 1, note: 'The Punjabi calendar; each month starts around the middle of an English one.', ...pk });
+add('pk-surahs', 'Surahs: order in the Quran', ['First', 'Last'], [
+  ['Al-Fatiha', 1, '1st'], ['Al-Baqarah', 2, '2nd'], ['Yusuf', 12, '12th'], ['Al-Kahf', 18, '18th'],
+  ['Ya-Sin', 36, '36th'], ['Ar-Rahman', 55, '55th'], ['Al-Mulk', 67, '67th'], ['An-Nas', 114, '114th'],
+], { cmp: 'comes after', ...pk });
+add('pk-army', 'Pakistan Army ranks', ['Lowest', 'Highest'], [
+  ['Second Lieutenant', 1, '1st officer rank'], ['Captain', 3, '3rd'], ['Major', 4, '4th'], ['Colonel', 6, '6th'],
+  ['Brigadier', 7, '7th'], ['Major General', 8, '8th'], ['Lieutenant General', 9, '9th'], ['General', 10, '10th'],
+], { cmp: 'outranks', gap: 1, note: 'Officer ranks, counted from Second Lieutenant.', ...pk });
+add('pk-police', 'Police ranks', ['Lowest', 'Highest'], [
+  ['Constable', 1, '1st rank'], ['Head Constable', 2, '2nd'], ['ASI (Assistant Sub-Inspector)', 3, '3rd'],
+  ['SI (Sub-Inspector)', 4, '4th'], ['Inspector', 5, '5th'], ['DSP', 6, '6th'], ['SP', 7, '7th'], ['SSP', 8, '8th'],
+  ['DIG', 9, '9th'],
+], { cmp: 'outranks', gap: 1, note: 'Provincial police, counted from Constable.', ...pk });
+add('pk-assemblies', 'Assemblies: total seats', ['Most', 'Fewest'], [
+  ['Punjab Assembly', 371], ['National Assembly', 336], ['Sindh Assembly', 168], ['Khyber Pakhtunkhwa Assembly', 145],
+  ['Senate', 96], ['Balochistan Assembly', 65],
+], { dir: 'desc', unit: ' seats', cmp: 'has fewer seats than', note: 'Including reserved seats.', ...pk });
+add('pk-literacy', 'Provinces: literacy rate', ['Highest', 'Lowest'], [
+  ['Islamabad Capital Territory', 84], ['Punjab', 66.3], ['Sindh', 57.5], ['Khyber Pakhtunkhwa', 51.1],
+  ['Balochistan', 42],
+], { dir: 'desc', unit: '%', cmp: 'has lower literacy than', gap: 6, note: '2023 census, people aged 10 and over.', ...pk });
+add('pk-north-south', 'Pakistani cities: from north to south', ['Northernmost', 'Southernmost'], [
+  ['Gilgit', 35.9, '35.9° N'], ['Peshawar', 34, '34.0° N'], ['Gujranwala', 32.2, '32.2° N'],
+  ['Multan', 30.2, '30.2° N'], ['Rahim Yar Khan', 28.4, '28.4° N'], ['Hyderabad', 25.4, '25.4° N'],
+  ['Thatta', 24.7, '24.7° N'],
+], { dir: 'desc', cmp: 'is south of', gap: 0.6, note: 'Latitude.', ...pk });
+add('pk-west-east', 'Pakistani cities: from west to east', ['Westernmost', 'Easternmost'], [
+  ['Gwadar', 62.3, '62.3° E'], ['Turbat', 63.1, '63.1° E'], ['Quetta', 67, '67.0° E'], ['Sukkur', 68.9, '68.9° E'],
+  ['Peshawar', 71.5, '71.5° E'], ['Islamabad', 73.1, '73.1° E'], ['Lahore', 74.4, '74.4° E'],
+  ['Skardu', 75.6, '75.6° E'],
+], { cmp: 'is east of', gap: 0.7, note: 'Longitude.', ...pk });
+add('pk-khi-world', 'Distance from Karachi (straight line)', ['Closest', 'Farthest'], [
+  ['Muscat', 865], ['Lahore', 1030], ['Dubai', 1180], ['Makkah', 2800], ['Istanbul', 3940], ['London', 6330],
+  ['Toronto', 11660],
+], { unit: ' km', cmp: 'is farther than', note: 'Great-circle distance, rounded.', ...pk });
+add('pk-isb-world', 'Distance from Islamabad (straight line)', ['Closest', 'Farthest'], [
+  ['Kabul', 370], ['Karachi', 1140], ['Dubai', 1950], ['Beijing', 3880], ['London', 6030], ['Sydney', 11080],
+], { unit: ' km', cmp: 'is farther than', note: 'Great-circle distance, rounded.', ...pk });
+add('pk-isb-road', 'Road distance from Islamabad', ['Closest', 'Farthest'], [
+  ['Murree', 55], ['Abbottabad', 110], ['Mingora (Swat)', 240], ['Lahore', 375], ['Multan', 540], ['Quetta', 890],
+  ['Karachi', 1410], ['Peshawar', 185],
+], { unit: ' km', cmp: 'is farther than', note: 'Approximate distance by road.', ...pk });
+add('pk-kkh', 'Up the Karakoram Highway from Hasan Abdal', ['First', 'Last'], [
+  ['Abbottabad', 70], ['Besham', 205], ['Chilas', 420], ['Gilgit', 540], ['Karimabad (Hunza)', 630],
+  ['Khunjerab Pass', 800],
+], { unit: ' km', cmp: 'comes after', note: 'Approximate distance by road.', ...pk });
+add('pk-m2', 'Lahore to Islamabad on the M-2', ['First', 'Last'], [
+  ['Sheikhupura', 40], ['Pindi Bhattian', 120], ['Bhera', 195], ['Kallar Kahar', 250], ['Chakri', 320],
+], { unit: ' km', cmp: 'comes after', note: 'Approximate distance from Lahore.', ...pk });
+years('pk-presidents', 'Presidents of Pakistan: took office', [
+  ['Iskander Mirza', 1956], ['Ayub Khan', 1958], ['Yahya Khan', 1969], ['Zia-ul-Haq', 1978],
+  ['Ghulam Ishaq Khan', 1988], ['Farooq Leghari', 1993], ['Pervez Musharraf', 2001],
+  ['Asif Ali Zardari (first term)', 2008], ['Arif Alvi', 2018],
+], pk);
+years('pk-universities', 'Colleges and universities of Pakistan: founded', [
+  ['King Edward Medical University', 1860], ['Government College Lahore', 1864], ['Islamia College, Peshawar', 1913],
+  ['UET Lahore', 1921], ['University of Karachi', 1951], ['Quaid-i-Azam University', 1967], ['GIK Institute', 1993],
+  ['FAST-NUCES', 2000],
+], pk);
+born('pk-cricketers-2', 'Pakistani cricketers', [
+  ['Fazal Mahmood', 1927], ['Zaheer Abbas', 1947], ['Abdul Qadir', 1955], ['Rashid Latif', 1968],
+  ['Abdul Razzaq', 1979], ['Kamran Akmal', 1982], ['Fakhar Zaman', 1990], ['Shadab Khan', 1998],
+  ['Naseem Shah', 2003],
+], pk);
+born('pk-writers', 'Pakistani writers', [
+  ['Patras Bokhari', 1898], ['Saadat Hasan Manto', 1912], ['Mushtaq Ahmad Yusufi', 1923], ['Ashfaq Ahmed', 1925],
+  ['Bano Qudsia', 1928], ['Mustansar Hussain Tarar', 1939], ['Mohsin Hamid', 1971], ['Umera Ahmad', 1976],
+], pk);
+born('pk-actors', 'Pakistani actors', [
+  ['Mohammad Ali', 1931], ['Waheed Murad', 1938], ['Nadeem Baig', 1941], ['Bushra Ansari', 1956],
+  ['Shaan Shahid', 1971], ['Saba Qamar', 1984],
+], pk);
+born('pk-singers', 'Pakistani singers', [
+  ['Ahmed Rushdi', 1934], ['Attaullah Khan Esakhelvi', 1951], ['Alamgir', 1955], ['Sajjad Ali', 1966],
+  ['Ali Azmat', 1970], ['Hadiqa Kiani', 1974], ['Shehzad Roy', 1977], ['Asim Azhar', 1996],
+], pk);
+born('pk-saints', 'Sufi saints and poets', [
+  ['Data Ganj Bakhsh', 1009, 'c. 1009'], ['Shah Hussain', 1538], ['Sultan Bahu', 1630], ['Bulleh Shah', 1680],
+  ['Shah Abdul Latif Bhittai', 1689], ['Waris Shah', 1722], ['Sachal Sarmast', 1739], ['Khwaja Ghulam Farid', 1845],
+], pk);
+add('pk-test-top', 'Pakistan: highest Test score', ['Most', 'Fewest'], [
+  ['Hanif Mohammad', 337], ['Younis Khan', 313], ['Javed Miandad', 280], ['Wasim Akram', 257],
+  ['Mohammad Yousuf', 223], ['Saeed Anwar', 188], ['Shahid Afridi', 156],
+], { dir: 'desc', unit: ' runs', cmp: 'scored fewer than', gap: 20, note: 'Career best in Tests (all retired).', ...pk });
+add('pk-tests-played', 'Test matches for Pakistan', ['Most', 'Fewest'], [
+  ['Javed Miandad', 124], ['Wasim Akram', 104], ['Imran Khan', 88], ['Misbah-ul-Haq', 75], ['Saeed Anwar', 55],
+  ['Shoaib Akhtar', 46], ['Shahid Afridi', 27],
+], { dir: 'desc', cmp: 'played fewer than', note: 'Career Tests (all retired).', ...pk });
+add('pk-odis-played', 'One-day internationals played (career)', ['Most', 'Fewest'], [
+  ['Shahid Afridi', 398], ['Wasim Akram', 356], ['Younis Khan', 265], ['Javed Miandad', 233], ['Imran Khan', 175],
+  ['Umar Gul', 130], ['Zaheer Abbas', 62],
+], { dir: 'desc', cmp: 'played fewer than', note: 'Career ODIs (all retired).', ...pk });
+add('pk-squash', 'Squash: British Open titles', ['Most', 'Fewest'], [
+  ['Jahangir Khan', 10], ['Geoff Hunt', 8], ['Hashim Khan', 7], ['Jansher Khan', 6], ['Azam Khan', 4],
+  ['Qamar Zaman', 1],
+], { dir: 'desc', cmp: 'won fewer than', note: "Men's singles titles.", ...pk });
+add('pk-lakes', 'Lakes and dams: height above sea level', ['Lowest', 'Highest'], [
+  ['Keenjhar Lake', 15], ['Kallar Kahar Lake', 457], ['Lake Saiful Muluk', 3224], ['Sheosar Lake', 4142],
+  ['Satpara Lake', 2636],
+], { unit: ' m', cmp: 'is higher than', note: 'Approximate elevations.', ...pk });
+years('pk-before', 'Before Pakistan', [
+  ['Muhammad bin Qasim takes Sindh', 712], ['Nadir Shah sacks Delhi', 1739], ['Ranjit Singh takes Lahore', 1799],
+  ['British annex Punjab', 1849], ['War of Independence', 1857], ['All-India Muslim League founded', 1906],
+  ["Allama Iqbal's Allahabad address", 1930], ['Lahore Resolution', 1940],
+], pk);
+years('pk-apps', 'Pakistani websites and apps: launched', [
+  ['PakWheels', 2003], ['Zameen.com', 2006], ['Easypaisa', 2009], ['Bykea', 2016], ['Raast', 2021], ['Daraz', 2012],
+], pk);
+years('pk-space', 'Pakistan in space', [
+  ['SUPARCO founded', 1961], ['Badr-1, first satellite', 1990], ['Paksat-1R', 2011],
+  ['Remote-sensing satellite PRSS-1', 2018], ['iCube-Qamar goes to the Moon', 2024],
+], pk);
+add('pk-animals', 'Animals of Pakistan: weight', ['Lightest', 'Heaviest'], [
+  ['Myna', 110, 'about 110 g'], ['Chakor', 550, 'about 550 g'], ['Peacock', 5000, 'about 5 kg'],
+  ['Snow leopard', 40000, 'about 40 kg'], ['Markhor', 90000, 'about 90 kg'], ['Donkey', 180000, 'about 180 kg'],
+  ['Nili-Ravi buffalo', 600000, 'about 600 kg'],
+], { cmp: 'is heavier than', note: 'Typical adults, rounded.', ...pk });
 
 /* ---------------------------------------------------------------- Helpers */
 

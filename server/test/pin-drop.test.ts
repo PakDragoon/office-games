@@ -68,6 +68,9 @@ describe('Pin Drop', () => {
     const scores = playersOf(over).map((p) => p.score as number);
     expect(scores[0]).toBe(6000);
     expect(scores[1]).toBeLessThan(scores[0]);
+    // The match log keeps the winner's name, not the seat id
+    const saved = () => env.DB.prepare('SELECT winner FROM matches WHERE game = ? AND room = ?').bind(GAME, code).first('winner');
+    await expect.poll(saved).toBe('Ann');
     const awards = over.awards as Array<{ title: string; text: string }>;
     expect(awards.map((a) => a.title)).toEqual(expect.arrayContaining(['Closest pin', 'Worst miss', 'Most bullseyes', 'Quickest lock-in']));
     expect(awards.find((a) => a.title === 'Most bullseyes')!.text).toBe('Ann, 5 bullseyes');
@@ -161,5 +164,31 @@ describe('Pin Drop', () => {
     pin(bob, view, 2, 2, true);
     const r = await dee.state((x) => x.status === 'reveal');
     expect(results(r).map((x) => x.id)).toHaveLength(2);
+  });
+
+  it('reads both maps from D1, and tells the host when the places cannot be loaded', async () => {
+    const rows = await env.DB.prepare('SELECT map, COUNT(*) AS n FROM pin_places WHERE active = 1 GROUP BY map ORDER BY map')
+      .all<{ map: string; n: number }>();
+    expect(rows.results).toEqual([{ map: 'pakistan', n: PAKISTAN.length }, { map: 'world', n: WORLD.length }]);
+
+    const { code, clients: [ann] } = await room(GAME, ['Ann']);
+    ann.send({ t: 'begin' });
+    await ann.state((x) => x.status === 'play');
+    const places = await inside(code, (i) => i.game.room.places.map((p) => p.name));
+    await env.DB.prepare('UPDATE pin_places SET active = 0').run();
+    try {
+      // The game in progress keeps its own copy
+      await expire(code, 'round');
+      await expire(code, 'next');
+      expect((await ann.state((x) => x.status === 'play' && x.round === 2)).place).toMatchObject({ name: places[1] });
+      const other = await room(GAME, ['Bob']);
+      other.clients[0].send({ t: 'begin' });
+      expect((await other.clients[0].next((m) => m.t === 'toast')).text).toMatch(/Couldn’t load/);
+      await env.DB.prepare('UPDATE pin_places SET active = 1').run();
+      other.clients[0].send({ t: 'begin' });
+      await other.clients[0].state((x) => x.status === 'play');
+    } finally {
+      await env.DB.prepare('UPDATE pin_places SET active = 1').run();
+    }
   });
 });

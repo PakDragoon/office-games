@@ -1,5 +1,5 @@
 // Pecking Order rules shared by the server (server/src/games/pecking-order.ts) and the browser.
-// The rounds themselves live on the server only (server/src/data/pecking-order-rounds.js).
+// The rounds themselves live on the server only (D1, seeded from server/src/data/pecking-order-rounds.js).
 
 export const ITEMS = 5;
 export const MIN_PLAYERS = 1;
@@ -65,6 +65,35 @@ export function shuffled(values, random) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+/**
+ * Draw the categories for a game's rounds from a deck of { id, prompt }. Skips what the room has `used` until the
+ * deck runs out, and two rounds in a row (or the first one and `lastPrompt`) never share a prompt where it can.
+ * Returns the drawn ids and the room's new `used` list.
+ */
+export function pickRounds(pool, count, used, lastPrompt, random) {
+  if (!pool.length) throw new Error('empty deck');
+  const ids = [];
+  let taken = new Set(used);
+  let prompt = lastPrompt;
+  while (ids.length < count) {
+    let fresh = pool.filter((c) => !taken.has(c.id));
+    if (!fresh.length) {
+      // Ran out: this deck starts over (other decks keep their history), still without repeats inside this game
+      const deck = new Set(pool.map((c) => c.id));
+      const again = pool.filter((c) => !ids.includes(c.id));
+      fresh = again.length ? again : pool;
+      taken = new Set([...[...taken].filter((id) => !deck.has(id)), ...(again.length ? ids : [])]);
+    }
+    const varied = fresh.filter((c) => c.prompt !== prompt);
+    const from = varied.length ? varied : fresh;
+    const next = from[Math.floor(random() * from.length)];
+    ids.push(next.id);
+    taken.add(next.id);
+    prompt = next.prompt;
+  }
+  return { ids, used: [...taken] };
 }
 
 /** Final places with ties: equal scores share a place (1, 1, 3...). */

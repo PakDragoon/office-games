@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { DECKS, newestSeed } from '../../../scripts/build-decks.mjs';
 import * as E from '../js/engine.js';
 import { WORLD } from '../../../server/src/data/pin-drop-world.js';
 import { PAKISTAN } from '../../../server/src/data/pin-drop-pakistan.js';
@@ -96,8 +98,8 @@ test('ties share a finishing place', () => {
 });
 
 test('place data: large, valid, no duplicates, Pakistan inside Pakistan', () => {
-  assert.ok(WORLD.length >= 550, 'world has ' + WORLD.length);
-  assert.ok(PAKISTAN.length >= 300, 'pakistan has ' + PAKISTAN.length);
+  assert.ok(WORLD.length >= 740, 'world has ' + WORLD.length);
+  assert.ok(PAKISTAN.length >= 470, 'pakistan has ' + PAKISTAN.length);
   for (const [label, rows] of [['world', WORLD], ['pakistan', PAKISTAN]]) {
     const names = rows.map((r) => r[0].toLowerCase());
     assert.equal(new Set(names).size, names.length, label + ' has duplicate names: '
@@ -124,4 +126,8 @@ test('place data: large, valid, no duplicates, Pakistan inside Pakistan', () => 
   assert.ok(E.distanceKm(at(...find(PAKISTAN, 'K2').slice(1, 3)), at(35.88, 76.51)) < 2);
   assert.ok(E.distanceKm(at(...find(WORLD, 'Eiffel Tower').slice(1, 3)), at(48.858, 2.294)) < 1);
   assert.ok(E.distanceKm(at(...find(PAKISTAN, 'Badshahi Mosque').slice(1, 3)), at(...find(PAKISTAN, 'Lahore').slice(1, 3))) < 10);
+});
+
+test('the D1 seed matches the source (run node scripts/build-decks.mjs after an edit)', () => {
+  assert.equal(readFileSync(newestSeed('pin_drop'), 'utf8'), DECKS.pin_drop());
 });

@@ -290,7 +290,7 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
     this.ctx.clearTimer('solve');
     if (played) {
       const players = this.inGame().filter((p) => p.id !== room.judge);
-      this.saveGame(players.map((p) => reportPlayer(p, winner && p !== winner ? 2 : 1, p === winner, {})), room.winner);
+      this.saveGame(players.map((p) => reportPlayer(p, winner && p !== winner ? 2 : 1, p === winner, {})), winner?.name ?? null);
     }
     this.broadcast();
   }

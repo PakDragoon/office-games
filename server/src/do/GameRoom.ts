@@ -6,6 +6,7 @@ import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
 import { crewInfo, recordGame } from '../db/stats';
 import { markSeen, seenItems, voteItem } from '../db/items';
+import { peckingCategories, peckingPool, pinPlaces } from '../db/decks';
 import { schoolPool, schoolQuestions } from '../db/school';
 import { bookJudge, bookUnlimited, passOk, returnJudge } from '../db/judge';
 import { judgeArt } from '../core/judge';
@@ -330,6 +331,9 @@ export class GameRoom extends DurableObject<Env> {
       judgePass: (code) => passOk(self.env.JUDGE_PASS, code),
       bookJudge: (host, units, unlimited) => (unlimited ? bookUnlimited(self.env.DB, units) : bookJudge(self.env.DB, host, units)),
       returnJudge: (units, host, bookedAt) => returnJudge(self.env.DB, units, host, bookedAt),
+      peckingPool: (deck) => peckingPool(self.env.DB, deck),
+      peckingCategories: (ids) => peckingCategories(self.env.DB, ids),
+      pinPlaces: (map) => pinPlaces(self.env.DB, map),
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cleanOrder, MAX_POINTS, moveItem, places, scoreOrder, swapItems } from '../js/engine.js';
+import { cleanOrder, MAX_POINTS, moveItem, pickRounds, places, scoreOrder, swapItems } from '../js/engine.js';
+import { DECKS, newestSeed } from '../../../scripts/build-decks.mjs';
 import { inDeck, ROUNDS, valueLabel } from '../../../server/src/data/pecking-order-rounds.js';
 
 test('scores 2 per exact spot, 1 per near miss and 3 for a perfect order', () => {
@@ -34,10 +36,10 @@ test('ties share a place', () => {
   assert.deepEqual(places([20, 31, 20, 5]), [2, 1, 2, 4]);
 });
 
-test('the rounds: at least 150, 30 from Pakistan, fair and well formed', () => {
-  assert.ok(ROUNDS.length >= 150, `${ROUNDS.length} rounds`);
-  assert.ok(ROUNDS.filter((r) => inDeck(r, 'pk')).length >= 30);
-  assert.ok(ROUNDS.filter((r) => inDeck(r, 'world')).length >= 100);
+test('the rounds: at least 400, 90 from Pakistan, fair and well formed', () => {
+  assert.ok(ROUNDS.length >= 400, `${ROUNDS.length} rounds`);
+  assert.ok(ROUNDS.filter((r) => inDeck(r, 'pk')).length >= 90);
+  assert.ok(ROUNDS.filter((r) => inDeck(r, 'world')).length >= 300);
   assert.equal(new Set(ROUNDS.map((r) => r.id)).size, ROUNDS.length, 'round ids are unique');
   for (const round of ROUNDS) {
     const where = round.id;
@@ -61,6 +63,35 @@ test('the rounds: at least 150, 30 from Pakistan, fair and well formed', () => {
       assert.ok(valueLabel(round, item).length > 0, `${where}: ${item[0]} has a label`);
     }
   }
+});
+
+test('rounds never repeat in a room until the deck runs out, nor share a prompt back to back', () => {
+  let seed = 11;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const pool = ROUNDS.filter((r) => inDeck(r, 'pk')).map(({ id, prompt }) => ({ id, prompt }));
+  const prompts = new Map(pool.map((c) => [c.id, c.prompt]));
+  let used = ['oceans'];   // from a game with another deck: kept when this one starts over
+  let last = '';
+  const seen = [];
+  const games = Math.floor(pool.length / 12);
+  for (let game = 0; game <= games; game++) {
+    const drawn = pickRounds(pool, 12, used, last, random);
+    assert.equal(new Set(drawn.ids).size, 12, 'no repeats inside a game');
+    for (const id of drawn.ids) {
+      if (seen.length < pool.length - 1) assert.notEqual(prompts.get(id), last, 'same prompt twice in a row');
+      last = prompts.get(id);
+      seen.push(id);
+    }
+    used = drawn.used;
+  }
+  assert.equal(new Set(seen.slice(0, pool.length)).size, pool.length, 'the whole deck comes round before any repeat');
+  assert.ok(used.includes('oceans'));
+  assert.ok(used.length < pool.length, 'the deck started over');
+  assert.throws(() => pickRounds([], 5, [], '', random));
+});
+
+test('the D1 seed matches the source (run node scripts/build-decks.mjs after an edit)', () => {
+  assert.equal(readFileSync(newestSeed('pecking_order'), 'utf8'), DECKS.pecking_order());
 });
 
 test('labels read naturally', () => {
