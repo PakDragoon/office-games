@@ -46,7 +46,7 @@ h1, h2, p { margin: 0; }
 h1, h2 { line-height: 1.1; }
 h2 { font-size: 1.2rem; }
 a { color: inherit; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button, a, input { touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .screen { min-height: 100svh; }
@@ -59,6 +59,8 @@ button, a, input { touch-action: manipulation; }
 label { display: block; font-weight: 700; }
 label.check { display: flex; gap: 0.5rem; align-items: center; }
 input:not([type=checkbox]) { width: 100%; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); }
+select { padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); }
+.pick-field { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 input[type=checkbox] { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
 .btn { border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.9rem; color: var(--ink); background: var(--surface); cursor: pointer; font-weight: 700; }
 .btn:hover:not(:disabled) { border-color: var(--ink); }

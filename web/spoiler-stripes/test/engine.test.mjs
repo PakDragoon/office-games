@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { deal, mergeSeen, points, PICK_MS, title } from '../js/engine.js';
+import { deal, mergeSeen, points, PICK_SECONDS, title } from '../js/engine.js';
 
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('../../../migrations/0017_spoiler_stripes.sql', import.meta.url), 'utf8'));
@@ -58,7 +58,8 @@ for (const hard of [false, true]) {
 
 // Seen lists arrive newest first; the merged list runs oldest to newest
 assert.deepEqual(mergeSeen([[3, 2, 1], [9, 1]]), [2, 1, 3, 9]);
-assert.deepEqual([0, PICK_MS / 2, PICK_MS, PICK_MS * 2].map(points), [500, 750, 1000, 1000]);
+assert.deepEqual(PICK_SECONDS, [15, 30, 60, 90, 120]);
+for (const s of PICK_SECONDS) assert.deepEqual([0, s * 500, s * 1000, s * 2000].map((left) => points(left, s)), [500, 750, 1000, 1000]);
 assert.equal(title(10), 'Has seen everything');
 assert.throws(() => deal([], [], random));
 console.log('spoiler-stripes engine ok');

@@ -2,7 +2,8 @@ export const MIN_PLAYERS = 1;
 export const MAX_PLAYERS = 8;
 export const ROUNDS = 10;
 export const READY_MS = 2500;
-export const PICK_MS = 15000;
+/** Seconds to pick a film, the host's choice. The first one is the default. */
+export const PICK_SECONDS = [15, 30, 60, 90, 120];
 export const REVEAL_MS = 6000;
 /** How long the strip takes to roll from the first scene to the last. */
 export const ROLL_MS = 6000;
@@ -52,8 +53,10 @@ export function deal(films, previous, random, hard = false, shown = []) {
   });
 }
 
-export function points(remaining) {
-  return 500 + Math.floor(500 * Math.min(PICK_MS, Math.max(0, remaining)) / PICK_MS);
+/** 500 for the right film, plus up to 500 for the share of the time that is left. */
+export function points(remaining, seconds = PICK_SECONDS[0]) {
+  const all = seconds * 1000;
+  return 500 + Math.floor(500 * Math.min(all, Math.max(0, remaining)) / all);
 }
 
 export function title(hits) {

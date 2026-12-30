@@ -195,6 +195,7 @@ export function hashString(s) {
 export const DAILY_POOLS = [
   ['2026-11-18', 24],
   ['2026-12-10', 118],
+  ['2027-01-05', 178],
 ];
 
 export function dailyPool(day) {

@@ -30,7 +30,7 @@ Plain HTML, CSS and ES modules with no build step, served by the office games Wo
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css` | Screens and styling |
-| `js/passages.js` | The 24 paragraphs (all original, plain keyboard characters) |
+| `js/passages.js` | The 178 paragraphs (all original, plain keyboard characters) |
 | `js/engine.js` | Settings, cutting a paragraph to length, the capitals and punctuation options, checking keys, speed, accuracy, time limits, ranking. No page or network code; the server and practice both use it |
 | `js/app.js` | Rooms, typing, lanes, results, practice, daily |
 | `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
