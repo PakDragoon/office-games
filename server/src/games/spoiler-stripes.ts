@@ -25,6 +25,8 @@ interface Room extends BaseRoom<Player> {
   endsAt: number;
   request: number;
   hard: boolean;
+  /** Seconds to pick a film. Rooms from before this setting have none: 15. */
+  seconds?: number;
   /** Films this room has had as answers, oldest first. */
   recent: number[];
   /** Films lately revealed as wrong options, so they aren't the next game's answers. */
@@ -55,6 +57,13 @@ class StripesRoom extends SeatRoom<Player, Room> {
       }
       return true;
     }
+    if (msg.t === 'time') {
+      if (r.status === 'lobby' && E.PICK_SECONDS.includes(msg.seconds as number)) {
+        r.seconds = msg.seconds as number;
+        this.broadcast();
+      }
+      return true;
+    }
     if (msg.t === 'lobby') {
       if (r.status === 'result') {
         r.status = 'lobby';
@@ -65,6 +74,10 @@ class StripesRoom extends SeatRoom<Player, Room> {
     if (msg.t !== 'begin') return false;
     if (r.status === 'lobby' || r.status === 'result') this.begin();
     return true;
+  }
+
+  private get seconds(): number {
+    return this.room.seconds ?? E.PICK_SECONDS[0];
   }
 
   private begin(): void {
@@ -132,7 +145,7 @@ class StripesRoom extends SeatRoom<Player, Room> {
     const index = msg.index;
     if (remaining <= 0 || typeof index !== 'number' || !Number.isInteger(index) || index < 0 || index > 2) return;
     p.pick = index;
-    if (index === r.deck[r.round - 1].correct) p.gain = E.points(remaining);
+    if (index === r.deck[r.round - 1].correct) p.gain = E.points(remaining, this.seconds);
     if (this.inGame().every((q) => q.pick >= 0 || !q.connected || q.away)) this.reveal();
     else this.broadcast();
   }
@@ -141,7 +154,7 @@ class StripesRoom extends SeatRoom<Player, Room> {
     if (name !== 'phase') return;
     switch (this.room.status) {
       case 'loading': return this.cancel();
-      case 'ready': return this.phase('pick', E.PICK_MS);
+      case 'ready': return this.phase('pick', this.seconds * 1000);
       case 'pick': return this.reveal();
       case 'reveal': return this.next();
     }
@@ -180,7 +193,7 @@ class StripesRoom extends SeatRoom<Player, Room> {
     const picking = r.status === 'pick';
     const answer = row?.choices[row.correct];
     return {
-      t: 'state', hard: r.hard, code: r.code, public: r.public, status: r.status, game: r.game,
+      t: 'state', hard: r.hard, seconds: this.seconds, code: r.code, public: r.public, status: r.status, game: r.game,
       crew: r.crew, crewStatus: r.crewStatus, round: r.round, rounds: E.ROUNDS,
       endsIn: Math.max(0, r.endsAt - this.ctx.now()),
       // Film ids stay here: they would let someone look the answer up
@@ -207,7 +220,7 @@ export const spoilerStripes: GameModule = {
   create(ctx, opts) {
     return new StripesRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      deck: [], strips: {}, recent: [], hard: false, round: 0, endsAt: 0, request: 0,
+      deck: [], strips: {}, recent: [], hard: false, seconds: E.PICK_SECONDS[0], round: 0, endsAt: 0, request: 0,
     });
   },
   restore(ctx, snap) {

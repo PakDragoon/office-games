@@ -6,7 +6,7 @@ import type { Opinion, Verdict } from './judge';
 import type { Stroke } from './png';
 
 /** Bump when the browser and server message formats stop matching; old tabs are asked to reload. */
-export const PROTOCOL = 6;
+export const PROTOCOL = 7;
 
 export type Msg = Record<string, unknown> & { t?: unknown };
 

@@ -18,6 +18,8 @@ let toastTimer;
 let busy = false;
 /** "Practise on your own": start as soon as the room is open. */
 let soloStart = false;
+/** Just opened a room of my own: give it the time I chose last. */
+let opening = false;
 
 function toast(text) {
   write('toast', text);
@@ -36,6 +38,11 @@ const link = createRoomLink(GAME, {
       pickUntil = performance.now() + msg.endsIn;
       setBusy(false);
       render(changed);
+      if (opening && msg.status === 'lobby' && me()?.isHost) {
+        opening = false;
+        const seconds = savedSeconds();
+        if (seconds !== msg.seconds) send({ t: 'time', seconds });
+      }
       if (soloStart && msg.status === 'lobby') {
         soloStart = false;
         send({ t: 'begin' });
@@ -57,6 +64,7 @@ function setBusy(pending) {
 
 function goHome(error = '') {
   soloStart = false;
+  opening = false;
   stopRoll();
   link.close();
   state = null;
@@ -83,12 +91,14 @@ function setName() {
 $('host-btn').onclick = () => {
   if (busy || !setName()) return;
   setBusy(true);
+  opening = true;
   link.host(false);
 };
 $('solo-btn').onclick = () => {
   if (busy || !setName()) return;
   setBusy(true);
   soloStart = true;
+  opening = true;
   link.host(false);
 };
 $('quick-btn').onclick = async () => {
@@ -97,7 +107,10 @@ $('quick-btn').onclick = async () => {
   try {
     const code = await quickPlay(GAME);
     if (code) link.join(code);
-    else link.host(true);
+    else {
+      opening = true;
+      link.host(true);
+    }
   } catch (error) {
     goHome(error.message);
   }
@@ -137,6 +150,17 @@ $('crew-form').onsubmit = (event) => {
   send({ t: 'crew', name: $('crew-name').value });
 };
 $('hard').onchange = () => send({ t: 'mode', hard: $('hard').checked });
+$('seconds').replaceChildren(...E.PICK_SECONDS.map((n) => new Option(n + ' seconds', n)));
+$('seconds').onchange = () => {
+  const seconds = Number($('seconds').value);
+  try { localStorage.setItem(GAME + '.seconds', seconds); } catch { /* storage may be disabled */ }
+  send({ t: 'time', seconds });
+};
+function savedSeconds() {
+  let seconds = 0;
+  try { seconds = Number(localStorage.getItem(GAME + '.seconds')); } catch { /* storage may be disabled */ }
+  return E.PICK_SECONDS.includes(seconds) ? seconds : E.PICK_SECONDS[0];
+}
 $('start').onclick = $('again').onclick = () => send({ t: 'begin' });
 $('back').onclick = () => send({ t: 'lobby' });
 
@@ -151,7 +175,10 @@ function make(tag, className, text) {
 const me = () => state?.players.find((p) => p.id === selfId);
 function renderLobby(host) {
   $('hard').checked = state.hard;
-write('mode-note', state.hard ? 'Hard Mode · All 550 films, with lookalike options.' : 'Easy · The famous, colourful ones.');
+  $('seconds').value = state.seconds;
+  write('pick-time', state.seconds + ' seconds');
+  write('mode-note', (state.hard ? 'Hard Mode · All 550 films, with lookalike options.' : 'Easy · The famous, colourful ones.')
+    + (host ? '' : ` ${state.seconds} seconds to pick.`));
   show('host-settings', host);
   show('wait-host', !host);
   paintPublic(state);
@@ -226,7 +253,7 @@ function roll() {
   const canvas = $('strip');
   const rgb = colours(state.strip);
   const step = () => {
-    const gone = E.PICK_MS - (pickUntil - performance.now());
+    const gone = state.seconds * 1000 - (pickUntil - performance.now());
     const part = calm.matches || state?.status !== 'pick' ? 1 : Math.min(1, Math.max(0, gone / E.ROLL_MS));
     paint(canvas, rgb, part);
     $('head').style.left = part * 100 + '%';

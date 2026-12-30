@@ -67,6 +67,29 @@ describe('Spoiler Stripes', () => {
     expect(new Set(all).size).toBe(20);
   });
 
+  it('lets the host choose the time to pick, in the lobby only', async () => {
+    const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
+    expect((await b.state((s) => s.status === 'lobby')).seconds).toBe(15);
+    b.send({ t: 'time', seconds: 90 });
+    a.send({ t: 'time', seconds: 45 });
+    a.send({ t: 'time', seconds: 120 });
+    expect((await b.state((s) => s.seconds !== 15)).seconds).toBe(120);
+    a.send({ t: 'begin' });
+    await a.state((s) => s.status === 'ready');
+    a.send({ t: 'time', seconds: 15 });
+    await skip(code);
+    const pick = await a.state((s) => s.status === 'pick');
+    expect(pick.seconds).toBe(120);
+    expect(pick.endsIn).toBeGreaterThan(115_000);
+    // A quick right answer still scores near the top, measured against the longer clock
+    const right = await inside(code, (i) => i.game.room.deck[0].correct);
+    a.send({ t: 'pick', game: pick.game, round: 1, index: right });
+    await b.state((s) => playersOf(s).some((p) => p.locked));
+    await skip(code);
+    const reveal = await a.state((s) => s.status === 'reveal');
+    expect(playersOf(reveal)[0].score).toBeGreaterThan(950);
+  });
+
   it('leaves out films that are switched off', async () => {
     await env.DB.prepare("UPDATE stripe_films SET active = 0 WHERE source <> 'fade' AND id > 200").run();
     const { clients: [a], code } = await room(GAME, ['Ann']);
