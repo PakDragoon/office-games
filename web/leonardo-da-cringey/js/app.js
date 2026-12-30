@@ -223,6 +223,7 @@ async function tellRoom() {
 /** Today's guest game is used up: signing in gives one more. */
 let offerSignin = false;
 let roomUid = '';   // the account this room already knows about
+cloud.mountDeleteData($('delete-data'), { btnClass: 'btn' });
 cloud.onUser((user) => {
   if (!user) { roomUid = ''; return; }
   if (!state || user.uid === roomUid) return;
@@ -347,8 +348,9 @@ function renderLobby(host) {
   for (const b of document.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', b.dataset.mood === mood);
   show('mood-pick', judge === 'ai');
   // Everyone sees what they're in for, not only the host
-  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude, counts every fault and takes marks off for each one. A 7 is rare.'
+  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude and takes marks off for sloppy lines. Drawing more of the scene still pays. A 7 is rare.'
     : 'He will insult your drawing, your talent and your eyesight. It’s an AI joking, so don’t take it to heart.';
+  for (const id of ['save-note', 'save-note-guest']) show(id, judge === 'ai');
   write('mood-note', warning);
   write('mood-note-guest', warning);
   for (const b of document.querySelectorAll('[data-time]')) b.setAttribute('aria-pressed', Number(b.dataset.time) === seconds);
@@ -452,7 +454,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let rolling = 0;
 const DRAW_MS = 2800;
 
-const faultText = (e) => (e.faults ? `${e.faults} ${e.faults === 1 ? 'fault' : 'faults'} found` : '');
+const faultText = (e) => (e.faults ? `Sloppiness ${e.faults}/10` : '');
 function verdictText(e) {
   if (e.comment) return e.comment;
   if (state.settings.judge === 'human' && !state.fainted) return { Bellissimo: 'A masterpiece!', 'Not bad': 'I would hang it. In the hall.', Meh: 'It is certainly a drawing.', Cringe: 'I have seen enough.' }[E.stamp(e.mark)];
@@ -504,6 +506,7 @@ $('challenge').onclick = () => act('challenge');
 function renderBoard() {
   const asking = state.entries.some((e) => e.second?.asking);
   const last = state.round >= state.rounds;
+  const focused = document.activeElement?.closest?.('.fair')?.dataset.k;
   write('board-title', `Round ${state.round}: ${state.word}`);
   $('board-list').replaceChildren(...[...state.entries].sort((a, b) => b.mark - a.mark).map((e) => {
     const li = make('li', e.best ? 'best' : e.loser ? 'loser' : '');
@@ -519,9 +522,21 @@ function renderBoard() {
       text.append(make('p', 'lisa', e.second.asking ? 'Mona Lisa is taking a look…'
         : `Mona Lisa (${E.showMark(e.second.mark)}${e.second.raised ? ', mark raised' : ', mark stays'}): ${e.second.comment}`));
     }
+    if (state.fairChoices.includes(e.k)) {
+      const pick = make('button', 'btn fair', state.fair === e.k ? '✓ Deserved to win' : 'Deserved to win');
+      pick.type = 'button';
+      pick.dataset.k = e.k;
+      pick.setAttribute('aria-pressed', state.fair === e.k);
+      pick.setAttribute('aria-label', `${e.name}’s drawing deserved to win`);
+      pick.onclick = () => act('fair', { k: e.k });
+      text.append(pick);
+    }
     li.append(picture(drawing(e.k), `${e.name}’s drawing`), text);
     return li;
   }));
+  if (focused) $('board-list').querySelector(`[data-k="${focused}"]`)?.focus();
+  show('fair-ask', state.fairChoices.length > 0);
+  write('fair-title', state.fair < 0 ? 'Which one deserved to win?' : 'Thanks! You can still change your pick.');
   show('challenge', Boolean(state.canChallenge));
   show('board-next', Boolean(me()?.isHost));
   $('board-next').disabled = asking;

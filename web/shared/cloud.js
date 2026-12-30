@@ -242,7 +242,7 @@ export async function deleteMyData() {
 }
 
 const DELETE_COPY = {
-  idle: 'Deletes your stats and daily results from every Office Games game, and wipes the names and records this browser saved. Crew scoreboards keep the names typed in them: they aren’t tied to you.',
+  idle: 'Deletes your stats, daily results and saved drawings from every Office Games game, and wipes the names and records this browser saved. Crew scoreboards keep the names typed in them: they aren’t tied to you.',
   armed: 'This can’t be undone. Leave any room first, or a game still running will save its stats again. Tap the button again to delete, or wait a few seconds to cancel.',
 };
 

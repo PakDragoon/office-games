@@ -349,6 +349,7 @@ export async function mergePlayer(db: D1Database, fromId: string, toId: string):
     db
       .prepare('INSERT OR IGNORE INTO item_votes (game, item, player_id, vote, at) SELECT game, item, ?2, vote, at FROM item_votes WHERE player_id = ?1')
       .bind(fromId, toId),
+    db.prepare('UPDATE cringey_drawings SET player_id = ?2 WHERE player_id = ?1').bind(fromId, toId),
     // replays the guest played in now belong to the account too
     db
       .prepare('INSERT OR IGNORE INTO replay_players (replay_id, player_id) SELECT replay_id, ?2 FROM replay_players WHERE player_id = ?1')
@@ -403,6 +404,8 @@ const PLAYER_TABLES: ReadonlyArray<readonly [table: string, column: string]> = [
   ['item_votes', 'player_id'],
   // AI judge games hosted in the last week (db/judge.ts)
   ['judge_usage', 'player_id'],
+  // Drawings Leonardo judged in the last 30 days (db/rounds.ts)
+  ['cringey_drawings', 'player_id'],
   ['players', 'id'],
 ];
 

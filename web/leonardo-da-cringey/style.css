@@ -259,6 +259,12 @@ canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff; bor
 .board-list li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; padding: 0.7rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .board-list .best { border-color: #c79a1f; box-shadow: inset 0 0 0 1px #c79a1f; }
 .board-list .sheet, .gallery .sheet { box-shadow: 0 0 0 1px var(--line); }
+.fair-ask { padding: 0.7rem 1rem; border: 1px solid var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#fair-title { font-weight: 800; font-size: 1.1rem; }
+.fair { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+.fair[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+.delete-data { display: grid; justify-items: start; gap: 0.4rem; font-size: 0.88rem; }
+.delete-data .sure { border-color: var(--neg); color: var(--neg); }
 .board-text { display: grid; justify-items: start; gap: 0.3rem; overflow-wrap: anywhere; }
 .board-head { display: flex; justify-content: space-between; gap: 0.6rem; width: 100%; }
 .mark { font-size: 1.3rem; line-height: 1; font-weight: 800; }

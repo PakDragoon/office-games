@@ -15,7 +15,7 @@ export const JUDGING_MS = 45000;
 export const MARK_MS = 90000;
 export const VOTE_MS = 45000;
 export const SHOW_MS = 8500;
-export const BOARD_MS = 25000;
+export const BOARD_MS = 40000;
 /** Lines still on their way when the clock runs out are welcome this long. */
 export const GRACE_MS = 1500;
 /** "No limit" still ends if everybody wandered off. */
@@ -72,24 +72,34 @@ export function cleanWord(raw) {
 
 /*
  * Marks are kept in tenths (73 = 7.3 out of 10), so totals stay whole numbers.
- * The AI scores a quick doodle between 5 and 50 of 100, so that is where the scale is widest: [its score, our mark].
- * Measured on 60 judged doodles, Dec 28 (HANDOFF §31). It never changes who beats whom.
+ * The AI scores a quick doodle between 5 and 70 of 100, so that is where the scale is widest: [its score, our mark].
+ * It never changes who beats whom. Check any change here with scripts/judge-bench.mjs (HANDOFF §31).
  */
-const SCALE = [[0, 0], [10, 8], [17, 20], [24, 34], [31, 47], [36, 56], [42, 68], [48, 79], [55, 88], [70, 96], [100, 100]];
+const SCALE = [[0, 0], [10, 8], [17, 18], [25, 32], [32, 45], [40, 58], [48, 70], [56, 80], [64, 88], [78, 96], [100, 100]];
+/** What a mark is made of. Parts: how many fitting things were drawn, worth less and less each (2 = 25, 5 = 51, 10 = 76 of 100). */
+export const WEIGHTS = { likeness: 0.45, parts: 0.3, effort: 0.15, charm: 0.1 };
+const partScore = (parts) => 100 * (1 - Math.exp(-parts / 7));
 /** Writing "give me 10" on the drawing costs a point. */
 export const BRIBE_FINE = 10;
-/** Strict: each fault takes this share off the mark. */
-export const FAULT_COST = 0.06;
-export function aiMark({ likeness, effort, charm, faults = 0 }, bribe = false) {
-  // Something that isn't the word at all gets nothing for being pretty
-  const raw = Math.max(0, Math.min(100, likeness < 15 ? likeness : likeness * 0.6 + effort * 0.2 + charm * 0.2));
+/** Strict marks everything harder, then takes this share off for each fault. */
+export const STRICT = 0.9;
+export const FAULT_COST = 0.03;
+export function aiMark({ likeness, parts = 0, effort, charm, faults = 0 }, bribe = false) {
+  // Something that isn't the word at all gets nothing for being pretty, and parts count in full only when it is recognisable
+  const raw = Math.max(0, Math.min(100, likeness < 15 ? likeness : Math.max(14, likeness * WEIGHTS.likeness
+    + partScore(parts) * WEIGHTS.parts * Math.min(1, likeness / 60) + effort * WEIGHTS.effort + charm * WEIGHTS.charm)));
   const k = Math.max(1, SCALE.findIndex(([x]) => raw <= x));
   const [[x0, y0], [x1, y1]] = [SCALE[k - 1], SCALE[k]];
-  const mark = Math.round((y0 + ((raw - x0) * (y1 - y0)) / (x1 - x0)) * (1 - FAULT_COST * faults));
+  const mark = Math.round((y0 + ((raw - x0) * (y1 - y0)) / (x1 - x0)) * (faults ? STRICT * (1 - FAULT_COST * faults) : 1));
   return bribe ? Math.max(0, mark - BRIBE_FINE) : mark;
 }
 /** Votes as a mark: everyone who could have voted for you did = 10. */
 export const voteMark = (votes, voters) => (voters > 0 ? Math.round((100 * Math.min(votes, voters)) / voters) : 0);
+/**
+ * Asking Mona Lisa about a mark is switched off (Dec 30): it could only help, so the Mona Loser always used it and often
+ * ended up first. Hassan is thinking about how it should work. Everything for it is still here.
+ */
+export const CHALLENGES = false;
 /** The second opinion only ever helps: a kinder mark pulls yours halfway up, by 1.5 points at most. */
 export const MAX_RAISE = 15;
 export const secondMark = (first, second) => (second > first ? Math.min(first + MAX_RAISE, Math.round((first + second) / 2)) : first);
@@ -98,6 +108,9 @@ export const showMark = (tenths) => (tenths / 10).toFixed(tenths % 10 ? 1 : 0);
 export function stamp(tenths) {
   return tenths >= 85 ? 'Bellissimo' : tenths >= 65 ? 'Not bad' : tenths >= 40 ? 'Meh' : 'Cringe';
 }
+
+/** A pick only says something when there are at least two drawings to choose from besides your own. */
+export const MIN_CHOICES = 2;
 
 /** The round's masterpiece and its Mona Loser (none when all marks are equal). */
 export function extremes(marks) {

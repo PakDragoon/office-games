@@ -8,6 +8,7 @@ import { RATED_GAMES, ratingFor } from './db/ratings';
 import { DAILIES, handleDaily, rollDaily, utcDay } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
 import { pruneJudge } from './db/judge';
+import { pruneRounds } from './db/rounds';
 import { pruneSeen } from './db/items';
 import { automatedRequest } from './core/integrity';
 import { PRACTICE, practiceAllowed, recordPractice } from './practice';
@@ -207,6 +208,7 @@ export default {
       await pruneReplays(env.DB);
       await pruneSeen(env.DB);
       await pruneJudge(env.DB);
+      await pruneRounds(env.DB);
     }
   },
 } satisfies ExportedHandler<Env>;

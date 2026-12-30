@@ -3,6 +3,7 @@
 
 import type { PeckingCategory, PinPlace } from '../db/decks';
 import type { Opinion, Verdict } from './judge';
+import type { SavedRound } from '../db/rounds';
 import type { Stroke } from './png';
 
 /** Bump when the browser and server message formats stop matching; old tabs are asked to reload. */
@@ -131,6 +132,8 @@ export interface RoomCtx {
   /** Book an AI game for this host; says whose daily limit is reached if it can't. */
   bookJudge(host: string, units: number, unlimited: boolean): Promise<'ok' | 'host' | 'site'>;
   returnJudge(units: number, host: string | null, bookedAt: number): Promise<void>;
+  /** Leonardo Da Cringey: keep a judged round for tuning the judge (30 days, no names). */
+  saveRound(round: SavedRound): Promise<void>;
   /** Pecking Order: id and prompt of every category in a deck ('mix', 'pk' or 'world'). */
   peckingPool(deck: string): Promise<Array<{ id: string; prompt: string }>>;
   /** Pecking Order: these categories in full, in this order (values included: keep them on the server). */

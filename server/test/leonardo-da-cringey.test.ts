@@ -1,13 +1,16 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
+import { aiMark } from '../../web/leonardo-da-cringey/js/engine.js';
 import { judgeArt, readVerdict, STRICT_STYLES } from '../src/core/judge';
 import { dataUrl, png, raster } from '../src/core/png';
 import { bookJudge, bookUnlimited, passOk, pruneJudge, returnJudge, SITE_UNITS } from '../src/db/judge';
+import { pruneRounds, ROUND_DAYS } from '../src/db/rounds';
+import { deletePlayer, mergePlayer } from '../src/db/stats';
 import { type Msg, playersOf, room, type TestClient } from './helpers';
 
 const GAME = 'leonardo-da-cringey';
 interface Seat { id: string; name: string; uid: string | null; strokes: unknown[] }
-interface Inner { timers: Record<string, number>; game: { ctx: { judgeArt: unknown; bookJudge: unknown; judgeLimits: boolean }; room: Record<string, unknown> & { players: Seat[]; judgeId: string } } }
+interface Inner { timers: Record<string, number>; game: { challenges: boolean; ctx: { judgeArt: unknown; bookJudge: unknown; judgeLimits: boolean }; room: Record<string, unknown> & { players: Seat[]; judgeId: string } } }
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(GAME + ':' + code));
 const inside = <T>(code: string, fn: (r: Inner) => T) => runInDurableObject(stub(code), (o) => fn(o as unknown as Inner));
 async function skip(code: string) {
@@ -57,6 +60,7 @@ describe('Leonardo Da Cringey: AI judge', () => {
 
   it('lets a player challenge once a game; the second mark can only help', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
+    await inside(code, (i) => { i.game.challenges = true; });   // switched off for now, still working
     a.send({ t: 'begin' });
     const m = at(await status(a, 'draw'));
     a.send({ t: 'stroke', ...m, s: line(5) });
@@ -292,7 +296,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
   it('asks the judge in the mood the host picked', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
     const asked: string[][] = [];
-    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { faults: 5, likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
+    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { faults: 5, parts: 6, likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
     b.send({ t: 'settings', settings: { mood: 'strict' } });
     a.send({ t: 'settings', settings: { mood: 'kind' } });
     a.send({ t: 'settings', settings: { mood: 'strict' } });
@@ -306,7 +310,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
     await status(a, 'show');
     await skip(code);
     const board = await status(a, 'board').catch(async () => { await skip(code); return status(a, 'board'); });
-    expect(shown(board).find((e) => e.name === 'Ann')).toMatchObject({ faults: 5, mark: 57 });
+    expect(shown(board).find((e) => e.name === 'Ann')).toMatchObject({ faults: 5, mark: aiMark({ faults: 5, parts: 6, likeness: 50, effort: 50, charm: 50 }) });
     expect(asked).toHaveLength(1);
     expect(asked[0][0]).toBe('strict');
     expect(STRICT_STYLES).toContain(asked[0][1]);
@@ -314,7 +318,9 @@ describe('Leonardo Da Cringey: the AI side', () => {
 
   it('takes a point off for a bribe, and a challenge does not win it back', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
-    await inside(code, (i) => { i.game.ctx.judgeArt = async () => ({ likeness: 50, effort: 50, charm: 50, bribe: true, comment: 'Shameless.' }); });
+    await inside(code, (i) => { i.game.ctx.judgeArt = async () => ({ parts: 6, likeness: 50, effort: 50, charm: 50, bribe: true, comment: 'Shameless.' }); });
+    const fined = aiMark({ parts: 6, likeness: 50, effort: 50, charm: 50 }) - 10;
+    await inside(code, (i) => { i.game.challenges = true; });
     a.send({ t: 'begin' });
     const m = at(await status(a, 'draw'));
     for (const c of [a, b]) {
@@ -325,10 +331,10 @@ describe('Leonardo Da Cringey: the AI side', () => {
     await skip(code);
     await skip(code);
     const board = await status(a, 'board');
-    expect(shown(board)[0].mark).toBe(72);   // 8.2 without the bribe
+    expect(shown(board)[0].mark).toBe(fined);
     a.send({ t: 'challenge', ...m });
     const after = await a.state((s) => s.status === 'board' && shown(s).some((e) => e.second && !e.second.asking));
-    expect(shown(after).map((e) => e.mark)).toEqual([72, 72]);
+    expect(shown(after).map((e) => e.mark)).toEqual([fined, fined]);
   });
 
   it('draws the PNG itself from the lines', async () => {
@@ -349,6 +355,8 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(readVerdict({ response: good.replace(':61', ': 08') }).likeness).toBe(8);
     expect(readVerdict({ response: good.replace('"likeness"', '"faults":14,"likeness"') }).faults).toBe(10);
     expect(readVerdict({ response: good })).not.toHaveProperty('faults');
+    expect(readVerdict({ response: good }).parts).toBe(0);
+    expect(readVerdict({ response: good.replace('"likeness"', '"parts":40,"likeness"') }).parts).toBe(15);
     expect(readVerdict({ response: good.replace('whiskers', 'shit') }).comment).toBe('Words fail me. So did the drawing.');
     for (const unkind of ['Drawn by a cripple.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
     expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Blind as a mole.') }).comment).toBe('Blind as a mole.');
@@ -361,5 +369,81 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(calls).toBe(2);
     expect(seen[0].model).toContain('gemma');
     expect(JSON.stringify(seen[1].input)).toContain('The word is: cat. Style');
+  });
+});
+
+describe('Leonardo Da Cringey: the players’ picks', () => {
+  /** One round to the board: everybody named in `drawers` draws a line, the longer the better the mark. */
+  async function toBoard(names: string[], drawers = names) {
+    const r = await room(GAME, names);
+    await inside(r.code, (i) => i.game.room.players.forEach((p) => { p.uid = 'art-' + p.name; }));
+    r.clients[0].send({ t: 'begin' });
+    const m = at(await status(r.clients[0], 'draw'));
+    for (const [n, c] of r.clients.entries()) {
+      if (drawers.includes(names[n])) c.send({ t: 'stroke', ...m, s: line(4 + n * 4) });
+      c.send({ t: 'done', ...m, on: true });
+    }
+    await status(r.clients[0], 'show');
+    for (let i = 0; i < names.length; i++) await skip(r.code);
+    return { ...r, m };
+  }
+  const k = (s: Msg, name: string) => shown(s).find((e) => e.name === name)!.k as number;
+  const count = async (table: string, where = '1') => (await env.DB.prepare(`SELECT COUNT(*) n FROM ${table} WHERE ${where}`).first<{ n: number }>())!.n;
+
+  it('offers no challenge, takes one changeable pick each, never your own, and saves the round without names', async () => {
+    await env.DB.batch(['cringey_rounds', 'cringey_drawings'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));   // other tests play rounds too
+    const { clients: [a, b, c], code, m } = await toBoard(['Ann', 'Bob', 'Cat']);
+    const board = await status(a, 'board');
+    expect(board.canChallenge).toBe(false);
+    a.send({ t: 'challenge', ...m });
+    expect((board.fairChoices as number[]).sort()).toEqual([k(board, 'Bob'), k(board, 'Cat')].sort());
+    expect(board.fair).toBe(-1);
+    for (const key of ['scores', 'owner', 'strokes']) expect(shown(board)[0]).not.toHaveProperty(key);
+    a.send({ t: 'fair', ...m, k: k(board, 'Ann') });
+    a.send({ t: 'fair', ...m, k: 99 });
+    a.send({ t: 'fair', ...m, k: k(board, 'Cat') });
+    a.send({ t: 'fair', ...m, k: k(board, 'Bob') });
+    c.send({ t: 'fair', ...m, k: k(board, 'Bob') });
+    expect((await a.state((s) => s.fair === k(board, 'Bob'))).fair).toBe(k(board, 'Bob'));
+    expect((await c.state((s) => (s.fair as number) >= 0)).fair).toBe(k(board, 'Bob'));
+    expect((await b.state((s) => s.status === 'board')).fair).toBe(-1);   // nobody sees another player's pick
+    await skip(code);
+    await expect.poll(() => count('cringey_rounds')).toBe(1);
+    const round = (await env.DB.prepare('SELECT * FROM cringey_rounds').first<Record<string, unknown>>())!;
+    expect(round).toMatchObject({ mood: 'savage', word: board.word });
+    expect(JSON.parse(round.picks as string)).toEqual([[k(board, 'Ann'), k(board, 'Bob')], [k(board, 'Cat'), k(board, 'Bob')]]);
+    const { results } = await env.DB.prepare('SELECT * FROM cringey_drawings ORDER BY k').all<Record<string, unknown>>();
+    expect(results).toHaveLength(3);
+    expect(JSON.parse(results[0].scores as string)).toMatchObject({ likeness: expect.any(Number), parts: expect.any(Number) });
+    expect(JSON.parse(results[0].strokes as string)[0].p.length).toBeGreaterThan(2);
+    for (const name of ['Ann', 'Bob', 'Cat']) expect(JSON.stringify([round, results.map(({ player_id: _p, ...d }) => d)])).not.toContain(name);
+
+    // Delete my data takes that player's drawing, a guest's drawings follow them to their account, and old rounds go
+    await deletePlayer(env.DB, ['u:art-Ann']);
+    expect(await count('cringey_drawings')).toBe(2);
+    await mergePlayer(env.DB, 'u:art-Bob', 'u:art-new');
+    expect(await count('cringey_drawings', "player_id = 'u:art-new'")).toBe(1);
+    await pruneRounds(env.DB, Date.now() + (ROUND_DAYS - 1) * 86400000);
+    expect(await count('cringey_rounds')).toBe(1);
+    await pruneRounds(env.DB, Date.now() + (ROUND_DAYS + 1) * 86400000);
+    expect(await count('cringey_rounds') + await count('cringey_drawings')).toBe(0);
+  });
+
+  it('asks nobody with only two drawings to compare, and saves nothing people judged', async () => {
+    const { clients: [a, , c] } = await toBoard(['Ann', 'Bob', 'Cat'], ['Ann', 'Bob']);
+    expect((await status(a, 'board')).fairChoices).toEqual([]);
+    expect((await status(c, 'board')).fairChoices).toHaveLength(2);   // Cat drew nothing, so has two to choose from
+    const before = await count('cringey_rounds');
+    const vote = await room(GAME, ['Dan', 'Eve', 'Fay']);
+    vote.clients[0].send({ t: 'settings', settings: { judge: 'vote' } });
+    vote.clients[0].send({ t: 'begin' });
+    const m = at(await status(vote.clients[0], 'draw'));
+    for (const x of vote.clients) { x.send({ t: 'stroke', ...m, s: line(6) }); x.send({ t: 'done', ...m, on: true }); }
+    await status(vote.clients[0], 'vote');
+    for (let i = 0; i < 4; i++) await skip(vote.code);
+    expect((await status(vote.clients[0], 'board')).fairChoices).toEqual([]);
+    await skip(vote.code);
+    await status(vote.clients[0], 'draw', 2);
+    expect(await count('cringey_rounds')).toBe(before);
   });
 });

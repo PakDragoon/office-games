@@ -10,6 +10,7 @@ import { peckingCategories, peckingPool, pinPlaces } from '../db/decks';
 import { schoolPool, schoolQuestions } from '../db/school';
 import { bookJudge, bookUnlimited, passOk, returnJudge } from '../db/judge';
 import { judgeArt } from '../core/judge';
+import { saveRound } from '../db/rounds';
 import { replayStore } from '../db/replays';
 import { rateGame, ratingsFor } from '../db/ratings';
 
@@ -331,6 +332,7 @@ export class GameRoom extends DurableObject<Env> {
       judgePass: (code) => passOk(self.env.JUDGE_PASS, code),
       bookJudge: (host, units, unlimited) => (unlimited ? bookUnlimited(self.env.DB, units) : bookJudge(self.env.DB, host, units)),
       returnJudge: (units, host, bookedAt) => returnJudge(self.env.DB, units, host, bookedAt),
+      saveRound: (round) => saveRound(self.env.DB, round),
       peckingPool: (deck) => peckingPool(self.env.DB, deck),
       peckingCategories: (ids) => peckingCategories(self.env.DB, ids),
       pinPlaces: (map) => pinPlaces(self.env.DB, map),

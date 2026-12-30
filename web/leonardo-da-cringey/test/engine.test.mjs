@@ -38,17 +38,24 @@ assert.equal(E.cleanWord('ہاتھی'), 'ہاتھی');
 for (const bad of ['', 'x', '12', null, '!!']) assert.equal(E.cleanWord(bad), '');
 
 // Marks: the scale opens up but nobody overtakes anybody
-const m = (n) => E.aiMark({ likeness: n, effort: n, charm: n });
+const all = (n, faults) => E.aiMark({ likeness: n, parts: n / 7, effort: n, charm: n, faults });
+const m = (n) => all(n);
 assert.equal(m(0), 0);
-assert.equal(m(100), 100);
+assert.ok(m(100) > 95 && m(100) <= 100);
+assert.ok(Math.abs(Object.values(E.WEIGHTS).reduce((a, b) => a + b) - 1) < 1e-9);
 for (let i = 1; i <= 100; i++) assert.ok(m(i) >= m(i - 1));
-assert.ok(m(12) < 15 && m(24) < 40 && m(42) > 65 && m(50) < 85, 'decent and bad drawings are points apart');
-const strict = (n, faults) => E.aiMark({ likeness: n, effort: n, charm: n, faults });
-assert.ok(strict(50, 4) < 65 && strict(42, 8) < 40 && strict(50, 4) - strict(24, 8) > 40);
-assert.ok(strict(80, 1) > 85, 'a really good drawing still gets there');
+assert.ok(m(12) < 15 && m(24) < 40 && m(50) > 65 && m(50) < 85, 'decent and bad drawings are points apart');
+const strict = all;
+assert.ok(strict(50, 4) < 65 && strict(42, 8) < 50 && strict(50, 4) - strict(24, 8) > 35);
+assert.ok(strict(85, 1) > 80, 'a really good drawing still gets there');
 for (let f = 1; f <= 10; f++) assert.ok(strict(50, f) < strict(50, f - 1) && strict(50, f) > 0);
-assert.ok(E.aiMark({ likeness: 5, effort: 90, charm: 90 }) < 15, 'a lovely cat is still not an elephant');
-assert.equal(E.aiMark({ likeness: 50, effort: 50, charm: 50 }, true), m(50) - 10);
+assert.ok(E.aiMark({ likeness: 5, parts: 12, effort: 90, charm: 90 }) < 15, 'a lovely cat is still not an elephant');
+// Dec 30, a real complaint: a cloud with one bolt beat a cloud with three bolts and rain. The scores Leonardo really gave
+const plain = { likeness: 72, parts: 2, effort: 41, charm: 12, faults: 5 };
+const busy = { likeness: 74, parts: 7, effort: 52, charm: 12, faults: 7 };
+assert.ok(E.aiMark(busy) > E.aiMark(plain) + 5, 'drawing more of the word is worth it, even with more faults');
+for (const mood of [0, 5]) for (let p = 1; p <= 15; p++) assert.ok(E.aiMark({ ...plain, parts: p, faults: mood }) >= E.aiMark({ ...plain, parts: p - 1, faults: mood }));
+assert.equal(E.aiMark({ likeness: 50, parts: 50 / 7, effort: 50, charm: 50 }, true), m(50) - 10);
 assert.equal(E.aiMark({ likeness: 2, effort: 0, charm: 0 }, true), 0);
 assert.equal(E.voteMark(2, 2), 100);
 assert.equal(E.voteMark(1, 3), 33);
