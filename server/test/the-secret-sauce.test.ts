@@ -16,6 +16,14 @@ interface Inner {
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(GAME + ':' + code));
 const insideRoom = <T>(code: string, read: (r: Inner) => T) =>
   runInDurableObject(stub(code), (object) => read(object as unknown as Inner));
+/** The saved match of a room, once the background save is done. */
+async function savedMatch(code: string) {
+  const read = () => env.DB.prepare('SELECT winner, players FROM matches WHERE game = ? AND room = ?')
+    .bind(GAME, code).first<{ winner: string | null; players: string }>();
+  await expect.poll(read).not.toBeNull();
+  const match = (await read())!;
+  return { winner: match.winner, players: JSON.parse(match.players) as { name: string; won: boolean }[] };
+}
 
 describe('The Secret Sauce', () => {
   it('shows bot choices only after locking in, rejects repeat probes and draws a new rule next round', async () => {
@@ -148,5 +156,37 @@ describe('The Secret Sauce', () => {
     expect(await cat.state((s) => s.status === 'result')).toMatchObject({ winner: ids[1], secret });
     ann.send({ t: 'begin' });
     expect(await cat.state((s) => s.status === 'setup' && s.game === 2)).toMatchObject({ judge: ids[1] });
+  });
+
+  it('saves the winner by name', async () => {
+    const { code, clients, ids } = await room(GAME, ['Ann', 'Bob']);
+    const [ann, bob] = clients;
+    ann.send({ t: 'begin' });
+    const { game } = await bob.state((s) => s.status === 'play');
+    const secret = await insideRoom(code, (i) => i.game.room.secret);
+    bob.send({ t: 'solve', game });
+    const { choices } = await bob.state((s) => s.attempt === 'choosing');
+    bob.send({ t: 'pick', game, index: (choices as string[]).indexOf(secret) });
+    // The view keeps the seat id; the match log gets the name
+    expect(await ann.state((s) => s.status === 'result')).toMatchObject({ winner: ids[1] });
+    const match = await savedMatch(code);
+    expect(match.winner).toBe('Bob');
+    expect(match.players.map((p) => [p.name, p.won])).toEqual([['Ann', false], ['Bob', true]]);
+  });
+
+  it('saves no winner when nobody cracks the rule', async () => {
+    const { code, clients } = await room(GAME, ['Ann', 'Bob']);
+    clients[0].send({ t: 'begin' });
+    const { game } = await clients[0].state((s) => s.status === 'play');
+    const secret = await insideRoom(code, (i) => i.game.room.secret);
+    for (const client of clients) {
+      client.send({ t: 'solve', game });
+      const { choices } = await client.state((s) => s.attempt === 'choosing');
+      client.send({ t: 'pick', game, index: (choices as string[]).findIndex((label) => label !== secret) });
+    }
+    expect(await clients[0].state((s) => s.status === 'result')).toMatchObject({ winner: null });
+    const match = await savedMatch(code);
+    expect(match.winner).toBeNull();
+    expect(match.players.map((p) => [p.name, p.won])).toEqual([['Ann', false], ['Bob', false]]);
   });
 });
