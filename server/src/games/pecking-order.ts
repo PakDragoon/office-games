@@ -265,7 +265,7 @@ class PeckingOrderRoom extends SeatRoom<Player, Room> {
     const winner = players.length > 1 && ranks.filter((r) => r === 1).length === 1 ? players[ranks.indexOf(1)] : null;
     this.saveGame(players.map((p, i) => reportPlayer(p, ranks[i], players.length > 1 && p.score === best, {
       points: p.score, perfect: p.perfects, exact: p.exacts,
-    })), winner?.id ?? null);
+    })), winner?.name ?? null);
     this.broadcast();
   }
 

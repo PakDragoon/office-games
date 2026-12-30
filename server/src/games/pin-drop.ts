@@ -193,7 +193,7 @@ class PinDropRoom extends SeatRoom<Player, Room> {
     const ranks = E.ranks(scores);
     const best = Math.max(...scores);
     const winners = players.filter((p) => p.score === best);
-    const winner = winners.length === 1 ? winners[0].id : null;
+    const winner = winners.length === 1 ? winners[0].name : null;
     this.saveGame(players.map((p, i) => reportPlayer(p, ranks[i], p.score === best && best > 0, {
       points: p.score,
       bullseyes: p.history.filter((h) => h?.bullseye).length,

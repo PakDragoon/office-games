@@ -68,6 +68,9 @@ describe('Pin Drop', () => {
     const scores = playersOf(over).map((p) => p.score as number);
     expect(scores[0]).toBe(6000);
     expect(scores[1]).toBeLessThan(scores[0]);
+    // The match log keeps the winner's name, not the seat id
+    const saved = () => env.DB.prepare('SELECT winner FROM matches WHERE game = ? AND room = ?').bind(GAME, code).first('winner');
+    await expect.poll(saved).toBe('Ann');
     const awards = over.awards as Array<{ title: string; text: string }>;
     expect(awards.map((a) => a.title)).toEqual(expect.arrayContaining(['Closest pin', 'Worst miss', 'Most bullseyes', 'Quickest lock-in']));
     expect(awards.find((a) => a.title === 'Most bullseyes')!.text).toBe('Ann, 5 bullseyes');

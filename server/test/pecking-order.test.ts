@@ -148,6 +148,9 @@ describe('Pecking Order', () => {
     const final = await cat.state((s) => s.status === 'final');
     expect((final.stats as string[])[0]).toMatch(/^Perfect orders: Cat ×1/);
     expect(final.stats).toEqual(expect.arrayContaining([expect.stringMatching(/^Best round: Cat, 13 points on /)]));
+    // The match log keeps the winner's name, not the seat id
+    const saved = () => env.DB.prepare('SELECT winner FROM matches WHERE game = ? AND room = ?').bind(GAME, code).first('winner');
+    await expect.poll(saved).toBe('Cat');
     bob.send({ t: 'begin' });
     const again = await cat.state((s) => s.status === 'sort' && s.round === 1);
     expect(playersOf(again).every((p) => p.score === 0)).toBe(true);
