@@ -263,7 +263,7 @@ h1, h2 { line-height: 1.15; margin: 0; }
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(270px, 320px) auto minmax(0, 1fr);
+  grid-template-columns: clamp(270px, calc(100vw - 948px), 320px) auto minmax(0, 1fr);   /* 948px = keyboard, two rivals, gaps, padding */
   grid-template-areas: "scores me rivals";
   align-items: start;
   gap: 2rem;
@@ -274,7 +274,7 @@ h1, h2 { line-height: 1.15; margin: 0; }
 .rivals {
   grid-area: rivals;
   display: grid;
-  grid-template-columns: repeat(2, max-content);
+  grid-template-columns: repeat(2, minmax(0, max-content));   /* long names are cut before the page gets too wide */
   gap: 1rem;
   align-content: start;
 }
@@ -308,7 +308,7 @@ h1, h2 { line-height: 1.15; margin: 0; }
 /* Rival boards */
 .rival {
   --pc: var(--p0);
-  display: grid; justify-items: center; gap: 0.45rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.45rem;
   padding: 0.9rem 0.9rem 0.7rem;
   border-radius: 14px;
   border: 3px solid var(--pc);
@@ -319,7 +319,7 @@ h1, h2 { line-height: 1.15; margin: 0; }
 .rival.c3 { --pc: var(--p3); }
 .rival.c4 { --pc: var(--p4); }
 .rival.offline { opacity: 0.45; }
-.rival-name { font-weight: 800; font-size: 1.05rem; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rival-name { font-weight: 800; font-size: 1.05rem; max-width: min(12ch, 100%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rival-status { font-size: 0.9rem; color: var(--muted); }
 .rival.solved .rival-status { color: var(--hit); font-weight: 600; }
 .mini { display: grid; gap: var(--mgap); }
@@ -393,7 +393,7 @@ h1, h2 { line-height: 1.15; margin: 0; }
 
 /* Tablets: my board | rivals, scores behind the Scores button */
 @media (max-width: 1099px) {
-  .arena { grid-template-columns: auto auto; grid-template-areas: "me rivals"; justify-content: center; gap: 1.5rem; }
+  .arena { grid-template-columns: auto minmax(0, max-content); grid-template-areas: "me rivals"; justify-content: center; gap: 1.5rem; }
   .scoreboard { display: none; }
   .arena { --mini: min(18px, max(10px, calc((100dvh - 300px - 8px * (var(--rows, 6) - 1)) / (2 * var(--rows, 6))))); --mgap: 3px; }
 }
@@ -402,6 +402,13 @@ h1, h2 { line-height: 1.15; margin: 0; }
 @media (min-width: 761px) and (max-width: 1099px) {
   .keyboard { width: min(500px, calc(100vw - 390px)); }   /* beside the rivals column; it used to push the page 23px too wide at 768px */
   .arena.counts, .arena.ladder { --tile: max(var(--tile-min, 34px), min(46px, calc((100dvh - 310px - var(--note, 0px) - (var(--rows, 6) - 1) * 6px) / var(--rows, 6)))); }
+}
+
+/* Small laptops: all three columns, with a narrower keyboard and smaller Counts and Ladder tiles so two rivals fit side by side */
+@media (min-width: 1100px) and (max-width: 1219px) {
+  .arena { gap: 1.5rem; }
+  .arena:not(.daily) .keyboard { width: min(500px, calc(100vw - 702px)); }
+  .arena:is(.counts, .ladder):not(.daily) { --tile: max(var(--tile-min, 34px), min(46px, calc((100dvh - 310px - var(--note, 0px) - (var(--rows, 6) - 1) * 6px) / var(--rows, 6)))); }
 }
 
 /* Phones: rivals in a strip above the board, keyboard at the bottom */
@@ -413,10 +420,10 @@ h1, h2 { line-height: 1.15; margin: 0; }
     gap: 0.75rem;
     padding: 0.6rem 0.5rem 0;
   }
-  .rivals { order: -1; width: 100%; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .rivals { order: -1; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .me { flex: 1; width: 100%; justify-content: space-between; gap: 0.75rem; }
   .rival {
-    grid-template-columns: auto 1fr; grid-template-rows: auto auto;
+    grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
     justify-items: start; align-items: center;
     column-gap: 0.6rem; row-gap: 0.1rem;
     padding: 0.4rem 0.55rem; border-width: 2px;
@@ -596,7 +603,7 @@ details * { box-sizing: border-box; }
 .host-controls .crew-row input { font-size: 1rem; padding: 0.55rem 0.8rem; }
 
 /* ---------- Modes: the board ---------- */
-.board-note { min-height: 1.4rem; margin: 0 0 -0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); text-align: center; }
+.board-note { width: 0; min-width: 100%; min-height: 1.4rem; margin: 0 0 -0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); text-align: center; }
 .board-note[hidden] { display: none; }
 .board-note.legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; justify-content: center; }
 .board-note.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
