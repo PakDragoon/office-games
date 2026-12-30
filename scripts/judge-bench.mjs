@@ -6,20 +6,15 @@
 // Needs a Cloudflare token with Workers AI (CLOUDFLARE_API_TOKEN, or added by the session's proxy) and spends the
 // same daily allowance as the live game: about 7 units a drawing, 72 drawings a run and mood (HANDOFF §31).
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { registerHooks } from 'node:module';
 import { join } from 'node:path';
+import { arg, J, workersAI } from './judge-live.mjs';
 import { DOODLES, PAIRS } from './judge-doodles.mjs';
 import * as E from '../web/leonardo-da-cringey/js/engine.js';
 
-const arg = (name, fallback) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : fallback; };
 const moods = arg('mood', 'savage,strict').split(',');
 const runs = Number(arg('runs', 1));
 const only = arg('words', '');
 const words = only ? only.split(',') : Object.keys(DOODLES);
-
-// The Worker's own files, run as they are: Node reads TypeScript, it only needs the missing ".ts"
-registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/.*\/?[\w-]+$/.test(name) && !/\.\w+$/.test(name) ? name + '.ts' : name, context) });
-const J = { ...(await import('../server/src/core/judge.ts')), ...(await import('../server/src/core/png.ts')) };
 
 const sheet = arg('sheet', '');
 if (sheet) {
@@ -28,17 +23,7 @@ if (sheet) {
   if (process.argv.includes('--draw-only')) process.exit(0);
 }
 
-const headers = { 'content-type': 'application/json', ...(process.env.CLOUDFLARE_API_TOKEN ? { authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` } : {}) };
-const api = 'https://api.cloudflare.com/client/v4/accounts';
-const account = process.env.CLOUDFLARE_ACCOUNT_ID ?? (await (await fetch(api, { headers })).json()).result?.[0]?.id;
-if (!account) throw new Error('No Cloudflare account: set CLOUDFLARE_API_TOKEN');
-const AI = { async run(model, input) {
-  const res = await fetch(`${api}/${account}/ai/run/${model}`, { method: 'POST', headers, body: JSON.stringify(input) });
-  const body = await res.json();
-  if (!res.ok || !body.success) throw new Error(`${res.status} ${JSON.stringify(body.errors).slice(0, 200)}`);
-  return body.result;
-} };
-
+const AI = await workersAI();
 const kinds = arg('kinds', 'simple,detailed,sloppy,dotty,wrong,scribble').split(',');
 const jobs = [];
 for (const mood of moods) for (let run = 0; run < runs; run++) for (const word of words) kinds.forEach((kind, i) => jobs.push({ mood, run, word, kind, i }));

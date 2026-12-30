@@ -15,7 +15,7 @@ export const JUDGING_MS = 45000;
 export const MARK_MS = 90000;
 export const VOTE_MS = 45000;
 export const SHOW_MS = 8500;
-export const BOARD_MS = 25000;
+export const BOARD_MS = 40000;
 /** Lines still on their way when the clock runs out are welcome this long. */
 export const GRACE_MS = 1500;
 /** "No limit" still ends if everybody wandered off. */
@@ -95,6 +95,11 @@ export function aiMark({ likeness, parts = 0, effort, charm, faults = 0 }, bribe
 }
 /** Votes as a mark: everyone who could have voted for you did = 10. */
 export const voteMark = (votes, voters) => (voters > 0 ? Math.round((100 * Math.min(votes, voters)) / voters) : 0);
+/**
+ * Asking Mona Lisa about a mark is switched off (Dec 30): it could only help, so the Mona Loser always used it and often
+ * ended up first. Hassan is thinking about how it should work. Everything for it is still here.
+ */
+export const CHALLENGES = false;
 /** The second opinion only ever helps: a kinder mark pulls yours halfway up, by 1.5 points at most. */
 export const MAX_RAISE = 15;
 export const secondMark = (first, second) => (second > first ? Math.min(first + MAX_RAISE, Math.round((first + second) / 2)) : first);
@@ -103,6 +108,9 @@ export const showMark = (tenths) => (tenths / 10).toFixed(tenths % 10 ? 1 : 0);
 export function stamp(tenths) {
   return tenths >= 85 ? 'Bellissimo' : tenths >= 65 ? 'Not bad' : tenths >= 40 ? 'Meh' : 'Cringe';
 }
+
+/** A pick only says something when there are at least two drawings to choose from besides your own. */
+export const MIN_CHOICES = 2;
 
 /** The round's masterpiece and its Mona Loser (none when all marks are equal). */
 export function extremes(marks) {

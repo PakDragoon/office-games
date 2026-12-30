@@ -3,7 +3,7 @@
 // Rules: web/leonardo-da-cringey/js/engine.js
 import * as E from '../../../web/leonardo-da-cringey/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
-import { SAVAGE_STYLES, STRICT_STYLES, STYLES } from '../core/judge';
+import { JUDGE_VERSION, SAVAGE_STYLES, STRICT_STYLES, STYLES, type Verdict } from '../core/judge';
 import type { Stroke } from '../core/png';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 import { isRudeName } from '../core/util';
@@ -19,6 +19,8 @@ interface Player extends Seat {
   done: boolean;
   /** Which drawing this player voted for (-1: none yet). */
   vote: number;
+  /** The drawing this player says deserved to win, after Leonardo's marks (none: undefined). */
+  fair?: number;
   challenged: boolean;
   judged: boolean;
   drawn: number;
@@ -43,6 +45,9 @@ interface Entry {
   votes: number;
   best: boolean;
   loser: boolean;
+  /** Leonardo's own numbers and whose drawing it is, for the saved round. Never sent to anyone. */
+  scores?: Omit<Verdict, 'comment'>;
+  owner?: string;
   /** Mona Lisa's answer to a challenge. */
   second?: { asking: boolean; mark: number; comment: string; raised: boolean };
 }
@@ -81,6 +86,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
   protected readonly gameId = GAME;
   protected readonly maxPlayers = E.MAX_PLAYERS;
   protected perPlayerView = true;
+  protected challenges: boolean = E.CHALLENGES;
 
   protected newSeat(base: Seat): Player {
     return { ...base, score: 0, strokes: [], done: false, vote: -1, challenged: false, judged: false, drawn: 0, bests: 0, losers: 0, bribes: 0 };
@@ -158,7 +164,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
         const words = E.dealWords(all, E.mergeSeen(lists), () => this.ctx.random(), E.MAX_PLAYERS * 3) as string[];
         if (words.length < E.MAX_PLAYERS * 3) throw new Error('not enough words');
         if (ai) {
-          const units = seats.length * (E.ROUNDS * DRAWING_UNITS + CHALLENGE_UNITS);
+          const units = seats.length * (E.ROUNDS * DRAWING_UNITS + (this.challenges ? CHALLENGE_UNITS : 0));
           const key = (host && personKey(host)) || 'local';
           const at = this.ctx.now();
           const answer = this.ctx.judgeLimits ? await this.ctx.bookJudge(key, units, Boolean(host?.pass)) : 'ok';
@@ -221,7 +227,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     if (r.round >= r.rounds || here.length < need) return this.finish();
     r.round++;
     Object.assign(r, { entries: [], shown: 0, fainted: false, judgeId: null, word: '' });
-    for (const p of r.players) Object.assign(p, { strokes: [], done: false, vote: -1 });
+    for (const p of r.players) Object.assign(p, { strokes: [], done: false, vote: -1, fair: undefined });
     r.choices = r.words.splice(0, 3);
     if (r.settings.judge !== 'human') return this.setWord(r.choices[0]);
     const judge = here.find((p) => !p.judged) ?? here[0];
@@ -253,6 +259,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     if (r.status === 'mark') return this.marks(p, msg);
     if (r.status === 'vote') return this.castVote(p, msg);
     if (r.status === 'board' && msg.t === 'challenge') this.challenge(p);
+    if (r.status === 'board' && msg.t === 'fair') this.sayFair(p, msg);
   }
 
   private chooseWord(p: Player, msg: Msg): void {
@@ -311,7 +318,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const drawers = this.inGame().filter((p) => this.draws(p) && (p.connected || p.strokes.length));
     const pile = drawers.map((p) => ({ at: this.ctx.random(), p })).sort((a, b) => a.at - b.at);
     r.entries = pile.map(({ p }, k) => ({
-      k, pid: p.id, name: p.name, color: p.color, strokes: p.strokes,
+      k, pid: p.id, name: p.name, color: p.color, strokes: p.strokes, owner: personKey(p),
       mark: null, comment: '', bribe: false, votes: 0, best: false, loser: false,
     }));
     for (const e of r.entries) {
@@ -348,7 +355,10 @@ class CringeyRoom extends SeatRoom<Player, Room> {
       }
       if (r.status !== 'judging' || request !== r.request) return;
       if (!answers) return this.faint();
-      jobs.forEach((e, i) => Object.assign(e, { mark: E.aiMark(answers[i], answers[i].bribe), comment: answers[i].comment, faults: answers[i].faults, bribe: answers[i].bribe }));
+      jobs.forEach((e, i) => {
+        const { comment, ...scores } = answers[i];
+        Object.assign(e, { mark: E.aiMark(scores, scores.bribe), comment, scores, faults: scores.faults, bribe: scores.bribe });
+      });
       if (r.booking) r.booking.rounds++;
       this.reveal();
     });
@@ -439,13 +449,43 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     entries.forEach((e, i) => Object.assign(e, flags[i]));
   }
 
+  /** The drawings this player may choose between: not their own, not a blank page. Too few to mean anything: none. */
+  private fairChoices(p: Player | undefined): number[] {
+    const r = this.room;
+    if (!p?.inGame || r.status !== 'board' || r.settings.judge !== 'ai' || r.fainted) return [];
+    const others = r.entries.filter((e) => e.pid !== p.id && e.scores).map((e) => e.k);
+    return others.length >= E.MIN_CHOICES ? others : [];
+  }
+
+  /** "This one deserved to win": changes no marks, only teaches the judge. */
+  private sayFair(p: Player, msg: Msg): void {
+    if (!this.fairChoices(p).includes(msg.k as number) || p.fair === msg.k) return;
+    p.fair = msg.k as number;
+    this.broadcast();
+  }
+
+  /** Keep a round Leonardo judged, with the players' picks (db/rounds.ts). */
+  private keep(): void {
+    const r = this.room;
+    if (r.settings.judge !== 'ai' || r.fainted) return;
+    const drawn = r.entries.filter((e) => e.scores);
+    if (drawn.length < 2 || drawn.some((e) => !e.owner)) return;   // without an owner "Delete my data" couldn't find it
+    const picks = this.inGame().filter((p) => p.fair !== undefined)
+      .map((p): [number, number] => [drawn.find((e) => e.pid === p.id)?.k ?? -1, p.fair!]);
+    const round = {
+      word: r.word, mood: r.settings.mood, judge: JUDGE_VERSION, picks,
+      drawings: drawn.map((e) => ({ k: e.k, player: e.owner!, strokes: e.strokes, scores: e.scores!, mark: e.mark!, comment: e.comment })),
+    };
+    this.ctx.later(() => this.ctx.saveRound(round).catch((err) => console.error('leonardo-da-cringey: saving a round failed', err)));
+  }
+
   private asking = () => this.room.entries.some((e) => e.second?.asking);
 
   /** Once a game: ask the second judge about your own drawing. Her mark can only help. */
   private challenge(p: Player): void {
     const r = this.room;
     const e = r.entries.find((x) => x.pid === p.id);
-    if (r.settings.judge !== 'ai' || r.fainted || !e || e.second || p.challenged || E.isBlank(e.strokes)) return;
+    if (!this.challenges || r.settings.judge !== 'ai' || r.fainted || !e || e.second || p.challenged || E.isBlank(e.strokes)) return;
     p.challenged = true;
     e.second = { asking: true, mark: 0, comment: '', raised: false };
     if (r.booking) r.booking.spent += CHALLENGE_UNITS;
@@ -501,6 +541,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
   private hang(): void {
     const r = this.room;
     if (r.status !== 'board') return;
+    this.keep();
     const best = r.entries.filter((e) => e.best);
     const loser = r.entries.filter((e) => e.loser);
     for (const e of best) this.byId(e.pid) && this.byId(e.pid)!.bests++;
@@ -552,6 +593,7 @@ class CringeyRoom extends SeatRoom<Player, Room> {
     const open = r.status === 'show' ? r.entries.slice(0, r.shown) : board ? r.entries : [];
     const mine = r.entries.find((e) => e.pid === id);
     const self = this.byId(id);
+    const choices = this.fairChoices(self);
     return {
       t: 'state', code: r.code, public: r.public, status: r.status, game: r.game, crew: r.crew, crewStatus: r.crewStatus,
       settings: r.settings,
@@ -559,8 +601,8 @@ class CringeyRoom extends SeatRoom<Player, Room> {
       ...(r.status === 'word' && id === r.judgeId ? { choices: r.choices } : {}),
       ...(!['lobby', 'loading', 'word', 'result'].includes(r.status) ? { word: r.word } : {}),
       ...(r.status === 'mark' || r.status === 'vote' ? { count: r.entries.length, mine: mine?.k ?? -1, vote: self?.vote ?? -1 } : {}),
-      ...(open.length ? { shown: r.shown, count: r.entries.length, entries: open.map(({ strokes: _s, ...e }) => e) } : {}),
-      ...(board ? { canChallenge: Boolean(r.settings.judge === 'ai' && !r.fainted && self && !self.challenged && mine && !mine.second && !E.isBlank(mine.strokes)) } : {}),
+      ...(open.length ? { shown: r.shown, count: r.entries.length, entries: open.map(({ strokes: _s, scores: _n, owner: _o, ...e }) => e) } : {}),
+      ...(board ? { fairChoices: choices, fair: self?.fair ?? -1, canChallenge: Boolean(this.challenges && r.settings.judge === 'ai' && !r.fainted && self && !self.challenged && mine && !mine.second && !E.isBlank(mine.strokes)) } : {}),
       players: r.players.map((p) => ({
         id: p.id, name: p.name, isHost: p.isHost, connected: p.connected, away: p.away, inGame: p.inGame, color: p.color,
         score: p.score, done: r.status === 'vote' ? p.vote >= 0 : p.done, bests: p.bests, losers: p.losers, drawn: p.drawn,

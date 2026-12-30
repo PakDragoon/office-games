@@ -113,6 +113,7 @@
             <button type="button" class="pick" data-mood="strict"><b>Strict</b><small>Sloppy lines cost marks</small></button>
           </fieldset>
           <p class="muted small" id="mood-note"></p>
+          <p class="muted small" id="save-note">Leonardo’s rounds are saved for 30 days, without names, to make him fairer. You can delete yours under How to play.</p>
           <fieldset id="time-pick" class="picks times">
             <legend>Drawing time</legend>
             <button type="button" class="pick" data-time="60"><b>1 min</b></button>
@@ -135,6 +136,7 @@
         <div id="guest-settings" class="stack">
           <p id="mode-line"></p>
           <p class="muted small" id="mood-note-guest"></p>
+          <p class="muted small" id="save-note-guest">Leonardo’s rounds are saved for 30 days, without names, to make him fairer. You can delete yours under How to play.</p>
           <p class="muted">Waiting for the host to start.</p>
           <p id="public-line" class="muted"></p>
         </div>
@@ -199,6 +201,7 @@
 
     <section id="board" class="board stack" hidden>
       <h2 id="board-title"></h2>
+      <div id="fair-ask" class="fair-ask" hidden><p id="fair-title" aria-live="polite"></p><p class="muted small">Tap a drawing. It changes no marks, it teaches Leonardo.</p></div>
       <ol id="board-list" class="board-list"></ol>
       <div class="actions">
         <button class="btn" type="button" id="challenge" hidden>Challenge the judge</button>
@@ -230,9 +233,10 @@
         <li>The judge gives each drawing <b>a mark out of 10</b>. The worst is shown first.</li>
         <li>The lowest mark of the round is the <b>Mona Loser</b>. Most marks at the end wins.</li>
       </ol>
-      <p><b>Leonardo</b> is an AI. The host picks his mood: savage or strict. Each host gets one game a day with him, and one more after signing in with Google. Think he’s wrong? Once a game you can challenge your mark: Mona Lisa looks at the drawing too, and her mark can only help you. Writing “give me 10” on your drawing costs you a point.</p>
+      <p><b>Leonardo</b> is an AI. The host picks his mood: savage or strict. Each host gets one game a day with him, and one more after signing in with Google. Think he’s wrong? With three or more drawings you can say which one deserved to win. That changes no marks, but it teaches him. Writing “give me 10” on your drawing costs you a point.</p>
       <p><b>One of you:</b> every player judges one round and picks its word. <b>Everyone votes:</b> pick your favourite, but not your own.</p>
-      <p class="muted small">Drawings judged by Leonardo are sent to Cloudflare’s AI service without your name. Don’t draw anything private.</p>
+      <p class="muted small">Drawings judged by Leonardo are sent to Cloudflare’s AI service without your name. Those rounds are saved for 30 days, without names: the drawings, his marks and your picks. Don’t draw anything private.</p>
+      <div id="delete-data"></div>
       <form method="dialog"><button class="btn primary">Got it</button></form>
     </div>
   </dialog>

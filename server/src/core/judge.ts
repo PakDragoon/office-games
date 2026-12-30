@@ -15,6 +15,8 @@ const MODELS = {
   second: '@cf/mistralai/mistral-small-3.1-24b-instruct',
 } as const;
 const TIMEOUT_MS = 18000;
+/** Saved with every round. Raise it when the questions or the marks change, so old and new answers aren't mixed up. */
+export const JUDGE_VERSION = 2;
 
 const WHO = {
   savage: 'You are Leonardo Da Cringey, the judge in a drawing party game: a vain old master and the most savage, sarcastic art critic alive. These friends came to be roasted, so be brutal and absurd.',

@@ -1,1 +1,1 @@
-export { errorText, getIdToken, getUser, onUser, restore, signIn, signOutUser } from '../../shared/cloud.js';
+export { errorText, getIdToken, getUser, mountDeleteData, onUser, restore, signIn, signOutUser } from '../../shared/cloud.js';
