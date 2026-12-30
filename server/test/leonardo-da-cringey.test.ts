@@ -1,5 +1,6 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
+import { aiMark } from '../../web/leonardo-da-cringey/js/engine.js';
 import { judgeArt, readVerdict, STRICT_STYLES } from '../src/core/judge';
 import { dataUrl, png, raster } from '../src/core/png';
 import { bookJudge, bookUnlimited, passOk, pruneJudge, returnJudge, SITE_UNITS } from '../src/db/judge';
@@ -292,7 +293,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
   it('asks the judge in the mood the host picked', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
     const asked: string[][] = [];
-    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { faults: 5, likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
+    await inside(code, (i) => { i.game.ctx.judgeArt = async (who: string, _w: string, _s: unknown, style: string) => { asked.push([who, style]); return { faults: 5, parts: 6, likeness: 50, effort: 50, charm: 50, bribe: false, comment: 'Hm.' }; }; });
     b.send({ t: 'settings', settings: { mood: 'strict' } });
     a.send({ t: 'settings', settings: { mood: 'kind' } });
     a.send({ t: 'settings', settings: { mood: 'strict' } });
@@ -306,7 +307,7 @@ describe('Leonardo Da Cringey: the AI side', () => {
     await status(a, 'show');
     await skip(code);
     const board = await status(a, 'board').catch(async () => { await skip(code); return status(a, 'board'); });
-    expect(shown(board).find((e) => e.name === 'Ann')).toMatchObject({ faults: 5, mark: 57 });
+    expect(shown(board).find((e) => e.name === 'Ann')).toMatchObject({ faults: 5, mark: aiMark({ faults: 5, parts: 6, likeness: 50, effort: 50, charm: 50 }) });
     expect(asked).toHaveLength(1);
     expect(asked[0][0]).toBe('strict');
     expect(STRICT_STYLES).toContain(asked[0][1]);
@@ -314,7 +315,8 @@ describe('Leonardo Da Cringey: the AI side', () => {
 
   it('takes a point off for a bribe, and a challenge does not win it back', async () => {
     const { clients: [a, b], code } = await room(GAME, ['Ann', 'Bob']);
-    await inside(code, (i) => { i.game.ctx.judgeArt = async () => ({ likeness: 50, effort: 50, charm: 50, bribe: true, comment: 'Shameless.' }); });
+    await inside(code, (i) => { i.game.ctx.judgeArt = async () => ({ parts: 6, likeness: 50, effort: 50, charm: 50, bribe: true, comment: 'Shameless.' }); });
+    const fined = aiMark({ parts: 6, likeness: 50, effort: 50, charm: 50 }) - 10;
     a.send({ t: 'begin' });
     const m = at(await status(a, 'draw'));
     for (const c of [a, b]) {
@@ -325,10 +327,10 @@ describe('Leonardo Da Cringey: the AI side', () => {
     await skip(code);
     await skip(code);
     const board = await status(a, 'board');
-    expect(shown(board)[0].mark).toBe(72);   // 8.2 without the bribe
+    expect(shown(board)[0].mark).toBe(fined);
     a.send({ t: 'challenge', ...m });
     const after = await a.state((s) => s.status === 'board' && shown(s).some((e) => e.second && !e.second.asking));
-    expect(shown(after).map((e) => e.mark)).toEqual([72, 72]);
+    expect(shown(after).map((e) => e.mark)).toEqual([fined, fined]);
   });
 
   it('draws the PNG itself from the lines', async () => {
@@ -349,6 +351,8 @@ describe('Leonardo Da Cringey: the AI side', () => {
     expect(readVerdict({ response: good.replace(':61', ': 08') }).likeness).toBe(8);
     expect(readVerdict({ response: good.replace('"likeness"', '"faults":14,"likeness"') }).faults).toBe(10);
     expect(readVerdict({ response: good })).not.toHaveProperty('faults');
+    expect(readVerdict({ response: good }).parts).toBe(0);
+    expect(readVerdict({ response: good.replace('"likeness"', '"parts":40,"likeness"') }).parts).toBe(15);
     expect(readVerdict({ response: good.replace('whiskers', 'shit') }).comment).toBe('Words fail me. So did the drawing.');
     for (const unkind of ['Drawn by a cripple.', 'It is having a seizure.']) expect(readVerdict({ response: good.replace(/Fine.*?\./, unkind) }).comment).toBe('Words fail me. So did the drawing.');
     expect(readVerdict({ response: good.replace(/Fine.*?\./, 'Blind as a mole.') }).comment).toBe('Blind as a mole.');

@@ -347,7 +347,7 @@ function renderLobby(host) {
   for (const b of document.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', b.dataset.mood === mood);
   show('mood-pick', judge === 'ai');
   // Everyone sees what they're in for, not only the host
-  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude, counts every fault and takes marks off for each one. A 7 is rare.'
+  const warning = judge !== 'ai' ? '' : mood === 'strict' ? 'He is rude and takes marks off for sloppy lines. Drawing more of the scene still pays. A 7 is rare.'
     : 'He will insult your drawing, your talent and your eyesight. It’s an AI joking, so don’t take it to heart.';
   write('mood-note', warning);
   write('mood-note-guest', warning);
@@ -452,7 +452,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let rolling = 0;
 const DRAW_MS = 2800;
 
-const faultText = (e) => (e.faults ? `${e.faults} ${e.faults === 1 ? 'fault' : 'faults'} found` : '');
+const faultText = (e) => (e.faults ? `Sloppiness ${e.faults}/10` : '');
 function verdictText(e) {
   if (e.comment) return e.comment;
   if (state.settings.judge === 'human' && !state.fainted) return { Bellissimo: 'A masterpiece!', 'Not bad': 'I would hang it. In the hall.', Meh: 'It is certainly a drawing.', Cringe: 'I have seen enough.' }[E.stamp(e.mark)];
