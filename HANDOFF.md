@@ -2,6 +2,8 @@
 
 Updated Jan 1, 2027 · Hassan Ali (PakDragoon)
 
+**Jan 1, evening · Bad Alibi: time limits** (§32) The host picks the time for each step, up to no limit in private rooms.
+
 **Jan 1, later · Bad Alibi** (§32) New game for 3–5: two suspects agree on a cover story in private, the detectives question them apart, an AI judge says whether the answers match. Open on the games page, NEW and BETA. Live since Jan 1 ([#70](https://github.com/PakDragoon/office-games/pull/70)). The judge was checked on the live model the same day: 44 of 44 benchmark rulings were fair, and 18 of 18 in two full games on the live site.
 
 **Jan 1 · The Liar: No repeat questions** (§11) A host toggle for Numbers, off by default. Off keeps the 80/20 rule. On, nobody is dealt a question they have already had.
@@ -985,8 +987,9 @@ Everyone draws the same word in secret, then the drawings are revealed one by on
 
 Hassan's pick from a brainstorm ("Partners in Crime" was the working title), after the old party game Alibi. Two players are **suspects** in a silly crime with three pieces of evidence, the others are **detectives**. 3–5 players.
 
-**A round:** the crime (10 s) → the suspects agree on a story in a private chat while the detectives prepare questions (60 s, earlier when everybody is ready) → three questions, each asked by one detective (30 s) and answered by both suspects in secret (30 s), ruled on and shown side by side (8 s) → the verdict with a roast (18 s). A match gives each suspect a point, a mismatch gives every detective one. "I don't remember" (`isDodge`) and silence are mismatches. All timings are first guesses, at the top of `engine.js`.
+**A round:** the crime (10 s) → the suspects agree on a story in a private chat while the detectives prepare questions (60 s, earlier when everybody is ready) → three questions, each asked by one detective (30 s) and answered by both suspects in secret (30 s), ruled on and shown side by side (8 s) → the verdict with a roast (18 s). A match gives each suspect a point, a mismatch gives every detective one. "I don't remember" (`isDodge`) and silence are mismatches. Those are the default times.
 
+- **Time per step** (host settings `plot`, `ask`, `answer`, `result`; choices in `TIMES`, asked for by Hassan): each step can be longer or have **no limit** (0). Without a limit the story ends when both suspects and every detective who is here press "I'm ready", a question or answer when it is sent, a result when the host presses Next. If somebody it waits for is away, the others get "Move on without them" (`skip`); a suspect skipped while answering stops the round. Every open step still ends after 20 minutes. In a room open to Quick Play "No limit" counts as the longest time (`effective()`), so strangers can't be kept waiting.
 - **Roles:** `schedule()` in `web/bad-alibi/js/engine.js`. Everyone is a suspect equally often. Quick = 3 / 4 / 5 rounds for 3 / 4 / 5 players, Full = 6 / 6 / 10 (every pair plays together). Detectives share the questions (`askerOf`).
 - **Secrets:** the suspects' chat goes only to them and is wiped from the room when the questions start. Suggested questions (`hints`) go only to detectives. Nobody, the partner included, sees an answer before both are in. Tests check all three.
 - **The judge** (`server/src/core/story-judge.ts`, Leonardo's Gemma model, text only). The code decides the easy ones first: dodges and silence never match, the same words always do, unless they point at somebody ("mine" from both suspects is two different people). The AI rules on the rest. Names are sent to it, because "Ali's" and "mine" can match; How to play says so. One more request per round writes the roast.

@@ -48,8 +48,14 @@ const dealt = E.dealCases(['a', 'b', 'c', 'd'], [['c', 'b']], () => 0.5, 4);
 assert.deepEqual(new Set(dealt.slice(0, 2)), new Set(['a', 'd']), 'new ones first');
 assert.deepEqual(dealt.slice(2), ['b', 'c'], 'then the one had longest ago');
 
-assert.deepEqual(E.cleanSettings({ length: 'full' }), { length: 'full' });
-assert.deepEqual(E.cleanSettings({ length: 'x' }, { length: 'full' }), { length: 'full' });
+assert.deepEqual(E.cleanSettings({ length: 'full', plot: 0, ask: 45, answer: '60' }), { ...E.DEFAULTS, length: 'full', plot: 0 });
+assert.deepEqual(E.cleanSettings({ length: 'x' }, { length: 'full' }), { ...E.DEFAULTS, length: 'full' }, 'rooms from before the time limits');
+for (const [step, choices] of Object.entries(E.TIMES)) assert.ok(choices.includes(E.DEFAULTS[step]) && choices.at(-1) === 0);
+const openGame = { ...E.DEFAULTS, plot: 0, answer: 0 };
+assert.deepEqual(E.effective(openGame, false), openGame);
+assert.deepEqual(E.effective(openGame, true), { ...E.DEFAULTS, plot: 300, answer: 180 });
+assert.equal(E.minutesFor(3, openGame), 0);
+assert.ok(E.minutesFor(3, E.DEFAULTS) >= 11 && E.minutesFor(3, E.DEFAULTS) <= 13);
 assert.deepEqual(E.cleanSettings(null), E.DEFAULTS);
 assert.equal(E.closing(3), E.CLOSING[3]);
 console.log('bad-alibi engine ok');

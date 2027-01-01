@@ -154,6 +154,14 @@ h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
 .pick small { color: var(--muted); }
 .pick[aria-pressed=true] { border-color: var(--ink); }
 
+.times { margin: 0; padding: 0; border: 0; }
+.times legend { padding: 0 0 0.4rem; font-weight: 700; }
+.time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.time-grid label { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+.time-grid select { width: 100%; padding: 0.55rem 0.6rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+#time-note { margin-top: 0.5rem; }
+.stuck { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
+
 .wait { display: grid; place-content: center; justify-items: center; gap: 0.6rem; min-height: 70svh; padding: 1.5rem; text-align: center; }
 .wait img { width: 8rem; }
 
