@@ -299,4 +299,15 @@ describe('the story judge', () => {
     await pruneJudge(env.DB, now + 30 * 86400000);
     expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM judge_usage').first<{ n: number }>())!.n).toBe(0);
   });
+
+  it('has 200 complete cases', async () => {
+    const { results } = await env.DB.prepare('SELECT id, crime, evidence, questions FROM alibi_cases WHERE active = 1')
+      .all<{ id: string; crime: string; evidence: string; questions: string }>();
+    expect(results).toHaveLength(200);
+    expect(new Set(results.map((c) => c.crime)).size).toBe(200);
+    for (const c of results) {
+      for (const list of [c.evidence, c.questions]) expect(list.split('|').map((x) => x.trim()).filter(Boolean), c.id).toHaveLength(3);
+      expect(c.questions.split('|').every((q) => q.endsWith('?')), c.id).toBe(true);
+    }
+  });
 });

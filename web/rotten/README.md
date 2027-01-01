@@ -52,14 +52,15 @@ Each player's own settings (gear icon): sound (ticking, splats, your turn), vibr
 | File | What it is |
 | --- | --- |
 | `words/en.txt` | 274,813 English words ([an-array-of-english-words](https://www.npmjs.com/package/an-array-of-english-words)), a-z only |
-| `words/ur.txt` | 3,613 Roman Urdu words, built from `tools/urdu-source.txt` (common words, plus verb roots expanded into forms like karo, karna, karega) |
+| `words/ur.txt` | 14,776 Roman Urdu entries, built from `tools/urdu-source.txt` (common words, plus verb forms like karo, karna, karega and plurals like kitabein) |
 | `js/prompts.js` | English letter prompts by difficulty, and the blocked-word list |
+| `js/urdu-prompts.js` | Roman Urdu letter prompts by difficulty |
 
 Roman Urdu has no fixed spelling, so words are compared loosely: doubled letters, ee/i, oo/u, w/v, q/k and an *h* after a consonant are folded together, so khana, khaana and kana (or theek and thik) all count, and count as the same word for repeats.
 
 A prompt's difficulty is how many common English words (Google's 20k list, 5+ letters) contain it, so every prompt has answers normal people know. Easy is 300+ words for 2 letters or 70+ for 3; normal is 80 to 300 or 22 to 70; hard is 15 to 80 or 7 to 22. Roman Urdu prompts are split into thirds by how common they are in the Urdu list. Swear words from the [LDNOOBW list](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) are never accepted.
 
-To change the lists, edit `tools/urdu-source.txt` (or the settings at the top of `tools/build-words.mjs`) and run `node tools/build-words.mjs`. It downloads the source lists once into `tools/.cache/` (git-ignored) and rewrites the three files above. Then run the tests.
+To change the lists, edit `tools/urdu-source.txt` (or the settings at the top of `tools/build-words.mjs`) and run `node tools/build-words.mjs`. It downloads the source lists once into `tools/.cache/` (git-ignored) and rewrites the files above. For Roman Urdu alone, `node tools/build-words.mjs ur` is enough and downloads nothing. Then run the tests.
 
 ## When connections misbehave
 
@@ -98,5 +99,5 @@ Stats and crew scores (games, wins, words, splats, longest word, dailies, best d
 
 ## Known limitations
 
-- **The Roman Urdu list is small** next to the English one, so some real words will be refused. Add them to `tools/urdu-source.txt`.
+- **The Roman Urdu list is smaller** than the English one, so some real words will be refused. Add them to `tools/urdu-source.txt`.
 - **Crew scores are keyed by player name;** use the same name each time.

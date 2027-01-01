@@ -81,9 +81,13 @@ check('mix takes both', E.checkWord('khana', ctx({ list: 'mix' })).ok && E.check
 }
 check('verb forms generated', ['khao', 'karo', 'karein', 'karega', 'dekhna', 'sunta'].every((w) => lex.ur.has(E.normalUrdu(w))));
 
+check('urdu past forms and plurals', ['bola', 'dekhi', 'nikla', 'samjho', 'khaya', 'darwaze', 'kitabein', 'kursiyan', 'gharon', 'pachpan']
+  .every((w) => E.checkWord(w, ctx({ list: 'ur', prompt: w.slice(0, 2) })).ok));
+check('urdu list is big', urWords.length >= 14000, urWords.length);
+
 // ---------- Prompts ----------
 {
-  const bands = E.promptBands('en', lex);
+  const bands = E.promptBands('en');
   for (const band of ['easy', 'normal', 'hard']) {
     for (const len of [2, 3]) {
       const list = bands[band][len];
@@ -99,7 +103,8 @@ check('verb forms generated', ['khao', 'karo', 'karein', 'karega', 'dekhna', 'su
     if (n < worst) { worst = n; worstP = p; }
   }
   check('hard prompts have answers', worst >= 30, `${worstP}: ${worst}`);
-  const ub = E.promptBands('ur', lex);
+  const ub = E.promptBands('ur');
+  check('urdu prompts match the word list (run tools/build-words.mjs ur)', JSON.stringify(ub) === JSON.stringify(E.bandsFromWords(urWords)));
   for (const band of ['easy', 'normal', 'hard']) check(`ur ${band} has prompts`, ub[band][2].length + ub[band][3].length >= 20);
   // Every urdu prompt has at least 3 answers in the urdu list
   const urLong = urWords.filter((w) => w.length >= 4);

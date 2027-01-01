@@ -42,7 +42,7 @@ After each game everyone sees the word, the liar, who voted for whom and the poi
 
 ## Words
 
-2,415 words in 35 categories, all things you can draw: Food, Desi food, Drinks, Fruit & veg, Animals, Birds, Sea life, Bugs, Office, Home, Kitchen, Clothing, Sports, Cricket, Transport, Jobs, Places, Pakistan, Nature, Tech, Music, Tools, School, Fantasy, Space, Celebrations, Body, Feelings, Toys, Actions, Symbols, Landmarks, Garden, Street and Desi home. The host can play all of them or pick categories.
+2,486 words in 35 categories, all things you can draw: Food, Desi food, Drinks, Fruit & veg, Animals, Birds, Sea life, Bugs, Office, Home, Kitchen, Clothing, Sports, Cricket, Transport, Jobs, Places, Pakistan, Nature, Tech, Music, Tools, School, Fantasy, Space, Celebrations, Body, Feelings, Toys, Actions, Symbols, Landmarks, Garden, Street and Desi home. The host can play all of them or pick categories.
 
 A room never repeats a word, and a room remembers the last 700 words it used. Words live in `js/words.js`; add a word to the right category and the tests check it for duplicates.
 
