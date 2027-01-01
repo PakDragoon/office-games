@@ -1,3 +1,7 @@
+// Fast Fingers: the paragraphs everyone types. The source of the D1 table typing_passages: after an edit run
+// scripts/build-decks.mjs (see there). Neither the Worker nor the browser imports this file.
+// Only ever add at the END: rooms and the daily know a paragraph by its place in this list. New ones join the daily
+// through `DAILY_POOLS` in web/fast-fingers/js/engine.js.
 // The paragraphs everyone types. All original, plain keyboard characters only (tested).
 // Each one is about 100 words (tested for every length setting); short and medium races use its first sentences (see engine.cut).
 export const PASSAGES = [

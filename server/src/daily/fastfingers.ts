@@ -1,4 +1,5 @@
 import * as E from '../../../web/fast-fingers/js/engine.js';
+import { passage } from '../db/decks';
 import type { DailyGame } from './index';
 
 interface FastDaily {
@@ -21,9 +22,10 @@ export const fastfingersDaily: DailyGame<FastDaily> = {
   order: 'desc',
   streak: true,
   number: (day) => E.dayNumber(day),
-  start(day, key) {
-    // The day picks the passage pool, so adding passages never changes today's or an earlier day's paragraph
-    return { text: E.dailyText(key, day),startedAt: 0, done: false, pos: 0, err: 0, ms: 0 };
+  // The day picks the passage pool, so adding passages never changes today's or an earlier day's paragraph
+  read: (db, day, key) => passage(db, E.dailyPassage(key, day)),
+  start(_day, key, _orderKey, puzzle = '') {
+    return { text: E.dailyText(key, puzzle), startedAt: 0, done: false, pos: 0, err: 0, ms: 0 };
   },
   view(s, now) {
     const started = s.startedAt > 0;

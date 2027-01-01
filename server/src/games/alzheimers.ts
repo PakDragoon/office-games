@@ -18,6 +18,8 @@ interface Player extends Seat {
   /** What this player wrote for the player they write for (their draft until drawing starts). */
   words: string[];
   ready: boolean;
+  /** Spare words for this player's empty boxes this round. Only they are sent them. */
+  ideas: string[];
   strokes: Stroke[];
   ink: number;
   /** Test: the order the boxes light up in, and the answers so far. */
@@ -41,7 +43,7 @@ interface Room extends BaseRoom<Player> {
 }
 
 const cleanSettings = (raw: unknown): Settings => E.cleanSettings(raw) as Settings;
-const fresh = { words: [] as string[], ready: false, strokes: [] as Stroke[], ink: 0, order: [] as number[], answers: [] as Answer[], askedAt: 0, points: 0, ms: 0 };
+const fresh = { words: [] as string[], ready: false, ideas: [] as string[], strokes: [] as Stroke[], ink: 0, order: [] as number[], answers: [] as Answer[], askedAt: 0, points: 0, ms: 0 };
 
 class AlzheimersRoom extends SeatRoom<Player, Room> {
   protected readonly gameId = GAME;
@@ -139,19 +141,29 @@ class AlzheimersRoom extends SeatRoom<Player, Room> {
   private begin(msg: Msg): void {
     const room = this.room;
     if (room.status !== 'lobby' && room.status !== 'result') return;
-    const players = room.players.filter((p) => p.connected);
-    if (players.length < E.MIN_PLAYERS) {
-      this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
-      return;
-    }
+    if (!this.enoughPlayers()) return;
     if (typeof msg.crew === 'string') {
       const typed = msg.crew.replace(/\s+/g, ' ').trim();
       if (typed !== (room.crew ? room.crew.name : '')) this.setCrew(typed);
     }
     if (room.status === 'lobby' && msg.settings) room.settings = cleanSettings(msg.settings);
+    this.fetchDeck(() => this.ctx.drawableWords(E.IDEA_POOL), (words) => this.startWriting(words));
+  }
+
+  private enoughPlayers(): boolean {
+    if (this.room.players.filter((p) => p.connected).length >= E.MIN_PLAYERS) return true;
+    this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
+    return false;
+  }
+
+  private startWriting(words: string[]): void {
+    const room = this.room;
+    if (!this.enoughPlayers()) return;
+    const players = room.players.filter((p) => p.connected);
     this.clearTimers();
     room.players = players;
-    for (const p of players) Object.assign(p, { inGame: true }, structuredClone(fresh));
+    const ideas = E.dealIdeas(words, players.length);
+    players.forEach((p, i) => Object.assign(p, { inGame: true }, structuredClone(fresh), { ideas: ideas[i] }));
     Object.assign(room, { game: room.game + 1, status: 'write', phaseEnd: this.ctx.now() + E.TIMES.writeMs, drawStart: 0, testStart: 0, winner: null });
     room.writesFor = E.circle(players.map((p) => p.id), room.game);
     this.ctx.setTimer('phase', room.phaseEnd);
@@ -187,7 +199,7 @@ class AlzheimersRoom extends SeatRoom<Player, Room> {
     const room = this.room;
     if (room.status !== 'write') return;
     // Whatever wasn't written in time (or by someone who left) is filled with things that are easy to draw
-    for (const p of this.inGame()) p.words = E.fillWords(p.words, this.rnd);
+    for (const p of this.inGame()) p.words = E.fillWords(p.words, p.ideas, this.rnd);
     const now = this.ctx.now();
     Object.assign(room, { status: 'draw', drawStart: now + E.TIMES.countdownMs });
     room.phaseEnd = room.drawStart + E.drawLength(room.settings.pace);
@@ -318,6 +330,7 @@ class AlzheimersRoom extends SeatRoom<Player, Room> {
       shownFor: word ? room.drawStart + E.revealAt(index, room.settings.pace) + room.settings.flash - now : 0,
       // Writing: your own draft (for a refresh). Test: the word you're asked about now, and your taps so far.
       myWords: room.status === 'write' && mine ? mine.words : [],
+      ideas: room.status === 'write' && mine ? mine.ideas : [],
       // The box to name now: never its word until it's been answered
       question: room.status === 'test' && mine && q < E.BOXES ? { q, box: mine.order[q] } : null,
       myAnswers: mine && (room.status === 'test' || reveal) ? mine.answers.map((a) => ({ box: a.i, right: a.right, text: a.text, word: this.wordsFor(mine)[a.i] })) : [],
@@ -351,6 +364,13 @@ export const alzheimers: GameModule = {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
       settings: cleanSettings({}), phaseEnd: 0, drawStart: 0, testStart: 0, winner: null, writesFor: {}, replayId: null,
     });
+  },
+  // A round whose words were being written when spare words weren't dealt yet
+  async upgrade(ctx, snap) {
+    const room = snap as Room;
+    if (room.status !== 'write' || room.players.every((p) => p.ideas)) return;
+    const ideas = E.dealIdeas(await ctx.drawableWords(E.IDEA_POOL), room.players.length);
+    room.players.forEach((p, i) => { p.ideas = ideas[i]; });
   },
   restore(ctx, snap) {
     const room = snap as Room;

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cleanSettings, guessProblem, LENGTHS } from '../js/engine.js';
 import { BLOCKED_SET } from '../../rotten/js/engine.js';
+import { DECKS, newestSeed } from '../../../scripts/build-decks.mjs';
 
 test('settings preserve timer Off and enforce the listed options', () => {
   assert.deepEqual(cleanSettings({ letters: 'duel', timer: 0, minLength: 6, target: 7 }),
@@ -33,4 +34,8 @@ test('3–6 letter minimums have broad pair coverage with three valid examples e
       }
     }
   }
+});
+
+test('the D1 seed matches the source (run node scripts/build-decks.mjs after an edit)', () => {
+  assert.equal(readFileSync(newestSeed('wordwich'), 'utf8'), DECKS.wordwich());
 });

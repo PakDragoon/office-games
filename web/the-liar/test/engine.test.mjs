@@ -1,8 +1,25 @@
 import * as E from '../js/engine.js';
-import { CATEGORIES, CATEGORY_NAMES } from '../js/words.js';
-import { DECOY_GROUPS, closeWords } from '../js/pairs.js';
-import { BANDS, QUESTIONS, questionId } from '../../../server/src/data/liar-numbers.js';
+import { CATEGORIES } from '../../../server/src/data/liar-words.js';
+import { DECOY_GROUPS } from '../../../server/src/data/liar-pairs.js';
+import { QUESTIONS, questionId } from '../../../server/src/data/liar-numbers.js';
+import { DECKS, newestSeed } from '../../../scripts/build-decks.mjs';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
+
+const { BANDS, CATEGORY_NAMES } = E;
+assert.equal(readFileSync(newestSeed('the_liar'), 'utf8'), DECKS.the_liar(), 'run node scripts/build-decks.mjs after an edit');
+// The words as the server reads them from D1
+const db = new DatabaseSync(':memory:');
+db.exec(DECKS.the_liar());
+const DECK = db.prepare('SELECT category, word, look FROM liar_words WHERE active = 1').all();
+const inCategory = (cat) => DECK.filter((w) => w.category === cat);
+assert.deepEqual(CATEGORY_NAMES, Object.keys(CATEGORIES), 'the lobby shows the categories there are');
+assert.equal(DECK.length, Object.values(CATEGORIES).flat().length);
+const closeWords = (cat, word) => {
+  const group = (DECOY_GROUPS[cat] ?? []).map((g) => g.split(',').map((w) => w.trim())).find((g) => g.includes(word));
+  return group ? group.filter((w) => w !== word) : [];
+};
 
 // Numbers: a pool of personal questions; each band (answer scale) needs several topics so the liar's
 // question is always about something else
@@ -151,25 +168,24 @@ let rnd = E.mulberry32(1);
 for (const cat of ['Drinks', 'Space', 'Feelings']) {
   const used = new Set();
   for (let i = 0; i < CATEGORIES[cat].length; i++) {
-    const p = E.pickWord([cat], used, rnd);
+    const p = E.pickWord(inCategory(cat), used, rnd);
     assert.equal(p.category, cat);
     const k = E.wordKey(p.category, p.word);
     assert.ok(!used.has(k), `${cat}: repeated ${p.word} before running out`);
     used.add(k);
   }
-  const again = E.pickWord([cat], used, rnd);
+  const again = E.pickWord(inCategory(cat), used, rnd);
   assert.ok(CATEGORIES[cat].includes(again.word), 'starts over when a category is used up');
 }
 const fromAll = new Set();
-for (let i = 0; i < 2000; i++) fromAll.add(E.pickWord([], new Set(), rnd).category);
-assert.ok(fromAll.size >= CATEGORY_NAMES.length - 2, 'no categories chosen means all of them');
-assert.equal(E.pickWord(['Nonsense'], new Set(), rnd) !== undefined, true, 'unknown category falls back to all');
+for (let i = 0; i < 2000; i++) fromAll.add(E.pickWord(DECK, new Set(), rnd).category);
+assert.ok(fromAll.size >= CATEGORY_NAMES.length - 2, 'every category comes up');
 
 // 3. The liar's options: the real word, 12 different words, all from the category
 for (let i = 0; i < 3000; i++) {
   const cat = CATEGORY_NAMES[i % CATEGORY_NAMES.length];
   const word = CATEGORIES[cat][i % CATEGORIES[cat].length];
-  const opts = E.liarOptions(cat, word, rnd);
+  const opts = E.liarOptions(DECK, cat, word, rnd);
   assert.equal(opts.length, E.OPTION_COUNT);
   assert.equal(new Set(opts).size, opts.length, 'options repeat');
   assert.ok(opts.includes(word), 'real word missing from options');
@@ -177,7 +193,7 @@ for (let i = 0; i < 3000; i++) {
 }
 // The real word lands in different places
 const spots = new Set();
-for (let s = 0; s < 200; s++) spots.add(E.liarOptions('Drinks', 'chai', E.mulberry32(s)).indexOf('chai'));
+for (let s = 0; s < 200; s++) spots.add(E.liarOptions(DECK, 'Drinks', 'chai', E.mulberry32(s)).indexOf('chai'));
 assert.ok(spots.size > 8, 'real word always in the same spot');
 
 // 4. Turn order: everyone once, the liar never first, order varies
@@ -303,7 +319,7 @@ for (const [cat, groups] of Object.entries(DECOY_GROUPS)) {
 for (const [cat, words] of Object.entries(CATEGORIES)) {
   for (const w of words) {
     for (let s = 0; s < 3; s++) {
-      const d = E.pickDecoy(cat, w, E.mulberry32(s * 7919 + w.length));
+      const d = E.pickDecoy(inCategory(cat), cat, w, E.mulberry32(s * 7919 + w.length));
       assert.notEqual(d, w, `decoy for ${w} is the word itself`);
       assert.ok(words.includes(d), `decoy ${d} for ${w} is in the same category`);
       if (closeWords(cat, w).length) assert.ok(closeWords(cat, w).includes(d), `decoy for ${w} comes from its group`);
@@ -317,7 +333,7 @@ for (const cat of ['Landmarks', 'Garden', 'Street', 'Desi home', 'Bugs', 'Feelin
 assert.ok(closeWords('Drinks', 'chai').includes('karak chai'));
 assert.deepEqual(closeWords('Nope', 'chai'), []);
 for (let s = 0; s < 300; s++) {
-  const opts = E.liarOptions('Drinks', 'chai', E.mulberry32(s), E.OPTION_COUNT, 'karak chai');
+  const opts = E.liarOptions(DECK, 'Drinks', 'chai', E.mulberry32(s), E.OPTION_COUNT, 'karak chai');
   assert.equal(opts.length, E.OPTION_COUNT);
   assert.ok(opts.includes('chai') && !opts.includes('karak chai'), 'the decoy is never an option');
 }

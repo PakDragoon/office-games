@@ -118,7 +118,7 @@ const S = {
   myName: '', myId: null, isHost: false, code: '', view: null, creating: false,
   reconnecting: false, viewAt: 0, overSeen: -1, lastCount: 0, resent: 0,
 };
-const H = { room: null, timer: 0, soon: 0, rnd: Math.random };
+const H = { room: null, timer: 0, soon: 0, rnd: Math.random, passages: [] };
 
 // My own typing. The page keeps it (so keys feel instant) and reports progress to the server.
 // Keeping going on mistakes also uses: words, w (the word being typed), buf (its letters so far, kept in
@@ -184,9 +184,9 @@ function hostStartGame(samePassage = false) {
   room.players = room.players.filter((p) => p.connected);
   for (const p of room.players) p.inGame = true;
   if (room.solo !== 'daily') {
-    if (!samePassage || room.passage < 0) room.passage = E.pickPassage(H.rnd, room.used);
+    if (!samePassage || room.passage < 0) room.passage = E.pickPassage(H.passages.length, H.rnd, room.used);
     room.used.add(room.passage);
-    room.text = E.makeText(room.passage, room.settings);
+    room.text = E.makeText(H.passages[room.passage], room.settings);
   }
   room.runs = {};
   room.order = [];
@@ -1297,12 +1297,21 @@ $('daily-btn').addEventListener('click', () => {
   startDaily();
 });
 
-$('practice-btn').addEventListener('click', () => {
+$('practice-btn').addEventListener('click', async () => {
   const name = cleanName($('name-input').value);
   if (name) store.set('name', name);
   S.myName = name || 'You';
   homeError('');
-  startSolo();
+  const btn = $('practice-btn');
+  btn.disabled = true;
+  try {
+    H.passages = await cloud.getPassages();
+  } catch {
+    return homeError('Couldn’t load the paragraphs. Check your internet and try again.');
+  } finally {
+    btn.disabled = false;
+  }
+  if (!$('home').hidden) startSolo();   // not if they opened a room meanwhile
 });
 
 function readName() {

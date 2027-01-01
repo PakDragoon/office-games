@@ -1,28 +1,33 @@
-// The browser never loads the deck. It receives starter words and, after Solve, four labels.
-import { shuffled } from '../../../web/the-secret-sauce/js/engine.js';
-
+// The Secret Sauce: the Bot Judge's rules. The source of the D1 table sauce_rules: after an edit run
+// scripts/build-decks.mjs (see there). The Worker never imports this file, and no browser ever gets the rules.
+//
+// Each rule says how to check a word, as data (`checkRule` in web/the-secret-sauce/js/engine.js):
+//   regex  value is a regular expression (words are lower case a-z only)
+//   words  value is every word that counts, separated by spaces
+//   code   value names a check in `CHECKS` in the engine, for the few a regular expression can't do
+// A rule's id is its place in this list, and rooms remember rules by id: only ever add rules at the END.
 const rules = [];
-const add = (family, label, check, inside, outside) => {
-  rules.push({ family, label, check, inside, outside });
+const add = (family, label, kind, value, inside, outside) => {
+  rules.push({ id: rules.length, family, label, kind, value, inside, outside });
 };
 
 const starts = 'apple banana candle donut egg flower grape hat ice jam kite lemon moon nut orange pizza queen rain sun tiger umbrella vase whale yogurt zebra';
 for (const inside of starts.split(' ')) {
   const letter = inside[0];
-  add('first', `Starts with ${letter.toUpperCase()}`, (word) => word.startsWith(letter), inside, letter === 'a' ? 'pear' : 'apple');
+  add('first', `Starts with ${letter.toUpperCase()}`, 'regex', `^${letter}`, inside, letter === 'a' ? 'pear' : 'apple');
 }
 
 const ends = 'pasta crab music bread cake leaf frog brush taxi ski milk bell drum lion piano cup car bus cat menu snow box cherry buzz';
 for (const inside of ends.split(' ')) {
   const letter = inside.at(-1);
   if (letter === 'i' && inside === 'ski') continue;
-  add('last', `Ends with ${letter.toUpperCase()}`, (word) => word.endsWith(letter), inside, letter === 'e' ? 'cat' : 'cake');
+  add('last', `Ends with ${letter.toUpperCase()}`, 'regex', `${letter}$`, inside, letter === 'e' ? 'cat' : 'cake');
 }
 
 const middle = 'cat book taco panda peach waffle tiger whale milk jacket skate olive dream onion lemon apple queen train desk boat gum oven kiwi taxi yogurt pizza';
 for (const [index, inside] of middle.split(' ').entries()) {
   const letter = String.fromCharCode(97 + index);
-  add('letter', `Contains the letter ${letter.toUpperCase()}`, (word) => word.includes(letter), inside, 'cat'.includes(letter) ? 'pie' : 'cat');
+  add('letter', `Contains the letter ${letter.toUpperCase()}`, 'regex', letter, inside, 'cat'.includes(letter) ? 'pie' : 'cat');
 }
 
 const prefixes = [
@@ -32,7 +37,7 @@ const prefixes = [
   ['back', 'backpack'], ['play', 'playground'], ['book', 'bookshop'], ['snow', 'snowman'], ['sea', 'seaside'],
 ];
 for (const [prefix, inside] of prefixes) {
-  add('prefix', `Starts with “${prefix}”`, (word) => word.startsWith(prefix), inside, 'tomato');
+  add('prefix', `Starts with “${prefix}”`, 'regex', `^${prefix}`, inside, 'tomato');
 }
 
 const suffixes = [
@@ -43,7 +48,7 @@ const suffixes = [
 ];
 for (const [suffix, inside] of suffixes) {
   if (suffix === 'y') continue; // Already in the last-letter family.
-  add('suffix', `Ends with “${suffix}”`, (word) => word.endsWith(suffix), inside, 'tomato');
+  add('suffix', `Ends with “${suffix}”`, 'regex', `${suffix}$`, inside, 'tomato');
 }
 
 const fragments = [
@@ -54,35 +59,34 @@ const fragments = [
   ['rain', 'train'], ['star', 'restart'], ['moon', 'honeymoon'], ['fish', 'selfish'], ['tree', 'street'],
 ];
 for (const [part, inside] of fragments) {
-  add('hidden', `Contains “${part}”`, (word) => word.includes(part), inside, 'tomato');
+  add('hidden', `Contains “${part}”`, 'regex', part, inside, 'tomato');
 }
 
-const vowels = (word) => [...word].filter((letter) => 'aeiou'.includes(letter));
 const lengthWords = ['ox', 'hat', 'cake', 'pizza', 'bottle', 'pumpkin', 'elephant', 'pineapple', 'watermelon'];
 for (const [index, inside] of lengthWords.entries()) {
   const length = index + 2;
-  add('length', `Has exactly ${length} letters`, (word) => word.length === length, inside, length === 3 ? 'cake' : 'hat');
+  add('length', `Has exactly ${length} letters`, 'regex', `^.{${length}}$`, inside, length === 3 ? 'cake' : 'hat');
 }
 for (const [index, inside] of ['sky', 'cat', 'cake', 'tomato', 'avocado', 'cauliflower'].entries()) {
-  add('vowels', `Has exactly ${index} vowels (A, E, I, O, U)`, (word) => vowels(word).length === index, inside, index === 1 ? 'sky' : 'cat');
+  add('vowels', `Has exactly ${index} vowels (A, E, I, O, U)`, 'regex', `^[^aeiou]*([aeiou][^aeiou]*){${index}}$`, inside, index === 1 ? 'sky' : 'cat');
 }
-add('length', 'Has an even number of letters', (w) => w.length % 2 === 0, 'lime', 'plums');
-add('length', 'Has an odd number of letters', (w) => w.length % 2 === 1, 'peach', 'plum');
-add('length', 'Has more than six letters', (w) => w.length > 6, 'pumpkin', 'pear');
-add('length', 'Has fewer than four letters', (w) => w.length < 4, 'cup', 'bottle');
-add('pattern', 'Has two identical letters in a row', (w) => /(.)\1/.test(w), 'coffee', 'tea');
-add('pattern', 'Starts and ends with the same letter', (w) => w.length > 1 && w[0] === w.at(-1), 'tent', 'train');
-add('pattern', 'Reads the same backward and forward (at least two letters)', (w) => w.length > 1 && [...w].reverse().join('') === w, 'radar', 'radio');
-add('pattern', 'Has a repeated letter anywhere', (w) => new Set(w).size < w.length, 'paper', 'desk');
-add('pattern', 'Uses each letter only once', (w) => new Set(w).size === w.length, 'straw', 'berry');
-add('pattern', 'Has two vowels next to each other (A, E, I, O, U)', (w) => /[aeiou]{2}/.test(w), 'boat', 'camp');
-add('pattern', 'Has three consonants in a row (Y counts as a consonant)', (w) => /[^aeiou]{3}/.test(w), 'street', 'beach');
-add('pattern', 'Has exactly one letter repeated twice in a row', (w) => (w.match(/([a-z])\1/g) || []).length === 1 && !/(.)\1\1/.test(w), 'apple', 'coffee');
-add('vowels', 'Starts with a vowel (A, E, I, O, U)', (w) => /^[aeiou]/.test(w), 'orange', 'lemon');
-add('vowels', 'Ends with a vowel (A, E, I, O, U)', (w) => /[aeiou]$/.test(w), 'banana', 'melon');
-add('vowels', 'Has more vowels than consonants (Y counts as a consonant)', (w) => vowels(w).length * 2 > w.length, 'audio', 'pumpkin');
-add('vowels', 'Only uses one kind of vowel (A, E, I, O, U)', (w) => new Set(vowels(w)).size === 1, 'banana', 'orange');
-add('hidden', 'Contains a number word from one through ten', (w) => /one|two|three|four|five|six|seven|eight|nine|ten/.test(w), 'stone', 'chair');
+add('length', 'Has an even number of letters', 'regex', '^(..)+$', 'lime', 'plums');
+add('length', 'Has an odd number of letters', 'regex', '^.(..)*$', 'peach', 'plum');
+add('length', 'Has more than six letters', 'regex', '^.{7}', 'pumpkin', 'pear');
+add('length', 'Has fewer than four letters', 'regex', '^.{1,3}$', 'cup', 'bottle');
+add('pattern', 'Has two identical letters in a row', 'regex', String.raw`(.)\1`, 'coffee', 'tea');
+add('pattern', 'Starts and ends with the same letter', 'regex', String.raw`^(.).*\1$`, 'tent', 'train');
+add('pattern', 'Reads the same backward and forward (at least two letters)', 'code', 'palindrome', 'radar', 'radio');
+add('pattern', 'Has a repeated letter anywhere', 'regex', String.raw`(.).*\1`, 'paper', 'desk');
+add('pattern', 'Uses each letter only once', 'regex', String.raw`^(?!.*(.).*\1)`, 'straw', 'berry');
+add('pattern', 'Has two vowels next to each other (A, E, I, O, U)', 'regex', '[aeiou]{2}', 'boat', 'camp');
+add('pattern', 'Has three consonants in a row (Y counts as a consonant)', 'regex', '[^aeiou]{3}', 'street', 'beach');
+add('pattern', 'Has exactly one letter repeated twice in a row', 'code', 'one-double', 'apple', 'coffee');
+add('vowels', 'Starts with a vowel (A, E, I, O, U)', 'regex', '^[aeiou]', 'orange', 'lemon');
+add('vowels', 'Ends with a vowel (A, E, I, O, U)', 'regex', '[aeiou]$', 'banana', 'melon');
+add('vowels', 'Has more vowels than consonants (Y counts as a consonant)', 'code', 'more-vowels', 'audio', 'pumpkin');
+add('vowels', 'Only uses one kind of vowel (A, E, I, O, U)', 'regex', String.raw`^[^aeiou]*([aeiou])([^aeiou]|\1)*$`, 'banana', 'orange');
+add('hidden', 'Contains a number word from one through ten', 'regex', 'one|two|three|four|five|six|seven|eight|nine|ten', 'stone', 'chair');
 
 const categories = [
   ['Is an English weekday', 'monday tuesday wednesday thursday friday saturday sunday', 'january'],
@@ -95,12 +99,9 @@ const categories = [
   ['Names one of the seven colors of the rainbow', 'red orange yellow green blue indigo violet', 'pink'],
 ];
 for (const [label, words, outside] of categories) {
-  const members = words.split(' ');
-  add('category', label, (w) => members.includes(w), members[0], outside);
+  add('category', label, 'words', words, words.split(' ')[0], outside);
 }
 
-// Keep new rules after the original deck so saved room queues retain their rule indices.
-export const ORIGINAL_DECK_SIZE = rules.length;
 const fruit = 'apple apricot avocado banana blackberry blueberry cantaloupe cherry coconut date dragonfruit fig grape grapefruit guava jackfruit kiwi lemon lime lychee mango melon mulberry nectarine orange papaya passionfruit peach pear persimmon pineapple plum pomegranate raspberry strawberry tangerine watermelon';
 const yellowFruit = 'banana lemon pineapple mango papaya quince starfruit yellowwatermelon';
 const fastRunners = 'cheetah pronghorn ostrich greyhound grayhound horse gazelle hare antelope springbok zebra';
@@ -186,31 +187,32 @@ function plural(word) {
   return word + 's';
 }
 
+const withPlurals = (words) => [...new Set(words.split(' ').flatMap((word) => [word, plural(word)]))].join(' ');
+
 for (const [family, label, inside, outside, words] of topics) {
-  const members = new Set(words.split(' ').flatMap((word) => [word, plural(word)]));
-  add('topic:' + family, label, (word) => members.has(word), inside, outside);
+  add('topic:' + family, label, 'words', withPlurals(words), inside, outside);
 }
 
 // Dec 3: more rules, appended after everything above so saved room queues keep their indices.
 // Word rules
 for (const [part, inside] of [['oo', 'book'], ['ee', 'tree'], ['th', 'bath'], ['sh', 'shop'], ['ch', 'chair'], ['ow', 'snow']]) {
-  add('hidden', `Contains “${part}”`, (word) => word.includes(part), inside, 'tomato');
+  add('hidden', `Contains “${part}”`, 'regex', part, inside, 'tomato');
 }
 for (const [prefix, inside] of [['in', 'inside'], ['bed', 'bedroom'], ['fire', 'firework'], ['water', 'waterfall'], ['hand', 'handbag']]) {
-  add('prefix', `Starts with “${prefix}”`, (word) => word.startsWith(prefix), inside, 'tomato');
+  add('prefix', `Starts with “${prefix}”`, 'regex', `^${prefix}`, inside, 'tomato');
 }
 for (const [suffix, inside] of [['ist', 'artist'], ['ward', 'backward'], ['room', 'classroom'], ['land', 'island'], ['cake', 'pancake'], ['fly', 'butterfly'], ['house', 'lighthouse']]) {
-  add('suffix', `Ends with “${suffix}”`, (word) => word.endsWith(suffix), inside, 'tomato');
+  add('suffix', `Ends with “${suffix}”`, 'regex', `${suffix}$`, inside, 'tomato');
 }
-add('first', 'Starts with a letter from A to M', (w) => w[0] >= 'a' && w[0] <= 'm', 'mango', 'pear');
-add('first', 'Starts with a letter from N to Z', (w) => w[0] >= 'n' && w[0] <= 'z', 'zebra', 'apple');
-add('pattern', 'Has its letters in alphabetical order', (w) => [...w].every((c, i) => i === 0 || w[i - 1] <= c), 'almost', 'banana');
-add('pattern', 'Has the same letter three or more times', (w) => [...new Set(w)].some((c) => w.split(c).length > 3), 'banana', 'apple');
-add('pattern', 'Starts and ends with a consonant (Y counts as a consonant)', (w) => /^[^aeiou]/.test(w) && /[^aeiou]$/.test(w), 'carrot', 'apple');
-add('pattern', 'Starts with two consonants (Y counts as a consonant)', (w) => /^[^aeiou]{2}/.test(w), 'tree', 'tea');
-add('pattern', 'Ends with two consonants (Y counts as a consonant)', (w) => /[^aeiou]{2}$/.test(w), 'desk', 'desktop');
-add('pattern', 'Ends with a double letter', (w) => /(.)\1$/.test(w), 'grass', 'glasses');
-add('vowels', 'Starts and ends with a vowel (A, E, I, O, U)', (w) => /^[aeiou]/.test(w) && /[aeiou]$/.test(w), 'avocado', 'onion');
+add('first', 'Starts with a letter from A to M', 'regex', '^[a-m]', 'mango', 'pear');
+add('first', 'Starts with a letter from N to Z', 'regex', '^[n-z]', 'zebra', 'apple');
+add('pattern', 'Has its letters in alphabetical order', 'regex', '^a*b*c*d*e*f*g*h*i*j*k*l*m*n*o*p*q*r*s*t*u*v*w*x*y*z*$', 'almost', 'banana');
+add('pattern', 'Has the same letter three or more times', 'regex', String.raw`(.).*\1.*\1`, 'banana', 'apple');
+add('pattern', 'Starts and ends with a consonant (Y counts as a consonant)', 'regex', '^[^aeiou](.*[^aeiou])?$', 'carrot', 'apple');
+add('pattern', 'Starts with two consonants (Y counts as a consonant)', 'regex', '^[^aeiou]{2}', 'tree', 'tea');
+add('pattern', 'Ends with two consonants (Y counts as a consonant)', 'regex', '[^aeiou]{2}$', 'desk', 'desktop');
+add('pattern', 'Ends with a double letter', 'regex', String.raw`(.)\1$`, 'grass', 'glasses');
+add('vowels', 'Starts and ends with a vowel (A, E, I, O, U)', 'regex', '^[aeiou](.*[aeiou])?$', 'avocado', 'onion');
 
 // Topic rules (plurals count too)
 const moreTopics = [
@@ -255,25 +257,24 @@ const moreTopics = [
 ];
 Object.assign(irregular, { mouse: 'mice', calf: 'calves', foot: 'feet' });
 for (const [family, label, inside, outside, words] of moreTopics) {
-  const members = new Set(words.split(' ').flatMap((word) => [word, plural(word)]));
-  add('topic:' + family, label, (word) => members.has(word), inside, outside);
+  add('topic:' + family, label, 'words', withPlurals(words), inside, outside);
 }
 
 // Jan 1, 2027: more rules, appended for the same reason.
 // Word rules
 for (const [part, inside] of [['ai', 'rain'], ['ea', 'bread'], ['ck', 'duck'], ['ll', 'yellow'], ['st', 'castle'], ['art', 'party'], ['age', 'village'], ['and', 'sandwich']]) {
-  add('hidden', `Contains “${part}”`, (word) => word.includes(part), inside, 'onion');
+  add('hidden', `Contains “${part}”`, 'regex', part, inside, 'onion');
 }
 for (const [suffix, inside] of [['ake', 'snake'], ['ight', 'night'], ['ain', 'train'], ['ock', 'clock'], ['et', 'carpet']]) {
-  add('suffix', `Ends with “${suffix}”`, (word) => word.endsWith(suffix), inside, 'tomato');
+  add('suffix', `Ends with “${suffix}”`, 'regex', `${suffix}$`, inside, 'tomato');
 }
-add('vowels', 'Has at least three different vowels (A, E, I, O, U)', (w) => new Set(vowels(w)).size >= 3, 'dinosaur', 'banana');
-add('vowels', 'Has vowels and consonants taking turns all the way (Y counts as a consonant)', (w) => w.length > 1 && !/[aeiou]{2}|[^aeiou]{2}/.test(w), 'tomato', 'carrot');
-add('vowels', 'Has A and E in it', (w) => w.includes('a') && w.includes('e'), 'table', 'chair');
-add('pattern', 'Has a vowel as its second letter (A, E, I, O, U)', (w) => /^.[aeiou]/.test(w), 'lemon', 'bread');
-add('pattern', 'Starts with a letter from the word “GOAT”', (w) => 'goat'.includes(w[0]), 'tiger', 'lion');
-add('pattern', 'Has a first letter that comes later in the alphabet than its last', (w) => w[0] > w.at(-1), 'pizza', 'carrot');
-add('length', 'Has five to seven letters', (w) => w.length >= 5 && w.length <= 7, 'orange', 'pineapple');
+add('vowels', 'Has at least three different vowels (A, E, I, O, U)', 'regex', String.raw`([aeiou]).*(?!\1)([aeiou]).*(?!\1|\2)[aeiou]`, 'dinosaur', 'banana');
+add('vowels', 'Has vowels and consonants taking turns all the way (Y counts as a consonant)', 'regex', '^(?!.*([aeiou]{2}|[^aeiou]{2}))..', 'tomato', 'carrot');
+add('vowels', 'Has A and E in it', 'regex', '^(?=.*a).*e', 'table', 'chair');
+add('pattern', 'Has a vowel as its second letter (A, E, I, O, U)', 'regex', '^.[aeiou]', 'lemon', 'bread');
+add('pattern', 'Starts with a letter from the word “GOAT”', 'regex', '^[goat]', 'tiger', 'lion');
+add('pattern', 'Has a first letter that comes later in the alphabet than its last', 'code', 'first-after-last', 'pizza', 'carrot');
+add('length', 'Has five to seven letters', 'regex', '^.{5,7}$', 'orange', 'pineapple');
 
 // Topic rules (plurals count too)
 const newestTopics = [
@@ -355,22 +356,7 @@ Object.assign(irregular, {
   tooth: 'teeth', leaf: 'leaves', wolf: 'wolves', potato: 'potatoes', elf: 'elves', dwarf: 'dwarves', buffalo: 'buffaloes', volcano: 'volcanoes',
 });
 for (const [family, label, inside, outside, words] of newestTopics) {
-  const members = new Set(words.split(' ').flatMap((word) => [word, plural(word)]));
-  add('topic:' + family, label, (word) => members.has(word), inside, outside);
+  add('topic:' + family, label, 'words', withPlurals(words), inside, outside);
 }
 
-export const isTopic = (family) => family.startsWith('topic:');
-
-export const DECK = rules;
-
-export function judgeOptions(rule, random) {
-  const others = shuffled(DECK.filter((entry) => entry !== rule), random);
-  // Prefer distractors consistent with both starter examples. Testing fresh words then helps.
-  const topic = isTopic(rule.family);
-  const ranked = others.map((entry) => ({
-    entry,
-    distance: Number(!entry.check(rule.inside)) + Number(entry.check(rule.outside)),
-    differentStyle: Number(isTopic(entry.family) !== topic),
-  })).sort((a, b) => a.distance - b.distance || a.differentStyle - b.differentStyle);
-  return shuffled([rule, ...ranked.slice(0, 3).map(({ entry }) => entry)], random);
-}
+export const RULES = rules;

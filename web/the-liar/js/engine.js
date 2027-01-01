@@ -1,6 +1,4 @@
 // The Liar: game rules. Pure functions, no network or page code, so they can be tested.
-import { CATEGORIES, CATEGORY_NAMES } from './words.js';
-import { closeWords } from './pairs.js';
 
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 8;
@@ -55,33 +53,54 @@ export function shuffle(list, rnd) {
 
 export const wordKey = (category, word) => `${category}|${word}`.toLowerCase();
 
-// A word from the chosen categories (all if none chosen) that hasn't been used yet.
-// When everything has been used, it starts over rather than failing.
-export function pickWord(categories, used, rnd) {
-  const cats = (categories && categories.length ? categories : CATEGORY_NAMES).filter((c) => CATEGORIES[c]);
-  const pool = [];
-  for (const c of cats.length ? cats : CATEGORY_NAMES) for (const w of CATEGORIES[c]) pool.push({ category: c, word: w });
-  const fresh = pool.filter((p) => !used.has(wordKey(p.category, p.word)));
-  const from = fresh.length ? fresh : pool;
-  return from[Math.floor(rnd() * from.length)];
+// The words live in D1 (table liar_words) and only the server reads them. `deck` below is a list of
+// { category, word, look }: words of one category with the same `look` number are close enough to swap.
+export const CATEGORY_NAMES = [
+  'Food', 'Desi food', 'Drinks', 'Fruit & veg', 'Animals', 'Birds', 'Sea life', 'Bugs', 'Office', 'Home', 'Kitchen',
+  'Clothing', 'Sports', 'Cricket', 'Transport', 'Jobs', 'Places', 'Pakistan', 'Nature', 'Tech', 'Music', 'Tools',
+  'School', 'Fantasy', 'Space', 'Celebrations', 'Body', 'Feelings', 'Toys', 'Actions', 'Symbols', 'Landmarks',
+  'Garden', 'Street', 'Desi home',
+];
+
+// A word from `deck` that hasn't been used yet. When everything has been used, it starts over rather than failing.
+export function pickWord(deck, used, rnd) {
+  const fresh = deck.filter((p) => !used.has(wordKey(p.category, p.word)));
+  const from = fresh.length ? fresh : deck;
+  const { category, word } = from[Math.floor(rnd() * from.length)];
+  return { category, word };
 }
 
 // The words the liar chooses from at the end: the real word plus others from its category.
 // skip: a word to leave out (the decoy a liar who didn't know was given, or they'd just pick it).
-export function liarOptions(category, word, rnd, n = OPTION_COUNT, skip = '') {
-  const others = shuffle(CATEGORIES[category].filter((w) => w !== word && w !== skip), rnd).slice(0, n - 1);
-  return shuffle([word, ...others], rnd);
+export function liarOptions(deck, category, word, rnd, n = OPTION_COUNT, skip = '') {
+  const same = deck.filter((p) => p.category === category && p.word !== word && p.word !== skip).map((p) => p.word);
+  return shuffle([word, ...shuffle(same, rnd).slice(0, n - 1)], rnd);
 }
 
 // "The liar doesn't know": the liar's word instead of the real one. A close word from the same
 // group (tea → coffee) when there is one, otherwise any other word from the category.
-export function pickDecoy(category, word, rnd) {
-  const close = closeWords(category, word);
-  const pool = close.length ? close : (CATEGORIES[category] || []).filter((w) => w !== word);
-  return pool.length ? pool[Math.floor(rnd() * pool.length)] : word;
+export function pickDecoy(deck, category, word, rnd) {
+  const same = deck.filter((p) => p.category === category);
+  const look = same.find((p) => p.word === word)?.look ?? null;
+  const others = same.filter((p) => p.word !== word);
+  const close = look === null ? [] : others.filter((p) => p.look === look);
+  const pool = close.length ? close : others;
+  return pool.length ? pool[Math.floor(rnd() * pool.length)].word : word;
 }
 
-// Numbers questions live on the server (`deck`: { id, band, topic, q }, `bands`: { [band]: { min, max } }).
+// Numbers: the accepted answers per band (the scale a question's answers live on). Generous on purpose:
+// nobody's honest answer should be refused.
+export const BANDS = {
+  scale: { min: 1, max: 10 },          // "On a scale of 1 to 10…"
+  percent: { min: 0, max: 100 },       // "What percentage of…"
+  age: { min: 0, max: 120 },           // "At what age…"
+  ones: { min: 0, max: 100 },          // most answers under about 10
+  tens: { min: 0, max: 1000 },         // most answers about 10 to 200
+  hundreds: { min: 0, max: 100000 },   // most answers about 100 to 2,000
+  thousands: { min: 0, max: 10000000 }, // most answers in the thousands or more
+};
+
+// The questions live in D1 (`deck`: { id, band, topic, q }, `bands`: { [band]: { min, max } }).
 // The real question is one the room hasn't had (`used`, ids). `seen` lists what the people seated (and
 // their crew) had in other rooms, most recent first. While unseen questions are left, REPEAT_CHANCE of
 // games still bring back a seen one, picked from the least recently seen; once none are left, every

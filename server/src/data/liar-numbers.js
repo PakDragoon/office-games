@@ -1,4 +1,5 @@
-// The Liar's Numbers deck. Server-only.
+// The Liar's Numbers deck: the source of the D1 table liar_questions. After an edit run scripts/build-decks.mjs
+// (see there). The Worker never imports this file.
 //
 // A pool of questions about you and your opinions, where everyone's answer is different (one person
 // says 2, another says 40). Each question has a band (the scale its answers live on) and a topic.
@@ -10,16 +11,7 @@
 // work-safe; ends with "?". Put each in the band where most people's answers fall. Order doesn't
 // matter: questions are remembered by an id made from their wording (`questionId`).
 
-// Accepted answers per band. Generous on purpose: nobody's honest answer should be refused.
-export const BANDS = {
-  scale: { min: 1, max: 10 },          // "On a scale of 1 to 10…"
-  percent: { min: 0, max: 100 },       // "What percentage of…"
-  age: { min: 0, max: 120 },           // "At what age…"
-  ones: { min: 0, max: 100 },          // most answers under about 10
-  tens: { min: 0, max: 1000 },         // most answers about 10 to 200
-  hundreds: { min: 0, max: 100000 },   // most answers about 100 to 2,000
-  thousands: { min: 0, max: 10000000 }, // most answers in the thousands or more
-};
+// The bands and their accepted answers are `BANDS` in web/the-liar/js/engine.js.
 
 export const QUESTIONS = [];
 const add = (band, topic, ...questions) => {

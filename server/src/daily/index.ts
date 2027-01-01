@@ -30,7 +30,9 @@ export interface DailyGame<S = unknown> {
    * A fresh session for this day. `key` is secret: different from the public date, so nobody can work out tomorrow's puzzle.
    * `orderKey` is secret too but the same every day, for a daily that walks through its puzzles in a shuffled order.
    */
-  start(day: string, key: string, orderKey?: string): S;
+  start(day: string, key: string, orderKey?: string, puzzle?: string): S;
+  /** For a daily whose puzzles live in D1: read the day's. `start` gets it as `puzzle`. */
+  read?(db: D1Database, day: string, key: string): Promise<string>;
   /** What the player may see right now. */
   view(s: S, now: number): Record<string, unknown>;
   /** Apply one action ('next', 'answer', 'skip'...). Returns the new state, or an error to show. */
@@ -88,7 +90,7 @@ export async function handleDaily(request: Request, env: Env, gameId: string, ac
   if (!state) {
     const secret = env.SERVER_SECRET || 'dev-only-secret-change-me';
     const key = await hmac(secret, `daily:${game}:${day}`);
-    state = daily.start(day, key, await hmac(secret, `daily:${game}:order`));
+    state = daily.start(day, key, await hmac(secret, `daily:${game}:order`), await daily.read?.(env.DB, day, key));
   }
   let extra: Record<string, unknown> = {};
   if (action && action !== 'state') {

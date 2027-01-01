@@ -1,4 +1,6 @@
 // The Liar: words to draw, grouped by category. Every word is something you can sketch.
+// The source of the D1 table liar_words (with liar-pairs.js): after an edit run scripts/build-decks.mjs (see there).
+// The Worker never imports this file. Alzheimer's fills empty boxes from the same table.
 // The liar is shown only the category, and later picks the word from options in it,
 // so each category holds things that look a little alike.
 const LIST = {
@@ -290,4 +292,4 @@ export const CATEGORIES = Object.fromEntries(Object.entries(LIST).map(([name, te
   text.split(',').map((w) => w.trim().replace(/\s+/g, ' ')).filter(Boolean),
 ]));
 
-export const CATEGORY_NAMES = Object.keys(CATEGORIES);
+// The names, in this order, are also `CATEGORY_NAMES` in web/the-liar/js/engine.js (the lobby shows them; tested).

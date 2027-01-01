@@ -396,8 +396,8 @@ $('write-grid').addEventListener('keydown', (e) => {
 });
 $('fill-btn').addEventListener('click', () => {
   const list = writeList();
-  const extra = E.suggestions(Math.random, E.BOXES, list.filter(Boolean));
-  writeInputs().forEach((i) => { if (!E.cleanWord(i.value)) i.value = extra.shift(); });
+  const extra = E.suggestions(S.view?.ideas ?? [], Math.random, E.BOXES, list.filter(Boolean));
+  writeInputs().forEach((i) => { if (!E.cleanWord(i.value)) i.value = extra.shift() ?? ''; });
   markDuplicates();
   sendDraft(false);
 });

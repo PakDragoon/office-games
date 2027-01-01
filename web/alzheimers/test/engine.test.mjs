@@ -1,10 +1,15 @@
 // Engine tests: node test/engine.test.mjs
 import * as E from '../js/engine.js';
+import { CATEGORIES } from '../../../server/src/data/liar-words.js';
 import assert from 'node:assert/strict';
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; };
 const rnd = (() => { let a = 7; return () => ((a = (a * 16807) % 2147483647) / 2147483647); })();
+
+const WORDS = Object.values(CATEGORIES).flat();
+/** One player's spare words. */
+const ideas = () => E.dealIdeas(E.shuffle(WORDS, rnd).slice(0, E.IDEA_POOL), 1)[0];
 
 ok('settings: only the offered paces and flashes', () => {
   assert.deepEqual(E.cleanSettings(null), { pace: 5, flash: 1500 });
@@ -34,11 +39,11 @@ ok('a finished list needs 12 different things', () => {
 });
 
 ok('filling keeps what was typed (no repeats) and tops it up to 12 different drawable things', () => {
-  const out = E.fillWords(['kite', 'Kite', '', 'drum', 42], rnd);
+  const out = E.fillWords(['kite', 'Kite', '', 'drum', 42], ideas(), rnd);
   assert.equal(out.length, 12);
   assert.deepEqual(out.slice(0, 3), ['kite', 'drum', '42']);
   assert.equal(new Set(out.map(E.wordKey)).size, 12);
-  assert.equal(E.fillWords(null, rnd).length, 12);
+  assert.equal(E.fillWords(null, ideas(), rnd).length, 12);
 });
 
 ok('the timeline: a word every pace seconds, shown for the flash, then 10 s after the last', () => {
@@ -124,17 +129,30 @@ ok('standings with more players: most right, then fastest', () => {
 });
 
 ok('suggestions avoid what is already written', () => {
-  const s = E.suggestions(rnd, 30, ['pizza']);
-  assert.equal(s.length, 30);
+  const mine = ['pizza', ...ideas().slice(1)];
+  const s = E.suggestions(mine, rnd, 30, ['Pizza']);
+  assert.equal(s.length, E.IDEAS - 1);
   assert.ok(!s.includes('pizza'));
+  assert.equal(E.suggestions(mine, rnd).length, E.BOXES);
 });
 
-ok('filled and suggested words are always ones wordsProblem accepts (no 4-word Liar entries)', () => {
+ok('a full table gets enough spare words each, none twice, from any draw of IDEA_POOL words', () => {
+  // So few of The Liar's words are refused ("man of the match" is 4 words) or the same as another that the extra 50 cover them
+  const keys = WORDS.filter((w) => E.cleanWord(w) === w).map(E.wordKey);
+  assert.ok(WORDS.length - new Set(keys).size <= E.IDEA_POOL - E.MAX_PLAYERS * E.IDEAS);
+  const dealt = E.dealIdeas(['man of the match', 'Kite', 'kite', ...E.shuffle(WORDS, rnd).slice(0, E.IDEA_POOL - 3)], E.MAX_PLAYERS);
+  assert.ok(dealt.every((list) => list.length === E.IDEAS));
+  assert.equal(new Set(dealt.flat().map(E.wordKey)).size, E.MAX_PLAYERS * E.IDEAS);
+  for (const w of dealt.flat()) assert.equal(E.cleanWord(w), w, `"${w}" changes when cleaned`);
+});
+
+ok('filled and suggested words are always ones wordsProblem accepts', () => {
   for (let i = 0; i < 50; i++) {
-    assert.equal(E.wordsProblem(E.fillWords([], rnd)), '');
-    assert.equal(E.wordsProblem(E.suggestions(rnd)), '');
+    const mine = ideas();
+    assert.equal(E.wordsProblem(E.fillWords([], mine, rnd)), '');
+    assert.equal(E.wordsProblem(E.suggestions(mine, rnd)), '');
+    assert.equal(E.wordsProblem(E.fillWords(mine.slice(0, 11), mine, rnd)), '');
   }
-  for (const w of E.suggestions(rnd, 5000)) assert.equal(E.cleanWord(w), w, `"${w}" changes when cleaned`);
 });
 
 console.log(`${n} passed, 0 failed`);

@@ -103,14 +103,22 @@ class FingersRoom extends SeatRoom<Player, Room> {
   private startGame(_by: Player, samePassage: boolean): void {
     const room = this.room;
     if (room.status === 'play') return;
+    this.fetchDeck(async () => {
+      const id = samePassage && room.passage >= 0 ? room.passage
+        : E.pickPassage(await this.ctx.passageCount(), () => this.ctx.random(), new Set(room.used));
+      return { id, passage: await this.ctx.passage(id) };
+    }, ({ id, passage }) => this.countdown(id, passage));
+  }
+
+  private countdown(id: number, passage: string): void {
+    const room = this.room;
     const players = room.players.filter((p) => p.connected);
     if (players.length < 1) return;
     room.players = players;
     for (const p of room.players) p.inGame = true;
-    const used = new Set(room.used);
-    if (!samePassage || room.passage < 0) room.passage = E.pickPassage(() => this.ctx.random(), used);
-    if (!used.has(room.passage)) room.used.push(room.passage);
-    room.text = E.makeText(room.passage, room.settings);
+    room.passage = id;
+    if (!room.used.includes(id)) room.used.push(id);
+    room.text = E.makeText(passage, room.settings);
     room.runs = {};
     room.order = [];
     for (const p of room.players) room.runs[p.id] = { pos: 0, err: 0, done: false, ms: 0, place: 0 };

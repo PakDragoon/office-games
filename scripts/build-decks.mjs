@@ -1,6 +1,11 @@
 // Writes the D1 seed migrations of the games whose decks are edited as plain JS files:
 //   pecking_order  server/src/data/pecking-order-rounds.js
 //   pin_drop       server/src/data/pin-drop-world.js and pin-drop-pakistan.js
+//   the_liar       server/src/data/liar-words.js, liar-pairs.js and liar-numbers.js
+//   secret_sauce   server/src/data/secret-sauce-rules.js
+//   forehead       server/src/data/forehead/*.txt
+//   wordwich       server/src/data/wordwich-pairs.txt (itself built by scripts/build-wordwich-pairs.mjs)
+//   fast_fingers   server/src/data/fast-fingers-passages.js
 // The data files are the source; the Worker never imports them (the decks live in D1, not in the bundle).
 //
 //   node scripts/build-decks.mjs                     rewrite each deck's newest migration (only while it is not on main)
@@ -9,15 +14,22 @@
 //
 // Every migration holds the whole deck: it adds or updates each row, then sets active = 0 on rows no longer in the
 // source. The engine tests fail when a deck's newest migration doesn't match its source.
-import { readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PASSAGES } from '../server/src/data/fast-fingers-passages.js';
+import { QUESTIONS } from '../server/src/data/liar-numbers.js';
+import { DECOY_GROUPS } from '../server/src/data/liar-pairs.js';
+import { CATEGORIES } from '../server/src/data/liar-words.js';
 import { inDeck, ROUNDS, valueLabel } from '../server/src/data/pecking-order-rounds.js';
 import { PAKISTAN } from '../server/src/data/pin-drop-pakistan.js';
 import { WORLD } from '../server/src/data/pin-drop-world.js';
+import { RULES } from '../server/src/data/secret-sauce-rules.js';
 
-const MIGRATIONS = join(dirname(fileURLToPath(import.meta.url)), '../migrations');
-const sql = (v) => (typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MIGRATIONS = join(ROOT, 'migrations');
+const DATA = join(ROOT, 'server/src/data');
+const sql = (v) => (v === null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const list = (values) => values.map(sql).join(', ');
 
 /** Multi-row upserts, then retire whatever the source no longer has. */
@@ -87,7 +99,121 @@ function pinDrop() {
   ].join('\n') + '\n';
 }
 
-export const DECKS = { pecking_order: peckingOrder, pin_drop: pinDrop };
+function theLiar() {
+  const words = Object.entries(CATEGORIES).flatMap(([category, list]) => {
+    const groups = (DECOY_GROUPS[category] ?? []).map((g) => g.split(',').map((w) => w.trim()));
+    return list.map((word) => {
+      const look = groups.findIndex((g) => g.includes(word));
+      return [category, word, look < 0 ? null : look + 1];
+    });
+  });
+  return [
+    ...header('The Liar: the words and the Numbers questions', 'server/src/data/liar-words.js, liar-pairs.js and liar-numbers.js'),
+    '-- look: words of a category with the same number are close enough to swap (for a liar who doesn\'t know).',
+    '-- Question ids come from the wording; seen_items and item_votes refer to them.',
+    `CREATE TABLE IF NOT EXISTS liar_words (
+  category TEXT NOT NULL,
+  word TEXT NOT NULL,
+  look INTEGER,
+  active INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (category, word)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS liar_questions (
+  id TEXT PRIMARY KEY,
+  band TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  question TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1
+);`,
+    ...upserts('liar_words', ['category', 'word', 'look'], ['category', 'word'], words, 100),
+    ...Object.entries(CATEGORIES).map(([category, list]) =>
+      `UPDATE liar_words SET active = 0 WHERE category = ${sql(category)} AND word NOT IN (${list.map(sql).join(', ')});`),
+    `UPDATE liar_words SET active = 0 WHERE category NOT IN (${list(Object.keys(CATEGORIES))});`,
+    ...upserts('liar_questions', ['id', 'band', 'topic', 'question'], ['id'], QUESTIONS.map((x) => [x.id, x.band, x.topic, x.q]), 50),
+    `UPDATE liar_questions SET active = 0 WHERE id NOT IN (${list(QUESTIONS.map((x) => x.id))});`,
+  ].join('\n') + '\n';
+}
+
+function secretSauce() {
+  const columns = ['id', 'family', 'label', 'kind', 'value', 'inside', 'outside'];
+  return [
+    ...header('The Secret Sauce: the Bot Judge\'s rules', 'server/src/data/secret-sauce-rules.js'),
+    '-- Rooms remember rules by id, so an id never changes its rule. kind and value say how a word is checked: a regular',
+    '-- expression, a list of words, or the name of a check in web/the-secret-sauce/js/engine.js.',
+    `CREATE TABLE IF NOT EXISTS sauce_rules (
+  id INTEGER PRIMARY KEY,
+  family TEXT NOT NULL,
+  label TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('regex', 'words', 'code')),
+  value TEXT NOT NULL,
+  inside TEXT NOT NULL,
+  outside TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1
+);`,
+    ...upserts('sauce_rules', columns, ['id'], RULES.map((r) => columns.map((c) => r[c])), 40),
+    `UPDATE sauce_rules SET active = 0 WHERE id >= ${RULES.length};`,
+  ].join('\n') + '\n';
+}
+
+function forehead() {
+  const decks = ['animals', 'famous', 'food', 'jobs', 'objects'].map((deck) =>
+    [deck, readFileSync(join(DATA, 'forehead', `${deck}.txt`), 'utf8').split('\n').filter(Boolean)]);
+  const name = (card) => card.split('|')[0];
+  return [
+    ...header('Forehead: the cards', 'server/src/data/forehead/*.txt'),
+    '-- card: the name, then any other spellings a guess may use, separated by |. Rooms number the cards by position,',
+    '-- so their order is the order of the file.',
+    `CREATE TABLE IF NOT EXISTS forehead_cards (
+  deck TEXT NOT NULL,
+  name TEXT NOT NULL,
+  card TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (deck, name)
+) WITHOUT ROWID;`,
+    ...upserts('forehead_cards', ['deck', 'name', 'card', 'position'], ['deck', 'name'],
+      decks.flatMap(([deck, cards]) => cards.map((card, i) => [deck, name(card), card, i])), 100),
+    ...decks.map(([deck, cards]) => `UPDATE forehead_cards SET active = 0 WHERE deck = ${sql(deck)} AND name NOT IN (${list(cards.map(name))});`),
+  ].join('\n') + '\n';
+}
+
+function wordwich() {
+  const data = JSON.parse(readFileSync(join(DATA, 'wordwich-pairs.txt'), 'utf8'));
+  const rows = Object.entries(data).flatMap(([length, pairs]) =>
+    Object.entries(pairs).map(([pair, words]) => [Number(length), pair, words.join(' ')]));
+  return [
+    ...header('Wordwich: the letter pairs', 'server/src/data/wordwich-pairs.txt'),
+    '-- examples: familiar words of at least min_length letters that start and end with the pair.',
+    `CREATE TABLE IF NOT EXISTS wordwich_pairs (
+  min_length INTEGER NOT NULL,
+  pair TEXT NOT NULL,
+  examples TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (min_length, pair)
+) WITHOUT ROWID;`,
+    ...upserts('wordwich_pairs', ['min_length', 'pair', 'examples'], ['min_length', 'pair'], rows, 100),
+    ...Object.entries(data).map(([length, pairs]) =>
+      `UPDATE wordwich_pairs SET active = 0 WHERE min_length = ${Number(length)} AND pair NOT IN (${list(Object.keys(pairs))});`),
+  ].join('\n') + '\n';
+}
+
+function fastFingers() {
+  return [
+    ...header('Fast Fingers: the paragraphs', 'server/src/data/fast-fingers-passages.js'),
+    '-- Rooms and the daily know a paragraph by its id (its place in the source, from 0): none is ever taken out.',
+    `CREATE TABLE IF NOT EXISTS typing_passages (
+  id INTEGER PRIMARY KEY,
+  text TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1
+);`,
+    ...upserts('typing_passages', ['id', 'text'], ['id'], PASSAGES.map((text, id) => [id, text]), 20),
+  ].join('\n') + '\n';
+}
+
+export const DECKS = {
+  pecking_order: peckingOrder, pin_drop: pinDrop,
+  the_liar: theLiar, secret_sauce: secretSauce, forehead, wordwich, fast_fingers: fastFingers,
+};
 
 const files = () => readdirSync(MIGRATIONS).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
 

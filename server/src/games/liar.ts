@@ -3,7 +3,7 @@
 import * as E from '../../../web/the-liar/js/engine.js';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { BANDS, QUESTIONS } from '../data/liar-numbers.js';
+import type { LiarQuestion, LiarWord } from '../db/decks';
 import { crewKey } from '../db/stats';
 import { SEEN_LIMIT } from '../db/items';
 
@@ -64,6 +64,8 @@ interface Room extends BaseRoom<Player> {
   started: Record<string, boolean>;
   votes: Record<string, string>;
   options: string[];
+  /** The words a caught liar will choose from, picked with the word. Never sent before then. */
+  choices?: string[];
   accused: string | null;
   guess: string | null;
   result: string | null;
@@ -86,7 +88,7 @@ function cleanSettings(raw: unknown): Settings {
     // Rooms saved before the setting existed: the liar knows
     liarKnows: r.liarKnows !== false,
     noRepeats: r.noRepeats === true,
-    categories: Array.isArray(r.categories) ? r.categories.filter((c): c is string => typeof c === 'string').slice(0, 40) : [],
+    categories: Array.isArray(r.categories) ? r.categories.filter((c): c is string => E.CATEGORY_NAMES.includes(c)).slice(0, 40) : [],
   };
 }
 
@@ -131,8 +133,6 @@ class LiarRoom extends SeatRoom<Player, Room> {
   protected readonly gameId = GAME;
   protected readonly maxPlayers = E.MAX_PLAYERS;
   private rnd = () => this.ctx.random();
-  // "No repeat questions": a start is waiting for everyone's history
-  private starting = false;
 
   protected newSeat(base: Seat): Player {
     return { ...base, ready: false, voteNow: false, score: 0 };
@@ -288,30 +288,26 @@ class LiarRoom extends SeatRoom<Player, Room> {
 
   private startGame(msg: Msg): void {
     const room = this.room;
-    if (this.starting || !this.enoughPlayers()) return;
+    if (!this.enoughPlayers()) return;
     if (typeof msg.crew === 'string') {
       const typed = msg.crew.replace(/\s+/g, ' ').trim();
       if (typed !== (room.crew ? room.crew.name : '')) this.setCrew(typed);
     }
     if (msg.settings) room.settings = cleanSettings(msg.settings);
-    if (!numbersGame(room.settings) || !room.settings.noRepeats) return this.deal();
-    // "No repeat questions" is a promise, so read everyone's history before dealing
-    const { game, status } = room;
-    this.starting = true;
-    this.ctx.later(async () => {
-      try {
-        await this.loadEveryone();
-      } catch (err) {
-        console.error('the-liar: loading question history failed', err);   // deal from what the room remembers
-      } finally {
-        this.starting = false;
-      }
-      if (room.game === game && room.status === status && this.enoughPlayers()) this.deal();
-    });
+    if (timeGame(room.settings)) return this.deal({});
+    if (!numbersGame(room.settings)) return this.fetchDeck(() => this.ctx.liarWords(room.settings.categories), (words) => this.deal({ words }));
+    this.fetchDeck(async () => {
+      // "No repeat questions" is a promise, so read everyone's history before dealing
+      const history = room.settings.noRepeats
+        ? this.loadEveryone().catch((err) => console.error('the-liar: loading question history failed', err)) : null;   // deal from what the room remembers
+      const [questions] = await Promise.all([this.ctx.liarQuestions(), history]);
+      return questions;
+    }, (questions) => this.deal({ questions }));
   }
 
-  private deal(): void {
+  private deal({ words = [], questions = [] }: { words?: LiarWord[]; questions?: LiarQuestion[] }): void {
     const room = this.room;
+    if (!this.enoughPlayers()) return;
     this.clearTimers();
     room.players = room.players.filter((p) => p.connected);
     for (const p of room.players) Object.assign(p, { inGame: true, ready: false, voteNow: false });
@@ -327,9 +323,9 @@ class LiarRoom extends SeatRoom<Player, Room> {
       for (const k of Object.keys(room.seen)) if (!keys.includes(k)) delete room.seen[k];
       const had = (p: Player) => room.seen[personKey(p)] ?? [];
       const { used, pair, repeat } = room.settings.noRepeats
-        ? E.pickUnseenPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd,
+        ? E.pickUnseenPair(questions, E.BANDS, room.usedQuestions, this.rnd,
           room.players.filter((p) => p.id !== room.liar).map(had), room.players.filter((p) => p.id === room.liar).flatMap(had))
-        : { ...E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, latestFirst(keys.map((k) => room.seen[k] ?? []))), repeat: false };
+        : { ...E.pickNumberPair(questions, E.BANDS, room.usedQuestions, this.rnd, latestFirst(keys.map((k) => room.seen[k] ?? []))), repeat: false };
       // Said to everyone alike, so it gives nobody away
       if (repeat) this.tellAll({ t: 'toast', text: 'This group has run out of new questions, so the oldest ones are coming back.' });
       room.usedQuestions = used;
@@ -344,9 +340,12 @@ class LiarRoom extends SeatRoom<Player, Room> {
       Object.assign(room, { word: '', decoy: '', category: 'Time', time });
     } else {
       const used = new Set(room.used);
-      const pick = E.pickWord(room.settings.categories, used, this.rnd);
-      const decoy = liarKnows(room.settings) ? '' : E.pickDecoy(pick.category, pick.word, this.rnd);
-      Object.assign(room, { word: pick.word, decoy, category: pick.category, time: null });
+      const pick = E.pickWord(words, used, this.rnd);
+      const decoy = liarKnows(room.settings) ? '' : E.pickDecoy(words, pick.category, pick.word, this.rnd);
+      Object.assign(room, {
+        word: pick.word, decoy, category: pick.category, time: null,
+        choices: E.liarOptions(words, pick.category, pick.word, this.rnd, E.OPTION_COUNT, decoy),
+      });
       used.add(E.wordKey(pick.category, pick.word));
       room.used = [...used].slice(-700);
     }
@@ -735,7 +734,7 @@ class LiarRoom extends SeatRoom<Player, Room> {
     room.accused = E.tally(room.votes).accused;
     if (room.accused && room.accused === room.liar && !room.time && !room.numbers) {
       room.status = 'guess';
-      room.options = E.liarOptions(room.category, room.word, this.rnd, E.OPTION_COUNT, room.decoy);
+      room.options = room.choices ?? [room.word];
       room.deadline = this.ctx.now() + E.TIMES.guessMs;
       this.phaseIn(E.TIMES.guessMs);
       this.broadcast();
@@ -871,6 +870,12 @@ export const liar: GameModule = {
       turnStart: 0, deadline: 0, strokeSid: null, turnStrokes: 0, strokes: [], clues: [], time: null, stops: {}, started: {}, numbers: null,
       votes: {}, options: [], accused: null, guess: null, result: null, delta: {}, replayId: null, chat: [],
     });
+  },
+  // A game dealt before the liar's choices were picked along with the word
+  async upgrade(ctx, snap) {
+    const room = snap as Room;
+    if (!room.word || room.choices) return;
+    room.choices = E.liarOptions(await ctx.liarWords([room.category]), room.category, room.word, () => ctx.random(), E.OPTION_COUNT, room.decoy);
   },
   restore(ctx, snap) {
     const room = snap as Room;

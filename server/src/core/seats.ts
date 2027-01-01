@@ -206,7 +206,7 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
         return;
       }
       if (this.botSupport && this.botMessage(p, msg)) return;
-      if (this.hostMessage(p, msg)) return;
+      if (!this.fetching && this.hostMessage(p, msg)) return;
     }
     this.playerMessage(p, msg);
   }
@@ -225,6 +225,33 @@ export abstract class SeatRoom<P extends Seat, R extends BaseRoom<P>> implements
   /** A room with only computer players left has nobody in it: it is cleaned up like an empty one. */
   occupied(): boolean {
     return this.room.players.some((p) => p.connected && !p.bot);
+  }
+
+  /* ---------- Decks ---------- */
+
+  /** A deck is on its way from D1. Not saved: after a restart the host simply taps Start again. */
+  private fetching = false;
+
+  /**
+   * Read what a game needs from D1, then start it. Until then the host's messages are ignored (a second Start, new
+   * settings), but people may still come and go: `start` must look at who is here again.
+   */
+  protected fetchDeck<T>(read: () => Promise<T>, start: (deck: T) => void): void {
+    if (this.fetching) return;
+    this.fetching = true;
+    this.ctx.later(async () => {
+      let deck: T;
+      try {
+        deck = await read();
+      } catch (err) {
+        console.error(`${this.gameId}: loading the deck failed`, err);
+        this.toHost({ t: 'toast', text: 'Couldn’t start the game. Try again in a moment.' });
+        return;
+      } finally {
+        this.fetching = false;
+      }
+      start(deck);
+    });
   }
 
   /* ---------- Computer players ---------- */

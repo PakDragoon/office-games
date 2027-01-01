@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { room, type Msg } from './helpers';
 
 const stub = (code: string) => env.ROOMS.get(env.ROOMS.idFromName(`the-liar:${code}`));
-type Inside = { game: { room: { liar: string; word: string; decoy: string; order: string[]; turn: number; turnStart: number; time: { target: number; decoy?: number } | null } } };
+type Inside = { game: { room: { liar: string; word: string; decoy: string; choices: string[]; order: string[]; turn: number; turnStart: number; time: { target: number; decoy?: number } | null } } };
 const inside = <T>(code: string, fn: (r: Inside['game']['room']) => T) =>
   runInDurableObject(stub(code), (i) => fn((i as unknown as Inside).game.room));
 
@@ -12,7 +12,11 @@ describe('the liar: the liar doesn\'t know', () => {
     const { clients, ids, code } = await room('the-liar', ['Ann', 'Bob', 'Cat', 'Dan']);
     clients[0].send({ t: 'begin', settings: { play: 'words', liarKnows: false } });
     const secrets = await Promise.all(clients.map((c) => c.next((m) => m.t === 'secret')));
-    const { liar, word, decoy } = await inside(code, (r) => ({ liar: r.liar, word: r.word, decoy: r.decoy }));
+    const { liar, word, decoy, choices } = await inside(code, (r) => ({ liar: r.liar, word: r.word, decoy: r.decoy, choices: r.choices }));
+    // What a caught liar will choose from: the real word, never their own
+    expect(choices).toHaveLength(12);
+    expect(choices).toContain(word);
+    expect(choices).not.toContain(decoy);
     expect(decoy).toBeTruthy();
     expect(decoy).not.toBe(word);
     // Nobody is told they're the liar, and every card has the same fields
@@ -39,7 +43,7 @@ describe('the liar: the liar doesn\'t know', () => {
     // Make it the liar's turn now, with the hand-off over. A fixed word and decoy: a random decoy can be
     // three words long, and then sending it as a clue is refused for its length before it gives anything away.
     const { liar, word, decoy } = await inside(code, (r) => {
-      Object.assign(r, { category: 'Drinks', word: 'chai', decoy: 'karak chai' });
+      Object.assign(r, { category: 'Drinks', word: 'chai', decoy: 'karak chai', choices: ['lassi', 'chai', 'coffee'] });
       r.order = [r.liar, ...r.order.filter((x) => x !== r.liar)];
       r.turn = 0;
       r.turnStart = 0;

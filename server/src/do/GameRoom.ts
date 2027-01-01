@@ -6,7 +6,7 @@ import { GAMES } from '../games';
 import { newGuest, verifyFirebase, verifyGuest } from '../auth';
 import { crewInfo, recordGame } from '../db/stats';
 import { markSeen, seenItems, voteItem } from '../db/items';
-import { peckingCategories, peckingPool, pinPlaces } from '../db/decks';
+import * as decks from '../db/decks';
 import { schoolPool, schoolQuestions } from '../db/school';
 import { bookJudge, bookStories, bookUnlimited, passOk, returnJudge } from '../db/judge';
 import { judgeArt } from '../core/judge';
@@ -67,7 +67,7 @@ export class GameRoom extends DurableObject<Env> {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     ctx.blockConcurrencyWhile(async () => {
       const saved = await ctx.storage.get<Saved>('room');
-      if (saved) this.load(saved);
+      if (saved) await this.load(saved);
     });
   }
 
@@ -348,9 +348,17 @@ export class GameRoom extends DurableObject<Env> {
       roastStory: (crime, suspects, statements) => roastStory(self.env, crime, suspects, statements),
       bookStories: (host, units) => bookStories(self.env.DB, host, units),
       saveRound: (round) => saveRound(self.env.DB, round),
-      peckingPool: (deck) => peckingPool(self.env.DB, deck),
-      peckingCategories: (ids) => peckingCategories(self.env.DB, ids),
-      pinPlaces: (map) => pinPlaces(self.env.DB, map),
+      peckingPool: (deck) => decks.peckingPool(self.env.DB, deck),
+      peckingCategories: (ids) => decks.peckingCategories(self.env.DB, ids),
+      pinPlaces: (map) => decks.pinPlaces(self.env.DB, map),
+      liarWords: (categories) => decks.liarWords(self.env.DB, categories),
+      liarQuestions: () => decks.liarQuestions(self.env.DB),
+      drawableWords: (count) => decks.drawableWords(self.env.DB, count),
+      sauceRules: () => decks.sauceRules(self.env.DB),
+      foreheadCards: (deck) => decks.foreheadCards(self.env.DB, deck),
+      wordwichPairs: (minLength) => decks.wordwichPairs(self.env.DB, minLength),
+      passageCount: () => decks.passageCount(self.env.DB),
+      passage: (id) => decks.passage(self.env.DB, id),
       schoolPool: (subjects) => schoolPool(self.env.DB, subjects),
       schoolQuestions: (ids) => schoolQuestions(self.env.DB, ids),
       track(event, data = {}) {
@@ -386,7 +394,7 @@ export class GameRoom extends DurableObject<Env> {
     };
   }
 
-  private load(saved: Saved): void {
+  private async load(saved: Saved): Promise<void> {
     const module = GAMES[saved.gameId];
     if (!module) return;
     Object.assign(this, {
@@ -398,7 +406,9 @@ export class GameRoom extends DurableObject<Env> {
       timers: saved.timers || {},
       rng: new Rng(saved.rng),
     });
-    this.game = module.restore(this.roomCtx(), saved.snap);
+    const ctx = this.roomCtx();
+    await module.upgrade?.(ctx, saved.snap);
+    this.game = module.restore(ctx, saved.snap);
   }
 
   /** Save the snapshot if anything changed, keep the alarm on the earliest timer, plan the room's cleanup. */
