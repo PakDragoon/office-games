@@ -21,6 +21,8 @@ interface Settings {
   timeTurns: 'all' | 'turns';
   // false: the liar gets a normal-looking card with their decoy
   liarKnows: boolean;
+  // Numbers: nobody is dealt a question they've had before (false: mostly new ones, see E.REPEAT_CHANCE)
+  noRepeats: boolean;
   categories: string[];
 }
 
@@ -83,6 +85,7 @@ function cleanSettings(raw: unknown): Settings {
     timeTurns: pick(r.timeTurns, E.TIME_TURNS as readonly ('all' | 'turns')[], 'all'),
     // Rooms saved before the setting existed: the liar knows
     liarKnows: r.liarKnows !== false,
+    noRepeats: r.noRepeats === true,
     categories: Array.isArray(r.categories) ? r.categories.filter((c): c is string => typeof c === 'string').slice(0, 40) : [],
   };
 }
@@ -128,6 +131,8 @@ class LiarRoom extends SeatRoom<Player, Room> {
   protected readonly gameId = GAME;
   protected readonly maxPlayers = E.MAX_PLAYERS;
   private rnd = () => this.ctx.random();
+  // "No repeat questions": a start is waiting for everyone's history
+  private starting = false;
 
   protected newSeat(base: Seat): Player {
     return { ...base, ready: false, voteNow: false, score: 0 };
@@ -275,30 +280,58 @@ class LiarRoom extends SeatRoom<Player, Room> {
     this.ctx.setTimer('phase', this.ctx.now() + ms + 300);
   }
 
+  private enoughPlayers(): boolean {
+    if (this.room.players.filter((p) => p.connected).length >= E.MIN_PLAYERS) return true;
+    this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
+    return false;
+  }
+
   private startGame(msg: Msg): void {
     const room = this.room;
-    const players = room.players.filter((p) => p.connected);
-    if (players.length < E.MIN_PLAYERS) {
-      this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
-      return;
-    }
+    if (this.starting || !this.enoughPlayers()) return;
     if (typeof msg.crew === 'string') {
       const typed = msg.crew.replace(/\s+/g, ' ').trim();
       if (typed !== (room.crew ? room.crew.name : '')) this.setCrew(typed);
     }
-    this.clearTimers();
     if (msg.settings) room.settings = cleanSettings(msg.settings);
-    room.players = players;
+    if (!numbersGame(room.settings) || !room.settings.noRepeats) return this.deal();
+    // "No repeat questions" is a promise, so read everyone's history before dealing
+    const { game, status } = room;
+    this.starting = true;
+    this.ctx.later(async () => {
+      try {
+        await this.loadEveryone();
+      } catch (err) {
+        console.error('the-liar: loading question history failed', err);   // deal from what the room remembers
+      } finally {
+        this.starting = false;
+      }
+      if (room.game === game && room.status === status && this.enoughPlayers()) this.deal();
+    });
+  }
+
+  private deal(): void {
+    const room = this.room;
+    this.clearTimers();
+    room.players = room.players.filter((p) => p.connected);
     for (const p of room.players) Object.assign(p, { inGame: true, ready: false, voteNow: false });
     const ids = room.players.map((p) => p.id);
     room.liar = E.pickLiar(ids, room.lastLiar, this.rnd);
     room.lastLiar = room.liar;
     room.numbers = null;
     if (numbersGame(room.settings)) {
-      // Mostly questions nobody here (or in the crew) had in other rooms; then remember this game's two for them
+      // By default mostly questions nobody here (or in the crew) had in other rooms. With "No repeat questions",
+      // only what each person had counts. Either way, both of this game's questions are remembered for everyone:
+      // the real one is shown with the answers and the liar's with the result.
       const keys = [...room.players.map(personKey), crewSeenKey(room.crew)].filter(Boolean);
       for (const k of Object.keys(room.seen)) if (!keys.includes(k)) delete room.seen[k];
-      const { used, pair } = E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, latestFirst(keys.map((k) => room.seen[k] ?? [])));
+      const had = (p: Player) => room.seen[personKey(p)] ?? [];
+      const { used, pair, repeat } = room.settings.noRepeats
+        ? E.pickUnseenPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd,
+          room.players.filter((p) => p.id !== room.liar).map(had), room.players.filter((p) => p.id === room.liar).flatMap(had))
+        : { ...E.pickNumberPair(QUESTIONS, BANDS, room.usedQuestions, this.rnd, latestFirst(keys.map((k) => room.seen[k] ?? []))), repeat: false };
+      // Said to everyone alike, so it gives nobody away
+      if (repeat) this.tellAll({ t: 'toast', text: 'This group has run out of new questions, so the oldest ones are coming back.' });
       room.usedQuestions = used;
       room.numbers = { pair, answers: {}, votes: {} };
       const dealt = pair.ids ?? [];
@@ -537,6 +570,20 @@ class LiarRoom extends SeatRoom<Player, Room> {
   protected setCrew(rawName: unknown): void {
     super.setCrew(rawName);
     this.loadHistory(crewSeenKey(this.room.crew));
+  }
+
+  // Everyone seated, including anyone who sits down or signs in while this is loading
+  private async loadEveryone(): Promise<void> {
+    const loaded = new Set<string>();
+    for (;;) {
+      const keys = this.room.players.map(personKey).filter((k) => k && !loaded.has(k));
+      if (!keys.length) return;
+      const found = await this.ctx.seenItems(NUMBERS_ITEMS, keys);
+      for (const k of keys) {
+        loaded.add(k);
+        this.room.seen[k] = [...new Set([...(this.room.seen[k] ?? []), ...(found[k] ?? [])])].slice(0, SEEN_LIMIT);
+      }
+    }
   }
 
   private loadHistory(key: string): void {

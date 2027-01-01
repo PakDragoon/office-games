@@ -85,6 +85,46 @@ for (let i = 0; i < 200; i++) {
   assert.ok(allSeen.indexOf(pair.ids[0]) >= allSeen.length - 15, 'Oldest seen first');
   assert.ok(!roomHad.includes(pair.ids[0]), 'Not one this room had');
 }
+
+// "No repeat questions": per person, for the card they get
+const deckIds = QUESTIONS.map((x) => x.id);
+const byId = new Map(QUESTIONS.map((x) => [x.id, x]));
+const checkPair = ({ ids: [a, b] }) => {
+  assert.equal(byId.get(a).band, byId.get(b).band);
+  assert.notEqual(byId.get(a).topic, byId.get(b).topic);
+};
+{
+  // Four people with different histories play on, the liar rotating: nobody is dealt one they've had
+  const had = [deckIds.slice(0, 500), deckIds.slice(300, 700), [], deckIds.slice(600, 800)].map((l) => [...l]);
+  let used = [];
+  let clean = 0;
+  for (let g = 0; g < 600; g++) {
+    const liar = g % 4;
+    const r = E.pickUnseenPair(QUESTIONS, BANDS, used, numbersRnd, had.filter((_, i) => i !== liar), had[liar]);
+    checkPair(r.pair);
+    const broke = had.some((h, i) => h.includes(r.pair.ids[i === liar ? 1 : 0]));
+    assert.equal(r.repeat, broke, '`repeat` says exactly when somebody gets an old one');
+    if (broke) break;
+    clean++;
+    used = r.used;
+    for (const h of had) h.unshift(...r.pair.ids);
+  }
+  assert.ok(clean >= 75, `Only ${clean} games before a repeat`);
+}
+for (let i = 0; i < 50; i++) {
+  // The team has had everything but ten: one of those is dealt. They are all the liar has had, and that's fine.
+  const left = deckIds.slice(0, 10);
+  const r = E.pickUnseenPair(QUESTIONS, BANDS, [], numbersRnd, [deckIds.slice(10), []], left);
+  assert.ok(left.includes(r.pair.ids[0]) && !left.includes(r.pair.ids[1]) && !r.repeat);
+  checkPair(r.pair);
+  // Everyone has had everything: the least recently seen come back
+  const all = E.pickUnseenPair(QUESTIONS, BANDS, [], numbersRnd, [deckIds, deckIds], deckIds);
+  assert.ok(all.repeat && deckIds.indexOf(all.pair.ids[0]) >= deckIds.length - 10);
+  checkPair(all.pair);
+  // No question is new to the whole team: the one fewest of them have had
+  const split = E.pickUnseenPair(QUESTIONS, BANDS, [], numbersRnd, [deckIds.slice(0, 600), deckIds.slice(400)], []);
+  assert.ok(split.repeat && !deckIds.slice(400, 600).includes(split.pair.ids[0]));
+}
 assert.equal(E.outcome({ liar: 'a', accused: 'a', guess: 'word', word: 'word', canSteal: false }), 'caught');
 assert.equal(E.outcome({ liar: 'a', accused: null, guess: null, word: '', canSteal: false }), 'escaped');
 assert.deepEqual(E.points({ result: 'caught', liar: 'a', votes: { b: 'a', c: 'b' }, players: ['a', 'b', 'c'] }), { a: 0, b: 3, c: 2 });

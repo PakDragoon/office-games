@@ -115,6 +115,41 @@ export function pickNumberPair(deck, bands, used, rnd, seen = [], repeatChance =
   };
 }
 
+// "No repeat questions": judged per person, for the card they get. `team` holds one history per team-mate
+// and `liar` is the liar's (ids, most recent first). The real question is one nobody on the team has had
+// and the liar's is one the liar hasn't had; questions new to the whole table come first. When that can't
+// be done the question fewest of them have had comes back, the least recently seen first (`repeat`: true).
+export function pickUnseenPair(deck, bands, used, rnd, team, liar) {
+  const teamSeen = team.map((ids) => new Map(ids.map((id, i) => [id, i])));
+  const liarSeen = new Map(liar.map((id, i) => [id, i]));
+  const any = (list) => list[Math.floor(rnd() * list.length)];
+  const firstOf = (...tiers) => tiers.find((t) => t.length) || [];
+  const oldest = (list, recency) => list.map((x) => [recency(x), x]).sort((a, b) => b[0] - a[0]).slice(0, OLDEST_FEW).map(([, x]) => x);
+
+  const topics = {};   // band -> topics that still have a question the liar hasn't had
+  for (const x of deck) if (!liarSeen.has(x.id)) (topics[x.band] ??= new Set()).add(x.topic);
+  const liarCan = (x) => { const t = topics[x.band]; return Boolean(t) && t.size > (t.has(x.topic) ? 1 : 0); };
+
+  const count = new Map(deck.map((x) => [x.id, teamSeen.filter((m) => m.has(x.id)).length]));
+  const fewest = Math.min(...count.values());
+  const best = deck.filter((x) => count.get(x.id) === fewest);
+  const fair = firstOf(best.filter(liarCan), best);
+  const real = any(fewest
+    ? oldest(fair, (x) => Math.min(...teamSeen.map((m) => m.get(x.id) ?? Infinity)))
+    : firstOf(fair.filter((x) => !liarSeen.has(x.id)), fair));
+
+  const others = deck.filter((x) => x.band === real.band && x.topic !== real.topic);
+  if (!others.length) throw new Error(`Numbers band ${real.band} needs a second topic`);
+  const fresh = others.filter((x) => !liarSeen.has(x.id));
+  const decoy = any(firstOf(fresh.filter((x) => !count.get(x.id)), fresh, oldest(others, (x) => liarSeen.get(x.id))));
+  const { min, max } = bands[real.band];
+  return {
+    used: [...new Set([...(used || []), real.id, decoy.id])],
+    pair: { q: real.q, decoy: decoy.q, unit: '', min, max, tag: real.topic, ids: [real.id, decoy.id] },
+    repeat: fewest > 0 || !fresh.length,
+  };
+}
+
 // Both cards share the same bounds, so validation cannot identify the decoy.
 export function cleanNumberAnswer(raw, { min, max }) {
   return typeof raw === 'number' && Number.isFinite(raw) && raw >= min && raw <= max ? raw : null;
