@@ -15,6 +15,7 @@ import { liar } from './liar';
 import { lowball } from './lowball';
 import { ludo } from './ludo';
 import { melonburst } from './melonburst';
+import { badAlibi } from './bad-alibi';
 import { peckingOrder } from './pecking-order';
 import { pinDrop } from './pin-drop';
 import { rotten } from './rotten';
@@ -44,6 +45,7 @@ export const GAMES: Record<string, GameModule> = {
   'guess-that-brainrot': brainrot,
   'spoiler-stripes': spoilerStripes,
   'leonardo-da-cringey': daCringey,
+  'bad-alibi': badAlibi,
   'wordwich': wordwich,
   'back-to-school': backToSchool,
 };

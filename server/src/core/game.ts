@@ -3,6 +3,7 @@
 
 import type { PeckingCategory, PinPlace } from '../db/decks';
 import type { Opinion, Verdict } from './judge';
+import type { Hearing, Ruling, Statement } from './story-judge';
 import type { SavedRound } from '../db/rounds';
 import type { Stroke } from './png';
 
@@ -134,6 +135,14 @@ export interface RoomCtx {
   returnJudge(units: number, host: string | null, bookedAt: number): Promise<void>;
   /** Leonardo Da Cringey: keep a judged round for tuning the judge (30 days, no names). */
   saveRound(round: SavedRound): Promise<void>;
+  /** Bad Alibi: every case in play, and the questions that fit any case. */
+  alibiCases(): Promise<{ cases: AlibiCase[]; questions: string[] }>;
+  /** Bad Alibi: do two answers tell the same story? Throws when the AI can't answer. */
+  judgeStory(h: Hearing): Promise<Ruling>;
+  /** Bad Alibi: the judge's closing line for a round. Throws when the AI can't answer. */
+  roastStory(crime: string, suspects: [string, string], statements: Statement[]): Promise<string>;
+  /** Book the AI for a game; false when the host or the site has had enough today. Return the rest with returnJudge. */
+  bookStories(host: string, units: number): Promise<boolean>;
   /** Pecking Order: id and prompt of every category in a deck ('mix', 'pk' or 'world'). */
   peckingPool(deck: string): Promise<Array<{ id: string; prompt: string }>>;
   /** Pecking Order: these categories in full, in this order (values included: keep them on the server). */
@@ -183,6 +192,9 @@ export interface GameModule {
 export interface TrustRound {
   rule: string; title: string; hint: string; heli: number; car: number; van: number;
 }
+
+/** evidence and questions are lists. */
+export interface AlibiCase { id: string; crime: string; evidence: string[]; questions: string[] }
 
 export interface StripeFilm { id: number; title: string; year: number; source: string; easy: number; rivals: string }
 

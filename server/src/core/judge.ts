@@ -15,6 +15,8 @@ const MODELS = {
   second: '@cf/mistralai/mistral-small-3.1-24b-instruct',
 } as const;
 const TIMEOUT_MS = 18000;
+/** Also rules on stories in Bad Alibi (core/story-judge.ts). */
+export const TEXT_MODEL = MODELS.savage;
 /** Saved with every round. Raise it when the questions or the marks change, so old and new answers aren't mixed up. */
 export const JUDGE_VERSION = 2;
 
@@ -58,7 +60,7 @@ export const STRICT_STYLES = [
 ];
 /** Jokes at the expense of people who aren't in the room. The prompt forbids them; this catches the rest. */
 const SPEECHLESS = 'Words fail me. So did the drawing.';
-const UNKIND = /\b(tremors?|retard\w*|cripple\w*|disab\w*|handicap\w*|autis\w*|spastic\w*|epilep\w*|seizures?|schizo\w*|suicid\w*)\b/i;
+export const UNKIND = /\b(tremors?|retard\w*|cripple\w*|disab\w*|handicap\w*|autis\w*|spastic\w*|epilep\w*|seizures?|schizo\w*|suicid\w*)\b/i;
 
 const mark = (v: unknown): number => {
   const n = Number(v);
@@ -66,10 +68,26 @@ const mark = (v: unknown): number => {
   return Math.max(0, Math.min(100, Math.round(n)));
 };
 
+/** What a model said, from either shape of reply. */
+export function replyOf(raw: unknown): unknown {
+  const r = raw as { choices?: Array<{ message?: { content?: unknown } }>; response?: unknown };
+  return r?.choices?.[0]?.message?.content ?? r?.response;
+}
+
+/** Wait for an answer, but not for ever. */
+export async function inTime<T>(answer: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const late = new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error('judge timed out')), ms); });
+  try {
+    return await Promise.race([answer, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Read the model's answer. Throws when there is no usable verdict in it. */
 export function readVerdict(raw: unknown): Verdict {
-  const r = raw as { choices?: Array<{ message?: { content?: unknown } }>; response?: unknown };
-  const said = r?.choices?.[0]?.message?.content ?? r?.response;
+  const said = replyOf(raw);
   let v = said as Record<string, unknown>;
   if (typeof said === 'string') {
     // Gemma sometimes writes 08, which JSON doesn't allow
@@ -107,13 +125,7 @@ export async function judgeArt(env: Env, opinion: Opinion, word: string, strokes
         ] },
       ],
     });
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const late = new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error('judge timed out')), TIMEOUT_MS); });
-    try {
-      return readVerdict(await Promise.race([answer, late]));
-    } finally {
-      clearTimeout(timer);
-    }
+    return readVerdict(await inTime(answer, TIMEOUT_MS));
   };
   try {
     const verdict = await ask();

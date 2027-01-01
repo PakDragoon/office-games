@@ -1,0 +1,12 @@
+/* A goat behind a mugshot board. Shared by the game's home page and its card on the games page. */
+.ba-logo {display:inline-grid;justify-items:center;width:max-content;line-height:1;font-weight:800;letter-spacing:-.02em}
+.ba-logo .ba-goat {width:1.75em;height:1.4em;margin-bottom:-.3em}
+.ba-logo strong {position:relative;padding:.14em .3em .2em;border:.045em solid #8b969e;border-radius:.09em;background:repeating-linear-gradient(#15191d 0 .09em,#1f252a .09em .12em);color:#fff;font-weight:inherit;box-shadow:0 .07em 0 #0003}
+.ba-logo strong::before,.ba-logo strong::after {content:"";position:absolute;top:-.12em;width:.34em;height:.25em;border-radius:.1em .1em .05em .05em;background:#3c3530;border:.035em solid #1b2026}
+.ba-logo strong::before {left:.28em}
+.ba-logo strong::after {right:.28em}
+.art.ba-cover {background:repeating-linear-gradient(#d3dde2 0 20px,#b3c1c9 20px 22px);font-size:50px}
+@media(prefers-reduced-motion:no-preference){
+  .goat-eyes {animation:ba-shifty 5s steps(1) infinite}
+  @keyframes ba-shifty {0%,55%,100%{transform:none}60%{transform:translateX(-9px)}72%{transform:none}78%{transform:translateX(-9px)}}
+}

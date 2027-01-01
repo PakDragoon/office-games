@@ -10,6 +10,12 @@ export const DRAWING_UNITS = 8;
 export const CHALLENGE_UNITS = 35;
 export const GAMES_A_DAY = 1;
 const SITE = 'site';
+/** Bad Alibi: about 7 units a question or roast (700 tokens in, 60 out, at Cloudflare's prices of Dec 31 2026). */
+export const STORY_UNITS = 8;
+/** Games a day per host in which the AI rules. After that the detectives do. */
+export const STORY_GAMES_A_DAY = 10;
+/** Its games are counted apart from Leonardo's. The day still comes first, so pruning works, and the id stays whole, so "Delete my data" does. */
+const STORIES = '+stories';
 
 const day = (now: number) => new Date(now).toISOString().slice(0, 10);
 const hour = (now: number) => new Date(now).toISOString().slice(0, 13);
@@ -39,6 +45,15 @@ export async function bookJudge(db: D1Database, host: string, units: number, now
   if (await takeSite(db, now, units, SITE_UNITS)) return 'ok';
   await give(db, at, host, 1).run();
   return 'site';
+}
+
+/** The same for Bad Alibi. The site's ceiling is shared with Leonardo. */
+export async function bookStories(db: D1Database, host: string, units: number, now = Date.now()): Promise<boolean> {
+  const at = day(now) + STORIES;
+  if (!(await take(db, at, host, 1, STORY_GAMES_A_DAY))) return false;
+  if (await takeSite(db, now, units, SITE_UNITS)) return true;
+  await give(db, at, host, 1).run();
+  return false;
 }
 
 /** Does this code match the secret? Too short a secret is ignored, so nobody can guess their way in. */
