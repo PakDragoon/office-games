@@ -30,7 +30,7 @@ Plain HTML, CSS and ES modules with no build step, served by the office games Wo
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css` | Screens and styling |
-| `js/passages.js` | The 178 paragraphs (all original, plain keyboard characters) |
+| `server/src/data/fast-fingers-passages.js` | The 178 paragraphs (all original, plain keyboard characters) |
 | `js/engine.js` | Settings, cutting a paragraph to length, the capitals and punctuation options, checking keys, speed, accuracy, time limits, ranking. No page or network code; the server and practice both use it |
 | `js/app.js` | Rooms, typing, lanes, results, practice, daily |
 | `js/cloud.js` | Re-exports the shared sign-in (`web/shared/cloud.js`) |
@@ -42,7 +42,7 @@ From the repo root: `npm run dev`, then open `http://127.0.0.1:8787/fast-fingers
 
 ## Adding paragraphs
 
-Add a string to `js/passages.js`. Keep it to about 100 words in plain keyboard characters, with the first one or two sentences making a good short race (20 to 50 words) and the first few a medium one (45 to 85). The tests check all of this.
+Add a string to the end of `server/src/data/fast-fingers-passages.js`, then run `node scripts/build-decks.mjs --new fast_fingers`. Keep it to about 100 words in plain keyboard characters, with the first one or two sentences making a good short race (20 to 50 words) and the first few a medium one (45 to 85). The tests check all of this.
 
 ## Analytics
 

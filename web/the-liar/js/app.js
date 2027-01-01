@@ -1,5 +1,4 @@
 import * as E from './engine.js';
-import { CATEGORY_NAMES } from './words.js';
 import { createSheet } from './sketch.js';
 import * as cloud from './cloud.js';
 import { createRoomLink, quickPlay } from '../../shared/net.js';
@@ -1270,19 +1269,19 @@ $('set-answer').addEventListener('change', (e) => { ROOM_PREFS.answerSeconds = N
 $('set-no-repeats').addEventListener('change', (e) => { ROOM_PREFS.noRepeats = e.target.checked; roomSettingsChanged(); });
 $('set-vote').addEventListener('change', (e) => { ROOM_PREFS.voteSeconds = Number(e.target.value); roomSettingsChanged(); });
 const paintAllCats = segment($('set-cats-all'), () => (ROOM_PREFS.categories.length ? 'pick' : 'all'), (v) => {
-  ROOM_PREFS.categories = v === 'all' ? [] : (ROOM_PREFS.categories.length ? ROOM_PREFS.categories : [...CATEGORY_NAMES]);
+  ROOM_PREFS.categories = v === 'all' ? [] : (ROOM_PREFS.categories.length ? ROOM_PREFS.categories : [...E.CATEGORY_NAMES]);
   roomSettingsChanged();
 });
-$('cat-picks').innerHTML = CATEGORY_NAMES.map((c) => `<button type="button" class="cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+$('cat-picks').innerHTML = E.CATEGORY_NAMES.map((c) => `<button type="button" class="cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
 $('cat-picks').addEventListener('click', (e) => {
   const b = e.target.closest('.cat');
   if (!b) return;
-  const set = new Set(ROOM_PREFS.categories.length ? ROOM_PREFS.categories : CATEGORY_NAMES);
+  const set = new Set(ROOM_PREFS.categories.length ? ROOM_PREFS.categories : E.CATEGORY_NAMES);
   if (set.has(b.dataset.cat)) {
     if (set.size === 1) return toast('Keep at least one category');
     set.delete(b.dataset.cat);
   } else set.add(b.dataset.cat);
-  ROOM_PREFS.categories = set.size === CATEGORY_NAMES.length ? [] : CATEGORY_NAMES.filter((c) => set.has(c));
+  ROOM_PREFS.categories = set.size === E.CATEGORY_NAMES.length ? [] : E.CATEGORY_NAMES.filter((c) => set.has(c));
   roomSettingsChanged();
 });
 

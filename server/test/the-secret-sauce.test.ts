@@ -1,6 +1,7 @@
 import { env, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
-import { DECK, isTopic } from '../src/games/the-secret-sauce-deck.js';
+import { isTopic } from '../../web/the-secret-sauce/js/engine.js';
+import { RULES as DECK } from '../src/data/secret-sauce-rules.js';
 import { playersOf, room } from './helpers';
 
 const GAME = 'the-secret-sauce';

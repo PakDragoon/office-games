@@ -1,7 +1,6 @@
 import * as E from '../../../web/wordwich/js/engine.js';
 import { BLOCKED_SET } from '../../../web/rotten/js/engine.js';
 import EN_TEXT from '../../../web/rotten/words/en.txt';
-import PAIR_TEXT from '../data/wordwich-pairs.txt';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 import { SortedWords } from '../core/words';
@@ -11,10 +10,6 @@ const PICK_MS = 15_000;
 const REVEAL_MS = 4_000;
 const REJOIN_MS = 15_000;
 const dictionary = new SortedWords(EN_TEXT);
-const examplesByLength: Record<number, Record<string, string[]>> = JSON.parse(PAIR_TEXT);
-const pairsByLength = Object.fromEntries(
-  Object.entries(examplesByLength).map(([length, examples]) => [length, Object.keys(examples)]),
-);
 
 type Settings = ReturnType<typeof E.cleanSettings>;
 interface Player extends Seat { score: number; letter: string; passed: boolean }
@@ -28,6 +23,8 @@ interface Room extends BaseRoom<Player> {
   round: number;
   attempt: number;
   pair: string;
+  /** The letter pairs of this game, each with its example words. */
+  pairs: Record<string, string[]>;
   used: string[];
   endsAt: number;
   rejoinAt: number;
@@ -121,14 +118,22 @@ class WordSandwichRoom extends SeatRoom<Player, Room> {
   }
 
   private begin(): void {
+    if (!this.enoughPlayers()) return;
+    this.fetchDeck(() => this.ctx.wordwichPairs(this.room.settings.minLength), (pairs) => this.start(pairs));
+  }
+
+  private enoughPlayers(): boolean {
+    if (this.room.players.filter((p) => p.connected).length >= E.MIN_PLAYERS) return true;
+    this.toHost({ t: 'toast', text: 'You need at least 2 players.' });
+    return false;
+  }
+
+  private start(pairs: Room['pairs']): void {
     const room = this.room;
+    if (!this.enoughPlayers()) return;
     const players = room.players.filter((p) => p.connected);
-    if (players.length < E.MIN_PLAYERS) {
-      this.toHost({ t: 'toast', text: 'You need at least 2 players.' });
-      return;
-    }
     for (const player of players) Object.assign(player, { inGame: true, score: 0 });
-    Object.assign(room, { players, game: room.game + 1, round: 0, used: [], winner: null });
+    Object.assign(room, { players, pairs, game: room.game + 1, round: 0, used: [], winner: null });
     this.ctx.track('game_started', { players: players.length });
     this.nextRound();
   }
@@ -165,7 +170,7 @@ class WordSandwichRoom extends SeatRoom<Player, Room> {
       this.broadcast();
       return;
     }
-    if (examplesByLength[room.settings.minLength][pair] && !room.used.includes(pair)) {
+    if (Object.hasOwn(room.pairs, pair) && !room.used.includes(pair)) {
       this.race(pair);
     } else if (room.attempt === 1) {
       this.tellAll({ t: 'toast', text: 'That pair has too few familiar answers or was already played. Pick again.' });
@@ -178,7 +183,7 @@ class WordSandwichRoom extends SeatRoom<Player, Room> {
 
   private randomPair(): string {
     const room = this.room;
-    const all = pairsByLength[room.settings.minLength];
+    const all = Object.keys(room.pairs);
     let available = all.filter((pair) => !room.used.includes(pair));
     if (!available.length) {
       room.used = [];
@@ -259,7 +264,7 @@ class WordSandwichRoom extends SeatRoom<Player, Room> {
       mySide: choosing && playerIndex >= 0 ? (playerIndex === (round - 1) % 2 ? 'first' : 'last') : null,
       myLetter: choosing ? me?.letter ?? '' : '',
       last, winner,
-      examples: status === 'reveal' && last && !last.winner ? examplesByLength[settings.minLength][pair] : [],
+      examples: status === 'reveal' && last && !last.winner ? this.room.pairs[pair] ?? [] : [],
       players: this.room.players.map(({ id, name, isHost, connected, away, inGame, color, score, letter, passed }) =>
         ({ id, name, isHost, connected, away, inGame, color, score, locked: choosing && Boolean(letter), passed })),
     };
@@ -273,9 +278,14 @@ export const wordwich: GameModule = {
   create(ctx, opts) {
     return new WordSandwichRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      settings: E.cleanSettings(), round: 0, attempt: 0, pair: '', used: [], endsAt: 0, last: null, winner: null,
+      settings: E.cleanSettings(), round: 0, attempt: 0, pair: '', pairs: {}, used: [], endsAt: 0, last: null, winner: null,
       rejoinAt: 0,
     });
+  },
+  // A game that began when the pairs were still in the code
+  async upgrade(ctx, snap) {
+    const room = snap as Room;
+    room.pairs ??= room.status === 'lobby' ? {} : await ctx.wordwichPairs(room.settings.minLength);
   },
   restore(ctx, snap) {
     const room = snap as Room;

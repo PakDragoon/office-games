@@ -5,6 +5,7 @@ import { CODE_RE, randomCode } from './core/util';
 import { newGuest, verifyFirebase, verifyGuest } from './auth';
 import { crewTable, dailyPlayed, deletePlayer, gamePlayCounts, mergePlayer, playerKey, playerStats } from './db/stats';
 import { RATED_GAMES, ratingFor } from './db/ratings';
+import { passages } from './db/decks';
 import { DAILIES, handleDaily, rollDaily, utcDay } from './daily';
 import { isReplayId, pruneReplays, replayStore } from './db/replays';
 import { pruneJudge } from './db/judge';
@@ -165,6 +166,15 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, parts: str
     return new Response(JSON.stringify({ replay: found.payload, createdAt: found.createdAt }), {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
     });
+  }
+  if (game === 'fast-fingers' && a === 'passages' && !b && request.method === 'GET') {
+    // Practice runs in the browser, so it gets the paragraphs; kept near the player for an hour
+    const key = new URL('/api/fast-fingers/passages', request.url).href;
+    const cached = await caches.default.match(key);
+    if (cached) return cached;
+    const response = Response.json({ passages: await passages(env.DB) }, { headers: { 'Cache-Control': 'public, max-age=3600' } });
+    ctx.waitUntil(caches.default.put(key, response.clone()).catch(() => undefined));
+    return response;
   }
   if (a === 'practice' && request.method === 'POST') {
     if (!PRACTICE[game]) return json({ error: 'no practice stats for this game' }, 404);

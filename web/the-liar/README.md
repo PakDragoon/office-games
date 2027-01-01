@@ -44,7 +44,7 @@ After each game everyone sees the word, the liar, who voted for whom and the poi
 
 2,486 words in 35 categories, all things you can draw: Food, Desi food, Drinks, Fruit & veg, Animals, Birds, Sea life, Bugs, Office, Home, Kitchen, Clothing, Sports, Cricket, Transport, Jobs, Places, Pakistan, Nature, Tech, Music, Tools, School, Fantasy, Space, Celebrations, Body, Feelings, Toys, Actions, Symbols, Landmarks, Garden, Street and Desi home. The host can play all of them or pick categories.
 
-A room never repeats a word, and a room remembers the last 700 words it used. Words live in `js/words.js`; add a word to the right category and the tests check it for duplicates.
+A room never repeats a word, and a room remembers the last 700 words it used. Words live in the database; their source is `server/src/data/liar-words.js`. Add a word to the right category, then run `node scripts/build-decks.mjs --new the_liar`. The tests check for duplicates.
 
 ## When connections misbehave
 
@@ -65,8 +65,8 @@ The drawing is an 800 × 600 sheet scaled to each screen, so lines land in the s
 | --- | --- |
 | `index.html` | Screens and sheets |
 | `style.css` | All styling (tokens and font shared with the other games) |
-| `js/words.js` | The word list |
-| `js/pairs.js` | Close-word groups for "The liar doesn't know" |
+| `server/src/data/liar-words.js` | The word list |
+| `server/src/data/liar-pairs.js` | Close-word groups for "The liar doesn't know" |
 | `js/engine.js` | Game rules: picking words and the liar, turn order, "Ready to vote", tally, points, cleaning ink, checking typed words (`clueProblem`), chat checks. No network or DOM; the server uses it |
 | `js/sketch.js` | The drawing: pen, live strokes, highlighting a player, replay, PNG export |
 | `js/app.js` | Rooms, phases and screens |

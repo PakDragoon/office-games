@@ -174,7 +174,8 @@ describe('Flipchip turn inactivity timer', () => {
     expect(lobby.idleLeft ?? null).toBeNull();
     expect(await inside(h.code, (i) => Object.keys(i.timers))).not.toContain('turn');
     h.c.send({ t: 'start', settings: { size: 6 } });
-    await h.c.state((x) => x.status === 'play');
+    await o.c.state((x) => x.status === 'play');
+    o.c.drain();   // Omar may still hold a lobby view from before the start, which would pass for the one below
     h.c.send({ t: 'lobby' });
     const back = await o.c.state((x) => x.status === 'lobby');
     expect(back.idleLeft).toBeNull();

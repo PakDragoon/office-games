@@ -1,7 +1,7 @@
 // The contract between a room (the Durable Object) and a game's rules.
 // Nothing in here knows about Cloudflare: a game module only talks to RoomCtx.
 
-import type { PeckingCategory, PinPlace } from '../db/decks';
+import type { LiarQuestion, LiarWord, PeckingCategory, PinPlace, SauceRule } from '../db/decks';
 import type { Opinion, Verdict } from './judge';
 import type { Hearing, Ruling, Statement } from './story-judge';
 import type { SavedRound } from '../db/rounds';
@@ -149,6 +149,21 @@ export interface RoomCtx {
   peckingCategories(ids: string[]): Promise<PeckingCategory[]>;
   /** Pin Drop: every place on a map (coordinates included: keep them on the server). */
   pinPlaces(map: string): Promise<PinPlace[]>;
+  /** The Liar: the words of these categories (all when empty). */
+  liarWords(categories: string[]): Promise<LiarWord[]>;
+  /** The Liar: every Numbers question. */
+  liarQuestions(): Promise<LiarQuestion[]>;
+  /** Alzheimer's: this many random things that are easy to draw. */
+  drawableWords(count: number): Promise<string[]>;
+  /** The Secret Sauce: every rule of the Bot Judge's. */
+  sauceRules(): Promise<SauceRule[]>;
+  /** Forehead: a deck as text, a card per line (`Name|alias`). */
+  foreheadCards(deck: string): Promise<string>;
+  /** Wordwich: the letter pairs for a minimum word length, each with example words. */
+  wordwichPairs(minLength: number): Promise<Record<string, string[]>>;
+  /** Fast Fingers: how many paragraphs there are (numbered from 0), and one of them. */
+  passageCount(): Promise<number>;
+  passage(id: number): Promise<string>;
   /** Back to School: every active question id (with subject and grade) of these subjects. */
   schoolPool(subjects: string[]): Promise<Array<{ id: string; subject: string; grade: number }>>;
   /** Back to School: the full rows of these questions (answers included: keep them on the server). */
@@ -186,6 +201,11 @@ export interface GameModule {
   /** Sustained messages per second per connection, and the burst allowed on top. */
   rate: { perSec: number; burst: number };
   create(ctx: RoomCtx, opts: { public: boolean }): GameInstance;
+  /**
+   * Fill in, from the database, what a room saved by an earlier version lacks (changes `snap`). Runs before restore,
+   * and the room takes no messages until it is done. If it throws, the room is tried again on the next message.
+   */
+  upgrade?(ctx: RoomCtx, snap: unknown): Promise<void>;
   restore(ctx: RoomCtx, snap: unknown): GameInstance;
 }
 

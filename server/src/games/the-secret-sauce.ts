@@ -1,7 +1,7 @@
 import * as E from '../../../web/the-secret-sauce/js/engine.js';
 import type { GameModule, Msg } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
-import { DECK, isTopic, judgeOptions, ORIGINAL_DECK_SIZE } from './the-secret-sauce-deck.js';
+import type { SauceRule } from '../db/decks';
 
 const GAME = 'the-secret-sauce';
 type JudgeMode = 'human' | 'bot';
@@ -20,11 +20,14 @@ interface Room extends BaseRoom<Player> {
   judge: string | null;
   lastJudge: string | null;
   secret: string;
+  /** Bot Judge: how this round's words are checked. */
+  rule?: Pick<SauceRule, 'kind' | 'value'> | null;
   optionLabels: string[];
   examples: Example[];
   roundEnds: number;
   winner: string | null;
   result: string;
+  /** Ids of the rules this room hasn't had in this pass through the deck. */
   remainingRules: number[];
   deckSize?: number;
   lastFamily: string;
@@ -117,18 +120,27 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
   }
 
   private begin(): void {
+    if (!this.enoughPlayers()) return;
+    if (this.room.mode === 'human') return this.start([]);
+    this.fetchDeck(() => this.ctx.sauceRules(), (deck) => this.start(deck));
+  }
+
+  private enoughPlayers(): boolean {
+    if (this.room.players.filter((p) => p.connected).length >= E.MIN_PLAYERS) return true;
+    this.toHost({ t: 'toast', text: 'You need at least 2 players.' });
+    return false;
+  }
+
+  private start(deck: SauceRule[]): void {
     const room = this.room;
+    if (!this.enoughPlayers()) return;
     const players = room.players.filter((p) => p.connected);
-    if (players.length < E.MIN_PLAYERS) {
-      this.toHost({ t: 'toast', text: 'You need at least 2 players.' });
-      return;
-    }
     const previousIndex = room.players.findIndex((p) => p.id === room.lastJudge);
     const rotation = [...room.players.slice(previousIndex + 1), ...room.players.slice(0, previousIndex + 1)];
     const judge = room.mode === 'human' ? rotation.find((p) => p.connected) ?? null : null;
     for (const p of players) Object.assign(p, fresh(), { inGame: true });
     Object.assign(room, {
-      players, game: room.game + 1, judge: judge?.id ?? null, secret: '', optionLabels: [],
+      players, game: room.game + 1, judge: judge?.id ?? null, secret: '', rule: null, optionLabels: [],
       examples: [], winner: null, result: '',
     });
     if (judge) {
@@ -137,35 +149,36 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
       room.roundEnds = this.ctx.now() + E.SETUP_MS;
       this.ctx.setTimer('round', room.roundEnds);
     } else {
-      const rule = this.drawRule();
+      const rule = this.drawRule(deck);
       room.secret = rule.label;
-      room.optionLabels = judgeOptions(rule, this.random).map((option) => option.label);
+      room.rule = { kind: rule.kind, value: rule.value };
+      room.optionLabels = E.judgeOptions(deck, rule, this.random).map((option) => option.label);
       this.startPlay(rule.inside, rule.outside);
     }
     this.ctx.track('game_started', { players: players.length, mode: room.mode });
     this.broadcast();
   }
 
-  private drawRule(): (typeof DECK)[number] {
+  private drawRule(deck: SauceRule[]): SauceRule {
     const room = this.room;
+    const rules = new Map(deck.map((rule) => [rule.id, rule]));
+    const size = Math.max(...rules.keys()) + 1;
+    room.remainingRules = room.remainingRules.filter((id) => rules.has(id));
     if (room.remainingRules.length === 0) {
-      room.remainingRules = shuffledIndices(this.random);
+      room.remainingRules = E.shuffled([...rules.keys()], this.random);
     } else {
-      const previousSize = room.deckSize ?? ORIGINAL_DECK_SIZE;
-      if (previousSize < DECK.length) {
-        const added = Array.from({ length: DECK.length - previousSize }, (_, i) => previousSize + i);
-        room.remainingRules.push(...E.shuffled(added, this.random));
-      }
+      // Rules added since this room's last round join in
+      const previousSize = room.deckSize ?? E.ORIGINAL_DECK_SIZE;
+      room.remainingRules.push(...E.shuffled([...rules.keys()].filter((id) => id >= previousSize), this.random));
     }
-    room.deckSize = DECK.length;
+    room.deckSize = size;
+    const family = (id: number) => rules.get(id)!.family;
     // Alternate everyday categories and word patterns for as long as both are available.
-    const preferTopic = !isTopic(room.lastFamily);
-    const next = room.remainingRules.findIndex((index) => isTopic(DECK[index].family) === preferTopic);
-    const differentFamily = next < 0
-      ? room.remainingRules.findIndex((index) => DECK[index].family !== room.lastFamily)
-      : next;
-    const [index] = room.remainingRules.splice(Math.max(0, differentFamily), 1);
-    const rule = DECK[index];
+    const preferTopic = !E.isTopic(room.lastFamily);
+    const next = room.remainingRules.findIndex((id) => E.isTopic(family(id)) === preferTopic);
+    const differentFamily = next < 0 ? room.remainingRules.findIndex((id) => family(id) !== room.lastFamily) : next;
+    const [id] = room.remainingRules.splice(Math.max(0, differentFamily), 1);
+    const rule = rules.get(id)!;
     room.lastFamily = rule.family;
     return rule;
   }
@@ -206,8 +219,7 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
       return;
     }
     if (room.mode === 'bot') {
-      const rule = DECK.find((entry) => entry.label === room.secret)!;
-      room.examples.push({ word, inside: rule.check(word), author: player.id });
+      room.examples.push({ word, inside: E.checkRule(room.rule!, word), author: player.id });
     } else {
       player.pendingWord = word;
     }
@@ -332,10 +344,6 @@ class SecretSauceRoom extends SeatRoom<Player, Room> {
   }
 }
 
-function shuffledIndices(random: () => number): number[] {
-  return E.shuffled(DECK.map((_rule, index) => index), random);
-}
-
 export const secretSauce: GameModule = {
   id: GAME,
   maxMsgBytes: 1024,
@@ -346,6 +354,14 @@ export const secretSauce: GameModule = {
       mode: 'bot', shareTests: true, judge: null, lastJudge: null, secret: '', optionLabels: [], examples: [], roundEnds: 0,
       winner: null, result: '', remainingRules: [], lastFamily: '', replayId: null,
     });
+  },
+  // A Bot Judge round that began when the deck was still in the code
+  async upgrade(ctx, snap) {
+    const room = snap as Room;
+    if (room.status !== 'play' || room.mode !== 'bot' || room.rule) return;
+    const rule = (await ctx.sauceRules()).find((entry) => entry.label === room.secret);
+    if (!rule) throw new Error('unknown rule ' + room.secret);
+    room.rule = { kind: rule.kind, value: rule.value };
   },
   restore(ctx, snap) {
     const room = snap as Room;

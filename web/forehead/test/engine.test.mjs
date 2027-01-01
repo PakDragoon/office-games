@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { DECKS, newestSeed } from '../../../scripts/build-decks.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const read = (id) => readFileSync(join(here, '..', 'words', `${id}.txt`), 'utf8');
+const read = (id) => readFileSync(join(here, '../../../server/src/data/forehead', `${id}.txt`), 'utf8');
 const deckOf = (id) => E.makeDeck(id, id === 'numbers' ? '' : read(id));
 const find = (deck, name) => deck.entries.findIndex((e) => e.name === name);
 
@@ -30,6 +31,8 @@ for (const d of E.DECKS.filter((x) => !x.numbers)) {
   assert.ok(!text.includes('\r'), `${d.id}.txt has CRs`);
   assert.ok(text.endsWith('\n'), `${d.id}.txt has no final newline`);
 }
+
+assert.equal(readFileSync(newestSeed('forehead'), 'utf8'), DECKS.forehead(), 'run node scripts/build-decks.mjs after an edit');
 
 // 2. Numbers deck: 1..100, with number words, no fuzzy matching
 const nums = deckOf('numbers');

@@ -1,7 +1,7 @@
 // The Liar, "The liar doesn't know": groups of words close enough to swap. When the liar doesn't know,
 // they get another word from the real word's group (tea → coffee), so their drawing or words sit
 // close to everyone else's. A word in no group gets any other word from its category.
-// Every word here must be in words.js under the same category, at most once (tested).
+// Every word here must be in liar-words.js under the same category, at most once (tested).
 export const DECOY_GROUPS = {
   Food: [
     'pizza, burger, sandwich, hot dog', 'noodles, spaghetti, lasagna', 'sushi, spring roll, dumpling',
@@ -329,16 +329,3 @@ export const DECOY_GROUPS = {
     'jharoo, pocha, phenyl bottle',
   ],
 };
-
-// word → the other words in its group, per category
-const DECOYS = {};
-for (const [category, groups] of Object.entries(DECOY_GROUPS)) {
-  const map = (DECOYS[category] = {});
-  for (const g of groups) {
-    const words = g.split(',').map((w) => w.trim()).filter(Boolean);
-    for (const w of words) map[w] = words.filter((x) => x !== w);
-  }
-}
-
-/** The close words for one word ([] when it's in no group). */
-export const closeWords = (category, word) => (DECOYS[category] && DECOYS[category][word]) || [];

@@ -21,5 +21,21 @@ export async function getMyStats() {
   };
 }
 
+let passages = null;
+/** Every paragraph, for practice (asked for once per visit). */
+export async function getPassages() {
+  passages ||= fetch('/api/fast-fingers/passages').then(async (r) => {
+    const list = r.ok ? (await r.json()).passages : null;
+    if (!list?.length) throw new Error(`no paragraphs (${r.status})`);
+    return list;
+  });
+  try {
+    return await passages;
+  } catch (err) {
+    passages = null;   // try again next time
+    throw err;
+  }
+}
+
 /** Report one finished practice paragraph (characters typed and the time it took). */
 export const savePractice = (chars, ms) => api('/api/fast-fingers/practice', { method: 'POST', body: { chars, ms } });

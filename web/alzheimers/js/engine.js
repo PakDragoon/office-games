@@ -5,7 +5,6 @@
 // time, each for a moment, and you doodle each one in its own box of a 4 × 3 grid as it comes. When drawing
 // is over the words are gone: your boxes light up one by one in a random order and you type what you drew
 // in each (close is good enough). One point per right box; equal scores go to whoever was faster.
-import { CATEGORIES, CATEGORY_NAMES } from '../../the-liar/js/words.js';
 import { editDistance, squash, tolerance } from '../../forehead/js/engine.js';
 
 export const MIN_PLAYERS = 2;
@@ -61,15 +60,23 @@ export function cleanWord(raw) {
 /** How two words are compared for repeats: lower case, letters and numbers only. */
 export const wordKey = (w) => String(w ?? '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '');
 
-// The Liar's words that also pass cleanWord as they are (at most 3 words and 24 characters), so a filled or
-// suggested box is never one wordsProblem turns down ("man of the match" is 4 words)
-const DRAWABLE = CATEGORY_NAMES.flatMap((c) => CATEGORIES[c]).filter((w) => cleanWord(w) === w);
+/** Spare words each player gets for a round: enough to fill all 12 boxes without using one they typed themselves. */
+export const IDEAS = BOXES * 2;
+/** How many random words to ask the database for (The Liar's list): a full table's ideas, plus a few that cleanWord refuses. */
+export const IDEA_POOL = MAX_PLAYERS * IDEAS + 50;
+
+/** Spare words for `count` players, no word twice: only ones cleanWord leaves as they are ("man of the match" is 4 words). */
+export function dealIdeas(words, count) {
+  const seen = new Set();
+  const good = words.filter((w) => cleanWord(w) === w && !seen.has(wordKey(w)) && seen.add(wordKey(w)));
+  return Array.from({ length: count }, (_, i) => good.slice(i * IDEAS, (i + 1) * IDEAS));
+}
 
 /**
- * A list of 12 from what someone typed: cleaned, repeats and blanks dropped and the gaps filled with random things
- * that are easy to draw (The Liar's word list), never one already in the list.
+ * A list of 12 from what someone typed: cleaned, repeats and blanks dropped and the gaps filled with that player's
+ * spare words (`ideas`, easy things to draw), never one already in the list.
  */
-export function fillWords(raw, rnd) {
+export function fillWords(raw, ideas, rnd) {
   const out = [];
   const seen = new Set();
   for (const w of Array.isArray(raw) ? raw.slice(0, BOXES) : []) {
@@ -77,12 +84,7 @@ export function fillWords(raw, rnd) {
     const k = wordKey(c);
     if (c && !seen.has(k)) { out.push(c); seen.add(k); }
   }
-  const pool = DRAWABLE.filter((w) => !seen.has(wordKey(w)));
-  for (const w of shuffle(pool, rnd)) {
-    if (out.length >= BOXES) break;
-    if (!seen.has(wordKey(w))) { out.push(w); seen.add(wordKey(w)); }
-  }
-  return out;
+  return [...out, ...suggestions(ideas, rnd, BOXES - out.length, out)];
 }
 
 /** Why a finished list of words can't be used ('' when it's fine): 12 words, none repeated. */
@@ -94,10 +96,10 @@ export function wordsProblem(raw) {
   return '';
 }
 
-/** Suggestions for an empty box: a few random things to draw. */
-export function suggestions(rnd, n = BOXES, avoid = []) {
+/** Suggestions for empty boxes: a few of the player's spare words, in random order. */
+export function suggestions(ideas, rnd, n = BOXES, avoid = []) {
   const skip = new Set(avoid.map(wordKey));
-  return shuffle(DRAWABLE.filter((w) => !skip.has(wordKey(w))), rnd).slice(0, n);
+  return shuffle(ideas.filter((w) => !skip.has(wordKey(w))), rnd).slice(0, n);
 }
 
 // ---------- The drawing timeline ----------

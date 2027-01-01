@@ -1,8 +1,8 @@
 import { env, runDurableObjectAlarm, runInDurableObject, SELF } from 'cloudflare:test';
 import { describe, expect, it, vi } from 'vitest';
-import ANIMALS_TEXT from '../../web/forehead/words/animals.txt';
-import JOBS_TEXT from '../../web/forehead/words/jobs.txt';
-import FAMOUS_TEXT from '../../web/forehead/words/famous.txt';
+import ANIMALS_TEXT from '../src/data/forehead/animals.txt';
+import JOBS_TEXT from '../src/data/forehead/jobs.txt';
+import FAMOUS_TEXT from '../src/data/forehead/famous.txt';
 import * as E from '../../web/forehead/js/engine.js';
 import { GAMES } from '../src/games';
 import { mergePlayer, playerStats, writeStats } from '../src/db/stats';

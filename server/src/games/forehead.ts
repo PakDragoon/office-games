@@ -2,11 +2,6 @@
 // cards, checks every guess and sends each player their OWN view. A player's own card is never put in any
 // message to that player until it has been revealed (they guessed it, gave up, or the round is over), except in their own typed guesses.
 import * as E from '../../../web/forehead/js/engine.js';
-import ANIMALS_TEXT from '../../../web/forehead/words/animals.txt';
-import FAMOUS_TEXT from '../../../web/forehead/words/famous.txt';
-import FOOD_TEXT from '../../../web/forehead/words/food.txt';
-import JOBS_TEXT from '../../../web/forehead/words/jobs.txt';
-import OBJECTS_TEXT from '../../../web/forehead/words/objects.txt';
 import type { GameModule, Msg, RoomCtx } from '../core/game';
 import { type BaseRoom, reportPlayer, restoreSeats, type Seat, SeatRoom } from '../core/seats';
 
@@ -63,6 +58,8 @@ interface Room extends BaseRoom<Player> {
   /** Card indexes this room has dealt in the current pass through the deck (so nobody repeats). */
   used: number[];
   usedDeck: string;
+  /** The deck in play, as it was when the round began (`Name|alias`, a card per line; '' for Numbers). */
+  deckText: string;
   /** Player id -> index of their card in the deck. Never sent to its owner until revealed. */
   cards: Record<string, number>;
   order: string[];
@@ -82,22 +79,7 @@ interface Room extends BaseRoom<Player> {
   delta: Record<string, number>;
 }
 
-// ---------- Decks ----------
-
-const TEXTS: Record<string, string> = {
-  animals: ANIMALS_TEXT, food: FOOD_TEXT, objects: OBJECTS_TEXT, jobs: JOBS_TEXT, famous: FAMOUS_TEXT, numbers: '',
-};
 type Deck = ReturnType<typeof E.makeDeck>;
-const decks = new Map<string, Deck>();
-function deckOf(id: string): Deck {
-  let d = decks.get(id);
-  if (!d) {
-    d = E.makeDeck(id, TEXTS[id] ?? '');
-    decks.set(id, d);
-  }
-  return d;
-}
-
 const cleanSettings = (raw: unknown): Settings => E.cleanSettings(raw) as Settings;
 
 class ForeheadRoom extends SeatRoom<Player, Room> {
@@ -105,6 +87,16 @@ class ForeheadRoom extends SeatRoom<Player, Room> {
   protected readonly maxPlayers = E.MAX_PLAYERS;
   protected perPlayerView = true;
   private rnd = () => this.ctx.random();
+  private parsed: { text: string; deck: Deck } | null = null;
+
+  /** The deck in play (empty before the first round). */
+  private deck(): Deck {
+    const { usedDeck, deckText } = this.room;
+    if (this.parsed?.deck.id !== usedDeck || this.parsed.text !== deckText) {
+      this.parsed = { text: deckText, deck: E.makeDeck(usedDeck, deckText) };
+    }
+    return this.parsed.deck;
+  }
 
   protected newSeat(base: Seat): Player {
     return { ...base, score: 0, done: null, asked: 0 };
@@ -195,21 +187,31 @@ class ForeheadRoom extends SeatRoom<Player, Room> {
   private startRound(msg: Msg): void {
     const room = this.room;
     if (room.status !== 'lobby' && room.status !== 'result') return;
-    const players = room.players.filter((p) => p.connected);
-    if (players.length < E.MIN_PLAYERS) {
-      this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
-      return;
-    }
+    if (!this.enoughPlayers()) return;
     if (typeof msg.crew === 'string') {
       const typed = msg.crew.replace(/\s+/g, ' ').trim();
       if (typed !== (room.crew ? room.crew.name : '')) this.setCrew(typed);
     }
     if (room.status === 'lobby' && msg.settings) room.settings = cleanSettings(msg.settings);
-    const deck = deckOf(room.settings.deck);
-    room.players = players;
+    const id = room.settings.deck;
+    this.fetchDeck(async () => (E.deckInfo(id).numbers ? '' : this.ctx.foreheadCards(id)), (text) => this.deal(id, text));
+  }
+
+  private enoughPlayers(): boolean {
+    if (this.room.players.filter((p) => p.connected).length >= E.MIN_PLAYERS) return true;
+    this.toHost({ t: 'toast', text: `You need at least ${E.MIN_PLAYERS} players` });
+    return false;
+  }
+
+  private deal(deckId: string, text: string): void {
+    const room = this.room;
+    if (!this.enoughPlayers()) return;
+    room.players = room.players.filter((p) => p.connected);
     for (const p of room.players) Object.assign(p, { inGame: true, done: null, asked: 0 });
     const ids = room.players.map((p) => p.id);
-    if (room.usedDeck !== deck.id) Object.assign(room, { used: [], usedDeck: deck.id });
+    if (room.usedDeck !== deckId) Object.assign(room, { used: [], usedDeck: deckId });
+    room.deckText = text;
+    const deck = this.deck();
     const dealt = E.deal(deck.entries.length, ids.length, room.used, this.rnd);
     room.used = dealt.used;
     room.cards = Object.fromEntries(ids.map((id, i) => [id, dealt.picks[i]]));
@@ -340,7 +342,7 @@ class ForeheadRoom extends SeatRoom<Player, Room> {
     if (room.status !== 'play' || room.phase !== 'ask' || room.order[room.turn] !== p.id) return;
     const text = E.cleanGuess(raw);
     if (!text) return this.tell(p.id, { t: 'nope', reason: 'Type your guess first.' });
-    const deck = deckOf(room.settings.deck);
+    const deck = this.deck();
     const entry: LogEntry = { n: ++room.seq, pid: p.id, q: '', nq: '', guessTurn: true };
     room.log.push(entry);
     if (room.log.length > MAX_LOG) room.log.shift();
@@ -449,7 +451,7 @@ class ForeheadRoom extends SeatRoom<Player, Room> {
     room.chat.push(entry);
     if (room.chat.length > E.CHAT_HISTORY) room.chat.shift();
     this.ctx.dirty();
-    const deck = deckOf(room.settings.deck);
+    const deck = this.deck();
     for (const viewer of room.players) {
       if (!viewer.connected) continue;
       const visible = this.chatFor(entry, viewer.id, this.spoilerCard(viewer, deck));
@@ -479,7 +481,7 @@ class ForeheadRoom extends SeatRoom<Player, Room> {
     const now = this.ctx.now();
     const me = this.byId(forId);
     const live = room.status !== 'lobby';
-    const deck = deckOf(room.settings.deck);
+    const deck = this.deck();
     const reveal = room.status === 'result';
     // The card whose name must not reach this viewer through other people's text
     const spoil = this.spoilerCard(me, deck);
@@ -535,9 +537,15 @@ export const forehead: GameModule = {
   create(ctx: RoomCtx, opts) {
     return new ForeheadRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      settings: cleanSettings({}), used: [], usedDeck: '', cards: {}, order: [], turn: -1, phase: 'wait', deadline: 0, roundEnd: 0,
+      settings: cleanSettings({}), used: [], usedDeck: '', deckText: '', cards: {}, order: [], turn: -1, phase: 'wait', deadline: 0, roundEnd: 0,
       answers: {}, log: [], chat: [], seq: 0, first: null, note: '', delta: {}, replayId: null,
     });
+  },
+  // Saved when the decks were still in the code
+  async upgrade(ctx, snap) {
+    const room = snap as Room;
+    if (typeof room.deckText === 'string') return;
+    room.deckText = !room.usedDeck || E.deckInfo(room.usedDeck).numbers ? '' : await ctx.foreheadCards(room.usedDeck);
   },
   restore(ctx, snap) {
     const room = snap as Room;

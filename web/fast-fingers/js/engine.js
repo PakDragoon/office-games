@@ -5,9 +5,10 @@
 // - fix (default): a wrong key doesn't move you on; you have to hit the right one.
 // - go: keep going. Wrong letters show red, Backspace fixes the word you're on, and Space moves to the
 //   next word whatever you typed. Only correct characters count towards your speed.
-import { PASSAGES } from './passages.js';
+//
+// The paragraphs live in D1 (table typing_passages), numbered from 0. Rooms and the daily read the one they need on the
+// server; practice, which runs in the browser, fetches the list (js/cloud.js).
 
-export { PASSAGES };
 export const MAX_PLAYERS = 8;
 export const MAX_CPS = 22;            // characters a second nobody can really type (about 260 wpm)
 export const MAX_WPM = 300;
@@ -65,11 +66,11 @@ export function strip(text, st) {
   return t;
 }
 
-export const makeText = (index, st) => strip(cut(PASSAGES[index], st.length), st);
+export const makeText = (passage, st) => strip(cut(passage, st.length), st);
 
-/** A passage this room hasn't had yet (or any, once they've all been used). */
-export function pickPassage(rnd = Math.random, used = new Set()) {
-  const all = PASSAGES.map((_, i) => i);
+/** The number of a passage this room hasn't had yet, out of `count` (or any, once they've all been used). */
+export function pickPassage(count, rnd = Math.random, used = new Set()) {
+  const all = Array.from({ length: count }, (_, i) => i);
   const fresh = all.filter((i) => !used.has(i));
   const from = fresh.length ? fresh : all;
   return from[Math.floor(rnd() * from.length)];
@@ -185,10 +186,10 @@ export function hashString(s) {
 }
 
 /**
- * How many passages (the first N of PASSAGES) the daily picks from, by UTC day. A day's paragraph
+ * How many passages (numbers 0 to N - 1) the daily picks from, by UTC day. A day's paragraph
  * must never change once players may have seen it (leaderboards, shared results, and anyone who
  * opens the daily later that day), so adding passages must not change the pool for today or any
- * earlier day. New passages are appended to PASSAGES and join the daily from a later date: add a
+ * earlier day. New passages are added at the end and join the daily from a later date: add a
  * row here with a start date AFTER the day the change is deployed (a test checks the last row
  * covers every passage).
  */
@@ -201,19 +202,27 @@ export const DAILY_POOLS = [
 export function dailyPool(day) {
   let size = DAILY_POOLS[0][1];
   for (const [from, n] of DAILY_POOLS) if (day >= from) size = n;
-  return Math.min(size, PASSAGES.length);
+  return size;
 }
 
-/**
- * Today's paragraph, from the server's secret seed: whole sentences of one passage, starting at a
- * sentence the seed picks and going round to the start if needed, until it has about 45 words.
- * Starting mid-passage means it isn't just the opening of a paragraph you practised.
- * `day` (YYYY-MM-DD, UTC) picks the passage pool, see DAILY_POOLS.
- */
-export function dailyText(seed, day = utcDay()) {
+const dailyRnd = (seed) => {
   const rnd = mulberry32(hashString(`fast-fingers:${seed}`));
   rnd();
-  const ss = sentences(PASSAGES[Math.floor(rnd() * dailyPool(day))]);
+  return rnd;
+};
+
+/** The number of the passage that day's paragraph comes from. `day` (YYYY-MM-DD, UTC) picks the pool, see DAILY_POOLS. */
+export const dailyPassage = (seed, day = utcDay()) => Math.floor(dailyRnd(seed)() * dailyPool(day));
+
+/**
+ * Today's paragraph, from the server's secret seed: whole sentences of `dailyPassage`, starting at a
+ * sentence the seed picks and going round to the start if needed, until it has about 45 words.
+ * Starting mid-passage means it isn't just the opening of a paragraph you practised.
+ */
+export function dailyText(seed, passage) {
+  const rnd = dailyRnd(seed);
+  rnd();   // spent on picking the passage
+  const ss = sentences(passage);
   const start = Math.floor(rnd() * ss.length);
   const out = [];
   let words = 0;
