@@ -136,3 +136,272 @@ sheher mulaqat baat baatein guftagu jhagra larai sulah dosti dushmani
 izzat ghairat aadat adat shauq shoq hunar mehnat kamyabi nakami qismat naseeb
 dua namaz roza zakat hajj eid shaadi shadi mehndi baraat barat walima rukhsati
 janaza duaa sadqa khairat
+
+# ========== Added Jan 1, 2027 ==========
+# "@past" roots also get the past and polite forms: bola, boli, bole, boliye, bologe, bologi, bolen, boloon;
+# a short last a drops out as in speech (nikal: nikla, niklo, niklega; samajh: samjha);
+# after a vowel: khaya, khayi, khaye, khaiye, khaoge. Keep irregular verbs (kar, ja, de, le, ho) out of it.
+# "@noun-a" darwaza: darwaze, darwazon   "@noun-i" kursi: kursiyan, kursiyon
+# "@noun-f" kitab: kitabein, kitabon     "@noun-m" ghar: gharon
+
+# ---------- Verb roots, from above, with their past forms ----------
+@past kha so uth baith chal bol sun dekh likh parh khel bhaag daud ro hans muskura
+@past naach soch samajh maan pooch bata sikha seekh padha bula jaag nahaa dho pak bana toot jor
+@past khol rakh utha gira pakar chhor bech khareed gin mil bhool jeet haar lar maar kaat seel
+@past bun bhej pahunch nikal ghus ruk thehar bach bacha chupa dhoond jala bujha gar ubal
+@past sukha sukh phenk lapet khinch dhakel ghuma phir utar tair jhool kood ghoom tehal sambhaal
+@past saja sanwar sudhaar kama uda bajaa bichha samet chun seench ghabra dar chillaa cheekh maang
+@past chaah jhel nibha ugal nigal chaba soongh lipat thaam chhup jhuk tik lag laga hil kaanp
+@past dhal bhar ugaa chamak jagmaga tal phail ghol pees chhaan bhoon sek ubaal
+
+# ---------- More verb roots ----------
+@past badal badla pighal pighla machal phisal phisla uchhal uchhaal ulajh uljha sulajh suljha
+@past bhatak bhatka latak latka atak atka sarak sarka khisak khiska sisak tapak tapka chipak chipka
+@past jhapak jhapka lapak thapak khatak khatkhata bharak bharka dharak pharak tarap tarpa garaj baras
+@past taras tarsa guzar guzaar bikhar bikher nikhar nikhaar ubhar ubhaar sudhar bigar bigaar ujar
+@past ujaar ukhar ukhaar utaar pukaar sanwaar naap tol khod kuchal masal ragar nichor maror khurach
+@past noch kutar phaar phat phoot loot chura chheen chhoot chhupa daba doob dubo baha
+@past pehna orh bitha sula jaga hansa rula dara bhaga chala daura mila dikha suna parha samjha
+@past likhwa karwa banwa dilwa mangwa bulwa dhulwa silwa katwa rukwa ponchh khaans chheenk
+@past chaat chakh khila pila paka bhun jal bujh sulag sulga dehak khaul khaula jam jama paal ug khil
+@past murjha jhar jhaar jhaank taak ghoor bhaanp pehchaan jaan bhula dohra nacha thirak jhoom jhuka
+@past mor mura ghaseet pakra saunp baant laad charh charha peet pit daant jhirak sata chher rooth
+@past mana sharma hichkicha larkhara dagmaga phusphusa gunguna tilmila barbara girgira jhunjhla
+@past tamtama kulbula pharphara tharthara nimat nibta simat akar jakar nikaal pahuncha thehra basa rok
+@past tok undel chhirak mal leep pot rang taraash jaanch parakh aazma apna thukra dhutkaar lalkaar
+@past phatkaar palat palta ulat ulta laut lauta bhijwa daal bhigo nahla behla sehla lehra
+@past behka behak chamka dhamka mehka phaila tehla sunwa parhwa rakhwa ginwa kholwa uthwa pilwa
+@past khilwa chhaant bhaga hataa hat khapa khap garma chubh chubha khujla khelwa gudguda
+@past larwa maarwa pakwa chalwa samaa rachaa rach jach sajwa tham bhinbhina jhilmila timtima
+@past khankhana sansana paros ghot ghul ghula chhed khench bata kata dhula sil sila bik bika
+
+@past pehan mehak kho hila
+@verb reh seh keh chhoo
+kaha kahi kahe saha sahe chhua chhui chhuye kahiye rahiye sahiye kahoge rahoge kahoon rahoon
+
+# ---------- Nouns ending in a (and their plurals) ----------
+@noun-a darwaza kamra parda pankha chulha tala taala jhoola khilona ghubara dabba thaila joota moza
+@noun-a dupatta kurta chashma batua sikka lifafa naqsha rasta raasta pehla chehra maatha kandha ghutna
+@noun-a angootha larka baccha bachcha beta pota nawasa bhateeja bhanja chacha dulha budha ladka
+@noun-a kutta billa bakra ghora gadha chooha murgha keera kauwa tota parinda
+@noun-a paratha samosa pakora kofta anda kela kharbooza aaloobukhara bhutta
+@noun-a masala raita shorba nashta meetha khaja petha patta pauda kaanta tinka ghonsla
+@noun-a sitara taara tukra dhaga dhaaga rassa danda jhanda jharna kinara sahara ishara
+@noun-a iraada irada tareeqa tarika masla maamla mamla hissa qissa qasba muhalla ilaqa soobah sooba
+@noun-a hafta mahina ghanta lamha zamana rupaya paisa qarza tohfa jhagra faisla mashwara mushaira
+@noun-a mela tamasha drama gaana naghma nara taana bahana behaana andaza farishta rishta sapna fasana
+@noun-a afsana nateeja natija banda bandha muqabla haadsa hadsa silsila waqfa jumla
+@noun-a sheesha aaina pyala kulhara hathora phawra belcha chimta chamcha ghara matka
+@noun-a tanka kharcha munafa ghata sauda nuqta daira zaviya kona mohra patakha pataka
+@noun-a shola angara koyla dhabba jaala makora kachra kooda malba gaddha garha teela tola sehra
+@noun-a saaya jhonka qatra bulbula musalla qaida parcha rasala risala
+@noun-a khaka khazana khareeta peshaa pesha mahalla karkhana dawakhana kutubkhana chiriyakhana
+@noun-a baawarchikhana ghusalkhana qaidkhana maikhana dastarkhana jurmana nazrana shukrana
+
+# ---------- Nouns ending in i ----------
+@noun-i kursi almari khirki gari ghari batti chabi topi jooti choori bali angoothi kanghi jhumki
+@noun-i larki bachi beti poti nawasi bhateeji bhanji chachi mami dadi nani saheli biwi rani
+@noun-i shehzadi billi bakri ghori murghi machhli makhi cheenti titli chirya chipkali gilehri lomri
+@noun-i hirni sherni hathni roti sabzi mirchi mooli gobhi bhindi kakri imli jalebi barfi
+@noun-i kachori puri poori chapati mithai khichdi kulfi rabri boti haddi pasli ungli hatheli
+@noun-i kalai aeri daarhi jhilli pindli thodi gali basti abadi bijli nadi pahari ghati khari wadi
+@noun-i jhopri seerhi chhatri tokri thali pyali handi degchi katori surahi sui
+@noun-i charpai chatai razai rajai takhti chitthi kahani kaapi ginti paheli galti ghalti
+@noun-i chori dosti dushmani shadi mangni khushi udaasi tasalli naukri mazdoori kheti
+@noun-i dukaandari safai dhulai silai kadhai bunai parhai likhai larai bhalai burai sachai achhai
+@noun-i gehrai lambai chaurai unchai mehngai kamai pitai chadhai ladai judai tanhai bewafai
+@noun-i bimari khansi sardi garmi roshni chandni zindagi bandagi sadgi tazgi namaazi
+@noun-i shayari adakari fankari kashti tijori peti sandoqchi rassi dori kundi chitkani
+@noun-i jhaari kyari dali tehni phali gutli guthli tikki goli dawai patti teeli chingari
+@noun-i hansi chutki taali chikhi hichki dakari jamai angrai thapki mutthi
+@noun-i lakri hathori aari kulhari khurpi karchi chhalni chhuri darranti rehri bogi patri chakki
+
+# ---------- Feminine nouns ending in a consonant ----------
+@noun-f kitab aankh naak zubaan gardan kamar taang palak saans awaaz baat raat shaam subah
+@noun-f sarak dukaan masjid deewar chhat zameen diwar chaadar chadar shalwar qameez kameez botal plate
+@noun-f tasveer tasweer khabar umeed dua fikar takleef koshish khwahish talash ijazat izzat zaroorat
+@noun-f mohabbat nafrat shikayat hikayat riwayat aadat ghairat himmat taqat qismat daulat dawat daawat
+@noun-f adalat imarat tijarat siyasat hukoomat hakoomat riasat wazarat sifarish saazish baarish
+@noun-f barish parwarish numaish farmaish paidaish gunjaish azmaish aarish warzish kashish larzish
+@noun-f bhains bheer deemak daraar tehreer taqreer tasveer taqdeer zanjeer jaageer
+@noun-f shamsheer talwar dhaar qataar raftaar guftar bahaar dastaar pukaar takraar sarkar
+@noun-f maut aurat saas nand bahu bahan behan walida malika maut dhoop chhaon lehar nehar jheel
+@noun-f eent cheez miz mez qeemat shakal shakl naqal nazar umar umr misaal khaal chaal taal
+@noun-f jaib jeb aastin moonchh poonchh chonch choonch sondh soond maala mala ghaas saas
+@noun-f karwat awaaz khushbu neend chubhan dharkan uljhan
+@noun-f mehfil majlis mazil manzil munzil sadak ghazal nazm dastaan muskaan pehchaan uraan
+@noun-f dhalaan chattaan zabaan dukan kaan laung
+
+# ---------- Masculine nouns ending in a consonant ----------
+@noun-m ghar kaam naam saal haath pair sar baal kaan honth gaal naakhun
+@noun-m dil jigar dimagh jism badan seena pet bagh baagh pahar darakht phool phal beej
+@noun-m pathar patthar samandar jungle jangal sehra dariya toofan asmaan baadal chaand sooraj suraj
+@noun-m jahaz safar musafir mehmaan dost yaar dushman mard insaan malik naukar ustaad shagird taalib
+@noun-m mazdoor kisaan qaidi chor sipahi wakeel hakeem marz ilaaj mareez shayar shair adeeb
+@noun-m musannif adakar fankar gulukaar mosiqaar khiladi kaptaan hakim badshah wazir ghulam gulaam
+@noun-m sher haathi oont bandar hiran khargosh saanp reechh gidh baaz kabootar mor
+@noun-m batair teetar titar machhar jugnu khatmal makaan mahal zewar taaj takht haar
+@noun-m kangan bartan chamach chaaku sandooq bistar kambal qaleen chiragh fanoos gulab kanwal
+@noun-m aam seb angoor anaar amrood narangi lemoon shaftalu jamun sheher
+@noun-m tamatar pyaaz baingan kaddu chuqandar shaljam
+@noun-m chawal achar kabab naan salan
+@noun-m lafz harf sawal jawab sabaq imtihan qanoon farz haq maqsad matlab
+@noun-m khayal khyaal khwab ehsaas armaan gham dard zakham marham aansu kamaal
+@noun-m jawaan
+
+# No plural worth listing
+bhook pyaas thakan jalan khushboo badboo bachpan larakpan pagalpan akelapan deewanapan burhapa boorhapa
+santaray maltay usool huqooq alfaaz karishma karishmay jazba shehad paneer dino dinon daaku daakuon gaaon kachhue bheriye
+daarcheeni ilaichi elaichi sonf ajwain hing diwaan javaan tarbooz langar
+
+# ---------- Describing words ----------
+bahadur buzdil chalaak hoshiyaar hoshyar bewaqoof samajhdaar aqalmand aqalmandi naadaan masoom
+masoomiyat shareef shareer shararati sharmila sharmili ziddi zid gussail khushmizaj meharbaan mehrbaan
+rehmdil sangdil zaalim zalim mazloom majboor majboori azaad aazaad azaadi aazaadi ghulami kamzor kamzori
+taqatwar mazboot mazbooti sakht sakhti naram narmi naazuk nazuk patli motay mota moti patlay gol chakor
+tikona tikoni lambi lambay chhoti chhotay bari baray unchay neechi chauri chaura tang khula khuli khulay
+saaf suthra suthri maila maili mailay ganda gandi ganday gandagi safaid sufaid safed kala kali kalay
+kaala kaali laal lal neela neeli neelay peela peeli peelay hara hari haray sabz gulabi jamni jamuni
+narangi bhoora bhoori surmai sunehra sunehri chaandi sona sonay surkh siyah zard aasmani badami firozi
+khatti khattay meethi meethay karwi karway namkeeni phika pheeka pheeki masalaydar mazedaar mazaydar
+lazeez zaiqa zaiqay zaiqedaar bemaza bekaar bekar nakara kaamil mukammal adhoora adhoori adhooray poora
+poori pooray aadha aadhi aadhay chauthai tihai dugna tigna bharpoor khaali khali akela akeli akelay
+tanha judaa juda mukhtalif mushtarka barabar moujood maujood ghaib gayab zahir batin poshida chhupa
+mashhoor badnaam gumnaam maroof khaas aala afzal behtar behtareen badtar badtareen umda nafees aala
+ajeeb gharaib haseen dilkash dilchasp dilkashi dilchaspi pur shandaar shaandar laajawab bemisaal
+mukhlis wafadar wafadari bewafa daghabaz dhokebaaz dhoka dhokay jhoota jhooti jhootay sacha sachi sachay
+imaandar imaandari beimaan beimaani laalchi lalchi lalach kanjoos kanjoosi sakhi sakhawat ghareebi ameeri
+beemar bimar tandrust tandrusti sehat sehatmand zakhmi pagal pagli deewana deewani
+mast masti shokh shokhi khamosh khamoshi chupchap shor shoraba hangama ronaq raunaq veeran veerani sunsaan
+abaad aabaad barbaad barbaadi tabaah tabahi kamyaab kaamyab nakaam naakaam khushnaseeb badnaseeb
+khushqismat badqismat pakistani hindustani punjabi sindhi pathan pashtoon balochi kashmiri lahori
+
+# ---------- Numbers and amounts ----------
+aik ek teen chaar char paanch panch chhay saat aath nau dus das gyarah barah baarah terah chaudah
+pandrah solah satrah atharah unnees bees ikkees baees teis chaubees pachees chabbees sattaees atthaees
+untees tees iktees battees taintees chautees paintees chhattees saintees arhtees untalis chaalis chalees
+iktalis biyalis tentalis chawalis paintalis chhiyalis saintalis arhtalis unchaas pachaas pachas ikyawan
+bawan tirpan chawwan pachpan chhappan sattawan atthawan unsath saath iksath basath tirsath chaunsath
+painsath chhiyasath sarsath arsath unhattar sattar ikhattar bahattar tihattar chauhattar pachhattar
+chhihattar satattar athhattar unnasi assi ikyasi bayasi tirasi chaurasi pachasi chhiyasi sattasi atthasi
+nawasi nabbe nawway ikyanway baanway tiranway chauranway pachanway sattanway atthanway ninyanway
+sau hazaar hazar lakh laakh karor crore arab kharab pehla pehli doosra doosri doosray teesra teesri
+teesray chautha chauthi chauthay paanchwan paanchwin chhata chhati saatwan aathwan nawan daswan daswin
+dono donon teeno chaaron sawa derh dhai dhaai saarhe paune aadhay chand kai kayi bohot behad mazeed
+
+# ---------- Time and place words ----------
+aajkal parson narson tarson kabhikabhi aksar umooman filhaal foran achanak ahista baraabar lagataar
+musalsal baarbaar dobara tibara akhir aakhir aakhri akhri shuru shuruaat ibtida intiha khatam khatma
+darmiyan beech beechon kinare samne saamne peechay neechay oopar dayein baayein daayein idhar udhar
+kidhar jidhar yahan wahan jahan kahin yahin wahin kabhi tabhi jabhi abtak jabtak tabtak kabtak
+mashriq maghrib shumal shimal junoob junub mashriqi maghribi shumali junoobi sehar fajar zohar zuhar
+asar maghrab isha adhiraat ramzan ramadan muharram safar rajab shaban shawwal rabiulawwal eidi chaandraat
+bahaar basant saawan sawan bhaadon khizaan garmiyan sardiyan barsaat barsaati mausami salana mahana
+
+# ---------- Little words ----------
+aisa aisi aise waisa waisi jaisa jaisi kaisa kaisi itna itni itne utni utne jitni jitne kiska kiski
+kiske jiska jiski jiske kisay jisay usay isay inhen unhen hamein tumhen mujhse tujhse humse tumse
+aapse usse isse unse inse kisse jisse humko tumko aapko unko inko kinko jinko jinka jinki jinke
+jinhon unhon inhon kinhon khud khudi apnay aapas warna warnah varna agarche chunanche chunacha goya
+yaani yani maslan balkeh beshak yaqeenan shaayad ghaliban albatta taake taakay jabkay halanke bawajood
+baghair bagair siwaye siwa ilawa khilaf mutabiq mutaliq wajah zariye zariya tarah tarha taraf taraf
+badlay khatir waaste wastay lihaza phirbhi tabhi kaash kash arrey afsos shabash shabaash bravo zindabad
+murdabad khabardaar hoshiar haazir jaldbaazi araam tasalli adaab aadab tashreef marhaba khushamdeed
+alvida khudahafiz assalam walaikum jazakallah subhanallah astaghfirullah bismillah mubarakbaad
+
+# ---------- School, work, state ----------
+parhna talib talibilm taleem taaleem ilm aalim aalima jahil jahalat nisaab nisab imtihanaat nateejay
+darja darjay jamaat jamat haazri haziri ustani muallim mualim lughat lughaat kitaabcha safha safhay
+satar satrein unwan unwaan mazmoon mazameen tehreer khushkhat imla tarjuma tashreeh khulasa tanqeed
+tareef tarif tareefein hisaab riyazi jughrafia tareekh tarikh science falsafa adab shayari shayri
+ghazal nazm sher ashaar qafia radeef misra mushaira novel afsana naawil natak tanz mazah mazaah mazahiya
+hukumat riyasat qaum qaumi watani awaam awam wazeer wazarat intikhab intikhabat vote partee jalsa juloos
+naara naaray hartal dharna qanoon qanooni muqadma giriftar giriftari zamanat saza jurm mujrim mulzim
+gawah gawahi qaid rihai insaf insaaf adal wakalat munsif tafteesh shanakht shinakht tehqeeq tahqeeqat
+karobar kaarobar tajir tijaarat bazari munaafa nuqsaan nuqsan qeematein ginti raqam naqd naqad udhaari
+qist qistein tankhwahein rishwat safarish sifarshi bharti istifa taraqqi tarraqi tabadla chhutiyan dastakhat
+muhar mohr daftri sarkari niji nijee zaati zati ijlaas kaarwai karwai munsooba mansooba mansoobay
+
+# ---------- Faith and culture ----------
+iman eemaan islam musalman musalmaan namazi roozay roza rozay sehri aftari taraweeh tilawat quran hadees
+hadith sunnat farz nafil wuzu wudu azaan azan kalma kalima tasbeeh masjidein minaar minar mehraab gumbad
+qibla kaaba haram umrah haji qurbani aqeeqa nikah nikaah mehr talaq jahez rukhsati mayun ubtan dholki
+sangeet bhangra luddi qawwali qawwal dhamaal sufi dervaish darvesh fakeer faqeer langar niaz nazar mannat
+taweez tabeez jinn bhoot bhootni churail pari pariyan jadoo jaadu jadugar jadoogar tilism khazana dastango
+
+# ---------- Food words ----------
+salan saalan shorba tarka tadka bhagar bhuna bhuni bhunay tali talay ubla ubli ublay kacha kachay pakki
+pakkay garamgaram baasi taazi khaanay pakwan pakwaan dastarkhwan dastarkhan niwala nawala luqma ghoont
+chuski malai balai khoya khoa rabri kulfi falooda faluda sewaiyan sawaiyan phirni shahi tukray gurr gur
+shakkar misri rewri gajak chikki patisa sohan balushahi imarti malpura malpua pinni panjiri suji sooji
+maida aata besan chokar jau gandum makai makki bajra jowar moong masoor maash chana chanay lobia rajma
+zeera kalonji raai jaiphal javitri zafran kesar sonth ajwain hing qasuri methi pudina karonda falsa
+phalsa chikoo sharifa lychee leechi khubani khumani anjeer alucha shehtoot shahtoot singhara jaman kinnow
+malta musambi mosambi sardar garma papita ananas nariyal naryal pista chilgoza chilgozay mungphali til
+tilli maghaz arvi kachnar tinday tinda petha mungray sohanjna kulfa bathua sarson saagwala kachumar
+sheermal taftan roghni tandoori bakarkhani khameeri missi roomali tawawala dampukht katakat chanp champ
+boneless shami galawati reshmi bihari malaiboti sajji rosh namkeengosht kunna maghz kaleji gurda phepray
+kadhi karhi khagina halwapuri gajarhalwa sattu thandai kanji skanjabeen shikanjbeen satto doodhpatti
+karak sulemani kashmirichai
+
+# ---------- Body, clothes, house, tools ----------
+peshani kaanpatti abru bhanwein pupotay putli nathunay jabra masora masoora masooray taalu halaq halq gala
+hansli baghal kohni kalaaiyan hatheli nabz naaf kulha raan takhna takhnay gatta talwa panja panjay
+rag ragein pattha patthay nas aant aantein meda jigri gurda gurday masaana khopri dhancha dhaancha
+libaas libas poshaak poshak kaprra pajama pyjama achkan sherwani waskat banyan baniyan jurab juraab
+jurabein dastana dastanay gulooband muffler naqab hijab burqa abaya chunri chunni lehenga gharara sharara
+sari saari dhoti lungi ajrak khussa kolhapuri paranda gajra jhumka jhumkay payal paayal bichhua nath
+nathni tikka maangtika surma kajal mehndi itar attar tel tail sabundani aanchal daaman daman aasteen
+jeb gareban garebaan button kaaj dhakna dhakkan chhajja baramda baraamda aangan sehen sahan dehleez
+chaukhat roshandan rooshandan taaq almaari manjhi peerha charkha chaarpayi darri galeecha khes ralli
+razayi gilaaf ghilaf palang jhaalar jhalar fanus laltain lalten diya diyay deepak mombatti machis maachis
+angeethi tandoor chimni chakla belan chhanna chhanni sil batta okhli musal kadukash karahi deg degh parat
+tasla balti dol dolchi tonti nal parnala naali nali gutter keel keelein pech pechkas aara reti ramba
+kudal gainti hal tokra boriya rassiyan
+
+# ---------- Nature, animals, travel ----------
+kainat kaainaat zameeni falak sayyara sayara dumdaar kehkashan shafaq qaus qaza ufaq saahil sahil jazeera
+jazira khaleej aabshar aabshaar chashma daldal waadi darra chottee choti dhalwan maidaani barfani zalzala
+zalzalay sailaab selab aatish lawa shola shabnam dhund kohra oas aulay olay jhakkar ghata ghatayein
+garaj chamkeela bijliyan lehrein mauj maujein bhanwar jhaag jhag reetla tila chikni gaara keechar
+keechad dhool gard ghubaar jharri jhaari ghunchay ghuncha kali kaliyan pankhri gulshan gulistan chaman
+phulwari nargis chambeli motia motiya yasmin gainda surajmukhi neem peepal bargad sheesham shisham keekar
+deodar chinar sanobar bohar safeda baans bans khajoorein jari booti
+cheeta tendua baagh langoor gorilla bichhoo bichoo kekra jheenga ghonga kechwa kenchwa jonk joun makra
+makri tiddi jheengur deemak pissu parwana bhund bhir tatayya zebra zarafa gaindaa daryai neola
+nevla siyaar geedar gidar lakarbagha bijju khachhar tattoo bail bael saand bachhra bachhri katta
+dumba dunba mendha memna chuza chooza chuzay batakh hans saras bagla tateeri faakhta fakhta hudhud
+neelkanth abaabeel ababeel uqaab uqab shaheen shikra chamgadar chamgadarr toti mynah
+musaafir musafirkhana saman samaan bistarband qaafla qafla sawari sawariyan kiraya karaya kiraaya
+adday gaariyan railgaari bailgaari ghoragaari taanga tanga chingchi raksha riksha tezgaam patri phatak
+chowk chauk chauraha moar morr pulon surang shahrah kachehri manzilein mulaqaatein vilayat pardes pardesi
+pardesiyon sarhad sarhadein ajnabi aara
+gujranwala gujrat jhelum kasur okara sahiwal bahawalpur sargodha mardan abbottabad mansehra nathiagali
+muzaffarabad mirpur larkana nawabshah thatta gwadar turbat khuzdar chitral skardu naran kaghan dir
+bannu kohat attock chakwal mianwali layyah bhakkar jhang khanewal vehari ziarat chaman mithi tharparkar
+
+# ---------- Play, feelings, everyday ----------
+khilaari khiladi maqabla muqabala jeetna haarna baazi bazi goli golian kancha latoo lattu ghulel gulel
+pithu pithoo chhupan chhupai kokla chhapaki stapoo baraf paani taang rassakashi kushti pehalwan
+pahalwan akhara daud daur tairaki shikar shikari nishana nishanay chauka chakka chhakka ballay balla gaind
+gend gendbaaz ballebaaz wicketein hadaf doudna
+mazaaq mazaq lateefa lateefay latifa chutkula gupshup gup gappain afwah afwaah raaz raazdaar bhed
+waada wada waday qasam qasmein shart shartein zamana jazbaat jazba jazbay ehsaas ehsan ehsaan shukar
+shukria maafi muafi naraaz naraazgi narazgi ranjish dushmani rooth rothna jalan hasad hasid ghuroor
+maghroor ghamand ghamandi takabbur aajzi sabr sabar besabri intezaar intizar bechain bechaini
+betaab betaabi ghabrahat khauffnaak khofnaak daraawna darpok himmatwala jurrat josh junoon hosh behosh
+behoshi hairan hairaan hairaani hairat tajjub ajooba mayoos mayoosi maayus dukhi dukh sukh sukhi dard
+ruswai sharminda sharmindagi pachtawa afsurda ranjeeda masroor khushgawar muhabbat mohabbatein aashiq
+ashiq aashiqui mehboob mehbooba mehbub dildaar dilbar jaanam janam jaan janu mehbooban yaadein yaad
+bhulakkar bhulakkad
+waqia waqiya waqiat ittefaq ittifaq ittefaqan haadsa musibat museebat mushkilat pareshaniyan hal tarkeeb
+tarkib tareeqay tajurba tajurbay tajruba tajwez tajveez raaye rai ray ikhtiyar ikhtilaf ittehad itehad
+jang aman amn sulah fauj faujein hathiyar hathyar bandooq talwaar teer teerandaz kamaan dhaal qilay jeetay
+shikast fatah shaheed ghazi sipahsalar
+chamakdaar raushan roshan roshniyan andhera andheray andheri ujala ujaala ujalay saayaa parchhai parchai
+aks tasawwur khayalaat sochein nishan nishaan nishaani dhamaka dhamaaka dhakka dhakkay jhatka jhatkay
+takkar thokar thappar mukka ghoonsa laat latein cheekhein qehqaha qehqahay muskurahat hansi aahat aahatein
+sargoshi sargoshiyan phuphkaar chhaapa dastak ghanti khatkhat dharaam dharam
+chulbula chulbuli natkhat shararat shararatein sharartein nakhra nakhray nakhrewali tevar andaaz andaz
+adaa adayein tameez badtameez badtameezi tehzeeb saleeqa ravaiya rawaiya sulook salook bartao mizaaj mizaj
+fitrat khaslat seerat soorat surat husn jamaal jamal naqsh rangat rangeen rangeeni rangbirangi

@@ -1187,7 +1187,7 @@ function practiceSettingsChanged() {
   paintPrDiff();
   paintPrWords();
   if (SOLO.mode !== 'practice' || !WORDS.ready) return;
-  SOLO.bands = E.promptBands(PRACTICE.words, WORDS.lex);
+  SOLO.bands = E.promptBands(PRACTICE.words);
   reportPracticeStreak();
   SOLO.streak = 0;
   SOLO.wordsPlayed = 0;
@@ -1200,7 +1200,7 @@ function practiceSettingsChanged() {
 function startPractice() {
   $('solo-title').textContent = 'Practice';
   $('daily-done').hidden = true;
-  SOLO.bands = E.promptBands(PRACTICE.words, WORDS.lex);
+  SOLO.bands = E.promptBands(PRACTICE.words);
   SOLO.streak = 0;
   SOLO.prompts = [];
   renderPractice();

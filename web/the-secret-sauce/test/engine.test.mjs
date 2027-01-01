@@ -40,12 +40,13 @@ test('the bot deck has at least 150 unique rules with accurate examples and thre
   }
 });
 
-test('new rules are appended after the earlier 239, so saved room queues keep pointing at the same rules', () => {
-  assert.ok(DECK.length >= 290);
-  const labels = DECK.slice(0, 239).map(({ label }) => label).join('|');
+test('new rules are appended after the earlier 296, so saved room queues keep pointing at the same rules', () => {
+  assert.ok(DECK.length >= 380);
+  assert.ok(DECK.filter((rule) => isTopic(rule.family)).length >= 150);
+  const labels = DECK.slice(0, 296).map(({ label }) => label).join('|');
   let hash = 2166136261;
   for (let i = 0; i < labels.length; i++) { hash ^= labels.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-  assert.equal(hash >>> 0, 3508045744);
+  assert.equal(hash >>> 0, 692385112);
   for (const rule of DECK) {
     for (const word of [rule.inside, rule.outside]) assert.match(word, /^[a-z]{1,40}$/, rule.label + ': ' + word);
   }
@@ -66,6 +67,12 @@ test('the added rules accept and reject what their labels say', () => {
     ['Ends with a double letter', ['grass', 'coffee'], ['glasses', 'apple']],
     ['Starts with a letter from A to M', ['apple', 'mango'], ['nut', 'zebra']],
     ['Starts with a letter from N to Z', ['nut', 'zebra'], ['apple', 'mango']],
+    ['Has vowels and consonants taking turns all the way (Y counts as a consonant)', ['tomato', 'animal'], ['carrot', 'boat']],
+    ['Has a first letter that comes later in the alphabet than its last', ['pizza', 'sofa'], ['carrot', 'tent']],
+    ['Is a city in Pakistan', ['lahore', 'karachi'], ['mumbai', 'pakistan']],
+    ['Is a country in Asia', ['pakistan', 'japan'], ['france', 'lahore']],
+    ['Is a part of a tree or plant', ['leaf', 'leaves', 'roots'], ['paw', 'soil']],
+    ['Is sharp', ['needles', 'knives', 'teeth'], ['spoon', 'pillow']],
   ]) {
     const rule = DECK.find((entry) => entry.label === label);
     assert.ok(rule, label);

@@ -1,5 +1,6 @@
 // Rotten: game rules. Pure functions, no network or page code, so they can be tested.
 import { PROMPTS, BLOCKED } from './prompts.js';
+import { URDU_PROMPTS } from './urdu-prompts.js';
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
@@ -163,14 +164,17 @@ export const REASON_TEXT = {
 
 // ---------- Prompts ----------
 
-const EN_BANDS = Object.fromEntries(Object.entries(PROMPTS).map(([band, lens]) =>
+const unpack = (prompts) => Object.fromEntries(Object.entries(prompts).map(([band, lens]) =>
   [band, Object.fromEntries(Object.entries(lens).map(([len, s]) => [len, s.split(' ').filter(Boolean)]))]));
+const EN_BANDS = unpack(PROMPTS);
+const UR_BANDS = unpack(URDU_PROMPTS);
 
 /**
  * Prompt bands from a word list (used for Roman Urdu, which is too small for fixed thresholds):
  * letters that appear in at least `min` words, split into thirds by how common they are.
+ * Counting takes too long for a room, so tools/build-words.mjs does it and saves js/urdu-prompts.js.
  */
-export function bandsFromWords(words, minLen = 4, min = 3) {
+export function bandsFromWords(words, minLen = 4, min = 6) {
   const counts = new Map();
   for (const w of words) {
     if (w.length < Math.max(4, minLen)) continue;
@@ -190,10 +194,7 @@ export function bandsFromWords(words, minLen = 4, min = 3) {
   return bands;
 }
 
-export function promptBands(list, lex) {
-  if (list === 'ur') return bandsFromWords(lex.urWords);
-  return EN_BANDS;
-}
+export const promptBands = (list) => (list === 'ur' ? UR_BANDS : EN_BANDS);
 
 // "Ramp up" starts easy and gets harder as the game goes on
 export function bandFor(difficulty, wordsPlayed) {

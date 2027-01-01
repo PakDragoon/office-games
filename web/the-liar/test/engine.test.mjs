@@ -310,7 +310,7 @@ for (const [cat, words] of Object.entries(CATEGORIES)) {
     }
   }
 }
-for (const cat of ['Landmarks', 'Garden', 'Street', 'Desi home']) {
+for (const cat of ['Landmarks', 'Garden', 'Street', 'Desi home', 'Bugs', 'Feelings']) {
   assert.ok(CATEGORIES[cat].length >= 70, `${cat} has ${CATEGORIES[cat].length} words`);
   for (const w of CATEGORIES[cat]) assert.ok(closeWords(cat, w).length, `${cat}: "${w}" is in no decoy group`);
 }

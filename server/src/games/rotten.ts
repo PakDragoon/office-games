@@ -93,11 +93,15 @@ type Snap = Omit<Room, 'used' | 'roomUsed'> & { used: string[]; roomUsed: string
 let LEX: ReturnType<typeof E.makeLexicon> | null = null;
 export function lexicon(): ReturnType<typeof E.makeLexicon> {
   if (!LEX) {
-    const ur = UR_TEXT.split('\n').filter(Boolean);
-    const lex = E.makeLexicon([], ur);
-    // Swap the English Set for the binary-searched list (same `has` interface)
-    (lex as unknown as { en: { has(w: string): boolean } }).en = new SortedWords(EN_TEXT);
-    LEX = lex;
+    // English is binary-searched in place. Folding the Urdu words takes a few milliseconds, so it waits for a
+    // room that plays them. Both have the same `has` as the browser's Sets.
+    let ur: ReturnType<typeof E.makeLexicon> | null = null;
+    const urdu = () => (ur ??= E.makeLexicon([], UR_TEXT.split('\n').filter(Boolean)));
+    LEX = {
+      en: new SortedWords(EN_TEXT),
+      ur: { has: (key: string) => urdu().ur.has(key) },
+      get urWords() { return urdu().urWords; },
+    } as unknown as ReturnType<typeof E.makeLexicon>;
   }
   return LEX;
 }
@@ -402,7 +406,7 @@ class RottenRoom implements GameInstance {
   private newPrompt(): void {
     const room = this.room;
     const band = E.bandFor(room.settings.difficulty, room.wordsPlayed);
-    room.prompt = E.pickPrompt(E.promptBands(room.settings.words, lexicon()), band, room.settings.promptLen, this.ctx.random, room.recent);
+    room.prompt = E.pickPrompt(E.promptBands(room.settings.words), band, room.settings.promptLen, this.ctx.random, room.recent);
     room.recent = [room.prompt, ...room.recent].slice(0, 40);
     room.promptSplats = 0;
   }
