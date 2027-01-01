@@ -2,6 +2,8 @@
 
 Updated Jan 1, 2027 · Hassan Ali (PakDragoon)
 
+**Jan 1, later · Bad Alibi** (§32) New game for 3–5: two suspects agree on a cover story in private, the detectives question them apart, an AI judge says whether the answers match. Open on the games page, NEW and BETA. The judge's prompt has **not** been run against the live model yet: run `scripts/story-bench.mjs` first.
+
 **Jan 1 · The Liar: No repeat questions** (§11) A host toggle for Numbers, off by default. Off keeps the 80/20 rule. On, nobody is dealt a question they have already had.
 
 **Dec 29, later · Bigger decks and small fixes** Pecking Order has 407 categories and Pin Drop 477 Pakistan and 750 world places, both read from D1 now (migrations `0019`, `0020`; §23, §24). The Worker is 2,807 KiB gzip, so about 265 KiB is left. The Secret Sauce, Pecking Order and Pin Drop saved a seat id as the match winner, so the `winner` column in D1 `matches` stayed empty; they save the name now. Matches saved before the fix still have no winner (each player's `won` flag in `players` is right, so they could be repaired). Lettuce Party's scores table fits its card (§14). Badges: BETA removed from Ludo and Hot & Cold, NEW from Guess That Brainrot.
@@ -83,6 +85,7 @@ The migration summary is in §3 and the current server architecture is in §5.
 | | Live address | Players |
 | --- | --- | --- |
 | **Games page** | [/](https://play.orcavalley.com/) | – |
+| **Bad Alibi** (NEW, BETA, Jan 1) | [/bad-alibi/](https://play.orcavalley.com/bad-alibi/) | 3–5 |
 | **Leonardo Da Cringey** (NEW, BETA, open since Dec 29) | [/leonardo-da-cringey/](https://play.orcavalley.com/leonardo-da-cringey/) | 2–8 |
 | **Spoiler Stripes** (NEW, BETA, open since Dec 29) | [/spoiler-stripes/](https://play.orcavalley.com/spoiler-stripes/) | 1–8 (1 = practice) |
 | **Guess That Brainrot** (BETA, Dec 17) | [/guess-that-brainrot/](https://play.orcavalley.com/guess-that-brainrot/) | 2–8 |
@@ -134,6 +137,7 @@ What each game runs where:
 | Guess That Brainrot | rooms, Quick Play; clips and media from D1 | – |
 | Spoiler Stripes | rooms (practice = a room of one), Quick Play; films from D1 | – |
 | The Secret Sauce | rooms, Quick Play | – |
+| Bad Alibi | rooms, Quick Play; cases from D1, judge on Workers AI | – |
 | Leonardo Da Cringey | rooms, Quick Play; words from D1, judge on Workers AI | – |
 
 Shared across all games: Bricolage Grotesque font, the same colour tokens, light and dark themes following the device, the same home layout (logo, name field, **Play now** card with **Quick Play** and **Host a private room**, Join card, an **All games** link back to the games page), 4-letter room codes and invite links, optional Google sign-in, crew scores.
@@ -355,7 +359,7 @@ API: `GET /api/me/stats?game=<id>` (Bearer Firebase token or `X-Guest` header; a
 
 ## 7. The games page (`web/index.html`)
 
-`web/index.html` in the monorepo (inline CSS plus a small script for play counts and the dailies' ✓ marks), served at `/` by the Worker. Header "office games", a short "how it works" line and the Today's dailies row, then 22 cards. Order and badges on Dec 29: **Leonardo Da Cringey** (NEW, BETA), **Spoiler Stripes** (NEW, BETA), **Guess That Brainrot** (BETA), **Trust Nobody** (BETA), **Back to School**, **Wordwich**, **The Liar**, **Lowball** (BETA), **Pecking Order**, **Pin Drop**, **The Secret Sauce**, **Ludo**, **Alzheimer’s**, **Forehead**, **A to Zap**, **Fast Fingers**, **Melon Burst**, **Flipchip**, **Rotten**, **Guesstimate**, **Thulla**, **Lettuce Party**. The BETA badge (`.beta`) stays until a game has been tested with real people. A card that isn't open yet is a `<div class="game soon">` instead of a link; the play-count script reads only `a.game`. After ANY edit to this file, screenshot the whole page at 1280 and 375 and check every card has its Play button (a scripted reorder once broke the live page, `b60d6ff`). Each card shows a small version of that game's look (Melon Burst: a flipbook of the game's real melon stages generated with the same geometry as `js/melon.js`; each band snaps on as the melon pinches in a step, the face goes calm → worried → scared → panic, then the bands ping off and it relaxes, on a 4.8 s CSS loop (no explosion: it looked out of proportion on the card); Flipchip: a scrap of felt with chips, two of them flipping; Rotten: dripping ROTTEN tiles and a spotty banana), a description, facts chips and a Play button; the whole card is a link. Light and dark themes; one column on phones. Every game's home screen links back here with the **All games** chip (top-left, `.all-games` at the end of each `style.css`; just the icon under 330 px).
+`web/index.html` in the monorepo (inline CSS plus a small script for play counts and the dailies' ✓ marks), served at `/` by the Worker. Header "office games", a short "how it works" line and the Today's dailies row, then 23 cards. Order and badges on Jan 1: **Bad Alibi** (NEW, BETA), **Leonardo Da Cringey** (NEW, BETA), **Spoiler Stripes** (NEW, BETA), **Guess That Brainrot** (BETA), **Trust Nobody** (BETA), **Back to School**, **Wordwich**, **The Liar**, **Lowball** (BETA), **Pecking Order**, **Pin Drop**, **The Secret Sauce**, **Ludo**, **Alzheimer’s**, **Forehead**, **A to Zap**, **Fast Fingers**, **Melon Burst**, **Flipchip**, **Rotten**, **Guesstimate**, **Thulla**, **Lettuce Party**. The BETA badge (`.beta`) stays until a game has been tested with real people. A card that isn't open yet is a `<div class="game soon">` instead of a link; the play-count script reads only `a.game`. After ANY edit to this file, screenshot the whole page at 1280 and 375 and check every card has its Play button (a scripted reorder once broke the live page, `b60d6ff`). Each card shows a small version of that game's look (Melon Burst: a flipbook of the game's real melon stages generated with the same geometry as `js/melon.js`; each band snaps on as the melon pinches in a step, the face goes calm → worried → scared → panic, then the bands ping off and it relaxes, on a 4.8 s CSS loop (no explosion: it looked out of proportion on the card); Flipchip: a scrap of felt with chips, two of them flipping; Rotten: dripping ROTTEN tiles and a spotty banana), a description, facts chips and a Play button; the whole card is a link. Light and dark themes; one column on phones. Every game's home screen links back here with the **All games** chip (top-left, `.all-games` at the end of each `style.css`; just the icon under 330 px).
 
 To add a game, copy an `<li>` card (links are relative: `/<game>/`). To remove a NEW tag, delete its `<span class="new">NEW</span>`; a BETA badge is `<span class="beta">BETA</span>`.
 
@@ -975,3 +979,20 @@ Everyone draws the same word in secret, then the drawings are revealed one by on
 **Title:** the home page has its own inline copy of `leo.svg`, cut into head, eye and hands, so CSS can move them: the squiggle draws itself, he hides, peeks and flinches (9 s loop; hover or tap replays it by swapping two equal sets of keyframes). Still with reduced motion. Change the face in both places.
 
 **Local play and tests:** put `JUDGE_FAKE=1` in `.dev.vars` (never in production): marks come from the amount of ink and no sign-in is needed. Vitest sets it itself. Tests: `web/leonardo-da-cringey/test/engine.test.mjs`, `server/test/leonardo-da-cringey.test.ts` (16). Browser round on Dec 26: 3 players (laptop, phone, small window), AI and human judge, refresh while drawing, challenge, result; no page errors, no sideways scroll.
+
+## 32. Bad Alibi (Jan 1)
+
+Hassan's pick from a brainstorm ("Partners in Crime" was the working title), after the old party game Alibi. Two players are **suspects** in a silly crime with three pieces of evidence, the others are **detectives**. 3–5 players.
+
+**A round:** the crime (10 s) → the suspects agree on a story in a private chat while the detectives prepare questions (60 s, earlier when everybody is ready) → three questions, each asked by one detective (30 s) and answered by both suspects in secret (30 s), ruled on and shown side by side (8 s) → the verdict with a roast (18 s). A match gives each suspect a point, a mismatch gives every detective one. "I don't remember" (`isDodge`) and silence are mismatches. All timings are first guesses, at the top of `engine.js`.
+
+- **Roles:** `schedule()` in `web/bad-alibi/js/engine.js`. Everyone is a suspect equally often. Quick = 3 / 4 / 5 rounds for 3 / 4 / 5 players, Full = 6 / 6 / 10 (every pair plays together). Detectives share the questions (`askerOf`).
+- **Secrets:** the suspects' chat goes only to them and is wiped from the room when the questions start. Suggested questions (`hints`) go only to detectives. Nobody, the partner included, sees an answer before both are in. Tests check all three.
+- **The judge** (`server/src/core/story-judge.ts`, Leonardo's Gemma model, text only). The code decides the easy ones first: dodges and silence never match, the same words always do, unless they point at somebody ("mine" from both suspects is two different people). The AI rules on the rest. Names are sent to it, because "Ali's" and "mine" can match; How to play says so. One more request per round writes the roast.
+- **No AI?** The game never refuses to start. When the allowance is used up, or an answer fails twice, the detectives rule on that question (a tie goes to the suspects) and the roast comes from `CLOSING`.
+- **Limits** (`db/judge.ts`, `bookStories`): 10 AI games a day per host, counted apart from Leonardo's, under the same 9,000-unit site ceiling. `STORY_UNITS` = 8 a request is worked out from Cloudflare's prices, not measured. Quick with three players books 96 units.
+- **Leaving:** a suspect who is gone when the answers close stops that round, and points so far count. With fewer than three players here between rounds the room waits 25 s, then shows the results.
+- **Cases** in D1 (`alibi_cases`, 64, and `alibi_questions`, 30 for any case; migration `0022`), remembered per player and crew in `seen_items`. Add cases in a new migration.
+- **Stats:** points, answers, matches, caught.
+- **Tests:** `web/bad-alibi/test/engine.test.mjs`, `server/test/bad-alibi.test.ts`. `JUDGE_FAKE=1` in `.dev.vars` for local play (then only the same words match). Browser round on Jan 1 with three players (laptop, phone in dark mode, small window).
+- **Tuning the judge:** `node --experimental-transform-types scripts/story-bench.mjs` asks the live model about pairs of answers with a known fair ruling (needs the Cloudflare token, about 8 units a pair). Add a pair whenever players complain about a ruling.

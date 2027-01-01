@@ -27,6 +27,7 @@ const GAME_NAMES = {
   'guess-that-brainrot': 'Guess That Brainrot',
   'spoiler-stripes': 'Spoiler Stripes',
   'leonardo-da-cringey': 'Leonardo Da Cringey',
+  'bad-alibi': 'Bad Alibi',
   'wordwich': 'Wordwich',
   'back-to-school': 'Back to School',
 };

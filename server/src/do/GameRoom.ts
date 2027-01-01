@@ -8,8 +8,9 @@ import { crewInfo, recordGame } from '../db/stats';
 import { markSeen, seenItems, voteItem } from '../db/items';
 import { peckingCategories, peckingPool, pinPlaces } from '../db/decks';
 import { schoolPool, schoolQuestions } from '../db/school';
-import { bookJudge, bookUnlimited, passOk, returnJudge } from '../db/judge';
+import { bookJudge, bookStories, bookUnlimited, passOk, returnJudge } from '../db/judge';
 import { judgeArt } from '../core/judge';
+import { judgeStory, roastStory } from '../core/story-judge';
 import { saveRound } from '../db/rounds';
 import { replayStore } from '../db/replays';
 import { rateGame, ratingsFor } from '../db/ratings';
@@ -332,6 +333,20 @@ export class GameRoom extends DurableObject<Env> {
       judgePass: (code) => passOk(self.env.JUDGE_PASS, code),
       bookJudge: (host, units, unlimited) => (unlimited ? bookUnlimited(self.env.DB, units) : bookJudge(self.env.DB, host, units)),
       returnJudge: (units, host, bookedAt) => returnJudge(self.env.DB, units, host, bookedAt),
+      alibiCases: async () => {
+        const [cases, questions] = await self.env.DB.batch([
+          self.env.DB.prepare('SELECT id, crime, evidence, questions FROM alibi_cases WHERE active = 1 ORDER BY id'),
+          self.env.DB.prepare('SELECT question FROM alibi_questions ORDER BY question'),
+        ]);
+        return {
+          cases: (cases.results as Array<Record<'id' | 'crime' | 'evidence' | 'questions', string>>)
+            .map((c) => ({ ...c, evidence: c.evidence.split('|'), questions: c.questions.split('|') })),
+          questions: (questions.results as Array<{ question: string }>).map((q) => q.question),
+        };
+      },
+      judgeStory: (hearing) => judgeStory(self.env, hearing),
+      roastStory: (crime, suspects, statements) => roastStory(self.env, crime, suspects, statements),
+      bookStories: (host, units) => bookStories(self.env.DB, host, units),
       saveRound: (round) => saveRound(self.env.DB, round),
       peckingPool: (deck) => peckingPool(self.env.DB, deck),
       peckingCategories: (ids) => peckingCategories(self.env.DB, ids),
