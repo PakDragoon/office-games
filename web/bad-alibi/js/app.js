@@ -123,6 +123,7 @@ $('crew-form').onsubmit = (event) => {
 };
 $('start').onclick = $('again').onclick = () => send({ t: 'begin' });
 for (const b of document.querySelectorAll('[data-length]')) b.onclick = () => send({ t: 'settings', settings: { length: b.dataset.length } });
+for (const box of document.querySelectorAll('[data-step]')) box.onchange = () => send({ t: 'settings', settings: { [box.dataset.step]: Number(box.value) } });
 $('back').onclick = () => send({ t: 'lobby' });
 
 /* ---------- Helpers ---------- */
@@ -134,6 +135,8 @@ function make(tag, className, text) {
   return node;
 }
 const me = () => state?.players.find((p) => p.id === selfId);
+const TIME_NAMES = [['plot', 'Story'], ['ask', 'Questions'], ['answer', 'Answers'], ['result', 'Results']];
+const clock = (seconds) => (!seconds ? 'no limit' : seconds < 60 ? `${seconds} sec` : `${seconds / 60} min`);
 function renderLobby(host) {
   show('host-settings', host);
   show('wait-host', !host);
@@ -142,7 +145,17 @@ function renderLobby(host) {
   if (document.activeElement !== $('crew-name')) $('crew-name').value = state.crew?.name || '';
   write('crew-status', state.crewStatus || '');
   const seats = state.players.filter((p) => p.connected).length;
-  const minutes = (length) => `${E.roundsFor(seats, length)} rounds, about ${E.roundsFor(seats, length) * 4} min`;
+  const minutes = (length) => {
+    const about = E.minutesFor(seats, { ...state.settings, length });
+    return `${E.roundsFor(seats, length)} rounds, ${about ? `about ${about} min` : 'at your own pace'}`;
+  };
+  for (const box of document.querySelectorAll('[data-step]')) {
+    box.value = String(state.settings[box.dataset.step]);
+    box.querySelector('[value="0"]').disabled = state.public;
+  }
+  const open = Object.keys(E.TIMES).some((step) => !state.settings[step]);
+  write('time-note', state.public ? '“No limit” is only for private rooms.' : open ? 'With no limit, a step ends when the players are done.' : '');
+  write('time-line', host ? '' : TIME_NAMES.map(([step, name]) => `${name}: ${clock(state.settings[step])}`).join(' · '));
   for (const b of document.querySelectorAll('[data-length]')) {
     b.setAttribute('aria-pressed', String(b.dataset.length === state.settings.length));
     b.querySelector('small').textContent = minutes(b.dataset.length);
@@ -235,10 +248,12 @@ function submit(kind) {
 for (const kind of ['ask', 'answer']) $(kind).onsubmit = (event) => { event.preventDefault(); submit(kind); };
 $('rule-yes').onclick = () => act('rule', { match: true });
 $('rule-no').onclick = () => act('rule', { match: false });
+$('skip').onclick = () => act('skip', { phase: state.status });
 $('next').onclick = () => act('next', { phase: state.status });
 
 function paintClock() {
   if (!state) return;
+  if (state.open) return write('clock', 'No limit');
   const left = endsAt - performance.now();
   write('clock', Math.max(0, Math.ceil(left / 1000)) + 's');
   // Time is up: what has been typed so far counts
@@ -299,7 +314,7 @@ function renderPlot(changed) {
   } else if (detective) renderDrafts();
   const waiting = state.players.filter((p) => p.inGame && p.connected && !p.away && !p.ready).map((p) => (p.id === selfId ? 'you' : p.name));
   write('ready', me()?.ready ? 'Wait, not ready' : 'I’m ready');
-  write('ready-note', me()?.ready && waiting.length ? 'Waiting for ' + waiting.join(', ') : 'Starts early when everyone is ready.');
+  write('ready-note', me()?.ready && waiting.length ? 'Waiting for ' + waiting.join(', ') : state.open ? 'Starts when everyone is ready.' : 'Starts early when everyone is ready.');
 }
 
 function renderHearing(changed) {
@@ -404,7 +419,7 @@ function render(changed) {
   if (changed) $('evidence').replaceChildren(...state.evidence.map((e) => make('li', '', e)));
   show('briefing', status === 'crime');
   if (status === 'crime') {
-    write('briefing-text', isSuspect() ? 'You did it. In a moment you get 60 seconds to agree on a story that explains all of this.'
+    write('briefing-text', isSuspect() ? `You did it. In a moment you get ${state.settings.plot ? clock(state.settings.plot).replace('sec', 'seconds').replace(/^1 min/, 'a minute').replace(/min$/, 'minutes') : 'a private chat'} to agree on a story that explains all of this.`
       : me()?.inGame ? 'They’re about to make up a story. Think of questions they won’t see coming.' : 'The suspects are about to make up a story.');
   }
   if (status === 'plot') renderPlot(changed);
@@ -425,6 +440,8 @@ function render(changed) {
   if (hearing) renderHearing(changed);
   show('verdict', status === 'verdict');
   if (status === 'verdict') renderVerdict();
+  show('stuck', Boolean(me()?.inGame && state.stuck?.length));
+  write('stuck-text', state.stuck?.length ? `${state.stuck.join(' and ')} ${state.stuck.length > 1 ? 'are' : 'is'} away.` : '');
   show('next', Boolean(host) && (status === 'ruling' || status === 'verdict'));
   write('next', status === 'verdict' ? (round >= rounds ? 'See the results' : 'Next case') : state.q + 1 < state.questions ? 'Next question' : 'Hear the verdict');
 

@@ -20,8 +20,12 @@ interface Player extends Seat {
   matched: number;
   caught: number;
 }
+type Step = 'plot' | 'ask' | 'answer' | 'result';
+type Settings = { length: 'quick' | 'full' } & Record<Step, number>;
 interface Room extends BaseRoom<Player> {
-  settings: { length: 'quick' | 'full' };
+  settings: Settings;
+  /** This step has no time limit: it ends when the players say so. */
+  open: boolean;
   round: number;
   endsAt: number;
   request: number;
@@ -95,6 +99,20 @@ class AlibiRoom extends SeatRoom<Player, Room> {
   private isSuspect = (id: string | null) => (this.room.suspects as string[]).includes(id ?? '');
   /** Playing this round and not a suspect, in seat order. */
   private detectives = () => this.inGame().filter((p) => !this.isSuspect(p.id));
+
+  private settings = () => E.effective(this.room.settings, this.room.public) as Settings;
+
+  /** Suspects or a detective the game is waiting for right now. */
+  private waitingFor(): Player[] {
+    const r = this.room;
+    const ids = r.status === 'plot' ? r.suspects.filter((id) => !this.byId(id)?.ready)
+      : r.status === 'ask' ? [r.asker]
+      : r.status === 'answer' ? r.suspects.filter((_, i) => r.answers[i] === null) : [];
+    return ids.map((id) => this.byId(id)).filter((p) => p !== undefined);
+  }
+
+  /** With no time limit, somebody who left would hold everyone up: the others may move on without them. */
+  private stuck = () => (this.room.open ? this.waitingFor().filter((p) => !this.active(p)) : []);
 
   /* ---------- The host ---------- */
 
@@ -183,9 +201,16 @@ class AlibiRoom extends SeatRoom<Player, Room> {
     this.broadcast();
   }
 
-  private phase(status: string, ms: number): void {
+  /** A step whose time the host chose. */
+  private step(status: string, step: Step, extra = 0): void {
+    const seconds = this.settings()[step];
+    this.phase(status, seconds ? seconds * 1000 + extra : E.OPEN_CAP_MS, !seconds);
+  }
+
+  private phase(status: string, ms: number, open = false): void {
     const r = this.room;
     r.status = status;
+    r.open = open;
     r.endsAt = this.ctx.now() + ms;
     this.ctx.setTimer('phase', r.endsAt + (status === 'ask' || status === 'answer' ? E.GRACE_MS : 0));
     this.broadcast();
@@ -225,6 +250,13 @@ class AlibiRoom extends SeatRoom<Player, Room> {
   protected playerMessage(p: Player, msg: Msg): void {
     const r = this.room;
     if (!p.inGame || msg.game !== r.game || msg.round !== r.round) return;
+    if (msg.t === 'skip') {
+      if (msg.q !== r.q || msg.phase !== r.status || !this.stuck().length) return;
+      if (r.status === 'plot') this.lock();
+      else if (r.status === 'ask') this.put(r.hints[0]);
+      else this.closeAnswers();
+      return;
+    }
     if (r.status === 'plot') {
       if (msg.t === 'plot' && this.isSuspect(p.id)) {
         const text = E.cleanLine(msg.text, E.CHAT_MAX);
@@ -260,6 +292,8 @@ class AlibiRoom extends SeatRoom<Player, Room> {
     const r = this.room;
     const here = this.inGame().filter(this.active);
     if (r.status !== 'plot' || here.length < E.MIN_PLAYERS || !here.every((p) => p.ready)) return false;
+    // With no time limit nobody's story is cut short because their screen went dark
+    if (r.open && this.waitingFor().length) return false;
     this.lock();
     return true;
   }
@@ -278,23 +312,23 @@ class AlibiRoom extends SeatRoom<Player, Room> {
     r.asker = this.byId(planned)?.connected ? planned : this.detectives().find((p) => p.connected)?.id ?? planned;
     Object.assign(r, { question: '', answers: [null, null], comment: '', fainted: false });
     for (const p of r.players) p.vote = null;
-    this.phase('ask', E.ASK_MS);
+    this.step('ask', 'ask');
   }
 
   private put(question: string): void {
     this.room.question = question;
     this.room.hints = this.room.hints.filter((h) => h !== question);
-    this.phase('answer', E.ANSWER_MS);
+    this.step('answer', 'answer');
   }
 
-  /** Time is up for the answers. */
+  /** Time is up for the answers, or the others stopped waiting. */
   private closeAnswers(): void {
     const r = this.room;
-    const gone = r.suspects.findIndex((id, i) => r.answers[i] === null && !this.byId(id)?.connected);
+    const gone = r.suspects.findIndex((id, i) => r.answers[i] === null && !(r.open ? this.active(this.byId(id)!) : this.byId(id)?.connected));
     if (gone >= 0) {
       // It wouldn't be fair on the partner
       r.off = r.names[gone];
-      return this.phase('verdict', E.VERDICT_MS);
+      return this.verdict();
     }
     this.judge();
   }
@@ -354,12 +388,14 @@ class AlibiRoom extends SeatRoom<Player, Room> {
       if (suspect === match) p.score++;
     }
     if (r.statements.length === E.QUESTIONS) this.writeRoast();
-    this.phase('ruling', E.RULING_MS);
+    this.step('ruling', 'result');
   }
+
+  private verdict = () => this.step('verdict', 'result', E.VERDICT_EXTRA_MS);
 
   private afterRuling(): void {
     const r = this.room;
-    if (r.statements.length >= E.QUESTIONS) return this.phase('verdict', E.VERDICT_MS);
+    if (r.statements.length >= E.QUESTIONS) return this.verdict();
     r.q++;
     this.ask();
   }
@@ -395,7 +431,7 @@ class AlibiRoom extends SeatRoom<Player, Room> {
     switch (r.status) {
       case 'loading': return this.cancel('Couldn’t start the game. Try again in a moment.');
       case 'pause': return this.finish();
-      case 'crime': return this.phase('plot', E.PLOT_MS);
+      case 'crime': return this.step('plot', 'plot');
       case 'plot': return this.lock();
       case 'ask': return this.put(r.hints[0]);   // a detective with nothing to say borrows a question
       case 'answer': return this.closeAnswers();
@@ -435,11 +471,11 @@ class AlibiRoom extends SeatRoom<Player, Room> {
     const mine = suspect ? r.answers[(r.suspects as string[]).indexOf(id!)] : null;
     return {
       t: 'state', code: r.code, public: r.public, status: r.status, game: r.game, crew: r.crew, crewStatus: r.crewStatus,
-      settings: r.settings, round: r.round, rounds: r.round + r.pairs.length, endsIn: Math.max(0, r.endsAt - this.ctx.now()), noAi: r.noAi,
+      settings: this.settings(), round: r.round, rounds: r.round + r.pairs.length, endsIn: Math.max(0, r.endsAt - this.ctx.now()), noAi: r.noAi, open: r.open,
       ...(live ? {
         suspects: r.suspects, names: r.names, crime: r.case!.crime, evidence: r.case!.evidence, q: r.q, questions: E.QUESTIONS,
         asker: r.asker, question: r.question, statements: r.statements, off: r.off, fainted: r.fainted,
-        answered: r.answers.map((a) => a !== null),
+        answered: r.answers.map((a) => a !== null), stuck: this.stuck().map((p) => p.name),
       } : {}),
       ...(suspect && r.status === 'plot' ? { plot: r.plot } : {}),
       ...(suspect && r.status === 'answer' && mine !== null ? { mine } : {}),
@@ -463,13 +499,14 @@ export const badAlibi: GameModule = {
   create(ctx, opts) {
     return new AlibiRoom(ctx, {
       code: ctx.code, public: opts.public, status: 'lobby', game: 0, players: [], crew: null, crewStatus: '',
-      settings: { ...E.DEFAULTS } as Room['settings'], round: 0, endsAt: 0, request: 0, pairs: [], cases: [], questions: [], used: [], recent: [],
+      settings: { ...E.DEFAULTS } as Settings, open: false, round: 0, endsAt: 0, request: 0, pairs: [], cases: [], questions: [], used: [], recent: [],
       suspects: [], names: ['', ''], case: null, plot: [], hints: [], q: 0, asker: null, question: '', answers: [null, null], comment: '',
       statements: [], roast: '', off: '', noAi: false, fainted: false, booking: null,
     });
   },
   restore(ctx, snap) {
     const room = snap as Room;
+    room.settings = E.cleanSettings(room.settings) as Settings;   // rooms from before the time limits
     restoreSeats(ctx, room);
     return new AlibiRoom(ctx, room);
   },

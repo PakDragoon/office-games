@@ -4,14 +4,13 @@ export const MAX_PLAYERS = 5;
 export const QUESTIONS = 3;
 
 export const CRIME_MS = 10000;
-export const PLOT_MS = 60000;
-export const ASK_MS = 30000;
-export const ANSWER_MS = 30000;
 export const JUDGING_MS = 18000;
 /** The AI didn't rule: the detectives get this long to do it. */
 export const RULE_MS = 20000;
-export const RULING_MS = 8000;
-export const VERDICT_MS = 18000;
+/** The verdict has more to read than a ruling. */
+export const VERDICT_EXTRA_MS = 10000;
+/** "No limit" still ends if everybody wandered off. */
+export const OPEN_CAP_MS = 20 * 60000;
 /** Too few players left for a round: this long to come back. */
 export const PAUSE_MS = 25000;
 /** A question or answer still on its way when the clock runs out is welcome this long. */
@@ -24,8 +23,32 @@ export const ANSWER_MAX = 60;
 
 /** quick: everyone is a suspect twice. full: more rounds, and with four or five players every possible pair. */
 export const LENGTHS = ['quick', 'full'];
-export const DEFAULTS = { length: 'quick' };
-export const cleanSettings = (raw, old = DEFAULTS) => ({ length: LENGTHS.includes(raw?.length) ? raw.length : old.length });
+/** Seconds the host can give each step; 0 = no limit, the step ends when the players say so. */
+export const TIMES = {
+  plot: [60, 120, 180, 300, 0],
+  ask: [30, 60, 120, 180, 0],
+  answer: [30, 60, 120, 180, 0],
+  result: [8, 15, 30, 60, 0],
+};
+export const DEFAULTS = { length: 'quick', plot: 60, ask: 30, answer: 30, result: 8 };
+export function cleanSettings(raw, old = DEFAULTS) {
+  const out = { length: LENGTHS.includes(raw?.length) ? raw.length : old.length };
+  for (const [step, choices] of Object.entries(TIMES)) out[step] = choices.includes(raw?.[step]) ? raw[step] : old[step] ?? DEFAULTS[step];
+  return out;
+}
+/** What counts in this room: with strangers from Quick Play "no limit" becomes the longest time there is. */
+export function effective(settings, isPublic) {
+  const out = { ...settings };
+  if (isPublic) for (const step of Object.keys(TIMES)) out[step] ||= TIMES[step].at(-2);
+  return out;
+}
+/** Roughly how long a game takes, in minutes; 0 when a step has no limit. People use about 70% of the time they get. */
+export function minutesFor(players, settings) {
+  const { plot, ask, answer, result } = settings;
+  if (!plot || !ask || !answer || !result) return 0;
+  const round = (CRIME_MS + VERDICT_EXTRA_MS) / 1000 + plot + result + QUESTIONS * ((ask + answer) * 0.7 + result);
+  return Math.round((roundsFor(players, settings.length) * round) / 60);
+}
 
 // Pairs of seats, ordered so the same person isn't a suspect again and again where that can be helped.
 const PAIRS = {

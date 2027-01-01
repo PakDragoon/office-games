@@ -87,7 +87,7 @@
       <section class="card how stack" aria-label="How to play">
         <h2>How to play</h2>
         <ol class="how-list">
-          <li>Two of you are <b>suspects</b>. You get a minute in a private chat to agree on a story that explains the evidence.</li>
+          <li>Two of you are <b>suspects</b>. You agree in a private chat on a story that explains the evidence.</li>
           <li>The chat disappears. The <b>detectives</b> ask three questions, and both suspects answer in secret.</li>
           <li>Same story? <b>Both suspects score.</b> Different stories? <b>The detectives score.</b> Then the roles change.</li>
         </ol>
@@ -103,6 +103,16 @@
             <button type="button" class="pick" data-length="quick"><b>Quick</b><small></small></button>
             <button type="button" class="pick" data-length="full"><b>Full</b><small></small></button>
           </fieldset>
+          <fieldset class="times">
+            <legend>Time for each step</legend>
+            <div class="time-grid">
+              <label>Agreeing on a story<select data-step="plot"><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option><option value="0">No limit</option></select></label>
+              <label>Asking a question<select data-step="ask"><option value="30">30 sec</option><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option><option value="0">No limit</option></select></label>
+              <label>Answering<select data-step="answer"><option value="30">30 sec</option><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option><option value="0">No limit</option></select></label>
+              <label>Reading the result<select data-step="result"><option value="8">8 sec</option><option value="15">15 sec</option><option value="30">30 sec</option><option value="60">1 min</option><option value="0">No limit</option></select></label>
+            </div>
+            <p class="muted small" id="time-note"></p>
+          </fieldset>
           <button class="btn primary big" type="button" id="start">Start the investigation</button>
           <p id="start-note" class="muted">At least 3 players needed.</p>
           <label class="check"><input type="checkbox" id="public-toggle"> Open to Quick Play</label>
@@ -114,6 +124,7 @@
           </form>
         </div>
         <p id="length-line"></p>
+        <p id="time-line" class="muted"></p>
         <p id="wait-host" class="muted">Waiting for the host to start.</p>
         <p id="public-line" class="muted"></p>
       </div>
@@ -178,6 +189,7 @@
         <div id="recap" class="recap"></div>
       </section>
 
+      <div id="stuck" class="stuck" hidden><p id="stuck-text"></p><button class="btn" type="button" id="skip">Move on without them</button></div>
       <button class="btn" type="button" id="next" hidden>Next</button>
       <ul id="players" class="chips" aria-label="Scores"></ul>
     </section>
@@ -198,7 +210,7 @@
     <div class="stack">
       <h2>How to play</h2>
       <ol class="how-list">
-          <li>Two of you are <b>suspects</b>. You get a minute in a private chat to agree on a story that explains the evidence.</li>
+          <li>Two of you are <b>suspects</b>. You agree in a private chat on a story that explains the evidence.</li>
           <li>The chat disappears. The <b>detectives</b> ask three questions, and both suspects answer in secret.</li>
           <li>Same story? <b>Both suspects score.</b> Different stories? <b>The detectives score.</b> Then the roles change.</li>
         </ol>

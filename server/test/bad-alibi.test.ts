@@ -216,6 +216,60 @@ describe('Bad Alibi', () => {
   });
 });
 
+describe('Bad Alibi: time limits', () => {
+  it('lets only the host choose, and has no "no limit" with strangers around', async () => {
+    const { clients: [a, b] } = await room(GAME, ['Ann', 'Bob', 'Cat']);
+    b.send({ t: 'settings', settings: { plot: 300 } });
+    a.send({ t: 'settings', settings: { plot: 0, ask: 120, answer: 7 } });
+    const set = await b.state((s) => (s.settings as Msg).plot !== 60);
+    expect(set.settings).toMatchObject({ length: 'quick', plot: 0, ask: 120, answer: 30, result: 8 });
+    a.send({ t: 'public', on: true });
+    expect((await b.state((s) => s.public === true)).settings).toMatchObject({ plot: 300, ask: 120 });
+    a.send({ t: 'public', on: false });
+    expect((await b.state((s) => s.public === false && (s.settings as Msg).plot === 0)).settings).toMatchObject({ plot: 0 });
+  });
+
+  it('uses the time the host chose for each step', async () => {
+    const { code, x, d, question } = await start(undefined, (i) => { i.game.room.settings = { length: 'quick', plot: 180, ask: 120, answer: 60, result: 30 }; });
+    await skip(code);
+    expect((await status(x, 'plot')).endsIn).toBeGreaterThan(170000);
+    await skip(code);
+    const asking = await status(d, 'ask');
+    expect(asking.endsIn).toBeGreaterThan(110000);
+    await question('same', 'same');
+    expect((await status(d, 'answer')).endsIn).toBeGreaterThan(50000);
+    const ruled = await status(d, 'ruling');
+    expect(ruled.endsIn).toBeGreaterThan(25000);
+    expect(ruled.open).toBe(false);
+  });
+
+  it('with no limit waits for the players, and moves on without one who is away', async () => {
+    const { code, clients, ids, x, y, d, first } = await start(undefined, (i) => { i.game.room.settings = { length: 'quick', plot: 0, ask: 0, answer: 0, result: 0 }; });
+    await skip(code);
+    const plotting = await status(d, 'plot');
+    expect(plotting.open).toBe(true);
+    d.send({ t: 'skip', ...at(plotting), phase: 'plot' });   // nobody is away
+    d.send({ t: 'ready', ...at(plotting), on: true });
+    x.send({ t: 'ready', ...at(plotting), on: true });
+    await status(d, 'plot', (s) => playersOf(s).filter((p) => p.ready).length === 2);
+    y.send({ t: 'ready', ...at(plotting), on: true });
+    const asking = await status(d, 'ask');
+    d.send({ t: 'ask', ...at(asking), text: 'Who was driving?' });
+    const open = await status(x, 'answer');
+    expect(open.endsIn).toBeGreaterThan(600000);
+    x.send({ t: 'answer', ...at(open), text: 'Ali' });
+    d.send({ t: 'skip', ...at(open), phase: 'answer' });
+    await status(d, 'answer', (s) => (s.answered as boolean[]).includes(true));
+    expect(d.msgs.some((m) => m.status === 'verdict')).toBe(false);
+    y.close();
+    const gone = await status(d, 'answer', (s) => (s.stuck as string[]).length > 0);
+    const name = playersOf(first).find((p) => p.id === ids[clients.indexOf(y)])!.name;
+    expect(gone.stuck).toEqual([name]);
+    d.send({ t: 'skip', ...at(open), phase: 'answer' });
+    expect((await status(d, 'verdict')).off).toBe(name);
+  });
+});
+
 describe('the story judge', () => {
   it('reads rulings, refuses broken ones and drops unkind jokes', () => {
     const say = (content: string) => ({ choices: [{ message: { content } }] });
