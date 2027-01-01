@@ -124,6 +124,49 @@ describe('The Liar: Numbers questions across rooms', () => {
     for (const c of again.clients) c.close();
   });
 
+  it('with No repeat questions on, deals nobody a question they have had, even right after joining', async () => {
+    const guests = [await newGuest(), await newGuest(), await newGuest()];
+    // Each has 100 of the 1,000 left, and only 50 are new to all three
+    const left = [[0, 1], [0, 1], [1, 2]];
+    const had = left.map((keep) => QUESTIONS.filter((_, i) => !keep.includes(i % 20)).map((x) => x.id));
+    const sql = `INSERT INTO seen_items (player_id, game, item, at) SELECT ?1, ?2, value, key FROM json_each(?3)`;
+    await env.DB.batch(guests.map((g, i) => env.DB.prepare(sql).bind(g.key, GAME, JSON.stringify(had[i]))));
+    const { code, clients } = await liarRoom(guests);
+    // As if the history had not arrived yet: starting must wait for it (and a double click starts one game)
+    await inside(code, (i, r) => {
+      r.seen = {};
+      for (let n = 0; n < 2; n++) i.game.hostMessage(r.players[0], { t: 'begin', settings: { play: 'numbers', noRepeats: true } });
+    });
+    const role = await clients[0].state(isPhase('role'));
+    expect(role).toMatchObject({ game: 1, settings: { noRepeats: true } });
+    for (let g = 1; g <= 3; g++) {
+      const { pair, liar, players } = await inside(code, (_i, r) => ({ pair: r.numbers.pair.ids as string[], liar: r.liar, players: r.players.map((p: AnyRoom) => p.id) }));
+      players.forEach((id: string, i: number) => {
+        const mine = pair[id === liar ? 1 : 0];
+        expect(had[i], `game ${g}, player ${i}`).not.toContain(mine);
+      });
+      for (const h of had) h.push(...pair);
+      await playThrough(code, clients);
+      expect(clients[0].msgs.some((m) => m.t === 'toast')).toBe(false);
+      if (g === 3) break;
+      for (const c of clients) c.drain();
+      clients[0].send({ t: 'begin' });
+      await clients[0].state((s) => s.status === 'role' && s.game === g + 1);
+    }
+    for (const c of clients) c.close();
+  });
+
+  it('with No repeat questions on and nothing new left, says so and deals an old one', async () => {
+    const guests = [await newGuest(), await newGuest(), await newGuest()];
+    const ids = JSON.stringify(QUESTIONS.map((x) => x.id));
+    await env.DB.batch(guests.map((g) => env.DB.prepare('INSERT INTO seen_items (player_id, game, item, at) SELECT ?1, ?2, value, key FROM json_each(?3)').bind(g.key, GAME, ids)));
+    const { clients } = await liarRoom(guests);
+    clients[0].send({ t: 'begin', settings: { play: 'numbers', noRepeats: true } });
+    for (const c of clients) expect((await c.next((m) => m.t === 'toast')).text).toContain('run out of new questions');
+    await clients[0].state(isPhase('role'));
+    for (const c of clients) c.close();
+  });
+
   it('forgets a player’s questions after 120 days and a crew’s after a year', async () => {
     const day = 86400000;
     const now = Date.now();

@@ -35,7 +35,7 @@ const store = {
   },
 };
 const PREFS = { sound: true, analytics: true, ...store.get('prefs', {}) };
-const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, answerSeconds: E.DEFAULT_ANSWER_SECONDS, voteSeconds: E.DEFAULT_VOTE_SECONDS, timeTurns: 'all', liarKnows: true, categories: [], ...store.get('room', {}) };
+const ROOM_PREFS = { play: 'draw', mode: 'stroke', seconds: 8, wordSeconds: 30, discussSeconds: 60, answerSeconds: E.DEFAULT_ANSWER_SECONDS, voteSeconds: E.DEFAULT_VOTE_SECONDS, timeTurns: 'all', liarKnows: true, noRepeats: false, categories: [], ...store.get('room', {}) };
 if (!E.FREE_SECONDS.includes(ROOM_PREFS.seconds)) ROOM_PREFS.seconds = 8;
 if (!E.WORD_SECONDS.includes(ROOM_PREFS.wordSeconds)) ROOM_PREFS.wordSeconds = 30;
 if (!E.DISCUSS_SECONDS.includes(ROOM_PREFS.discussSeconds)) ROOM_PREFS.discussSeconds = 60;
@@ -44,6 +44,7 @@ if (!E.VOTE_SECONDS.includes(ROOM_PREFS.voteSeconds)) ROOM_PREFS.voteSeconds = E
 if (!['draw', 'words', 'time', 'numbers'].includes(ROOM_PREFS.play)) ROOM_PREFS.play = 'draw';
 if (!E.TIME_TURNS.includes(ROOM_PREFS.timeTurns)) ROOM_PREFS.timeTurns = 'all';
 ROOM_PREFS.liarKnows = ROOM_PREFS.liarKnows !== false;
+ROOM_PREFS.noRepeats = ROOM_PREFS.noRepeats === true;
 const wordsGame = (st) => st && st.play === 'words';
 const timeGame = (st) => st && st.play === 'time';
 const numbersGame = (st) => st && st.play === 'numbers';
@@ -1266,6 +1267,7 @@ $('set-word-seconds').addEventListener('change', (e) => { ROOM_PREFS.wordSeconds
 $('set-seconds').addEventListener('change', (e) => { ROOM_PREFS.seconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-discuss').addEventListener('change', (e) => { ROOM_PREFS.discussSeconds = Number(e.target.value); roomSettingsChanged(); });
 $('set-answer').addEventListener('change', (e) => { ROOM_PREFS.answerSeconds = Number(e.target.value); roomSettingsChanged(); });
+$('set-no-repeats').addEventListener('change', (e) => { ROOM_PREFS.noRepeats = e.target.checked; roomSettingsChanged(); });
 $('set-vote').addEventListener('change', (e) => { ROOM_PREFS.voteSeconds = Number(e.target.value); roomSettingsChanged(); });
 const paintAllCats = segment($('set-cats-all'), () => (ROOM_PREFS.categories.length ? 'pick' : 'all'), (v) => {
   ROOM_PREFS.categories = v === 'all' ? [] : (ROOM_PREFS.categories.length ? ROOM_PREFS.categories : [...CATEGORY_NAMES]);
@@ -1307,6 +1309,8 @@ function paintRoomSettings() {
   $('set-discuss').value = String(ROOM_PREFS.discussSeconds);
   $('answer-field').hidden = !numbersGame(ROOM_PREFS);
   $('set-answer').value = String(ROOM_PREFS.answerSeconds);
+  $('no-repeats-field').hidden = !numbersGame(ROOM_PREFS);
+  $('set-no-repeats').checked = ROOM_PREFS.noRepeats;
   $('set-vote').value = String(ROOM_PREFS.voteSeconds);
   $('cats-setting').hidden = simultaneous;
   $('seconds-field').hidden = words || simultaneous || ROOM_PREFS.mode !== 'free';
@@ -1325,6 +1329,7 @@ function settingsLines(st) {
       '<li><b>Numbers: answer a private question</b></li>',
       `<li>${st.answerSeconds || E.DEFAULT_ANSWER_SECONDS} seconds to answer, ${st.discussSeconds} seconds to talk, ${voteSecs(st)} seconds to vote</li>`,
       `<li>The liar gets a different question${liarKnows(st) ? '' : ' and doesn’t know'}</li>`,
+      st.noRepeats ? '<li>No repeat questions</li>' : '',
     ].join('');
   }
   if (timeGame(st)) {
